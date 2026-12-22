@@ -1,0 +1,2819 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="charter">
+  <title>درسنامه تعاملی ریاضی نهم — فصل اول: مجموعه‌ها و احتمال</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1 & 2. Charter palette adapted to Light Cream (#F8F6EE), Deep Navy (#14213D), Mustard Gold (#DFA63D) */
+      --background: #F8F6EE;
+      --surface-container-low: #FFFDF8;
+      --surface-container: #EFECE0;
+      --surface-container-high: #E5DFCC;
+
+      --on-surface: #1A1F2B;
+      --on-surface-variant: #4B5263;
+
+      --outline: #DFA63D;
+      --outline-variant: #D6CEB8;
+      --navy-border: #14213D;
+
+      --primary: #14213D;
+      --primary-hover: #1D2F57;
+      --primary-glass: rgba(255, 255, 255, 0.08);
+      --on-primary: #F8F6EE;
+      --primary-container: #E3E7F0;
+      --on-primary-container: #14213D;
+      --secondary: #245C48;
+      --secondary-container: #E5F1EC;
+      --tertiary: #7A5412;
+      --tertiary-container: #FBF2DC;
+      --title-gold: #DFA63D;
+      --error: #9B2C2C;
+      --error-container: #FBEAEA;
+      --on-error: #F8F6EE;
+
+      --data-1: #14213D;
+      --data-2: #DFA63D;
+      --data-3: #245C48;
+      --data-4: #4B6B94;
+      --data-context: #C7C0AC;
+      --venn-a-fill: rgba(20, 33, 61, 0.12);
+      --venn-b-fill: rgba(223, 166, 61, 0.22);
+      --venn-active-fill: rgba(223, 166, 61, 0.48);
+
+      --font-headline: 'Noto Naskh Arabic', 'Vazirmatn', serif;
+      --font-body: 'Vazirmatn', sans-serif;
+      --font-label: 'Vazirmatn', 'IBM Plex Mono', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+
+      --rounded: 0.1875rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.1875rem;
+
+      --brass-rule: 2px solid var(--outline);
+      --navy-rule: 2px solid var(--primary);
+      --hairline: 1px solid var(--outline-variant);
+      --leaf-underline: 0 1px 0 var(--outline-variant);
+
+      /* 3. Shared tokens */
+      --positive: var(--secondary);
+      --warning: var(--tertiary);
+      --focus: var(--outline);
+
+      --display-size: clamp(1.9rem, 1.35rem + 2.1vw, 3rem);
+      --headline-size: clamp(1.3rem, 1.1rem + 0.85vw, 1.75rem);
+      --subhead-size: clamp(1.0625rem, 0.98rem + 0.4vw, 1.25rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.075rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.85rem);
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.75;
+    }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    /* RTL Math & KaTeX isolation */
+    .katex, .math-ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      margin-inline: var(--space-xs);
+    }
+    .katex-display {
+      direction: ltr;
+      unicode-bidi: isolate;
+      margin: var(--space-md) 0;
+      overflow-x: auto;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Full-width Navy Title Band */
+    .title-band {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-bottom: 4px solid var(--outline);
+      padding: var(--space-xl) var(--space-lg) var(--space-xl);
+    }
+
+    .title-band-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .kicker-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--title-gold);
+      border: 1px solid var(--outline);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      letter-spacing: 0;
+    }
+
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--title-gold);
+      margin: 0;
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline);
+    }
+
+    .title-band .lede {
+      font-size: var(--subhead-size);
+      color: var(--on-primary);
+      max-width: 68ch;
+      margin: 0;
+      line-height: 1.75;
+    }
+
+    .objectives-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-sm);
+    }
+
+    .objective-item {
+      background-color: var(--primary);
+      border: 1px solid var(--outline);
+      border-right: 4px solid var(--outline);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .objective-num {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--title-gold);
+    }
+
+    .objective-text {
+      font-size: 0.92rem;
+      color: var(--on-primary);
+      line-height: 1.55;
+    }
+
+    /* Main Container */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1140px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Progress & Quick Jump Strip */
+    .status-strip {
+      background-color: var(--surface-container-low);
+      border: 2px solid var(--primary);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .status-metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .metric-card {
+      background-color: var(--background);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+    }
+
+    .metric-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    .metric-value {
+      font-family: var(--font-body);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      margin-top: var(--space-xs);
+      display: block;
+    }
+
+    .jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      border-top: var(--hairline);
+      padding-top: var(--space-md);
+      align-items: center;
+    }
+
+    .jump-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      margin-left: var(--space-sm);
+    }
+
+    .jump-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background-color: var(--surface-container);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .jump-link:hover {
+      background-color: var(--primary);
+      color: var(--title-gold);
+    }
+
+    /* Section Framing: Dark Navy Header Bar + Mustard Gold Heading */
+    .lesson-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+
+    .section-header-box {
+      background-color: var(--primary);
+      border: 2px solid var(--primary);
+      border-bottom: 3px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .section-header-box h2 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      color: var(--title-gold);
+      margin: 0;
+      line-height: 1.35;
+    }
+
+    .section-kicker {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-primary);
+      border: 1px solid var(--outline);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+
+    /* Concept Cards */
+    .concept-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .leaf-card {
+      background-color: var(--surface-container-low);
+      border: 1.5px solid var(--primary);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--leaf-underline);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .leaf-card h3 {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0;
+      padding-bottom: var(--space-xs);
+      border-bottom: var(--brass-rule);
+    }
+
+    .leaf-card p, .leaf-card li {
+      margin: 0;
+      max-width: 65ch;
+      color: var(--on-surface);
+    }
+
+    .clean-list {
+      margin: 0;
+      padding-right: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Notes & Exam Tips Callouts */
+    .notes-pair {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .callout-box {
+      background-color: var(--surface-container-low);
+      border: 1.5px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .callout-head {
+      background-color: var(--primary);
+      color: var(--title-gold);
+      padding: var(--space-sm) var(--space-md);
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: 2px solid var(--outline);
+    }
+
+    .callout-head.exam-tip {
+      border-bottom-color: var(--outline);
+    }
+
+    .callout-head.extra-tip {
+      border-bottom-color: var(--outline);
+    }
+
+    .callout-body {
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      color: var(--on-surface);
+      font-size: 0.97rem;
+    }
+
+    /* Interactive Step-by-Step Solved Example Player */
+    .example-box {
+      background-color: var(--surface-container-low);
+      border: 2px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+
+    .example-header {
+      background-color: var(--primary);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: 3px solid var(--outline);
+    }
+
+    .example-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--title-gold);
+      margin: 0;
+    }
+
+    .example-status {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-primary);
+      background-color: var(--primary-glass);
+      border: 1px solid var(--outline);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .example-body {
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .example-prompt {
+      background-color: var(--background);
+      border-right: 4px solid var(--outline);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .step-progress-track {
+      display: grid;
+      grid-auto-flow: column;
+      gap: var(--space-xs);
+      height: 8px;
+    }
+
+    .step-pip {
+      background-color: var(--surface-container-high);
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+
+    .step-pip.done {
+      background-color: var(--outline);
+    }
+
+    .steps-container {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .step-placeholder {
+      padding: var(--space-md);
+      border: 1px dashed var(--primary);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      background-color: var(--background);
+      font-size: 0.95rem;
+    }
+
+    .step-item {
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-right: 4px solid var(--primary);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      display: grid;
+      gap: var(--space-xs);
+      animation: fadeSlideIn var(--dur-short) var(--ease-out) both;
+    }
+
+    .step-item.final-step {
+      background-color: var(--secondary-container);
+      border-color: var(--secondary);
+      border-right: 4px solid var(--secondary);
+    }
+
+    .step-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+    }
+
+    .step-item.final-step .step-label {
+      color: var(--secondary);
+    }
+
+    .example-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      padding-top: var(--space-xs);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1.5px solid var(--primary);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--title-gold);
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--primary-hover);
+      color: var(--on-primary);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--primary);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--primary-container);
+    }
+
+    .btn-gold {
+      background-color: var(--tertiary-container);
+      color: var(--primary);
+      border-color: var(--outline);
+    }
+
+    .btn-gold:hover:not(:disabled) {
+      background-color: var(--outline);
+      color: var(--primary);
+    }
+
+    /* Interactive Venn Explorer & Set Hunter Game */
+    .venn-lab {
+      background-color: var(--surface-container-low);
+      border: 2px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+
+    .venn-lab-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      align-items: center;
+    }
+
+    @media (max-width: 780px) {
+      .venn-lab-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .venn-svg-wrap {
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .venn-svg-wrap svg {
+      width: 100%;
+      max-width: 420px;
+      height: auto;
+      display: block;
+    }
+
+    .venn-controls {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .control-group-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .chip-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: 1.5px solid var(--primary);
+      background-color: var(--surface-container-low);
+      color: var(--primary);
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .chip-btn:hover {
+      background-color: var(--primary-container);
+    }
+
+    .chip-btn.active {
+      background-color: var(--primary);
+      color: var(--title-gold);
+    }
+
+    .venn-readout {
+      background-color: var(--background);
+      border: 1px solid var(--primary);
+      border-right: 4px solid var(--outline);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Set Hunter Game */
+    .hunter-box {
+      background-color: var(--surface-container-low);
+      border: 2px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+
+    .hunter-content {
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .hunter-status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      background-color: var(--background);
+      border: var(--hairline);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+    }
+
+    .token-tray {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .num-token {
+      min-width: 46px;
+      min-height: 46px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 2px solid var(--primary);
+      background-color: var(--surface-container-low);
+      color: var(--primary);
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 1.05rem;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .num-token:hover:not(:disabled) {
+      background-color: var(--tertiary-container);
+    }
+
+    .num-token.selected {
+      background-color: var(--primary);
+      color: var(--title-gold);
+      border-color: var(--outline);
+      transform: translateY(-2px);
+    }
+
+    .num-token.placed {
+      background-color: var(--secondary-container);
+      border-color: var(--secondary);
+      color: var(--secondary);
+      cursor: default;
+    }
+
+    .zone-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .zone-btn {
+      background-color: var(--background);
+      border: 2px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      min-height: 112px;
+      text-align: right;
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .zone-btn:hover {
+      background-color: var(--primary-container);
+    }
+
+    .zone-btn-title {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.95rem;
+    }
+
+    .zone-btn-desc {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+    }
+
+    .zone-placed-list {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--secondary);
+      margin-top: var(--space-xs);
+      direction: ltr;
+      text-align: right;
+    }
+
+    /* Quiz Cards (Lesson Mini-Quizzes & Final Exam) */
+    .quiz-card {
+      background-color: var(--surface-container-low);
+      border: 1.5px solid var(--primary);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .quiz-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .quiz-tag {
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      background-color: var(--surface-container);
+    }
+
+    .quiz-tag.level-easy {
+      border-color: var(--secondary);
+      color: var(--secondary);
+      background-color: var(--secondary-container);
+    }
+
+    .quiz-tag.level-medium {
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+      background-color: var(--tertiary-container);
+    }
+
+    .quiz-tag.level-hard {
+      border-color: var(--error);
+      color: var(--error);
+      background-color: var(--error-container);
+    }
+
+    .quiz-question {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--primary);
+      margin: 0;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .option-btn {
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1.5px solid var(--outline-variant);
+      background-color: var(--background);
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+      text-align: right;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: 0.96rem;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+    }
+
+    .option-btn.opt-correct {
+      background-color: var(--secondary-container);
+      border-color: var(--secondary);
+      color: var(--secondary);
+      font-weight: 700;
+    }
+
+    .option-btn.opt-wrong {
+      background-color: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .option-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      border: 1px solid currentColor;
+      border-radius: var(--rounded);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .feedback-panel {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border-right: 4px solid var(--primary);
+      background-color: var(--background);
+      display: grid;
+      gap: var(--space-xs);
+      font-size: 0.95rem;
+    }
+
+    .feedback-panel.fb-correct {
+      background-color: var(--secondary-container);
+      border-right-color: var(--secondary);
+      color: var(--on-surface);
+    }
+
+    .feedback-panel.fb-wrong {
+      background-color: var(--error-container);
+      border-right-color: var(--error);
+      color: var(--on-surface);
+    }
+
+    .feedback-title {
+      font-weight: 700;
+    }
+
+    /* Summary Table (Charter Table) */
+    .table-wrap {
+      overflow-x: auto;
+      background-color: var(--surface-container-low);
+      border: 2px solid var(--primary);
+      border-radius: var(--rounded-lg);
+    }
+
+    .golden-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+    }
+
+    .golden-table thead {
+      background-color: var(--primary);
+      color: var(--title-gold);
+      border-bottom: 3px solid var(--outline);
+    }
+
+    .golden-table th {
+      padding: var(--space-md);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .golden-table td {
+      padding: var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+
+    .golden-table tbody tr:hover {
+      background-color: var(--surface-container);
+    }
+
+    /* Quick Review Flip Cards */
+    .review-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .review-card {
+      background-color: var(--surface-container-low);
+      border: 1.5px solid var(--primary);
+      border-top: 3px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: space-between;
+    }
+
+    .review-front {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 1rem;
+    }
+
+    .review-answer {
+      background-color: var(--tertiary-container);
+      border-right: 3px solid var(--outline);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.92rem;
+      color: var(--on-surface);
+    }
+
+    /* Exam Scoreboard */
+    .exam-scoreboard {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: 2px solid var(--primary);
+      border-bottom: 4px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .exam-score-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .exam-score-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--title-gold);
+      margin: 0;
+    }
+
+    .exam-stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .exam-stat {
+      border: 1px solid var(--outline);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+    }
+
+    .exam-stat-num {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--title-gold);
+      font-variant-numeric: tabular-nums;
+      display: block;
+    }
+
+    .exam-stat-label {
+      font-size: var(--label-size);
+      color: var(--on-primary);
+    }
+
+    .exam-questions-list {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-note {
+      border-top: var(--brass-rule);
+      padding: var(--space-lg) 0 var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 640px) {
+      .title-band { padding: var(--space-lg) var(--space-md); }
+      .page-grid { padding: var(--space-md); gap: var(--space-lg); }
+      .leaf-card, .quiz-card, .example-body { padding: var(--space-md); }
+      .section-header-box { padding: var(--space-md); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="title-band">
+    <div class="title-band-inner">
+      <div class="kicker-row">
+        <span class="kicker-badge">آکادمی ریاضی نهم — درسنامه خودآموز و تعاملی</span>
+        <span class="kicker-badge">مباحث: مجموعه‌ها، نمایش‌ها، عملیات و احتمال</span>
+      </div>
+      <h1>فصل اول: مجموعه‌ها و احتمال</h1>
+      <p class="lede">
+        مجموعه‌ها را مفهومی، تصویری و گام‌به‌گام یاد بگیر؛ مثال‌ها را مرحله به مرحله با دکمه حل کن، نمودار وِن را آزمایش کن، نکات امتحانی و تکمیلی را مرور کن و با آزمون جامع ۱۵ سؤالی بازخورد فوری بگیر.
+      </p>
+
+      <div class="objectives-grid" aria-label="اهداف کلی فصل">
+        <div class="objective-item">
+          <span class="objective-num">هدف ۰۱</span>
+          <span class="objective-text">شناخت مفهوم ریاضی مجموعه، شرط مشخص بودن اعضا و نمادگذاری استاندارد</span>
+        </div>
+        <div class="objective-item">
+          <span class="objective-num">هدف ۰۲</span>
+          <span class="objective-text">بازنمایی مجموعه‌ها با آکولاد، نمودار وِن، زیرمجموعه‌ها و عبارت مجموعه‌ساز</span>
+        </div>
+        <div class="objective-item">
+          <span class="objective-num">هدف ۰۳</span>
+          <span class="objective-text">تسلط بر اعمال اصلی اشتراک ($\cap$)، اجتماع ($\cup$) و تفاضل ($-$)</span>
+        </div>
+        <div class="objective-item">
+          <span class="objective-num">هدف ۰۴</span>
+          <span class="objective-text">درک پیوند مجموعه‌ها با احتمال پیشامد ($P(A) = \frac{n(A)}{n(S)}$)</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- وضعیت مطالعه و ناوبری سریع -->
+    <section class="status-strip" aria-label="کارنامه پیشرفت و فهرست بخش‌ها">
+      <div class="status-metrics">
+        <div class="metric-card">
+          <span class="metric-label">مثال‌های حل‌شده مرحله‌ای</span>
+          <span class="metric-value" id="stat-examples">۰ از ۷</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">آزمونک‌های درس به درس</span>
+          <span class="metric-value" id="stat-miniquiz">۰ از ۴</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">بازی شکارچی مجموعه‌ها</span>
+          <span class="metric-value" id="stat-hunter">۰ امتیاز</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">آزمون جامع پایان فصل</span>
+          <span class="metric-value" id="stat-exam">۰ از ۱۵</span>
+        </div>
+      </div>
+
+      <nav class="jump-nav" aria-label="دسترسی سریع به بخش‌های درسنامه">
+        <span class="jump-label">مسیر مطالعه:</span>
+        <a class="jump-link" href="#lesson-1">درس ۱: معرفی مجموعه</a>
+        <a class="jump-link" href="#lesson-2">درس ۲: تساوی و زیرمجموعه</a>
+        <a class="jump-link" href="#lesson-3">درس ۳: اجتماع، اشتراک و تفاضل</a>
+        <a class="jump-link" href="#lesson-4">درس ۴: مجموعه‌ها و احتمال</a>
+        <a class="jump-link" href="#summary-section">خلاصه و نکات طلایی</a>
+        <a class="jump-link" href="#exam-section">آزمون جامع ۱۵ سؤالی</a>
+      </nav>
+    </section>
+
+    <!-- ==================== درس اول ==================== -->
+    <section id="lesson-1" class="lesson-section">
+      <div class="section-header-box">
+        <h2>درس اول: معرفی مجموعه و نمایش با نمودار وِن</h2>
+        <span class="section-kicker">مفهوم پایه، عضویت ($\in$) و نمودار وِن</span>
+      </div>
+
+      <div class="concept-grid">
+        <article class="leaf-card">
+          <h3>مفهوم علمی مجموعه به زبان ساده</h3>
+          <p>
+            در ریاضی، <strong>مجموعه</strong> دسته‌ای از اشیا یا اعداد است که دو ویژگی اساسی دارد:
+          </p>
+          <ul class="clean-list">
+            <li><strong>کاملاً مشخص باشد:</strong> معیار عضویت دقیق و بدون سلیقه شخصی باشد؛ یعنی همه افراد درباره عضو بودن یا نبودن یک چیز توافق داشته باشند.</li>
+            <li><strong>متمایز (غیرتکراری) باشد:</strong> هر عضو در مجموعه فقط یک بار نوشته می‌شود و ترتیب قرار گرفتن اعضا نیز اهمیتی ندارد.</li>
+          </ul>
+          <p>
+            برای نمایش عضویت از نماد <bdi dir="ltr">$\in$</bdi> («عضوِ ... است») و برای عدم عضویت از <bdi dir="ltr">$\notin$</bdi> استفاده می‌کنیم.
+          </p>
+        </article>
+
+        <article class="leaf-card">
+          <h3>نمودار وِن (نمایش تصویری مجموعه)</h3>
+          <p>
+            در نمودار وِن، اعضای مجموعه را داخل یک منحنی بسته (مانند دایره یا بیضی) می‌نویسیم و نام مجموعه را با حرف بزرگ انگلیسی در کنار آن قرار می‌دهیم. مثلاً مجموعه اعداد اول یک‌رقمی <bdi dir="ltr">$A = \{2, 3, 5, 7\}$</bdi> چنین نمایش داده می‌شود:
+          </p>
+          <div class="venn-svg-wrap" style="min-height: 185px;">
+            <svg viewBox="0 0 320 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="نمودار ون مجموعه A با اعضای ۲، ۳، ۵، ۷">
+              <rect x="8" y="8" width="304" height="159" rx="4" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2" />
+              <text x="296" y="28" text-anchor="end" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--primary)">مجموعه مرجع</text>
+              <ellipse cx="160" cy="92" rx="102" ry="56" fill="var(--venn-a-fill)" stroke="var(--primary)" stroke-width="2.5" />
+              <circle cx="80" cy="48" r="14" fill="var(--primary)" />
+              <text x="80" y="53" text-anchor="middle" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--title-gold)">A</text>
+              <circle cx="112" cy="88" r="14" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" />
+              <text x="112" y="93" text-anchor="middle" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--primary)">2</text>
+              <circle cx="152" cy="70" r="14" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" />
+              <text x="152" y="75" text-anchor="middle" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--primary)">3</text>
+              <circle cx="168" cy="114" r="14" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" />
+              <text x="168" y="119" text-anchor="middle" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--primary)">5</text>
+              <circle cx="212" cy="88" r="14" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" />
+              <text x="212" y="93" text-anchor="middle" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--primary)">7</text>
+            </svg>
+          </div>
+        </article>
+      </div>
+
+      <div class="notes-pair">
+        <div class="callout-box">
+          <div class="callout-head exam-tip">نکته امتحانی درس اول: شمارش اعضای تکراری</div>
+          <div class="callout-body">
+            در امتحان ممکن است مجموعه‌ای مانند <bdi dir="ltr">$B = \{3, 3, 3, 5, 5\}$</bdi> داده شود و تعداد اعضای آن سؤال شود. اعضای تکراری فقط یک بار شمرده می‌شوند؛ پس <bdi dir="ltr">$B = \{3, 5\}$</bdi> و <bdi dir="ltr">$n(B) = 2$</bdi> است.
+          </div>
+        </div>
+        <div class="callout-box">
+          <div class="callout-head extra-tip">نکته تکمیلی: تشخیص عبارت‌های غیرمجموعه</div>
+          <div class="callout-body">
+            عبارت‌هایی که دارای صفت مبهم یا سلیقه‌ای باشند (مثل «سه شاعر بزرگ»، «چند دانش‌آموز قدبلند»، «چهار کشور زیبا») مجموعه نمی‌سازند. همچنین عبارت‌هایی مانند «سه عدد زوج متوالی» به دلیل نامشخص بودن نقطه شروع، مجموعه نیستند.
+          </div>
+        </div>
+      </div>
+
+      <!-- مثال‌های مرحله‌ای درس اول -->
+      <div id="example-container-1"></div>
+      <div id="example-container-2"></div>
+
+      <!-- آزمونک درس اول -->
+      <div id="miniquiz-1"></div>
+    </section>
+
+    <!-- ==================== درس دوم ==================== -->
+    <section id="lesson-2" class="lesson-section">
+      <div class="section-header-box">
+        <h2>درس دوم: مجموعه‌های برابر، نمایش مجموعه‌ساز و زیرمجموعه</h2>
+        <span class="section-kicker">نمایش ریاضی، تساوی ($=$) و زیرمجموعه ($\subseteq$)</span>
+      </div>
+
+      <div class="concept-grid">
+        <article class="leaf-card">
+          <h3>مجموعه‌های برابر و نمایش مجموعه‌ساز</h3>
+          <p>
+            دو مجموعه <bdi dir="ltr">$A$</bdi> و <bdi dir="ltr">$B$</bdi> را <strong>برابر</strong> می‌نامیم (<bdi dir="ltr">$A = B$</bdi>) هرگاه دقیقاً اعضای یکسانی داشته باشند؛ حتی اگر ترتیب نوشتن اعضا متفاوت باشد یا یکی با توصیف کلامی و دیگری با آکولاد بیان شده باشد.
+          </p>
+          <p>
+            در <strong>نمایش مجموعه‌ساز</strong> (با نماد ریاضی)، عضو عمومی و شرط آن را با خط عمودی «به طوری که» (<bdi dir="ltr">$\mid$</bdi>) می‌نویسیم:
+          </p>
+          <p>
+            <bdi dir="ltr">$A = \{x \in \mathbb{Z} \mid -1 \le x &lt; 3\} = \{-1, 0, 1, 2\}$</bdi>
+          </p>
+        </article>
+
+        <article class="leaf-card">
+          <h3>تعریف زیرمجموعه و مجموعه تهی</h3>
+          <p>
+            مجموعه <bdi dir="ltr">$A$</bdi> را <strong>زیرمجموعه</strong> <bdi dir="ltr">$B$</bdi> می‌گوییم (<bdi dir="ltr">$A \subseteq B$</bdi>) هرگاه هر عضو مجموعه <bdi dir="ltr">$A$</bdi>، عضوی از مجموعه <bdi dir="ltr">$B$</bdi> نیز باشد.
+          </p>
+          <ul class="clean-list">
+            <li><strong>مجموعه تهی (<bdi dir="ltr">$\emptyset$</bdi> یا <bdi dir="ltr">$\{\}$</bdi>):</strong> مجموعه‌ای است که هیچ عضوی ندارد و زیرمجموعه همه مجموعه‌ها است.</li>
+            <li><strong>تعداد کل زیرمجموعه‌ها:</strong> اگر مجموعه <bdi dir="ltr">$A$</bdi> دارای <bdi dir="ltr">$n$</bdi> عضو متمایز باشد، دقیقاً <bdi dir="ltr">$2^n$</bdi> زیرمجموعه دارد.</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="notes-pair">
+        <div class="callout-box">
+          <div class="callout-head exam-tip">نکته امتحانی درس دوم: تفاوت <bdi dir="ltr">$\emptyset$</bdi> و <bdi dir="ltr">$\{0\}$</bdi></div>
+          <div class="callout-body">
+            مجموعه <bdi dir="ltr">$\{0\}$</bdi> تهی <strong>نیست</strong>، زیرا یک عضو (عدد صفر) دارد؛ در حالی که <bdi dir="ltr">$\emptyset$</bdi> یا <bdi dir="ltr">$\{\}$</bdi> هیچ عضوی ندارد (<bdi dir="ltr">$n(\emptyset)=0$</bdi>). همچنین علامت <bdi dir="ltr">$\in$</bdi> بین <em>عضو و مجموعه</em>، اما علامت <bdi dir="ltr">$\subseteq$</bdi> بین <em>دو مجموعه</em> به کار می‌رود.
+          </div>
+        </div>
+        <div class="callout-box">
+          <div class="callout-head extra-tip">نکته تکمیلی: مجموعه‌های مرجع اعداد و اثر افزایش عضو</div>
+          <div class="callout-body">
+            اعداد طبیعی <bdi dir="ltr">$\mathbb{N} = \{1, 2, 3, \dots\}$</bdi>، اعداد حسابی <bdi dir="ltr">$\mathbb{W} = \{0, 1, 2, 3, \dots\}$</bdi>، اعداد صحیح <bdi dir="ltr">$\mathbb{Z}$</bdi> و اعداد حقیقی <bdi dir="ltr">$\mathbb{R}$</bdi> هستند. همچنین اگر <bdi dir="ltr">$k$</bdi> عضو جدید به یک مجموعه <bdi dir="ltr">$n$</bdi> عضوی اضافه شود، تعداد زیرمجموعه‌ها <bdi dir="ltr">$2^k$</bdi> برابر می‌شود (<bdi dir="ltr">$2^{n+k} = 2^n \times 2^k$</bdi>).
+          </div>
+        </div>
+      </div>
+
+      <!-- مثال‌های مرحله‌ای درس دوم -->
+      <div id="example-container-3"></div>
+      <div id="example-container-4"></div>
+
+      <!-- آزمونک درس دوم -->
+      <div id="miniquiz-2"></div>
+    </section>
+
+    <!-- ==================== درس سوم ==================== -->
+    <section id="lesson-3" class="lesson-section">
+      <div class="section-header-box">
+        <h2>درس سوم: اشتراک، اجتماع و تفاضل مجموعه‌ها</h2>
+        <span class="section-kicker">عملیات روی مجموعه‌ها و آزمایشگاه نمودار وِن</span>
+      </div>
+
+      <div class="concept-grid">
+        <article class="leaf-card">
+          <h3>سه عمل اصلی روی دو مجموعه</h3>
+          <ul class="clean-list">
+            <li><strong>اشتراک (<bdi dir="ltr">$A \cap B$</bdi>):</strong> اعضایی که هم در <bdi dir="ltr">$A$</bdi> <strong>و</strong> هم در <bdi dir="ltr">$B$</bdi> هستند (ناحیه مشترک وسط نمودار وِن).</li>
+            <li><strong>اجتماع (<bdi dir="ltr">$A \cup B$</bdi>):</strong> تمام اعضای <bdi dir="ltr">$A$</bdi> <strong>یا</strong> <bdi dir="ltr">$B$</bdi> بدون تکرار (کل ناحیه هر دو دایره).</li>
+            <li><strong>تفاضل (<bdi dir="ltr">$A - B$</bdi>):</strong> اعضایی که در <bdi dir="ltr">$A$</bdi> هستند اما در <bdi dir="ltr">$B$</bdi> نیستند (فقط در <bdi dir="ltr">$A$</bdi>).</li>
+          </ul>
+        </article>
+
+        <article class="leaf-card">
+          <h3>اصل شمول و طرد در شمارش اجتماع</h3>
+          <p>
+            برای یافتن تعداد اعضای اجتماع دو مجموعه، اعضای اشتراک را نباید دو بار شمرد؛ بنابراین یک بار <bdi dir="ltr">$n(A \cap B)$</bdi> را کم می‌کنیم:
+          </p>
+          <p>
+            <bdi dir="ltr">$n(A \cup B) = n(A) + n(B) - n(A \cap B)$</bdi>
+          </p>
+          <p>
+            اگر دو مجموعه <strong>جدا از هم</strong> باشند (<bdi dir="ltr">$A \cap B = \emptyset$</bdi>)، آنگاه <bdi dir="ltr">$n(A \cup B) = n(A) + n(B)$</bdi> خواهد بود.
+          </p>
+        </article>
+      </div>
+
+      <!-- آزمایشگاه تعاملی نمودار ون -->
+      <div class="venn-lab" aria-label="آزمایشگاه تعاملی نمودار ون">
+        <div class="example-header">
+          <h3 class="example-title">آزمایشگاه تعاملی نمودار وِن: مشاهده هم‌زمان ناحیه و اعضا</h3>
+          <span class="example-status">وضعیت و عمل مورد نظر را انتخاب کنید</span>
+        </div>
+        <div class="venn-lab-grid">
+          <div class="venn-svg-wrap" style="min-height: 260px;">
+            <svg id="venn-explorer-svg" viewBox="0 0 380 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="نمودار ون تعاملی عملیات مجموعه‌ها">
+              <defs>
+                <clipPath id="clip-circle-a">
+                  <circle id="clip-a-shape" cx="145" cy="120" r="76" />
+                </clipPath>
+                <clipPath id="clip-circle-b">
+                  <circle id="clip-b-shape" cx="235" cy="120" r="76" />
+                </clipPath>
+              </defs>
+              <rect x="8" y="8" width="364" height="224" rx="4" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2" />
+              <!-- Base circles -->
+              <circle id="venn-base-a" cx="145" cy="120" r="76" fill="var(--venn-a-fill)" stroke="var(--primary)" stroke-width="2.2" />
+              <circle id="venn-base-b" cx="235" cy="120" r="76" fill="var(--venn-b-fill)" stroke="var(--outline)" stroke-width="2.2" />
+
+              <!-- Highlight overlays toggled by JS -->
+              <g id="venn-highlight-layer"></g>
+
+              <!-- Outlines on top for crispness -->
+              <circle id="venn-stroke-a" cx="145" cy="120" r="76" fill="none" stroke="var(--primary)" stroke-width="2.2" />
+              <circle id="venn-stroke-b" cx="235" cy="120" r="76" fill="none" stroke="var(--primary)" stroke-width="2.2" />
+
+              <!-- Labels & Dynamic Elements -->
+              <text id="venn-label-a" x="72" y="42" font-family="var(--font-mono)" font-size="16" font-weight="700" fill="var(--primary)">A</text>
+              <text id="venn-label-b" x="296" y="42" font-family="var(--font-mono)" font-size="16" font-weight="700" fill="var(--primary)">B</text>
+              <g id="venn-elements-layer"></g>
+            </svg>
+          </div>
+
+          <div class="venn-controls">
+            <div>
+              <span class="control-group-label">۱. انتخاب حالت دو مجموعه:</span>
+              <div class="chip-row" id="venn-preset-buttons">
+                <button type="button" class="chip-btn active" data-preset="overlap" onclick="setVennPreset('overlap', this)">متقاطع (دارای اشتراک)</button>
+                <button type="button" class="chip-btn" data-preset="subset" onclick="setVennPreset('subset', this)">زیرمجموعه ($A \subseteq B$)</button>
+                <button type="button" class="chip-btn" data-preset="disjoint" onclick="setVennPreset('disjoint', this)">جدا از هم ($A \cap B = \emptyset$)</button>
+              </div>
+            </div>
+
+            <div>
+              <span class="control-group-label">۲. انتخاب عمل ریاضی برای رنگ‌آمیزی ناحیه:</span>
+              <div class="chip-row" id="venn-op-buttons">
+                <button type="button" class="chip-btn active" data-op="inter" onclick="setVennOp('inter', this)">اشتراک <bdi dir="ltr">A ∩ B</bdi></button>
+                <button type="button" class="chip-btn" data-op="union" onclick="setVennOp('union', this)">اجتماع <bdi dir="ltr">A ∪ B</bdi></button>
+                <button type="button" class="chip-btn" data-op="diffAB" onclick="setVennOp('diffAB', this)">تفاضل <bdi dir="ltr">A - B</bdi></button>
+                <button type="button" class="chip-btn" data-op="diffBA" onclick="setVennOp('diffBA', this)">تفاضل <bdi dir="ltr">B - A</bdi></button>
+                <button type="button" class="chip-btn" data-op="sym" onclick="setVennOp('sym', this)">تفاضل متقارن</button>
+              </div>
+            </div>
+
+            <div class="venn-readout" id="venn-readout"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- بازی و چالش ریاضی شکارچی مجموعه‌ها -->
+      <div class="hunter-box" aria-label="چالش تعاملی شکارچی مجموعه‌ها">
+        <div class="example-header">
+          <h3 class="example-title">چالش تعاملی «شکارچی مجموعه‌ها»: جایگذاری اعداد در نمودار وِن</h3>
+          <span class="example-status" id="hunter-progress-badge">۰ از ۱۰ عدد جایگذاری شده</span>
+        </div>
+        <div class="hunter-content">
+          <p style="margin: 0;">
+            فرض کنید مجموعه <strong><bdi dir="ltr">$A$</bdi> شامل اعداد زوج</strong> و مجموعه <strong><bdi dir="ltr">$B$</bdi> شامل اعداد مضرب ۳</strong> باشد. ابتدا روی یک عدد کلیک کنید و سپس آن را به ناحیه درست بفرستید (هر جایگذاری صحیح ۱۰ امتیاز دارد):
+          </p>
+
+          <div class="hunter-status-bar">
+            <span>عدد انتخاب‌شده: <strong id="hunter-selected-display">هیچ عددی انتخاب نشده</strong></span>
+            <span>امتیاز شما: <strong id="hunter-score-display">۰</strong></span>
+            <button type="button" class="btn btn-secondary" onclick="resetHunterGame()">شروع دوباره چالش</button>
+          </div>
+
+          <div class="token-tray" id="hunter-token-tray" aria-label="اعداد آماده جایگذاری"></div>
+
+          <div class="zone-grid" id="hunter-zones">
+            <button type="button" class="zone-btn" onclick="placeInHunterZone('onlyA')">
+              <span class="zone-btn-title">فقط در <bdi dir="ltr">$A - B$</bdi></span>
+              <span class="zone-btn-desc">زوج است، اما مضرب ۳ نیست</span>
+              <div class="zone-placed-list" id="zone-list-onlyA">—</div>
+            </button>
+            <button type="button" class="zone-btn" onclick="placeInHunterZone('both')">
+              <span class="zone-btn-title">ناحیه اشتراک <bdi dir="ltr">$A \cap B$</bdi></span>
+              <span class="zone-btn-desc">هم زوج است و هم مضرب ۳</span>
+              <div class="zone-placed-list" id="zone-list-both">—</div>
+            </button>
+            <button type="button" class="zone-btn" onclick="placeInHunterZone('onlyB')">
+              <span class="zone-btn-title">فقط در <bdi dir="ltr">$B - A$</bdi></span>
+              <span class="zone-btn-desc">مضرب ۳ است، اما زوج نیست</span>
+              <div class="zone-placed-list" id="zone-list-onlyB">—</div>
+            </button>
+            <button type="button" class="zone-btn" onclick="placeInHunterZone('outside')">
+              <span class="zone-btn-title">بیرون از هر دو دایره</span>
+              <span class="zone-btn-desc">نه زوج است و نه مضرب ۳</span>
+              <div class="zone-placed-list" id="zone-list-outside">—</div>
+            </button>
+          </div>
+
+          <div id="hunter-feedback" class="feedback-panel" style="display: none;" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div class="notes-pair">
+        <div class="callout-box">
+          <div class="callout-head exam-tip">نکته امتحانی درس سوم: روابط ویژه در اشتراک و تفاضل</div>
+          <div class="callout-body">
+            همواره به یاد داشته باشید: <bdi dir="ltr">$A \cap \emptyset = \emptyset$</bdi> و <bdi dir="ltr">$A \cup \emptyset = A$</bdi>. همچنین اگر <bdi dir="ltr">$A \subseteq B$</bdi> باشد، هیچ عضوی از <bdi dir="ltr">$A$</bdi> بیرون از <bdi dir="ltr">$B$</bdi> نیست؛ پس <bdi dir="ltr">$A - B = \emptyset$</bdi> خواهد شد.
+          </div>
+        </div>
+        <div class="callout-box">
+          <div class="callout-head extra-tip">نکته تکمیلی: تفاضل متقارن دو مجموعه</div>
+          <div class="callout-body">
+            عبارت <bdi dir="ltr">$(A \cup B) - (A \cap B)$</bdi> یعنی اعضایی که فقط در یکی از دو مجموعه حضور دارند (اجتماع دو هلال کناری، بدون قسمت مشترک وسط) و با <bdi dir="ltr">$(A - B) \cup (B - A)$</bdi> نیز برابر است.
+          </div>
+        </div>
+      </div>
+
+      <!-- مثال مرحله‌ای درس سوم -->
+      <div id="example-container-5"></div>
+
+      <!-- آزمونک درس سوم -->
+      <div id="miniquiz-3"></div>
+    </section>
+
+    <!-- ==================== درس چهارم ==================== -->
+    <section id="lesson-4" class="lesson-section">
+      <div class="section-header-box">
+        <h2>درس چهارم: مجموعه‌ها و محاسبه احتمال</h2>
+        <span class="section-kicker">فضای نمونه ($S$)، پیشامد ($A$) و فرمول احتمال</span>
+      </div>
+
+      <div class="concept-grid">
+        <article class="leaf-card">
+          <h3>مفاهیم کلیدی آزمایش تصادفی</h3>
+          <ul class="clean-list">
+            <li><strong>فضای نمونه (<bdi dir="ltr">$S$</bdi>):</strong> مجموعه همه حالت‌های ممکن یک آزمایش تصادفی (مثلاً در پرتاب یک سکه <bdi dir="ltr">$S = \{\text{رو}, \text{پشت}\}$</bdi> و <bdi dir="ltr">$n(S) = 2$</bdi>).</li>
+            <li><strong>پیشامد (<bdi dir="ltr">$A$</bdi>):</strong> هر زیرمجموعه از فضای نمونه (<bdi dir="ltr">$A \subseteq S$</bdi>) است.</li>
+          </ul>
+          <p>
+            اگر همه حالت‌های فضای نمونه هم‌شانس باشند، احتمال رخ دادن پیشامد <bdi dir="ltr">$A$</bdi> از رابطه زیر محاسبه می‌شود:
+          </p>
+          <p>
+            <bdi dir="ltr">$P(A) = \dfrac{n(A)}{n(S)}$</bdi>
+          </p>
+        </article>
+
+        <article class="leaf-card">
+          <h3>بازنمایی فضای نمونه در آزمایش‌های پرتکرار</h3>
+          <ul class="clean-list">
+            <li><strong>پرتاب یک سکه:</strong> <bdi dir="ltr">$n(S) = 2$</bdi> حالت</li>
+            <li><strong>پرتاب یک تاس سالم:</strong> <bdi dir="ltr">$S = \{1, 2, 3, 4, 5, 6\} \implies n(S) = 6$</bdi></li>
+            <li><strong>پرتاب هم‌زمان دو تاس:</strong> <bdi dir="ltr">$n(S) = 6 \times 6 = 36$</bdi> زوج مرتب</li>
+            <li><strong>خانواده با ۳ فرزند (یا پرتاب ۳ سکه):</strong> <bdi dir="ltr">$n(S) = 2^3 = 8$</bdi> حالت</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="notes-pair">
+        <div class="callout-box">
+          <div class="callout-head exam-tip">نکته امتحانی درس چهارم: کران‌های احتمال و عدد ۱</div>
+          <div class="callout-body">
+            مقدار احتمال همیشه بین ۰ تا ۱ است (<bdi dir="ltr">$0 \le P(A) \le 1$</bdi>). احتمال پیشامد غیرممکن (<bdi dir="ltr">$\emptyset$</bdi>) برابر ۰ و احتمال پیشامد حتمی (<bdi dir="ltr">$S$</bdi>) برابر ۱ است. همچنین در سؤالات تاس مراقب باشید: <strong>عدد ۱ عدد اول نیست!</strong> اعداد اول تاس فقط <bdi dir="ltr">$\{2, 3, 5\}$</bdi> هستند.
+          </div>
+        </div>
+        <div class="callout-box">
+          <div class="callout-head extra-tip">نکته تکمیلی: عبارت «حداقل» و «حداکثر» در احتمال</div>
+          <div class="callout-body">
+            عبارت «حداقل دو فرزند دختر» یعنی تعداد دختران می‌تواند ۲ <strong>یا</strong> ۳ باشد. عبارت «حداکثر یک دختر» یعنی ۰ دختر (همه پسر) یا ۱ دختر. نوشتن درخت حالت‌ها یا فهرست نظام‌مند جلوی جا انداختن حالت‌ها را می‌گیرد.
+          </div>
+        </div>
+      </div>
+
+      <!-- مثال‌های مرحله‌ای درس چهارم -->
+      <div id="example-container-6"></div>
+      <div id="example-container-7"></div>
+
+      <!-- آزمونک درس چهارم -->
+      <div id="miniquiz-4"></div>
+    </section>
+
+    <!-- ==================== خلاصه، جدول نکات و مرور سریع ==================== -->
+    <section id="summary-section" class="lesson-section">
+      <div class="section-header-box">
+        <h2>جمع‌بندی، جدول نکات طلایی و مرور سریع</h2>
+        <span class="section-kicker">خلاصه شب امتحان و کارت‌های یادآوری فعال</span>
+      </div>
+
+      <div class="table-wrap">
+        <table class="golden-table">
+          <thead>
+            <tr>
+              <th>مفهوم یا فرمول</th>
+              <th>نماد و رابطه ریاضی</th>
+              <th>نکته کلیدی و دام امتحانی</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>تعداد زیرمجموعه‌ها</strong></td>
+              <td><bdi dir="ltr">$2^n$</bdi></td>
+              <td><bdi dir="ltr">$n$</bdi> تعداد اعضای متمایز است؛ افزودن <bdi dir="ltr">$k$</bdi> عضو جدید تعداد زیرمجموعه‌ها را <bdi dir="ltr">$2^k$</bdi> برابر می‌کند.</td>
+            </tr>
+            <tr>
+              <td><strong>مجموعه تهی</strong></td>
+              <td><bdi dir="ltr">$\emptyset$</bdi> یا <bdi dir="ltr">$\{\}$</bdi></td>
+              <td>زیرمجموعه همه مجموعه‌هاست (<bdi dir="ltr">$\emptyset \subseteq A$</bdi>)؛ اما مجموعه <bdi dir="ltr">$\{0\}$</bdi> تهی نیست و یک عضو دارد.</td>
+            </tr>
+            <tr>
+              <td><strong>اشتراک دو مجموعه</strong></td>
+              <td><bdi dir="ltr">$A \cap B$</bdi></td>
+              <td>اعضای مشترک (عضو <bdi dir="ltr">$A$</bdi> <strong>و</strong> عضو <bdi dir="ltr">$B$</bdi>). همواره <bdi dir="ltr">$A \cap \emptyset = \emptyset$</bdi>.</td>
+            </tr>
+            <tr>
+              <td><strong>اجتماع دو مجموعه</strong></td>
+              <td><bdi dir="ltr">$A \cup B$</bdi></td>
+              <td>کل اعضا بدون تکرار (عضو <bdi dir="ltr">$A$</bdi> <strong>یا</strong> عضو <bdi dir="ltr">$B$</bdi>). <bdi dir="ltr">$n(A \cup B) = n(A) + n(B) - n(A \cap B)$</bdi>.</td>
+            </tr>
+            <tr>
+              <td><strong>تفاضل دو مجموعه</strong></td>
+              <td><bdi dir="ltr">$A - B$</bdi></td>
+              <td>فقط اعضای <bdi dir="ltr">$A$</bdi> که در <bdi dir="ltr">$B$</bdi> نیستند. اگر <bdi dir="ltr">$A \subseteq B$</bdi> باشد، آنگاه <bdi dir="ltr">$A - B = \emptyset$</bdi>.</td>
+            </tr>
+            <tr>
+              <td><strong>احتمال پیشامد</strong></td>
+              <td><bdi dir="ltr">$P(A) = \dfrac{n(A)}{n(S)}$</bdi></td>
+              <td>همواره عددی بین ۰ (غیرممکن) تا ۱ (حتمی) است؛ مخرج کسر تعداد کل حالت‌های فضای نمونه است.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div>
+        <h3 style="font-family: var(--font-headline); color: var(--primary); margin: 0 0 var(--space-md);">کارت‌های مرور سریع (برای مشاهده پاسخ روی دکمه بزنید)</h3>
+        <div class="review-grid" id="quick-review-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== آزمون جامع پایان فصل (۱۵ سؤال) ==================== -->
+    <section id="exam-section" class="lesson-section">
+      <div class="section-header-box">
+        <h2>آزمون جامع پایان فصل (۱۵ سؤال در ۳ سطح با بازخورد فوری)</h2>
+        <span class="section-kicker">سطح آسان، متوسط و دشوار — تصحیح هوشمند</span>
+      </div>
+
+      <div class="exam-scoreboard" aria-live="polite">
+        <div class="exam-score-top">
+          <h3 class="exam-score-title">کارنامه لحظه‌ای آزمون جامع</h3>
+          <button type="button" class="btn btn-gold" id="reset-exam-btn" onclick="handleResetExam(this)">بازنشانی پاسخ‌های آزمون</button>
+        </div>
+
+        <div class="exam-stats-row">
+          <div class="exam-stat">
+            <span class="exam-stat-num" id="exam-answered">۰ از ۱۵</span>
+            <span class="exam-stat-label">سؤال پاسخ داده شده</span>
+          </div>
+          <div class="exam-stat">
+            <span class="exam-stat-num" id="exam-correct">۰</span>
+            <span class="exam-stat-label">پاسخ صحیح</span>
+          </div>
+          <div class="exam-stat">
+            <span class="exam-stat-num" id="exam-grade">۰ از ۲۰</span>
+            <span class="exam-stat-label">نمره تخمینی از ۲۰</span>
+          </div>
+          <div class="exam-stat">
+            <span class="exam-stat-num" id="exam-level-summary">آسان ۰/۵ | متوسط ۰/۵ | دشوار ۰/۵</span>
+            <span class="exam-stat-label">تسلط به تفکیک سطح</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="chip-row" id="exam-filter-buttons">
+          <button type="button" class="chip-btn active" data-filter="all" onclick="setExamFilter('all', this)">همه سؤالات (۱۵)</button>
+          <button type="button" class="chip-btn" data-filter="easy" onclick="setExamFilter('easy', this)">سطح آسان (۱ تا ۵)</button>
+          <button type="button" class="chip-btn" data-filter="medium" onclick="setExamFilter('medium', this)">سطح متوسط (۶ تا ۱۰)</button>
+          <button type="button" class="chip-btn" data-filter="hard" onclick="setExamFilter('hard', this)">سطح دشوار (۱۱ تا ۱۵)</button>
+        </div>
+        <span style="font-size: 0.9rem; color: var(--on-surface-variant);">با کلیک روی هر گزینه، درستی پاسخ و تحلیل کامل بلافاصله نمایش داده می‌شود.</span>
+      </div>
+
+      <div class="exam-questions-list" id="exam-questions-list"></div>
+    </section>
+
+    <footer class="footer-note">
+      <span>منبع آموزشی: درسنامه فصل اول ریاضی پایه نهم (مجموعه‌ها و احتمال)</span>
+      <span>تمامی پیشرفت‌های شما به صورت خودکار ذخیره می‌شوند.</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* ============================================================
+       DATA DEFINITIONS (All strings in backtick template literals)
+       ============================================================ */
+    const stepExamplesData = [
+      {
+        id: `ex1`,
+        containerId: `example-container-1`,
+        title: `مثال تعاملی ۱: بررسی مشخص بودن مجموعه`,
+        topic: `درس ۱ — شرط تشکیل مجموعه`,
+        prompt: `آیا عبارت «سه عدد زوج متوالی» یک مجموعه را مشخص می‌کند؟ پاسخ خود را با استدلال ریاضی بررسی کنید.`,
+        steps: [
+          {
+            label: `گام ۱: بررسی معیار مشخص بودن`,
+            text: `برای آنکه یک عبارت مجموعه بسازد، باید همه افراد دقیقاً به اعضای یکسانی برسند و هیچ ابهامی وجود نداشته باشد.`
+          },
+          {
+            label: `گام ۲: یافتن مثال‌های متفاوت`,
+            text: `عبارت «سه عدد زوج متوالی» می‌تواند <bdi dir="ltr">$\\{2, 4, 6\\}$</bdi> باشد، یا <bdi dir="ltr">$\\{10, 12, 14\\}$</bdi> و حتی <bdi dir="ltr">$\\{-4, -2, 0\\}$</bdi>. چون نقطه شروع تعیین نشده است، پاسخ واحدی وجود ندارد.`
+          },
+          {
+            label: `گام ۳ (نتیجه‌گیری نهایی): پاسخ قطعی`,
+            text: `<strong>خیر، این عبارت مجموعه نیست</strong>؛ زیرا دقیقاً مشخص نیست کدام سه عدد زوج متوالی مد نظر است.`,
+            isFinal: true
+          }
+        ]
+      },
+      {
+        id: `ex2`,
+        containerId: `example-container-2`,
+        title: `مثال تعاملی ۲: نمایش مجموعه با آکولاد و شمارش اعضا`,
+        topic: `درس ۱ — اعداد اول یک‌رقمی`,
+        prompt: `مجموعه <bdi dir="ltr">$A$</bdi> شامل «اعداد اول یک‌رقمی» را با عضوها بنویسید و بررسی کنید آیا عدد ۱ یا ۹ عضو آن هستند؟`,
+        steps: [
+          {
+            label: `گام ۱: فهرست اعداد طبیعی یک‌رقمی`,
+            text: `اعداد طبیعی یک‌رقمی عبارت‌اند از: <bdi dir="ltr">$1, 2, 3, 4, 5, 6, 7, 8, 9$</bdi>.`
+          },
+          {
+            label: `گام ۲: اعمال شرط «اول بودن»`,
+            text: `عدد اول دقیقاً دو شمارنده طبیعی دارد. عدد ۱ فقط یک شمارنده دارد (پس اول نیست). عدد ۹ بر ۳ بخش‌پذیر است (مرکب است). تنها اعداد اول یک‌رقمی عبارت‌اند از: <bdi dir="ltr">$2, 3, 5, 7$</bdi>.`
+          },
+          {
+            label: `گام ۳ (نتیجه‌گیری نهایی): نمایش با آکولاد`,
+            text: `<bdi dir="ltr">$A = \\{2, 3, 5, 7\\}$</bdi> و <bdi dir="ltr">$n(A) = 4$</bdi>. همچنین <bdi dir="ltr">$1 \\notin A$</bdi> و <bdi dir="ltr">$9 \\notin A$</bdi>.`,
+            isFinal: true
+          }
+        ]
+      },
+      {
+        id: `ex3`,
+        containerId: `example-container-3`,
+        title: `مثال تعاملی ۳: تبدیل نماد مجموعه‌ساز به اعضا و محاسبه زیرمجموعه‌ها`,
+        topic: `درس ۲ — مجموعه‌ساز و فرمول $2^n$`,
+        prompt: `اعضای مجموعه <bdi dir="ltr">$A = \\{x \\in \\mathbb{Z} \\mid -1 \\le x &lt; 3\\}$</bdi> را بنویسید و تعداد کل زیرمجموعه‌های آن را بیابید.`,
+        steps: [
+          {
+            label: `گام ۱: خواندن مجموعه مرجع (<bdi dir="ltr">$\\mathbb{Z}$</bdi>)`,
+            text: `عبارت <bdi dir="ltr">$x \\in \\mathbb{Z}$</bdi> نشان می‌دهد که فقط اعداد صحیح (منفی، صفر و مثبت بدون اعشار) مجاز هستند.`
+          },
+          {
+            label: `گام ۲: بررسی نامساوی کران‌ها`,
+            text: `در <bdi dir="ltr">$-1 \\le x &lt; 3$</bdi> علامت <bdi dir="ltr">$\\le$</bdi> یعنی خودِ <bdi dir="ltr">$-1$</bdi> جزو مجموعه هست، اما علامت <bdi dir="ltr">$&lt;$</bdi> یعنی عدد <bdi dir="ltr">$3$</bdi> جزو مجموعه نیست.`
+          },
+          {
+            label: `گام ۳: نوشتن مجموعه به صورت اعضا`,
+            text: `اعداد صحیح از <bdi dir="ltr">$-1$</bdi> تا قبل از <bdi dir="ltr">$3$</bdi> عبارت‌اند از: <bdi dir="ltr">$A = \\{-1, 0, 1, 2\\}$</bdi> که <bdi dir="ltr">$n(A) = 4$</bdi> عضو دارد.`
+          },
+          {
+            label: `گام ۴ (نتیجه‌گیری نهایی): تعداد زیرمجموعه‌ها`,
+            text: `با استفاده از فرمول <bdi dir="ltr">$2^n$</bdi> داریم: <bdi dir="ltr">$2^4 = 16$</bdi> زیرمجموعه (شامل <bdi dir="ltr">$\\emptyset$</bdi> و خودِ <bdi dir="ltr">$A$</bdi>).`,
+            isFinal: true
+          }
+        ]
+      },
+      {
+        id: `ex4`,
+        containerId: `example-container-4`,
+        title: `مثال تعاملی ۴: رمزگشایی «بسته داخل مجموعه» (<bdi dir="ltr">$\\in$</bdi> در برابر <bdi dir="ltr">$\\subseteq$</bdi>)`,
+        topic: `درس ۲ — دام تستی معروف`,
+        prompt: `اگر <bdi dir="ltr">$M = \\{1, \\{2\\}\\}$</bdi> باشد، درستی یا نادرستی سه عبارت <bdi dir="ltr">$2 \\in M$</bdi>، <bdi dir="ltr">$\\{2\\} \\in M$</bdi> و <bdi dir="ltr">$\\{2\\} \\subseteq M$</bdi> را بررسی کنید.`,
+        steps: [
+          {
+            label: `گام ۱: شناسایی اعضای اصلی <bdi dir="ltr">$M$</bdi>`,
+            text: `مجموعه <bdi dir="ltr">$M$</bdi> فقط ۲ عضو دارد: عضو اول عدد <bdi dir="ltr">$1$</bdi> و عضو دوم یک بسته به نام <bdi dir="ltr">$\\{2\\}$</bdi> است.`
+          },
+          {
+            label: `گام ۲: بررسی <bdi dir="ltr">$2 \\in M$</bdi> و <bdi dir="ltr">$\\{2\\} \\in M$</bdi>`,
+            text: `چون خود عدد <bdi dir="ltr">$2$</bdi> به تنهایی بیرون بسته دیده نمی‌شود، <bdi dir="ltr">$2 \\in M$</bdi> <strong>نادرست</strong> است؛ اما بستهٔ <bdi dir="ltr">$\\{2\\}$</bdi> دقیقاً عضو <bdi dir="ltr">$M$</bdi> است پس <bdi dir="ltr">$\\{2\\} \\in M$</bdi> <strong>درست</strong> است.`
+          },
+          {
+            label: `گام ۳ (نتیجه‌گیری نهایی): بررسی <bdi dir="ltr">$\\{2\\} \\subseteq M$</bdi>`,
+            text: `برای زیرمجموعه بودن <bdi dir="ltr">$\\{2\\}$</bdi>، باید عضو داخل آن یعنی عدد <bdi dir="ltr">$2$</bdi> عضو <bdi dir="ltr">$M$</bdi> باشد که نیست! پس <bdi dir="ltr">$\\{2\\} \\subseteq M$</bdi> نیز <strong>نادرست</strong> است (درست آن <bdi dir="ltr">$\\{\\{2\\}\\} \\subseteq M$</bdi> است).`,
+            isFinal: true
+          }
+        ]
+      },
+      {
+        id: `ex5`,
+        containerId: `example-container-5`,
+        title: `مثال تعاملی ۵: محاسبه عبارت مرکب <bdi dir="ltr">$(A \\cup B) - (A \\cap B)$</bdi>`,
+        topic: `درس ۳ — اجتماع، اشتراک و تفاضل`,
+        prompt: `اگر <bdi dir="ltr">$A = \\{1, 2, 3\\}$</bdi> و <bdi dir="ltr">$B = \\{3, 4, 5\\}$</bdi> باشد، اعضای مجموعه <bdi dir="ltr">$(A \\cup B) - (A \\cap B)$</bdi> را مرحله به مرحله به دست آورید.`,
+        steps: [
+          {
+            label: `گام ۱: محاسبه پرانتز اول (اجتماع)`,
+            text: `همه اعضای <bdi dir="ltr">$A$</bdi> و <bdi dir="ltr">$B$</bdi> را بدون تکرار می‌نویسیم: <bdi dir="ltr">$A \\cup B = \\{1, 2, 3, 4, 5\\}$</bdi>.`
+          },
+          {
+            label: `گام ۲: محاسبه پرانتز دوم (اشتراک)`,
+            text: `تنها عضو مشترک بین <bdi dir="ltr">$A$</bdi> و <bdi dir="ltr">$B$</bdi> عدد ۳ است: <bdi dir="ltr">$A \\cap B = \\{3\\}$</bdi>.`
+          },
+          {
+            label: `گام ۳ (نتیجه‌گیری نهایی): انجام عمل تفاضل`,
+            text: `عضو مشترک یعنی ۳ را از اجتماع حذف می‌کنیم: <bdi dir="ltr">$\\{1, 2, 3, 4, 5\\} - \\{3\\} = \\{1, 2, 4, 5\\}$</bdi>.`,
+            isFinal: true
+          }
+        ]
+      },
+      {
+        id: `ex6`,
+        containerId: `example-container-6`,
+        title: `مثال تعاملی ۶: احتمال مجموع ۷ در پرتاب هم‌زمان دو تاس`,
+        topic: `درس ۴ — فضای نمونه دو تاس`,
+        prompt: `دو تاس سالم را هم‌زمان می‌اندازیم. احتمال اینکه مجموع دو عدد رو شده برابر ۷ باشد چقدر است؟`,
+        steps: [
+          {
+            label: `گام ۱: یافتن تعداد کل اعضای فضای نمونه (<bdi dir="ltr">$n(S)$</bdi>)`,
+            text: `تاس اول ۶ حالت و تاس دوم ۶ حالت دارد. به ازای هر نتیجه تاس اول ۶ نتیجه برای تاس دوم هست؛ پس <bdi dir="ltr">$n(S) = 6 \\times 6 = 36$</bdi>.`
+          },
+          {
+            label: `گام ۲: نوشتن حالت‌های مطلوب پیشامد <bdi dir="ltr">$A$</bdi>`,
+            text: `زوج مرتب‌هایی که مجموع دو عددشان ۷ است را فهرست می‌کنیم: <bdi dir="ltr">$A = \\{(1,6), (2,5), (3,4), (4,3), (5,2), (6,1)\\}$</bdi>.`
+          },
+          {
+            label: `گام ۳: شمارش اعضای پیشامد (<bdi dir="ltr">$n(A)$</bdi>)`,
+            text: `تعداد زوج مرتب‌های پیشامد برابر است با <bdi dir="ltr">$n(A) = 6$</bdi> (دقت کنید مثلاً <bdi dir="ltr">$(2,5)$</bdi> با <bdi dir="ltr">$(5,2)$</bdi> متفاوت است).`
+          },
+          {
+            label: `گام ۴ (نتیجه‌گیری نهایی): جایگذاری در فرمول احتمال`,
+            text: `<bdi dir="ltr">$P(A) = \\dfrac{n(A)}{n(S)} = \\dfrac{6}{36} = \\dfrac{1}{6}$</bdi>.`,
+            isFinal: true
+          }
+        ]
+      },
+      {
+        id: `ex7`,
+        containerId: `example-container-7`,
+        title: `مثال تعاملی ۷: احتمال در خانواده با سه فرزند`,
+        topic: `درس ۴ — فضای نمونه ۸ حالتی`,
+        prompt: `در یک خانواده با سه فرزند، احتمال اینکه «حداقل دو فرزند دختر باشند» چقدر است؟`,
+        steps: [
+          {
+            label: `گام ۱: نوشتن کل فضای نمونه (<bdi dir="ltr">$S$</bdi>)`,
+            text: `هر فرزند ۲ حالت (دختر: د، پسر: پ) دارد؛ پس کل فضای نمونه <bdi dir="ltr">$2^3 = 8$</bdi> حالت است: (د د د)، (د د پ)، (د پ د)، (پ د د)، (د پ پ)، (پ د پ)، (پ پ د)، (پ پ پ).`
+          },
+          {
+            label: `گام ۲: تفسیر عبارت «حداقل دو دختر»`,
+            text: `حداقل دو دختر یعنی یا <strong>۲ دختر</strong> و ۱ پسر، یا هر <strong>۳ فرزند دختر</strong> باشند.`
+          },
+          {
+            label: `گام ۳: انتخاب حالت‌های مطلوب (<bdi dir="ltr">$A$</bdi>)`,
+            text: `حالت‌های مطلوب عبارت‌اند از: (د د د)، (د د پ)، (د پ د)، (پ د د)؛ بنابراین <bdi dir="ltr">$n(A) = 4$</bdi>.`
+          },
+          {
+            label: `گام ۴ (نتیجه‌گیری نهایی): محاسبه کسر احتمال`,
+            text: `<bdi dir="ltr">$P(A) = \\dfrac{4}{8} = \\dfrac{1}{2}$</bdi> (یا ۵۰ درصد).`,
+            isFinal: true
+          }
+        ]
+      }
+    ];
+
+    const miniQuizzesData = [
+      {
+        id: `mq1`,
+        containerId: `miniquiz-1`,
+        badge: `آزمونک درس اول`,
+        question: `کدام عبارت یک مجموعه را مشخص می‌کند؟`,
+        options: [
+          `چهار کشور زیبای آسیا`,
+          `اعداد طبیعی بین ۳ و ۴`,
+          `چند دانش‌آموز قدبلند`,
+          `سه شاعر بزرگ ایران`
+        ],
+        correct: 1,
+        explanation: `گزینه «ب» کاملاً مشخص است و هیچ ابهامی ندارد؛ چون هیچ عدد طبیعی بین ۳ و ۴ نیست، این عبارت مجموعه تهی (<bdi dir="ltr">$\\emptyset$</bdi>) را نشان می‌دهد. بقیه گزینه‌ها معیار سلیقه‌ای دارند.`
+      },
+      {
+        id: `mq2`,
+        containerId: `miniquiz-2`,
+        badge: `آزمونک درس دوم`,
+        question: `اگر <bdi dir="ltr">$A = \\{1, \\{2\\}\\}$</bdi> باشد، کدام عبارت نادرست است؟`,
+        options: [
+          `<bdi dir="ltr">$1 \\in A$</bdi>`,
+          `<bdi dir="ltr">$\\{2\\} \\in A$</bdi>`,
+          `<bdi dir="ltr">$2 \\in A$</bdi>`,
+          `<bdi dir="ltr">$\\emptyset \\subseteq A$</bdi>`
+        ],
+        correct: 2,
+        explanation: `عدد ۲ به تنهایی عضو <bdi dir="ltr">$A$</bdi> نیست؛ بلکه بستهٔ <bdi dir="ltr">$\\{2\\}$</bdi> عضو <bdi dir="ltr">$A$</bdi> است. بنابراین عبارت <bdi dir="ltr">$2 \\in A$</bdi> نادرست است.`
+      },
+      {
+        id: `mq3`,
+        containerId: `miniquiz-3`,
+        badge: `آزمونک درس سوم`,
+        question: `اگر <bdi dir="ltr">$n(A) = 10$</bdi>، <bdi dir="ltr">$n(B) = 7$</bdi> و <bdi dir="ltr">$n(A \\cap B) = 3$</bdi> باشد، مقدار <bdi dir="ltr">$n(A \\cup B)$</bdi> کدام است؟`,
+        options: [
+          `۱۷`,
+          `۱۴`,
+          `۱۰`,
+          `۱۳`
+        ],
+        correct: 1,
+        explanation: `طبق اصل شمول و طرد داریم: <bdi dir="ltr">$n(A \\cup B) = n(A) + n(B) - n(A \\cap B) = 10 + 7 - 3 = 14$</bdi>.`
+      },
+      {
+        id: `mq4`,
+        containerId: `miniquiz-4`,
+        badge: `آزمونک درس چهارم`,
+        question: `در پرتاب یک تاس سالم، احتمال رو شدن عدد اول چقدر است؟`,
+        options: [
+          `<bdi dir="ltr">$\\frac{1}{6}$</bdi>`,
+          `<bdi dir="ltr">$\\frac{2}{6}$</bdi>`,
+          `<bdi dir="ltr">$\\frac{3}{6} = \\frac{1}{2}$</bdi>`,
+          `<bdi dir="ltr">$\\frac{4}{6}$</bdi>`
+        ],
+        correct: 2,
+        explanation: `در میان اعداد ۱ تا ۶ تاس، فقط اعداد <bdi dir="ltr">$\\{2, 3, 5\\}$</bdi> اول هستند (عدد ۱ اول نیست). پس <bdi dir="ltr">$P(A) = \\frac{3}{6} = \\frac{1}{2}$</bdi>.`
+      }
+    ];
+
+    const finalExamData = [
+      {
+        id: 1, level: `easy`, levelLabel: `سطح آسان`,
+        question: `نماد ریاضی «عضویت» کدام است؟`,
+        options: [`<bdi dir="ltr">$\\subseteq$</bdi>`, `<bdi dir="ltr">$\\in$</bdi>`, `<bdi dir="ltr">$\\cup$</bdi>`, `<bdi dir="ltr">$\\cap$</bdi>`],
+        correct: 1,
+        explanation: `نماد <bdi dir="ltr">$\\in$</bdi> به معنای «عضوِ ... است» می‌باشد. <bdi dir="ltr">$\\subseteq$</bdi> نماد زیرمجموعه، <bdi dir="ltr">$\\cup$</bdi> اجتماع و <bdi dir="ltr">$\\cap$</bdi> اشتراک است.`
+      },
+      {
+        id: 2, level: `easy`, levelLabel: `سطح آسان`,
+        question: `حاصل <bdi dir="ltr">$A \\cap \\emptyset$</bdi> برابر کدام گزینه است؟`,
+        options: [`<bdi dir="ltr">$A$</bdi>`, `<bdi dir="ltr">$\\{0\\}$</bdi>`, `<bdi dir="ltr">$\\emptyset$</bdi>`, `<bdi dir="ltr">$A \\cup \\emptyset$</bdi>`],
+        correct: 2,
+        explanation: `مجموعه تهی (<bdi dir="ltr">$\\emptyset$</bdi>) هیچ عضوی ندارد؛ پس عضو مشترکی با هیچ مجموعه‌ای ندارد و اشتراک آن با هر مجموعه برابر <bdi dir="ltr">$\\emptyset$</bdi> است.`
+      },
+      {
+        id: 3, level: `easy`, levelLabel: `سطح آسان`,
+        question: `چند عضو در مجموعه <bdi dir="ltr">$B = \\{3, 3, 3, 5, 5\\}$</bdi> وجود دارد؟`,
+        options: [`۵`, `۲`, `۳`, `۱`],
+        correct: 1,
+        explanation: `در مجموعه اعضای تکراری فقط یک بار شمرده می‌شوند؛ بنابراین <bdi dir="ltr">$B = \\{3, 5\\}$</bdi> و دارای ۲ عضو است.`
+      },
+      {
+        id: 4, level: `easy`, levelLabel: `سطح آسان`,
+        question: `فضای نمونه پرتاب یک سکه چند عضو دارد؟`,
+        options: [`۱`, `۲`, `۴`, `۶`],
+        correct: 1,
+        explanation: `در پرتاب یک سکه تنها دو نتیجه ممکن است: رو یا پشت؛ پس <bdi dir="ltr">$n(S) = 2$</bdi>.`
+      },
+      {
+        id: 5, level: `easy`, levelLabel: `سطح آسان`,
+        question: `کدام مجموعه با مجموعه <bdi dir="ltr">$\\mathbb{N}$</bdi> (اعداد طبیعی) برابر است؟`,
+        options: [
+          `<bdi dir="ltr">$\\{x \\in \\mathbb{Z} \\mid x &gt; 0\\}$</bdi>`,
+          `<bdi dir="ltr">$\\{x \\in \\mathbb{W} \\mid x \\ge 0\\}$</bdi>`,
+          `<bdi dir="ltr">$\\{-1, -2, -3, \\dots\\}$</bdi>`,
+          `<bdi dir="ltr">$\\{0, 1, 2, 3, \\dots\\}$</bdi>`
+        ],
+        correct: 0,
+        explanation: `اعداد صحیح بزرگ‌تر از صفر دقیقاً <bdi dir="ltr">$\\{1, 2, 3, \\dots\\}$</bdi> یعنی همان اعداد طبیعی (<bdi dir="ltr">$\\mathbb{N}$</bdi>) هستند. مجموعه دارای صفر اعداد حسابی (<bdi dir="ltr">$\\mathbb{W}$</bdi>) است.`
+      },
+      {
+        id: 6, level: `medium`, levelLabel: `سطح متوسط`,
+        question: `اگر مجموعه <bdi dir="ltr">$A$</bdi> دارای ۳ عضو باشد، تعداد کل زیرمجموعه‌های آن چقدر است؟`,
+        options: [`۳`, `۶`, `۸`, `۹`],
+        correct: 2,
+        explanation: `تعداد کل زیرمجموعه‌های یک مجموعه <bdi dir="ltr">$n$</bdi> عضوی برابر <bdi dir="ltr">$2^n$</bdi> است؛ پس برای ۳ عضو داریم: <bdi dir="ltr">$2^3 = 8$</bdi>.`
+      },
+      {
+        id: 7, level: `medium`, levelLabel: `سطح متوسط`,
+        question: `اگر <bdi dir="ltr">$A = \\{1, 2, 3\\}$</bdi> و <bdi dir="ltr">$B = \\{3, 4, 5\\}$</bdi> باشد، اعضای مجموعه <bdi dir="ltr">$(A \\cup B) - (A \\cap B)$</bdi> کدامند؟`,
+        options: [
+          `<bdi dir="ltr">$\\{3\\}$</bdi>`,
+          `<bdi dir="ltr">$\\{1, 2, 4, 5\\}$</bdi>`,
+          `<bdi dir="ltr">$\\{1, 2, 3, 4, 5\\}$</bdi>`,
+          `<bdi dir="ltr">$\\emptyset$</bdi>`
+        ],
+        correct: 1,
+        explanation: `<bdi dir="ltr">$A \\cup B = \\{1,2,3,4,5\\}$</bdi> و <bdi dir="ltr">$A \\cap B = \\{3\\}$</bdi>. با کم کردن اشتراک از اجتماع، تفاضل متقارن <bdi dir="ltr">$\\{1, 2, 4, 5\\}$</bdi> به دست می‌آید.`
+      },
+      {
+        id: 8, level: `medium`, levelLabel: `سطح متوسط`,
+        question: `مجموعه <bdi dir="ltr">$C = \\{x \\in \\mathbb{Z} \\mid x^2 = 9\\}$</bdi> به صورت اعضا کدام است؟`,
+        options: [
+          `<bdi dir="ltr">$\\{3\\}$</bdi>`,
+          `<bdi dir="ltr">$\\{-3\\}$</bdi>`,
+          `<bdi dir="ltr">$\\{-3, 3\\}$</bdi>`,
+          `<bdi dir="ltr">$\\{9, -9\\}$</bdi>`
+        ],
+        correct: 2,
+        explanation: `در اعداد صحیح (<bdi dir="ltr">$\\mathbb{Z}$</bdi>) هم <bdi dir="ltr">$3^2 = 9$</bdi> و هم <bdi dir="ltr">$(-3)^2 = 9$</bdi>؛ بنابراین هر دو عدد <bdi dir="ltr">$-3$</bdi> و <bdi dir="ltr">$3$</bdi> عضو مجموعه هستند.`
+      },
+      {
+        id: 9, level: `medium`, levelLabel: `سطح متوسط`,
+        question: `در پرتاب یک تاس، احتمال رو شدن عدد اول چقدر است؟`,
+        options: [
+          `<bdi dir="ltr">$\\frac{1}{6}$</bdi>`,
+          `<bdi dir="ltr">$\\frac{2}{6}$</bdi>`,
+          `<bdi dir="ltr">$\\frac{3}{6} = \\frac{1}{2}$</bdi>`,
+          `<bdi dir="ltr">$\\frac{4}{6}$</bdi>`
+        ],
+        correct: 2,
+        explanation: `اعداد اول تاس فقط ۲، ۳ و ۵ هستند (۳ عضو از ۶ عضو فضای نمونه)؛ پس احتمال برابر <bdi dir="ltr">$\\frac{3}{6} = \\frac{1}{2}$</bdi> است.`
+      },
+      {
+        id: 10, level: `medium`, levelLabel: `سطح متوسط`,
+        question: `اگر <bdi dir="ltr">$A \\subseteq B$</bdi> باشد، حاصل <bdi dir="ltr">$A - B$</bdi> کدام است؟`,
+        options: [`<bdi dir="ltr">$A$</bdi>`, `<bdi dir="ltr">$B$</bdi>`, `<bdi dir="ltr">$\\emptyset$</bdi>`, `<bdi dir="ltr">$B - A$</bdi>`],
+        correct: 2,
+        explanation: `وقتی <bdi dir="ltr">$A \\subseteq B$</bdi> است یعنی تمام اعضای <bdi dir="ltr">$A$</bdi> داخل <bdi dir="ltr">$B$</bdi> هستند؛ پس هیچ عضوی در <bdi dir="ltr">$A$</bdi> نیست که در <bdi dir="ltr">$B$</bdi> نباشد و حاصل <bdi dir="ltr">$\\emptyset$</bdi> می‌شود.`
+      },
+      {
+        id: 11, level: `hard`, levelLabel: `سطح دشوار`,
+        question: `با افزودن ۲ عضو جدید به یک مجموعه، تعداد زیرمجموعه‌های آن چند برابر می‌شود؟`,
+        options: [`۲ برابر`, `۴ برابر`, `۸ برابر`, `تغییر نمی‌کند`],
+        correct: 1,
+        explanation: `اگر قبلاً <bdi dir="ltr">$n$</bdi> عضو داشته (<bdi dir="ltr">$2^n$</bdi> زیرمجموعه)، اکنون <bdi dir="ltr">$n+2$</bdi> عضو دارد؛ پس <bdi dir="ltr">$2^{n+2} = 2^n \\times 2^2 = 4 \\times 2^n$</bdi> یعنی ۴ برابر می‌شود.`
+      },
+      {
+        id: 12, level: `hard`, levelLabel: `سطح دشوار`,
+        question: `اگر <bdi dir="ltr">$n(A) = 10$</bdi>، <bdi dir="ltr">$n(B) = 7$</bdi> و <bdi dir="ltr">$n(A \\cap B) = 3$</bdi> باشد، <bdi dir="ltr">$n(A \\cup B)$</bdi> چند است؟`,
+        options: [`۱۴`, `۱۷`, `۱۰`, `۱۳`],
+        correct: 0,
+        explanation: `طبق اصل شمول و طرد: <bdi dir="ltr">$n(A \\cup B) = n(A) + n(B) - n(A \\cap B) = 10 + 7 - 3 = 14$</bdi>.`
+      },
+      {
+        id: 13, level: `hard`, levelLabel: `سطح دشوار`,
+        question: `دو تاس را هم‌زمان می‌اندازیم. احتمال اینکه مجموع دو تاس برابر ۷ باشد چقدر است؟`,
+        options: [
+          `<bdi dir="ltr">$\\frac{5}{36}$</bdi>`,
+          `<bdi dir="ltr">$\\frac{6}{36} = \\frac{1}{6}$</bdi>`,
+          `<bdi dir="ltr">$\\frac{7}{36}$</bdi>`,
+          `<bdi dir="ltr">$\\frac{1}{12}$</bdi>`
+        ],
+        correct: 1,
+        explanation: `فضای نمونه ۳۶ حالت دارد و حالت‌های با مجموع ۷ شامل ۶ زوج <bdi dir="ltr">$(1,6),(2,5),(3,4),(4,3),(5,2),(6,1)$</bdi> است؛ پس احتمال <bdi dir="ltr">$\\frac{6}{36} = \\frac{1}{6}$</bdi> می‌شود.`
+      },
+      {
+        id: 14, level: `hard`, levelLabel: `سطح دشوار`,
+        question: `اگر مجموعه <bdi dir="ltr">$A = \\{x \\in \\mathbb{R} \\mid x^2 + 1 = 0\\}$</bdi> باشد، تعداد اعضای <bdi dir="ltr">$A$</bdi> چقدر است؟`,
+        options: [`۲`, `۱`, `۰`, `بی‌شمار`],
+        correct: 2,
+        explanation: `معادله <bdi dir="ltr">$x^2 = -1$</bdi> در اعداد حقیقی (<bdi dir="ltr">$\\mathbb{R}$</bdi>) هیچ جوابی ندارد زیرا مربع هیچ عدد حقیقی منفی نمی‌شود؛ پس <bdi dir="ltr">$A = \\emptyset$</bdi> و تعداد اعضا ۰ است.`
+      },
+      {
+        id: 15, level: `hard`, levelLabel: `سطح دشوار`,
+        question: `در یک خانواده با سه فرزند، احتمال اینکه حداقل دو فرزند دختر باشند چقدر است؟`,
+        options: [
+          `<bdi dir="ltr">$\\frac{3}{8}$</bdi>`,
+          `<bdi dir="ltr">$\\frac{4}{8} = \\frac{1}{2}$</bdi>`,
+          `<bdi dir="ltr">$\\frac{1}{4}$</bdi>`,
+          `<bdi dir="ltr">$\\frac{5}{8}$</bdi>`
+        ],
+        correct: 1,
+        explanation: `کل فضای نمونه ۸ حالت است. حالت‌های دارای ۲ یا ۳ دختر برابر ۴ حالت (د د د، د د پ، د پ د، پ د د) هستند؛ پس احتمال <bdi dir="ltr">$\\frac{4}{8} = \\frac{1}{2}$</bdi> است.`
+      }
+    ];
+
+    const quickReviewData = [
+      {
+        front: `دو شرط اصلی برای آنکه یک عبارت «مجموعه» باشد چیست؟`,
+        back: `۱) کاملاً مشخص باشد (بدون معیار سلیقه‌ای) و ۲) اعضای آن متمایز (بدون تکرار) باشند.`
+      },
+      {
+        front: `مجموعه تهی (<bdi dir="ltr">$\\emptyset$</bdi>) چند عضو دارد و چرا زیرمجموعه همه مجموعه‌هاست؟`,
+        back: `۰ عضو دارد؛ چون عضوی ندارد که بخواهد بیرون از مجموعه دیگر باشد، زیرمجموعه هر مجموعه‌ای است. (<bdi dir="ltr">$\\{0\\}$</bdi> تهی نیست!)`
+      },
+      {
+        front: `فرمول تعداد زیرمجموعه‌های یک مجموعه <bdi dir="ltr">$n$</bdi> عضوی چیست؟`,
+        back: `برابر <bdi dir="ltr">$2^n$</bdi> است. برای مثال یک مجموعه ۴ عضوی <bdi dir="ltr">$2^4 = 16$</bdi> زیرمجموعه دارد.`
+      },
+      {
+        front: `تفاوت نماد <bdi dir="ltr">$\\in$</bdi> و <bdi dir="ltr">$\\subseteq$</bdi> در چیست؟`,
+        back: `<bdi dir="ltr">$\\in$</bdi> برای نسبت «عضو به مجموعه» و <bdi dir="ltr">$\\subseteq$</bdi> برای نسبت «مجموعه به مجموعه» به کار می‌رود.`
+      },
+      {
+        front: `رابطه شمول و طرد برای تعداد اعضای <bdi dir="ltr">$A \\cup B$</bdi> چیست؟`,
+        back: `<bdi dir="ltr">$n(A \\cup B) = n(A) + n(B) - n(A \\cap B)$</bdi> تا اعضای مشترک دو بار شمرده نشوند.`
+      },
+      {
+        front: `فرمول احتمال یک پیشامد <bdi dir="ltr">$A$</bdi> در فضای نمونه هم‌شانس <bdi dir="ltr">$S$</bdi> کدام است؟`,
+        back: `<bdi dir="ltr">$P(A) = \\dfrac{n(A)}{n(S)}$</bdi> و مقدار آن همواره بین ۰ و ۱ قرار دارد.`
+      }
+    ];
+
+    const vennPresets = {
+      overlap: {
+        A: [1, 2, 3, 6],
+        B: [2, 3, 4, 5],
+        onlyA: [1, 6],
+        both: [2, 3],
+        onlyB: [4, 5],
+        cxA: 145, rA: 76, cxB: 235, rB: 76
+      },
+      subset: {
+        A: [2, 4],
+        B: [1, 2, 3, 4, 5],
+        onlyA: [],
+        both: [2, 4],
+        onlyB: [1, 3, 5],
+        cxA: 190, rA: 48, cxB: 190, rB: 86
+      },
+      disjoint: {
+        A: [1, 3, 5],
+        B: [2, 4, 6],
+        onlyA: [1, 3, 5],
+        both: [],
+        onlyB: [2, 4, 6],
+        cxA: 112, rA: 64, cxB: 268, rB: 64
+      }
+    };
+
+    const hunterNumbers = [
+      { val: 2, zone: `onlyA`, hint: `عدد ۲ زوج است اما مضرب ۳ نیست؛ پس فقط در <bdi dir="ltr">$A - B$</bdi> قرار می‌گیرد.` },
+      { val: 3, zone: `onlyB`, hint: `عدد ۳ مضرب ۳ است اما فرد است؛ پس فقط در <bdi dir="ltr">$B - A$</bdi> قرار می‌گیرد.` },
+      { val: 4, zone: `onlyA`, hint: `عدد ۴ زوج است اما مضرب ۳ نیست؛ پس جای آن در <bdi dir="ltr">$A - B$</bdi> است.` },
+      { val: 6, zone: `both`, hint: `عدد ۶ هم زوج است و هم مضرب ۳؛ پس باید دقیقاً در ناحیه اشتراک <bdi dir="ltr">$A \\cap B$</bdi> قرار بگیرد.` },
+      { val: 7, zone: `outside`, hint: `عدد ۷ نه زوج است و نه مضرب ۳؛ پس بیرون از هر دو دایره جای می‌گیرد.` },
+      { val: 8, zone: `onlyA`, hint: `عدد ۸ زوج است اما مضرب ۳ نیست؛ پس در <bdi dir="ltr">$A - B$</bdi> است.` },
+      { val: 9, zone: `onlyB`, hint: `عدد ۹ مضرب ۳ است اما فرد است؛ پس فقط در <bdi dir="ltr">$B - A$</bdi> قرار می‌گیرد.` },
+      { val: 10, zone: `onlyA`, hint: `عدد ۱۰ زوج است اما بر ۳ بخش‌پذیر نیست؛ پس در <bdi dir="ltr">$A - B$</bdi> قرار می‌گیرد.` },
+      { val: 12, zone: `both`, hint: `عدد ۱۲ هم زوج است و هم مضرب ۳؛ پس در ناحیه اشتراک <bdi dir="ltr">$A \\cap B$</bdi> جای دارد.` },
+      { val: 15, zone: `onlyB`, hint: `عدد ۱۵ مضرب ۳ است اما فرد است؛ پس فقط در <bdi dir="ltr">$B - A$</bdi> قرار می‌گیرد.` }
+    ];
+
+    /* ============================================================
+       APPLICATION STATE (Persisted via notebookAppApi)
+       ============================================================ */
+    let appState = {
+      exampleSteps: { ex1: 0, ex2: 0, ex3: 0, ex4: 0, ex5: 0, ex6: 0, ex7: 0 },
+      miniQuizAnswers: {},
+      examAnswers: {},
+      examFilter: `all`,
+      vennPreset: `overlap`,
+      vennOp: `inter`,
+      hunterPlaced: {},
+      hunterScore: 0,
+      reviewRevealed: {}
+    };
+
+    let selectedHunterNum = null;
+
+    function toPersianDigits(input) {
+      const persianMap = [`۰`, `۱`, `۲`, `۳`, `۴`, `۵`, `۶`, `۷`, `۸`, `۹`];
+      return String(input).replace(/\d/g, function(d) {
+        return persianMap[Number(d)];
+      });
+    }
+
+    function renderMathIn(el) {
+      if (!el || typeof window.renderMathInElement !== `function`) return;
+      try {
+        window.renderMathInElement(el, {
+          delimiters: [
+            { left: `$$`, right: `$$`, display: true },
+            { left: `$`, right: `$`, display: false }
+          ],
+          throwOnError: false
+        });
+      } catch (e) {
+        // Fallback silently if math parser hits unexpected text
+      }
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          // Ignore transient host persistence errors
+        }
+      }
+    }
+
+    /* ============================================================
+       STEP-BY-STEP SOLVED EXAMPLES RENDERER
+       ============================================================ */
+    function renderSingleExample(ex) {
+      const host = document.getElementById(ex.containerId);
+      if (!host) return;
+      const revealedCount = Number(appState.exampleSteps[ex.id] || 0);
+      const total = ex.steps.length;
+
+      let pipsHtml = ``;
+      for (let i = 0; i < total; i++) {
+        pipsHtml += `<div class="step-pip ${i < revealedCount ? `done` : ``}"></div>`;
+      }
+
+      let stepsHtml = ``;
+      if (revealedCount === 0) {
+        stepsHtml = `<div class="step-placeholder">ابتدا صورت مثال را بخوانید و سعی کنید پاسخ را حدس بزنید؛ سپس با زدن دکمه «نمایش گام اول»، مرحله‌به‌مرحله راه‌حل را ببینید.</div>`;
+      } else {
+        for (let i = 0; i < revealedCount; i++) {
+          const st = ex.steps[i];
+          stepsHtml += `
+            <div class="step-item ${st.isFinal ? `final-step` : ``}">
+              <span class="step-label">${st.label}</span>
+              <div>${st.text}</div>
+            </div>
+          `;
+        }
+      }
+
+      const nextBtnText = revealedCount === 0
+        ? `نمایش گام اول`
+        : (revealedCount < total ? `گام بعدی حل (${toPersianDigits(revealedCount + 1)} از ${toPersianDigits(total)})` : `حل مثال کامل شد`);
+
+      host.innerHTML = `
+        <article class="example-box">
+          <div class="example-header">
+            <h3 class="example-title">${ex.title}</h3>
+            <span class="example-status">${ex.topic} — گام ${toPersianDigits(revealedCount)} از ${toPersianDigits(total)}</span>
+          </div>
+          <div class="example-body">
+            <div class="example-prompt">${ex.prompt}</div>
+            <div class="step-progress-track" aria-hidden="true">${pipsHtml}</div>
+            <div class="steps-container" aria-live="polite">${stepsHtml}</div>
+            <div class="example-controls">
+              <button type="button" class="btn btn-primary" onclick="advanceExample('${ex.id}')" ${revealedCount >= total ? `disabled` : ``}>
+                ${nextBtnText}
+              </button>
+              <button type="button" class="btn btn-secondary" onclick="prevExample('${ex.id}')" ${revealedCount <= 0 ? `disabled` : ``}>
+                بازگشت یک گام
+              </button>
+              <button type="button" class="btn btn-secondary" onclick="revealAllExample('${ex.id}')" ${revealedCount >= total ? `disabled` : ``}>
+                نمایش همه مراحل
+              </button>
+              <button type="button" class="btn btn-gold" onclick="resetExample('${ex.id}')" ${revealedCount === 0 ? `disabled` : ``}>
+                حل مجدد از ابتدا
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+      renderMathIn(host);
+    }
+
+    function renderAllExamples() {
+      stepExamplesData.forEach(renderSingleExample);
+    }
+
+    function advanceExample(exId) {
+      const ex = stepExamplesData.find(function(item) { return item.id === exId; });
+      if (!ex) return;
+      const cur = Number(appState.exampleSteps[exId] || 0);
+      if (cur < ex.steps.length) {
+        appState.exampleSteps[exId] = cur + 1;
+        renderSingleExample(ex);
+        updateTopStats();
+        persistState();
+      }
+    }
+
+    function prevExample(exId) {
+      const ex = stepExamplesData.find(function(item) { return item.id === exId; });
+      if (!ex) return;
+      const cur = Number(appState.exampleSteps[exId] || 0);
+      if (cur > 0) {
+        appState.exampleSteps[exId] = cur - 1;
+        renderSingleExample(ex);
+        updateTopStats();
+        persistState();
+      }
+    }
+
+    function revealAllExample(exId) {
+      const ex = stepExamplesData.find(function(item) { return item.id === exId; });
+      if (!ex) return;
+      appState.exampleSteps[exId] = ex.steps.length;
+      renderSingleExample(ex);
+      updateTopStats();
+      persistState();
+    }
+
+    function resetExample(exId) {
+      const ex = stepExamplesData.find(function(item) { return item.id === exId; });
+      if (!ex) return;
+      appState.exampleSteps[exId] = 0;
+      renderSingleExample(ex);
+      updateTopStats();
+      persistState();
+    }
+
+    /* ============================================================
+       LESSON MINI-QUIZZES
+       ============================================================ */
+    function renderMiniQuizzes() {
+      const letters = [`الف`, `ب`, `ج`, `د`];
+      miniQuizzesData.forEach(function(mq) {
+        const host = document.getElementById(mq.containerId);
+        if (!host) return;
+        const selectedIdx = appState.miniQuizAnswers[mq.id];
+        const hasAnswered = typeof selectedIdx === `number`;
+
+        let optionsHtml = ``;
+        mq.options.forEach(function(opt, idx) {
+          let cls = `option-btn`;
+          if (hasAnswered) {
+            if (idx === mq.correct) cls += ` opt-correct`;
+            else if (idx === selectedIdx) cls += ` opt-wrong`;
+          }
+          optionsHtml += `
+            <button type="button" class="${cls}" onclick="answerMiniQuiz('${mq.id}', ${idx})">
+              <span class="option-letter">${letters[idx]}</span>
+              <span>${opt}</span>
+            </button>
+          `;
+        });
+
+        let fbHtml = ``;
+        if (hasAnswered) {
+          const isRight = selectedIdx === mq.correct;
+          fbHtml = `
+            <div class="feedback-panel ${isRight ? `fb-correct` : `fb-wrong`}" aria-live="polite">
+              <span class="feedback-title">${isRight ? `پاسخ صحیح است — آفرین!` : `نیاز به دقت بیشتر — پاسخ صحیح گزینه «${letters[mq.correct]}» است.`}</span>
+              <div>${mq.explanation}</div>
+            </div>
+          `;
+        }
+
+        host.innerHTML = `
+          <article class="quiz-card">
+            <div class="quiz-meta">
+              <span class="quiz-tag">${mq.badge}</span>
+              <span style="font-size: 0.85rem; color: var(--on-surface-variant);">برای دریافت بازخورد فوری یک گزینه را انتخاب کنید</span>
+            </div>
+            <p class="quiz-question">${mq.question}</p>
+            <div class="options-grid">${optionsHtml}</div>
+            ${fbHtml}
+          </article>
+        `;
+        renderMathIn(host);
+      });
+    }
+
+    function answerMiniQuiz(mqId, idx) {
+      appState.miniQuizAnswers[mqId] = idx;
+      renderMiniQuizzes();
+      updateTopStats();
+      persistState();
+    }
+
+    /* ============================================================
+       INTERACTIVE VENN DIAGRAM EXPLORER
+       ============================================================ */
+    function setVennPreset(preset, btn) {
+      appState.vennPreset = preset;
+      const group = document.getElementById(`venn-preset-buttons`);
+      if (group) {
+        group.querySelectorAll(`.chip-btn`).forEach(function(b) { b.classList.remove(`active`); });
+      }
+      if (btn) btn.classList.add(`active`);
+      renderVennExplorer();
+      persistState();
+    }
+
+    function setVennOp(op, btn) {
+      appState.vennOp = op;
+      const group = document.getElementById(`venn-op-buttons`);
+      if (group) {
+        group.querySelectorAll(`.chip-btn`).forEach(function(b) { b.classList.remove(`active`); });
+      }
+      if (btn) btn.classList.add(`active`);
+      renderVennExplorer();
+      persistState();
+    }
+
+    function renderVennExplorer() {
+      const preset = vennPresets[appState.vennPreset] || vennPresets.overlap;
+      const op = appState.vennOp || `inter`;
+
+      const clipA = document.getElementById(`clip-a-shape`);
+      const clipB = document.getElementById(`clip-b-shape`);
+      const baseA = document.getElementById(`venn-base-a`);
+      const baseB = document.getElementById(`venn-base-b`);
+      const strokeA = document.getElementById(`venn-stroke-a`);
+      const strokeB = document.getElementById(`venn-stroke-b`);
+      const lblA = document.getElementById(`venn-label-a`);
+      const lblB = document.getElementById(`venn-label-b`);
+      const hlLayer = document.getElementById(`venn-highlight-layer`);
+      const elLayer = document.getElementById(`venn-elements-layer`);
+      const readout = document.getElementById(`venn-readout`);
+
+      if (!clipA || !clipB || !baseA || !baseB || !strokeA || !strokeB || !hlLayer || !elLayer || !readout) return;
+
+      [clipA, baseA, strokeA].forEach(function(c) {
+        c.setAttribute(`cx`, preset.cxA);
+        c.setAttribute(`cy`, `120`);
+        c.setAttribute(`r`, preset.rA);
+      });
+      [clipB, baseB, strokeB].forEach(function(c) {
+        c.setAttribute(`cx`, preset.cxB);
+        c.setAttribute(`cy`, `120`);
+        c.setAttribute(`r`, preset.rB);
+      });
+
+      if (appState.vennPreset === `subset`) {
+        if (lblA) { lblA.setAttribute(`x`, `184`); lblA.setAttribute(`y`, `88`); }
+        if (lblB) { lblB.setAttribute(`x`, `268`); lblB.setAttribute(`y`, `44`); }
+      } else if (appState.vennPreset === `disjoint`) {
+        if (lblA) { lblA.setAttribute(`x`, `58`); lblA.setAttribute(`y`, `52`); }
+        if (lblB) { lblB.setAttribute(`x`, `314`); lblB.setAttribute(`y`, `52`); }
+      } else {
+        if (lblA) { lblA.setAttribute(`x`, `72`); lblA.setAttribute(`y`, `42`); }
+        if (lblB) { lblB.setAttribute(`x`, `296`); lblB.setAttribute(`y`, `42`); }
+      }
+
+      // Build exact SVG highlight mask/shapes for chosen operation
+      let hlSvg = ``;
+      const fillActive = `var(--venn-active-fill)`;
+      const fillClear = `var(--surface-container-low)`;
+
+      if (op === `inter`) {
+        hlSvg = `<circle cx="${preset.cxB}" cy="120" r="${preset.rB}" fill="${fillActive}" clip-path="url(#clip-circle-a)" />`;
+      } else if (op === `union`) {
+        hlSvg = `
+          <circle cx="${preset.cxA}" cy="120" r="${preset.rA}" fill="${fillActive}" />
+          <circle cx="${preset.cxB}" cy="120" r="${preset.rB}" fill="${fillActive}" />
+        `;
+      } else if (op === `diffAB`) {
+        hlSvg = `
+          <circle cx="${preset.cxA}" cy="120" r="${preset.rA}" fill="${fillActive}" />
+          <circle cx="${preset.cxB}" cy="120" r="${preset.rB}" fill="${fillClear}" clip-path="url(#clip-circle-a)" />
+        `;
+      } else if (op === `diffBA`) {
+        hlSvg = `
+          <circle cx="${preset.cxB}" cy="120" r="${preset.rB}" fill="${fillActive}" />
+          <circle cx="${preset.cxA}" cy="120" r="${preset.rA}" fill="${fillClear}" clip-path="url(#clip-circle-b)" />
+        `;
+      } else if (op === `sym`) {
+        hlSvg = `
+          <circle cx="${preset.cxA}" cy="120" r="${preset.rA}" fill="${fillActive}" />
+          <circle cx="${preset.cxB}" cy="120" r="${preset.rB}" fill="${fillActive}" />
+          <circle cx="${preset.cxB}" cy="120" r="${preset.rB}" fill="${fillClear}" clip-path="url(#clip-circle-a)" />
+        `;
+      }
+      hlLayer.innerHTML = hlSvg;
+
+      // Render element badges inside SVG
+      const coords = appState.vennPreset === `subset`
+        ? {
+            onlyA: [],
+            both: [{ x: 175, y: 124 }, { x: 205, y: 124 }],
+            onlyB: [{ x: 128, y: 120 }, { x: 252, y: 120 }, { x: 190, y: 184 }]
+          }
+        : (appState.vennPreset === `disjoint`
+          ? {
+              onlyA: [{ x: 92, y: 100 }, { x: 132, y: 112 }, { x: 106, y: 144 }],
+              both: [],
+              onlyB: [{ x: 248, y: 100 }, { x: 288, y: 112 }, { x: 264, y: 144 }]
+            }
+          : {
+              onlyA: [{ x: 106, y: 102 }, { x: 114, y: 144 }],
+              both: [{ x: 190, y: 102 }, { x: 190, y: 142 }],
+              onlyB: [{ x: 266, y: 102 }, { x: 258, y: 144 }]
+            });
+
+      let elsSvg = ``;
+      function drawDots(arr, posList) {
+        arr.forEach(function(val, i) {
+          const p = posList[i];
+          if (!p) return;
+          elsSvg += `
+            <circle cx="${p.x}" cy="${p.y}" r="13" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="1.5" />
+            <text x="${p.x}" y="${p.y + 5}" text-anchor="middle" font-family="var(--font-mono)" font-size="13" font-weight="700" fill="var(--primary)">${val}</text>
+          `;
+        });
+      }
+      drawDots(preset.onlyA, coords.onlyA);
+      drawDots(preset.both, coords.both);
+      drawDots(preset.onlyB, coords.onlyB);
+      elLayer.innerHTML = elsSvg;
+
+      // Compute resulting set
+      let resultArr = [];
+      let opFormula = ``;
+      let opMeaning = ``;
+      if (op === `inter`) {
+        resultArr = preset.both;
+        opFormula = `A \\cap B`;
+        opMeaning = `اعضای مشترک بین A و B`;
+      } else if (op === `union`) {
+        resultArr = preset.onlyA.concat(preset.both, preset.onlyB).sort(function(x, y) { return x - y; });
+        opFormula = `A \\cup B`;
+        opMeaning = `تمام اعضای A و B بدون تکرار`;
+      } else if (op === `diffAB`) {
+        resultArr = preset.onlyA;
+        opFormula = `A - B`;
+        opMeaning = `اعضایی که فقط در A هستند`;
+      } else if (op === `diffBA`) {
+        resultArr = preset.onlyB;
+        opFormula = `B - A`;
+        opMeaning = `اعضایی که فقط در B هستند`;
+      } else {
+        resultArr = preset.onlyA.concat(preset.onlyB).sort(function(x, y) { return x - y; });
+        opFormula = `(A \\cup B) - (A \\cap B)`;
+        opMeaning = `تفاضل متقارن (اعضای غیرمشترک دو مجموعه)`;
+      }
+
+      const setStr = resultArr.length ? `\\{${resultArr.join(`, `)}\\}` : `\\emptyset`;
+      readout.innerHTML = `
+        <div><strong>مجموعه‌های فعلی:</strong> <bdi dir="ltr">$A = \\{${preset.A.join(`, `)}\\}$</bdi> و <bdi dir="ltr">$B = \\{${preset.B.join(`, `)}\\}$</bdi></div>
+        <div><strong>عملیات انتخابی:</strong> ${opMeaning} (<bdi dir="ltr">$${opFormula}$</bdi>)</div>
+        <div><strong>نتیجه:</strong> <bdi dir="ltr">$${opFormula} = ${setStr}$</bdi> با تعداد اعضا <bdi dir="ltr">$n = ${resultArr.length}$</bdi></div>
+      `;
+      renderMathIn(readout);
+    }
+
+    /* ============================================================
+       SET HUNTER GAME (شکارچی مجموعه‌ها)
+       ============================================================ */
+    function renderHunterGame() {
+      const tray = document.getElementById(`hunter-token-tray`);
+      const selDisplay = document.getElementById(`hunter-selected-display`);
+      const scoreDisplay = document.getElementById(`hunter-score-display`);
+      const progBadge = document.getElementById(`hunter-progress-badge`);
+      if (!tray || !selDisplay || !scoreDisplay || !progBadge) return;
+
+      let trayHtml = ``;
+      const placedByZone = { onlyA: [], both: [], onlyB: [], outside: [] };
+      let placedCount = 0;
+
+      hunterNumbers.forEach(function(item) {
+        const z = appState.hunterPlaced[item.val];
+        const isPlaced = Boolean(z);
+        if (isPlaced) {
+          placedCount++;
+          if (placedByZone[z]) placedByZone[z].push(item.val);
+        }
+        const isSelected = selectedHunterNum === item.val && !isPlaced;
+        trayHtml += `
+          <button type="button"
+            class="num-token ${isPlaced ? `placed` : ``} ${isSelected ? `selected` : ``}"
+            onclick="selectHunterToken(${item.val})"
+            ${isPlaced ? `disabled` : ``}
+            aria-label="عدد ${toPersianDigits(item.val)}">
+            ${item.val}
+          </button>
+        `;
+      });
+
+      tray.innerHTML = trayHtml;
+      selDisplay.textContent = selectedHunterNum !== null
+        ? toPersianDigits(selectedHunterNum)
+        : (placedCount === hunterNumbers.length ? `همه اعداد جایگذاری شدند` : `یک عدد را از پایین انتخاب کنید`);
+      scoreDisplay.textContent = toPersianDigits(appState.hunterScore || 0);
+      progBadge.textContent = `${toPersianDigits(placedCount)} از ${toPersianDigits(hunterNumbers.length)} عدد جایگذاری شده`;
+
+      [`onlyA`, `both`, `onlyB`, `outside`].forEach(function(zk) {
+        const el = document.getElementById(`zone-list-${zk}`);
+        if (el) {
+          el.textContent = placedByZone[zk].length ? `{ ${placedByZone[zk].join(`, `)} }` : `—`;
+        }
+      });
+    }
+
+    function selectHunterToken(val) {
+      if (appState.hunterPlaced[val]) return;
+      selectedHunterNum = val;
+      const fb = document.getElementById(`hunter-feedback`);
+      if (fb) fb.style.display = `none`;
+      renderHunterGame();
+    }
+
+    function placeInHunterZone(zoneKey) {
+      const fb = document.getElementById(`hunter-feedback`);
+      if (selectedHunterNum === null) {
+        if (fb) {
+          fb.style.display = `grid`;
+          fb.className = `feedback-panel fb-wrong`;
+          fb.innerHTML = `<span class="feedback-title">ابتدا یک عدد را انتخاب کنید</span><div>روی یکی از دکمه‌های اعداد بالا کلیک کنید تا برای جایگذاری آماده شود.</div>`;
+        }
+        return;
+      }
+
+      const item = hunterNumbers.find(function(n) { return n.val === selectedHunterNum; });
+      if (!item) return;
+
+      if (item.zone === zoneKey) {
+        appState.hunterPlaced[item.val] = zoneKey;
+        appState.hunterScore = Number(appState.hunterScore || 0) + 10;
+        const placedVal = item.val;
+        selectedHunterNum = null;
+
+        // Auto-select next unplaced number for smooth UX
+        const nextItem = hunterNumbers.find(function(n) { return !appState.hunterPlaced[n.val]; });
+        if (nextItem) selectedHunterNum = nextItem.val;
+
+        if (fb) {
+          fb.style.display = `grid`;
+          fb.className = `feedback-panel fb-correct`;
+          fb.innerHTML = `<span class="feedback-title">آفرین! (+۱۰ امتیاز)</span><div>عدد ${toPersianDigits(placedVal)} در ناحیه صحیح قرار گرفت. ${item.hint}</div>`;
+          renderMathIn(fb);
+        }
+        renderHunterGame();
+        updateTopStats();
+        persistState();
+      } else {
+        if (fb) {
+          fb.style.display = `grid`;
+          fb.className = `feedback-panel fb-wrong`;
+          fb.innerHTML = `<span class="feedback-title">دوباره بررسی کنید!</span><div>${item.hint}</div>`;
+          renderMathIn(fb);
+        }
+      }
+    }
+
+    function resetHunterGame() {
+      appState.hunterPlaced = {};
+      appState.hunterScore = 0;
+      selectedHunterNum = 2;
+      const fb = document.getElementById(`hunter-feedback`);
+      if (fb) fb.style.display = `none`;
+      renderHunterGame();
+      updateTopStats();
+      persistState();
+    }
+
+    /* ============================================================
+       QUICK REVIEW CARDS
+       ============================================================ */
+    function renderQuickReview() {
+      const grid = document.getElementById(`quick-review-grid`);
+      if (!grid) return;
+      let html = ``;
+      quickReviewData.forEach(function(card, idx) {
+        const isOpen = Boolean(appState.reviewRevealed[idx]);
+        html += `
+          <article class="review-card">
+            <div class="review-front">${card.front}</div>
+            ${isOpen ? `<div class="review-answer">${card.back}</div>` : ``}
+            <button type="button" class="btn ${isOpen ? `btn-secondary` : `btn-primary`}" onclick="toggleReviewCard(${idx})">
+              ${isOpen ? `پنهان کردن پاسخ` : `مشاهده پاسخ و نکته`}
+            </button>
+          </article>
+        `;
+      });
+      grid.innerHTML = html;
+      renderMathIn(grid);
+    }
+
+    function toggleReviewCard(idx) {
+      appState.reviewRevealed[idx] = !appState.reviewRevealed[idx];
+      renderQuickReview();
+      persistState();
+    }
+
+    /* ============================================================
+       FINAL COMPREHENSIVE EXAM (15 QUESTIONS)
+       ============================================================ */
+    function setExamFilter(level, btn) {
+      appState.examFilter = level;
+      const bar = document.getElementById(`exam-filter-buttons`);
+      if (bar) {
+        bar.querySelectorAll(`.chip-btn`).forEach(function(b) { b.classList.remove(`active`); });
+      }
+      if (btn) btn.classList.add(`active`);
+      renderFinalExam();
+      persistState();
+    }
+
+    function renderFinalExam() {
+      const list = document.getElementById(`exam-questions-list`);
+      if (!list) return;
+      const letters = [`الف`, `ب`, `ج`, `د`];
+      const filter = appState.examFilter || `all`;
+
+      const filtered = finalExamData.filter(function(q) {
+        return filter === `all` || q.level === filter;
+      });
+
+      let html = ``;
+      filtered.forEach(function(q) {
+        const selected = appState.examAnswers[q.id];
+        const hasAnswered = typeof selected === `number`;
+        const levelClass = q.level === `easy` ? `level-easy` : (q.level === `medium` ? `level-medium` : `level-hard`);
+
+        let optsHtml = ``;
+        q.options.forEach(function(opt, idx) {
+          let cls = `option-btn`;
+          if (hasAnswered) {
+            if (idx === q.correct) cls += ` opt-correct`;
+            else if (idx === selected) cls += ` opt-wrong`;
+          }
+          optsHtml += `
+            <button type="button" class="${cls}" onclick="answerExamQuestion(${q.id}, ${idx})">
+              <span class="option-letter">${letters[idx]}</span>
+              <span>${opt}</span>
+            </button>
+          `;
+        });
+
+        let fbHtml = ``;
+        if (hasAnswered) {
+          const isRight = selected === q.correct;
+          fbHtml = `
+            <div class="feedback-panel ${isRight ? `fb-correct` : `fb-wrong`}" aria-live="polite">
+              <span class="feedback-title">${isRight ? `پاسخ صحیح است!` : `پاسخ نادرست — گزینه صحیح «${letters[q.correct]}» است.`}</span>
+              <div>${q.explanation}</div>
+            </div>
+          `;
+        }
+
+        html += `
+          <article class="quiz-card">
+            <div class="quiz-meta">
+              <span class="quiz-tag">سؤال ${toPersianDigits(q.id)} از ۱۵</span>
+              <span class="quiz-tag ${levelClass}">${q.levelLabel}</span>
+            </div>
+            <p class="quiz-question">${q.question}</p>
+            <div class="options-grid">${optsHtml}</div>
+            ${fbHtml}
+          </article>
+        `;
+      });
+
+      list.innerHTML = html;
+      renderMathIn(list);
+      updateExamScoreboard();
+    }
+
+    function answerExamQuestion(qId, idx) {
+      appState.examAnswers[qId] = idx;
+      renderFinalExam();
+      updateTopStats();
+      persistState();
+    }
+
+    function updateExamScoreboard() {
+      let answered = 0;
+      let correct = 0;
+      const byLevel = { easy: 0, medium: 0, hard: 0 };
+
+      finalExamData.forEach(function(q) {
+        const ans = appState.examAnswers[q.id];
+        if (typeof ans === `number`) {
+          answered++;
+          if (ans === q.correct) {
+            correct++;
+            byLevel[q.level]++;
+          }
+        }
+      });
+
+      const grade20 = ((correct / finalExamData.length) * 20).toFixed(1).replace(`.0`, ``);
+      const elAns = document.getElementById(`exam-answered`);
+      const elCor = document.getElementById(`exam-correct`);
+      const elGrd = document.getElementById(`exam-grade`);
+      const elLvl = document.getElementById(`exam-level-summary`);
+
+      if (elAns) elAns.textContent = `${toPersianDigits(answered)} از ۱۵`;
+      if (elCor) elCor.textContent = toPersianDigits(correct);
+      if (elGrd) elGrd.textContent = `${toPersianDigits(grade20)} از ۲۰`;
+      if (elLvl) elLvl.textContent = `آسان ${toPersianDigits(byLevel.easy)}/۵ | متوسط ${toPersianDigits(byLevel.medium)}/۵ | دشوار ${toPersianDigits(byLevel.hard)}/۵`;
+    }
+
+    function handleResetExam(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `برای تایید بازنشانی دوباره کلیک کنید`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `بازنشانی پاسخ‌های آزمون`;
+      appState.examAnswers = {};
+      renderFinalExam();
+      updateTopStats();
+      persistState();
+    }
+
+    /* ============================================================
+       TOP STATS OVERVIEW
+       ============================================================ */
+    function updateTopStats() {
+      let solvedEx = 0;
+      stepExamplesData.forEach(function(ex) {
+        if (Number(appState.exampleSteps[ex.id] || 0) >= ex.steps.length) solvedEx++;
+      });
+
+      let answeredMini = 0;
+      miniQuizzesData.forEach(function(mq) {
+        if (typeof appState.miniQuizAnswers[mq.id] === `number`) answeredMini++;
+      });
+
+      let answeredExam = 0;
+      finalExamData.forEach(function(q) {
+        if (typeof appState.examAnswers[q.id] === `number`) answeredExam++;
+      });
+
+      const sEx = document.getElementById(`stat-examples`);
+      const sMq = document.getElementById(`stat-miniquiz`);
+      const sHu = document.getElementById(`stat-hunter`);
+      const sExm = document.getElementById(`stat-exam`);
+
+      if (sEx) sEx.textContent = `${toPersianDigits(solvedEx)} از ${toPersianDigits(stepExamplesData.length)}`;
+      if (sMq) sMq.textContent = `${toPersianDigits(answeredMini)} از ${toPersianDigits(miniQuizzesData.length)}`;
+      if (sHu) sHu.textContent = `${toPersianDigits(appState.hunterScore || 0)} امتیاز`;
+      if (sExm) sExm.textContent = `${toPersianDigits(answeredExam)} از ${toPersianDigits(finalExamData.length)}`;
+    }
+
+    /* ============================================================
+       BOOT & STATE RESTORATION
+       ============================================================ */
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, appState, saved);
+            if (!appState.exampleSteps) appState.exampleSteps = { ex1: 0, ex2: 0, ex3: 0, ex4: 0, ex5: 0, ex6: 0, ex7: 0 };
+            if (!appState.miniQuizAnswers) appState.miniQuizAnswers = {};
+            if (!appState.examAnswers) appState.examAnswers = {};
+            if (!appState.hunterPlaced) appState.hunterPlaced = {};
+            if (!appState.reviewRevealed) appState.reviewRevealed = {};
+          }
+        } catch (e) {
+          // Proceed with fresh default state
+        }
+      }
+
+      const firstUnplaced = hunterNumbers.find(function(n) { return !appState.hunterPlaced[n.val]; });
+      if (firstUnplaced) selectedHunterNum = firstUnplaced.val;
+
+      const presetWrap = document.getElementById(`venn-preset-buttons`);
+      if (presetWrap) {
+        presetWrap.querySelectorAll(`.chip-btn`).forEach(function(b) {
+          b.classList.toggle(`active`, b.dataset.preset === appState.vennPreset);
+        });
+      }
+      const opWrap = document.getElementById(`venn-op-buttons`);
+      if (opWrap) {
+        opWrap.querySelectorAll(`.chip-btn`).forEach(function(b) {
+          b.classList.toggle(`active`, b.dataset.op === appState.vennOp);
+        });
+      }
+      const filterWrap = document.getElementById(`exam-filter-buttons`);
+      if (filterWrap) {
+        filterWrap.querySelectorAll(`.chip-btn`).forEach(function(b) {
+          b.classList.toggle(`active`, b.dataset.filter === appState.examFilter);
+        });
+      }
+
+      renderAllExamples();
+      renderMiniQuizzes();
+      renderVennExplorer();
+      renderHunterGame();
+      renderQuickReview();
+      renderFinalExam();
+      updateTopStats();
+      renderMathIn(document.body);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    window.addEventListener(`DOMContentLoaded`, function() {
+      initApp();
+    });
+
+    window.addEventListener(`load`, function() {
+      renderMathIn(document.body);
+    });
+  </script>
+</body>
+</html>
