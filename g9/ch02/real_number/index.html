@@ -1,0 +1,3623 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="charter">
+  <title>فصل دوم ریاضی نهم: عددهای حقیقی — درسنامهٔ تعاملی | شهلا مصطفایی (@RiaziAfzar)</title>
+
+  <!-- Approved Fonts (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Approved KaTeX (Math Formula Rendering) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+
+  <!-- Approved Icons (Lucide) & Charts (Chart.js) -->
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Charter Style Base + 2. User-Requested Palette Tokens */
+      --background: #F8F6EE;               /* کرم روشن - پس‌زمینه بوم */
+      --surface-container-low: #FFFDF8;    /* برگ روشن - کارت‌های درسنامه و مثال */
+      --surface-container: #EFEAD8;        /* کرم عمیق‌تر - دکمه‌های ثانویه و نوارها */
+      --surface-container-high: #E5DEC8;   /* سرستون جدول و هاور */
+
+      --on-surface: #18222D;               /* جوهر تیره خوانا */
+      --on-surface-variant: #4A5563;       /* خاکستری متن فرعی */
+
+      --primary: #102E45;                  /* سرمه‌ای تیره - رنگ کادر و هدر */
+      --on-primary: #F8F6EE;               /* کرم روشن روی سرمه‌ای */
+      --primary-container: #E4EAF0;        /* شستشوی سرمه‌ای ملایم برای حالت انتخاب */
+      --on-primary-container: #102E45;
+
+      --outline: #DFA63D;                  /* طلایی خردلی - تیتر اصلی روی هدر سرمه‌ای و خطوط حاشیه */
+      --outline-variant: #D7CEB4;          /* خط ظریف بین ردیف‌ها */
+      --title-gold: #DFA63D;               /* طلایی خردلی برای تیترهای اصلی روی پس‌زمینه سرمه‌ای */
+      --tertiary: #7D5813;                 /* طلایی-برنز تیره خوانا روی پس‌زمینه کرم روشن (تضاد > 5.8:1) */
+
+      --secondary: #245C4B;                /* سبز بطری - بازخورد درست و نکات تیزهوشانی */
+      --secondary-container: #E6F0EC;
+      --error: #9B2C2C;                    /* زرشکی - بدفهمی و خطای آزمون */
+      --error-container: #F9EBEB;
+      --on-error: #FFFDF8;
+
+      /* Semantic Tokens */
+      --positive: #245C4B;
+      --warning: #8C5E14;
+      --warning-container: #FAF2E1;
+      --focus: #102E45;
+
+      /* Data Series */
+      --data-1: #102E45;
+      --data-2: #7D5813;
+      --data-3: #245C4B;
+      --data-4: #4A6D8C;
+      --data-context: #C5BDA8;
+
+      /* Fonts (RTL Persian + Monospace) */
+      --font-headline: 'Vazirmatn', sans-serif;
+      --font-body: 'Vazirmatn', sans-serif;
+      --font-label: 'Vazirmatn', 'IBM Plex Mono', monospace;
+      --font-mono: 'IBM Plex Mono', monospace;
+
+      /* Charter Sharp Geometry */
+      --rounded: 0.1875rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.1875rem;
+
+      /* Style Effects */
+      --brass-rule: 2px solid var(--outline);
+      --navy-rule: 2px solid var(--primary);
+      --hairline: 1px solid var(--outline-variant);
+      --leaf-underline: 0 1px 0 var(--outline-variant);
+
+      /* Type Scale (Narrative) */
+      --display-size: clamp(1.85rem, 1.3rem + 2.1vw, 2.85rem);
+      --headline-size: clamp(1.35rem, 1.1rem + 1.1vw, 1.9rem);
+      --subhead-size: clamp(1.1rem, 1rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.85rem);
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.75;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* KaTeX LTR Isolation inside RTL */
+    .katex, .katex-display {
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: var(--space-xs) 0;
+      margin: var(--space-sm) 0;
+    }
+    .math-inline {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+
+    /* Layout Grid */
+    .page-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-lg) var(--space-2xl);
+      display: grid;
+      gap: var(--space-xl);
+    }
+    .page-shell * { min-width: 0; }
+
+    /* 1. Navy Title Band (Header) */
+    .title-band {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-bottom: 4px solid var(--outline);
+      padding: var(--space-xl) var(--space-lg) var(--space-lg);
+    }
+    .title-band-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      gap: var(--space-md);
+    }
+    .band-kicker {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-size: var(--label-size);
+      color: var(--on-primary);
+      border-bottom: 1px solid var(--outline);
+      padding-bottom: var(--space-sm);
+    }
+    .channel-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border: 1px solid var(--outline);
+      color: var(--title-gold);
+      padding: 0.2rem 0.65rem;
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.25;
+      color: var(--title-gold);
+      margin: 0;
+    }
+    .title-band .lede {
+      font-size: var(--subhead-size);
+      color: var(--on-primary);
+      max-width: 68ch;
+      margin: 0;
+      line-height: 1.7;
+    }
+    .header-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .author-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+      font-size: var(--label-size);
+      color: var(--on-primary);
+    }
+    .author-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-weight: 600;
+      color: var(--title-gold);
+    }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .progress-readout {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-primary);
+      padding: 0.35rem 0.75rem;
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.45rem 1rem;
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--on-surface);
+    }
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--primary-container);
+    }
+    .btn-gold-outline {
+      background-color: transparent;
+      color: var(--title-gold);
+      border-color: var(--outline);
+    }
+    .btn-gold-outline:hover:not(:disabled) {
+      background-color: var(--on-surface);
+      color: var(--on-primary);
+    }
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    /* Navigation Strip */
+    .chapter-nav {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--primary);
+      border-top: 3px solid var(--outline);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.35rem 0.75rem;
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: var(--label-size);
+      border-bottom: 2px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-link:hover {
+      background-color: var(--primary-container);
+      border-bottom-color: var(--outline);
+    }
+
+    /* Summary Figure Cards */
+    .figure-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--primary);
+      border-top: 3px solid var(--outline);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .figure-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .figure-value {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+    .figure-delta {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+
+    /* Lesson / Chapter Navy Header Card */
+    .lesson-section {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .lesson-banner {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: 2px solid var(--primary);
+      border-bottom: 4px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .lesson-banner-title {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .lesson-kicker {
+      font-size: var(--label-size);
+      color: var(--on-primary);
+      font-weight: 500;
+    }
+    .lesson-banner h2 {
+      margin: 0;
+      font-size: var(--headline-size);
+      font-weight: 800;
+      color: var(--title-gold);
+      line-height: 1.3;
+    }
+    .lesson-banner-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Section Sub-Headings (Brass top rule) */
+    .section-head {
+      border-top: var(--brass-rule);
+      border-bottom: var(--hairline);
+      padding: var(--space-sm) 0;
+      margin-top: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .section-head h3 {
+      margin: 0;
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .section-tag {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      border: 1px solid var(--outline);
+      padding: 0.15rem 0.55rem;
+      border-radius: var(--rounded);
+    }
+
+    /* Charter Content Cards */
+    .charter-panel {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--primary);
+      border-top: 3px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .prose-block {
+      max-width: 72ch;
+    }
+    .prose-block ul {
+      margin: var(--space-sm) 0;
+      padding-right: 1.4rem;
+    }
+    .prose-block li {
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Interactive Mind Map */
+    .mindmap-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .mindmap-svg-box {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--primary);
+      border-top: 3px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      overflow-x: auto;
+    }
+    .mindmap-svg-box svg {
+      width: 100%;
+      min-width: 520px;
+      height: auto;
+      display: block;
+    }
+    .mm-node {
+      cursor: pointer;
+    }
+    .mm-node rect {
+      transition: fill var(--dur-micro) var(--ease-out), stroke-width var(--dur-micro) var(--ease-out);
+    }
+    .mm-node:hover rect, .mm-node.active rect {
+      stroke: var(--outline);
+      stroke-width: 3;
+    }
+    .mindmap-inspector {
+      background-color: var(--surface-container-low);
+      border: 2px solid var(--primary);
+      border-top: 4px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .mindmap-btn-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .mm-chip {
+      min-height: 44px;
+      padding: 0.35rem 0.75rem;
+      border: 1px solid var(--primary);
+      background-color: var(--surface-container);
+      color: var(--primary);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .mm-chip.active {
+      background-color: var(--primary);
+      color: var(--title-gold);
+    }
+
+    /* Interactive Labs */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .lab-card {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--primary);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .lab-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+    .lab-header h4 {
+      margin: 0;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+    .input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+      flex: 1 1 110px;
+    }
+    .field-group label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .field-input, .field-select {
+      min-height: 44px;
+      padding: 0.45rem 0.75rem;
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      width: 100%;
+    }
+    .field-select {
+      padding-left: 2rem;
+    }
+    .lab-output {
+      background-color: var(--surface-container);
+      border-right: 4px solid var(--outline);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .preset-btn {
+      min-height: 36px;
+      padding: 0.25rem 0.6rem;
+      background-color: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--primary);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .preset-btn:hover {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+    }
+
+    /* Objectives & 3-Example Step-by-Step Modules */
+    .objectives-stack {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .objective-block {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+    .objective-header {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-md) var(--space-lg);
+      border-bottom: 3px solid var(--outline);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .objective-header h4 {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--title-gold);
+    }
+    .objective-count {
+      font-size: var(--label-size);
+      color: var(--on-primary);
+      border: 1px solid var(--outline);
+      padding: 0.15rem 0.55rem;
+      border-radius: var(--rounded);
+    }
+    .examples-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr));
+      gap: var(--space-md);
+      padding: var(--space-lg);
+    }
+    .example-card {
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .example-top {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .example-badge-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .example-num {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+    }
+    .step-indicator {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .example-prompt {
+      font-weight: 600;
+      color: var(--on-surface);
+      padding-bottom: var(--space-xs);
+      border-bottom: var(--hairline);
+    }
+    .steps-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .step-item {
+      background-color: var(--surface-container-low);
+      border-right: 3px solid var(--outline);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.95rem;
+      animation: fadeStep var(--dur-short) var(--ease-out);
+    }
+    .step-item.final-answer {
+      border-right-color: var(--secondary);
+      background-color: var(--secondary-container);
+    }
+    .step-label {
+      display: block;
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.15rem;
+    }
+    .step-placeholder {
+      padding: var(--space-sm);
+      border: 1px dashed var(--outline-variant);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      text-align: center;
+    }
+    .example-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      padding-top: var(--space-xs);
+      border-top: var(--hairline);
+    }
+
+    @keyframes fadeStep {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Notes, Tizhooshan, Misconceptions, Exercises */
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .callout-card {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .callout-tiz {
+      border-right: 5px solid var(--secondary);
+    }
+    .callout-warn {
+      border-right: 5px solid var(--error);
+    }
+    .callout-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      color: var(--primary);
+    }
+    .misconception-item {
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .wrong-claim {
+      color: var(--error);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .right-truth {
+      color: var(--secondary);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    /* Exercises & Exam Questions Accordion Cards */
+    .exercise-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .exercise-item {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .exercise-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .level-tag {
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: 0.15rem 0.6rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--primary);
+    }
+    .level-easy { background-color: var(--secondary-container); color: var(--secondary); border-color: var(--secondary); }
+    .level-mid { background-color: var(--warning-container); color: var(--warning); border-color: var(--warning); }
+    .level-hard { background-color: var(--primary-container); color: var(--primary); border-color: var(--primary); }
+    .level-exam { background-color: var(--primary); color: var(--title-gold); border-color: var(--primary); }
+
+    .answer-drawer {
+      background-color: var(--surface-container);
+      border-right: 3px solid var(--secondary);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+    }
+
+    /* Interactive Quizzes (Mini-Quizzes & Bloom Exam) */
+    .quiz-panel {
+      background-color: var(--surface-container-low);
+      border: 2px solid var(--primary);
+      border-top: 4px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .quiz-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+    .quiz-q-card {
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-q-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .bloom-badge {
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      background-color: var(--primary);
+      color: var(--title-gold);
+      border-radius: var(--rounded);
+    }
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .option-btn {
+      min-height: 48px;
+      text-align: right;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background-color: var(--primary-container);
+    }
+    .option-btn.selected-correct {
+      background-color: var(--secondary-container);
+      border-color: var(--secondary);
+      box-shadow: inset 0 0 0 1px var(--secondary);
+      font-weight: 600;
+    }
+    .option-btn.selected-wrong {
+      background-color: var(--error-container);
+      border-color: var(--error);
+      box-shadow: inset 0 0 0 1px var(--error);
+    }
+    .option-btn.reveal-right {
+      border-color: var(--secondary);
+      box-shadow: inset 0 0 0 2px var(--secondary);
+    }
+    .feedback-box {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.95rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .feedback-correct {
+      background-color: var(--secondary-container);
+      border-right: 4px solid var(--secondary);
+      color: var(--on-surface);
+    }
+    .feedback-wrong {
+      background-color: var(--error-container);
+      border-right: 4px solid var(--error);
+      color: var(--on-surface);
+    }
+
+    /* Bloom Chart & Diagnostics */
+    .bloom-dashboard {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: var(--space-lg);
+      align-items: center;
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--primary);
+      border-top: 3px solid var(--outline);
+      padding: var(--space-lg);
+      border-radius: var(--rounded-lg);
+    }
+    .chart-box {
+      position: relative;
+      min-height: 310px;
+      width: 100%;
+    }
+    .bloom-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    .bloom-table th {
+      background-color: var(--surface-container-high);
+      color: var(--primary);
+      text-align: right;
+      padding: var(--space-sm);
+      font-weight: 700;
+      border-bottom: var(--brass-rule);
+    }
+    .bloom-table td {
+      padding: var(--space-sm);
+      border-bottom: var(--hairline);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-top: 4px solid var(--outline);
+      padding: var(--space-xl) var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+    .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .footer-brand {
+      color: var(--title-gold);
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    /* SVG Lab Styling */
+    .svg-lab-wrap {
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      overflow-x: auto;
+    }
+    .svg-lab-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      min-height: 150px;
+    }
+
+    /* Container Query for example card inner controls */
+    .example-card-wrap {
+      container-type: inline-size;
+    }
+    @container (max-width: 340px) {
+      .example-controls .btn {
+        width: 100%;
+      }
+    }
+
+    /* Mobile Breakpoint */
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: var(--space-md) var(--space-sm) var(--space-xl);
+      }
+      .mindmap-layout, .bloom-dashboard {
+        grid-template-columns: 1fr;
+      }
+      .examples-grid {
+        padding: var(--space-md);
+      }
+      .title-band {
+        padding: var(--space-lg) var(--space-md);
+      }
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Navy Title Band -->
+  <header class="title-band">
+    <div class="title-band-inner">
+      <div class="band-kicker">
+        <span>کتاب درسی ریاضی پایه نهم (C905) — فصل دوم: عددهای حقیقی</span>
+        <span class="channel-pill">
+          <i data-lucide="send" aria-hidden="true" width="14" height="14"></i>
+          کانال ریاضی‌افزار در ایتا: <bdi dir="ltr">@RiaziAfzar</bdi>
+        </span>
+      </div>
+
+      <h1>درسنامهٔ تعاملی فصل دوم: عددهای حقیقی</h1>
+      <p class="lede">
+        آموزش مفهومی سه درس اصلی فصل دوم همراه با آزمایشگاه‌های تعاملی، ۳۶ مثال حل‌شدهٔ مرحله‌ای با کنترل گام‌به‌گام توسط دانش‌آموز، نکات تیزهوشانی، تحلیل بدفهمی‌ها، نقشه ذهنی فصل، آزمونک‌های بازخورددار و آزمون جامع طبق هرم بلوم.
+      </p>
+
+      <div class="header-meta-bar">
+        <div class="author-group">
+          <span class="author-badge">
+            <i data-lucide="pen-tool" aria-hidden="true" width="16" height="16"></i>
+            طراح: شهلا مصطفایی
+          </span>
+          <span>کانال ایتا: <bdi dir="ltr">@RiaziAfzar</bdi></span>
+        </div>
+        <div class="header-actions">
+          <span class="progress-readout" id="global-progress-text">پیشرفت یادگیری: ۰٪</span>
+          <button type="button" class="btn btn-gold-outline" onclick="exportProgressReport()">
+            <i data-lucide="download" aria-hidden="true" width="16" height="16"></i>
+            دریافت کارنامه
+          </button>
+          <button type="button" class="btn btn-gold-outline" id="reset-progress-btn" onclick="handleResetProgress(this)">
+            <i data-lucide="rotate-ccw" aria-hidden="true" width="16" height="16"></i>
+            بازنشانی پیشرفت
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+
+    <!-- Quick Navigation -->
+    <nav class="chapter-nav" aria-label="فهرست سریع فصل">
+      <div class="nav-links">
+        <a class="nav-link" href="#mindmap">نقشه ذهنی فصل</a>
+        <a class="nav-link" href="#lesson-1">درس ۱: عددهای گویا</a>
+        <a class="nav-link" href="#lesson-2">درس ۲: عددهای حقیقی</a>
+        <a class="nav-link" href="#lesson-3">درس ۳: قدر مطلق و تقریب</a>
+        <a class="nav-link" href="#bloom-exam">آزمون پایانی هرم بلوم</a>
+      </div>
+      <span class="section-tag">همراه با <bdi dir="ltr">@RiaziAfzar</bdi></span>
+    </nav>
+
+    <!-- Chapter At-a-Glance Figure Cards -->
+    <section class="figure-grid" aria-label="شاخص‌های فصل">
+      <div class="figure-card">
+        <span class="figure-label">ساختار آموزشی فصل دوم</span>
+        <span class="figure-value">۳ درس / ۱۲ هدف</span>
+        <span class="figure-delta">پوشش کامل کتاب رسمی C905</span>
+      </div>
+      <div class="figure-card">
+        <span class="figure-label">مثال‌های مرحله‌ای تعاملی</span>
+        <span class="figure-value" id="kpi-examples">۰ از ۳۶</span>
+        <span class="figure-delta">۳ مثال برای هر هدف یادگیری</span>
+      </div>
+      <div class="figure-card">
+        <span class="figure-label">آزمونک‌های پایان درس</span>
+        <span class="figure-value" id="kpi-quizzes">۰ از ۱۲</span>
+        <span class="figure-delta">بازخورد فوری و رفع بدفهمی</span>
+      </div>
+      <div class="figure-card">
+        <span class="figure-label">آزمون جامع هرم بلوم</span>
+        <span class="figure-value" id="kpi-bloom">۰ از ۱۲</span>
+        <span class="figure-delta">تحلیل ۶ سطح شناختی بلوم</span>
+      </div>
+    </section>
+
+    <!-- ========================================================== -->
+    <!-- INTERACTIVE MIND MAP                                       -->
+    <!-- ========================================================== -->
+    <section id="mindmap" class="lesson-section">
+      <div class="section-head">
+        <h3>
+          <i data-lucide="git-branch" aria-hidden="true" width="20" height="20"></i>
+          نقشه ذهنی تعاملی فصل دوم: عددهای حقیقی
+        </h3>
+        <span class="section-tag">روی هر شاخه کلیک کنید تا فرمول‌ها و نکات کلیدی را ببینید</span>
+      </div>
+
+      <div class="mindmap-layout">
+        <div class="mindmap-svg-box">
+          <svg viewBox="0 0 760 430" role="img" aria-label="نقشه ذهنی فصل عددهای حقیقی">
+            <!-- Connector Lines -->
+            <line x1="380" y1="68" x2="135" y2="145" stroke="var(--primary)" stroke-width="2.5" />
+            <line x1="380" y1="68" x2="380" y2="145" stroke="var(--primary)" stroke-width="2.5" />
+            <line x1="380" y1="68" x2="625" y2="145" stroke="var(--primary)" stroke-width="2.5" />
+
+            <!-- Sub-branches Lesson 1 -->
+            <line x1="135" y1="195" x2="70" y2="265" stroke="var(--outline)" stroke-width="2" />
+            <line x1="135" y1="195" x2="195" y2="265" stroke="var(--outline)" stroke-width="2" />
+            <line x1="135" y1="195" x2="135" y2="345" stroke="var(--outline)" stroke-width="2" />
+
+            <!-- Sub-branches Lesson 2 -->
+            <line x1="380" y1="195" x2="310" y2="265" stroke="var(--outline)" stroke-width="2" />
+            <line x1="380" y1="195" x2="450" y2="265" stroke="var(--outline)" stroke-width="2" />
+            <line x1="380" y1="195" x2="380" y2="345" stroke="var(--outline)" stroke-width="2" />
+
+            <!-- Sub-branches Lesson 3 -->
+            <line x1="625" y1="195" x2="560" y2="265" stroke="var(--outline)" stroke-width="2" />
+            <line x1="625" y1="195" x2="690" y2="265" stroke="var(--outline)" stroke-width="2" />
+            <line x1="625" y1="195" x2="625" y2="345" stroke="var(--outline)" stroke-width="2" />
+
+            <!-- Root Node -->
+            <g class="mm-node active" id="mm-svg-root" onclick="selectMindNode('root')">
+              <rect x="255" y="18" width="250" height="52" rx="4" fill="var(--primary)" stroke="var(--outline)" stroke-width="3" />
+              <text x="380" y="49" text-anchor="middle" fill="var(--title-gold)" font-size="16" font-weight="800" font-family="Vazirmatn, sans-serif">فصل ۲: عددهای حقیقی (R)</text>
+            </g>
+
+            <!-- Lesson 1 Main -->
+            <g class="mm-node" id="mm-svg-q" onclick="selectMindNode('q')">
+              <rect x="45" y="145" width="180" height="50" rx="4" fill="var(--primary)" stroke="var(--outline)" stroke-width="2" />
+              <text x="135" y="175" text-anchor="middle" fill="var(--title-gold)" font-size="14" font-weight="700" font-family="Vazirmatn, sans-serif">درس ۱: عددهای گویا (Q)</text>
+            </g>
+            <!-- Lesson 1 Subs -->
+            <g class="mm-node" id="mm-svg-density" onclick="selectMindNode('density')">
+              <rect x="12" y="265" width="116" height="44" rx="3" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="1.5" />
+              <text x="70" y="292" text-anchor="middle" fill="var(--primary)" font-size="12.5" font-weight="700" font-family="Vazirmatn, sans-serif">خاصیت تراکم</text>
+            </g>
+            <g class="mm-node" id="mm-svg-decimal" onclick="selectMindNode('decimal')">
+              <rect x="136" y="265" width="116" height="44" rx="3" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="1.5" />
+              <text x="194" y="292" text-anchor="middle" fill="var(--primary)" font-size="12.5" font-weight="700" font-family="Vazirmatn, sans-serif">مختوم و متناوب</text>
+            </g>
+            <g class="mm-node" id="mm-svg-qdef" onclick="selectMindNode('qdef')">
+              <rect x="55" y="345" width="160" height="44" rx="3" fill="var(--surface-container)" stroke="var(--secondary)" stroke-width="1.5" />
+              <text x="135" y="372" text-anchor="middle" fill="var(--secondary)" font-size="12.5" font-weight="700" font-family="Vazirmatn, sans-serif">تعریف نمادین (b ≠ 0)</text>
+            </g>
+
+            <!-- Lesson 2 Main -->
+            <g class="mm-node" id="mm-svg-r" onclick="selectMindNode('r')">
+              <rect x="290" y="145" width="180" height="50" rx="4" fill="var(--primary)" stroke="var(--outline)" stroke-width="2" />
+              <text x="380" y="175" text-anchor="middle" fill="var(--title-gold)" font-size="14" font-weight="700" font-family="Vazirmatn, sans-serif">درس ۲: عددهای حقیقی (R)</text>
+            </g>
+            <!-- Lesson 2 Subs -->
+            <g class="mm-node" id="mm-svg-irr" onclick="selectMindNode('irr')">
+              <rect x="260" y="265" width="110" height="44" rx="3" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="1.5" />
+              <text x="315" y="292" text-anchor="middle" fill="var(--primary)" font-size="12.5" font-weight="700" font-family="Vazirmatn, sans-serif">عددهای گنگ (Q')</text>
+            </g>
+            <g class="mm-node" id="mm-svg-pyth" onclick="selectMindNode('pyth')">
+              <rect x="388" y="265" width="124" height="44" rx="3" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="1.5" />
+              <text x="450" y="292" text-anchor="middle" fill="var(--primary)" font-size="12.5" font-weight="700" font-family="Vazirmatn, sans-serif">محور و فیثاغورس</text>
+            </g>
+            <g class="mm-node" id="mm-svg-interval" onclick="selectMindNode('interval')">
+              <rect x="300" y="345" width="160" height="44" rx="3" fill="var(--surface-container)" stroke="var(--secondary)" stroke-width="1.5" />
+              <text x="380" y="372" text-anchor="middle" fill="var(--secondary)" font-size="12.5" font-weight="700" font-family="Vazirmatn, sans-serif">حصر و بازهٔ حقیقی</text>
+            </g>
+
+            <!-- Lesson 3 Main -->
+            <g class="mm-node" id="mm-svg-abs" onclick="selectMindNode('abs')">
+              <rect x="535" y="145" width="180" height="50" rx="4" fill="var(--primary)" stroke="var(--outline)" stroke-width="2" />
+              <text x="625" y="175" text-anchor="middle" fill="var(--title-gold)" font-size="14" font-weight="700" font-family="Vazirmatn, sans-serif">درس ۳: قدر مطلق</text>
+            </g>
+            <!-- Lesson 3 Subs -->
+            <g class="mm-node" id="mm-svg-dist" onclick="selectMindNode('dist')">
+              <rect x="512" y="265" width="106" height="44" rx="3" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="1.5" />
+              <text x="565" y="292" text-anchor="middle" fill="var(--primary)" font-size="12.5" font-weight="700" font-family="Vazirmatn, sans-serif">فاصله از مبدأ</text>
+            </g>
+            <g class="mm-node" id="mm-svg-sqabs" onclick="selectMindNode('sqabs')">
+              <rect x="630" y="265" width="118" height="44" rx="3" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="1.5" />
+              <text x="689" y="292" text-anchor="middle" fill="var(--primary)" font-size="12.5" font-weight="700" font-family="Vazirmatn, sans-serif">رابطه √a² = |a|</text>
+            </g>
+            <g class="mm-node" id="mm-svg-approx" onclick="selectMindNode('approx')">
+              <rect x="545" y="345" width="160" height="44" rx="3" fill="var(--surface-container)" stroke="var(--secondary)" stroke-width="1.5" />
+              <text x="625" y="372" text-anchor="middle" fill="var(--secondary)" font-size="12.5" font-weight="700" font-family="Vazirmatn, sans-serif">تعیین علامت و تقریب</text>
+            </g>
+          </svg>
+        </div>
+
+        <aside class="mindmap-inspector" aria-live="polite">
+          <div class="mindmap-btn-grid" id="mindmap-chip-bar"></div>
+          <div id="mindmap-detail-body"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ========================================================== -->
+    <!-- LESSON 1: RATIONAL NUMBERS                                 -->
+    <!-- ========================================================== -->
+    <section id="lesson-1" class="lesson-section">
+      <div class="lesson-banner">
+        <div class="lesson-banner-title">
+          <span class="lesson-kicker">فصل دوم — درس اول از سه درس</span>
+          <h2>درس اول: عددهای گویا (<span class="math-inline">$\mathbb{Q}$</span>)</h2>
+        </div>
+        <div class="lesson-banner-meta">
+          <span class="channel-pill"><bdi dir="ltr">@RiaziAfzar</bdi></span>
+          <span class="objective-count">۳ هدف یادگیری + ۹ مثال مرحله‌ای</span>
+        </div>
+      </div>
+
+      <!-- 1.A Narrative Lesson -->
+      <div class="section-head">
+        <h3>
+          <i data-lucide="book-open" aria-hidden="true" width="20" height="20"></i>
+          درسنامهٔ مفهومی و کارگاه تعاملی درس اول
+        </h3>
+        <span class="section-tag">تعریف، تراکم و نمایش اعشاری</span>
+      </div>
+
+      <div class="charter-panel">
+        <div class="prose-block">
+          <p>
+            <strong>۱. تعریف عدد گویا به زبان نمادین:</strong> هر عددی که بتوان آن را به صورت کسر $\frac{a}{b}$ نوشت که در آن $a$ و $b$ عددهای صحیح باشند و مخرج مخالف صفر باشد ($b \neq 0$)، یک <strong>عدد گویا</strong> نامیده می‌شود:
+          </p>
+          $$\mathbb{Q} = \left\{\frac{a}{b} \;\middle|\; a, b \in \mathbb{Z},\; b \neq 0\right\}$$
+          <p>
+            <strong>۲. خاصیت تراکم (بی‌شمار عدد بین دو عدد گویا):</strong> برخلاف اعداد صحیح که بین دو عدد متوالی مانند $2$ و $3$ هیچ عدد صحیحی وجود ندارد، بین هر دو عدد گویا <strong>بی‌شمار</strong> عدد گویا وجود دارد. برای یافتن کسرهای میانی می‌توان از دو روش اصلی استفاده کرد:
+          </p>
+          <ul>
+            <li><strong>روش هم‌مخرج و بزرگ کردن مخرج:</strong> کسرها را هم‌مخرج می‌کنیم و در صورت نیاز صورت و مخرج را در عدد طبیعی بزرگی مثل $2, 3, 10$ ضرب می‌کنیم.</li>
+            <li><strong>روش میانگین‌گیری (یا کسر واسط):</strong> میانگین $\frac{x+y}{2}$ همیشه دقیقاً وسط دو عدد $x$ و $y$ قرار دارد. همچنین برای دو کسر مثبت $\frac{a}{b} &lt; \frac{c}{d}$، کسر $\frac{a+c}{b+d}$ همیشه بین آن‌هاست.</li>
+          </ul>
+          <p>
+            <strong>۳. تشخیص نوع نمایش اعشاری (مختوم یا متناوب):</strong> برای آن‌که بدون تقسیم طولانی بفهمیم اعشار یک کسر تمام می‌شود یا تکرار می‌شود، <strong>ابتدا کسر را تا حد امکان ساده می‌کنیم</strong>؛ سپس مخرج ساده‌شده را به عوامل اول تجزیه می‌کنیم:
+          </p>
+          <ul>
+            <li><strong>اعشاری مختوم:</strong> اگر مخرج کسر <em>ساده‌شده</em> فقط عامل‌های اول $2$ یا $5$ (یا هر دو) داشته باشد (یا برابر $1$ باشد).</li>
+            <li><strong>اعشاری متناوب:</strong> اگر مخرج کسر <em>ساده‌شده</em> حداقل یک عامل اول غیر از $2$ و $5$ (مثل $3, 7, 11, \dots$) داشته باشد.</li>
+          </ul>
+        </div>
+
+        <!-- Interactive Labs for Lesson 1 -->
+        <div class="lab-grid">
+          <!-- Lab 1.1: Decimal Type Checker -->
+          <div class="lab-card">
+            <div class="lab-header">
+              <h4>آزمایشگاه تشخیص اعشار مختوم یا متناوب</h4>
+              <span class="section-tag">تعاملی</span>
+            </div>
+            <div class="input-row">
+              <div class="field-group">
+                <label for="l1-num">صورت کسر ($a$)</label>
+                <input type="number" id="l1-num" class="field-input" value="6" oninput="updateDecimalLab()">
+              </div>
+              <div class="field-group">
+                <label for="l1-den">مخرج کسر ($b \neq 0$)</label>
+                <input type="number" id="l1-den" class="field-input" value="15" oninput="updateDecimalLab()">
+              </div>
+            </div>
+            <div class="preset-row">
+              <button type="button" class="preset-btn" onclick="setDecimalPreset(7, 20)">7/20</button>
+              <button type="button" class="preset-btn" onclick="setDecimalPreset(5, 6)">5/6</button>
+              <button type="button" class="preset-btn" onclick="setDecimalPreset(6, 15)">6/15 (تله ساده‌سازی)</button>
+              <button type="button" class="preset-btn" onclick="setDecimalPreset(7, 22)">7/22</button>
+            </div>
+            <div class="lab-output" id="l1-decimal-out" aria-live="polite"></div>
+          </div>
+
+          <!-- Lab 1.2: Density Explorer -->
+          <div class="lab-card">
+            <div class="lab-header">
+              <h4>کارگاه خاصیت تراکم (یافتن کسر میانی)</h4>
+              <span class="section-tag">تعاملی</span>
+            </div>
+            <div class="input-row">
+              <div class="field-group">
+                <label for="d-a1">صورت کسر اول</label>
+                <input type="number" id="d-a1" class="field-input" value="1" oninput="updateDensityLab()">
+              </div>
+              <div class="field-group">
+                <label for="d-b1">مخرج کسر اول</label>
+                <input type="number" id="d-b1" class="field-input" value="3" oninput="updateDensityLab()">
+              </div>
+              <div class="field-group">
+                <label for="d-a2">صورت کسر دوم</label>
+                <input type="number" id="d-a2" class="field-input" value="1" oninput="updateDensityLab()">
+              </div>
+              <div class="field-group">
+                <label for="d-b2">مخرج کسر دوم</label>
+                <input type="number" id="d-b2" class="field-input" value="2" oninput="updateDensityLab()">
+              </div>
+            </div>
+            <div class="input-row">
+              <div class="field-group">
+                <label for="d-mult">ضریب بزرگ‌نمایی مخرج مشترک ($k$)</label>
+                <input type="range" id="d-mult" min="1" max="6" value="3" oninput="updateDensityLab()">
+              </div>
+            </div>
+            <div class="lab-output" id="l1-density-out" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1.B Objectives & 3 Step-by-Step Examples each -->
+      <div class="section-head">
+        <h3>
+          <i data-lucide="layers" aria-hidden="true" width="20" height="20"></i>
+          اهداف یادگیری و مثال‌های حل‌شدهٔ مرحله‌ای درس اول
+        </h3>
+        <span class="section-tag">با دکمه «مرحله بعد» حل هر مثال را گام‌به‌گام پیش ببرید</span>
+      </div>
+      <div class="objectives-stack" id="l1-objectives-container"></div>
+
+      <!-- 1.C Notes, Tizhooshan, Misconceptions, Exercises -->
+      <div class="section-head">
+        <h3>
+          <i data-lucide="sparkles" aria-hidden="true" width="20" height="20"></i>
+          نکات تیزهوشانی، بدفهمی‌های دانش‌آموزان و سؤالات امتحانی درس اول
+        </h3>
+        <span class="section-tag"><bdi dir="ltr">@RiaziAfzar</bdi></span>
+      </div>
+
+      <div class="two-col-grid">
+        <div class="callout-card callout-tiz">
+          <h4 class="callout-title">
+            <i data-lucide="award" aria-hidden="true" width="18" height="18"></i>
+            نکات طلایی و تیزهوشانی درس اول
+          </h4>
+          <ul>
+            <li><strong>قضیهٔ کسر واسط (تیزهوشانی):</strong> اگر $\frac{a}{b} &lt; \frac{c}{d}$ دو کسر با مخرج مثبت باشند، آنگاه کسر $\frac{a+c}{b+d}$ همیشه دقیقاً بین آن دو است: $\frac{a}{b} &lt; \frac{a+c}{b+d} &lt; \frac{c}{d}$.</li>
+            <li><strong>تبدیل سریع اعشار متناوب به کسر (تیزهوشانی):</strong> در کسر تبدیل، مخرج شامل <strong>۹</strong> به تعداد ارقام زیر خط تناوب و سپس <strong>۰</strong> به تعداد ارقام غیرمتناوب بعد از ممیز است. مثلاً <span class="math-inline">$0.2\overline{7} = \frac{27 - 2}{90} = \frac{25}{90} = \frac{5}{18}$</span>.</li>
+            <li><strong>تعداد ارقام اعشار مختوم:</strong> اگر مخرج کسر ساده‌شده $2^m \times 5^n$ باشد، تعداد ارقام اعشار آن دقیقاً برابر بزرگ‌ترینِ $(m, n)$ است. مثلاً $\frac{7}{40}$ چون $40 = 2^3 \times 5^1$ است، دقیقاً ۳ رقم اعشار دارد ($0.175$).</li>
+          </ul>
+        </div>
+
+        <div class="callout-card callout-warn">
+          <h4 class="callout-title">
+            <i data-lucide="alert-triangle" aria-hidden="true" width="18" height="18"></i>
+            بدفهمی‌های رایج دانش‌آموزان در درس اول
+          </h4>
+          <div class="misconception-item">
+            <span class="wrong-claim">تصور اشتباه ۱: کسر $\frac{6}{15}$ چون مخرج $15$ (دارای عامل $3$) دارد، اعشاری متناوب است.</span>
+            <span class="right-truth">حقیقت علمی: ابتدا باید کسر را ساده کرد! $\frac{6}{15} = \frac{2}{5}$ است و مخرج ساده‌شده فقط عامل $5$ دارد، پس مختوم است ($0.4$).</span>
+          </div>
+          <div class="misconception-item">
+            <span class="wrong-claim">تصور اشتباه ۲: بین دو کسر $\frac{1}{2}$ و $\frac{2}{3}$ یا $\frac{3}{5}$ و $\frac{4}{5}$ عددی وجود ندارد.</span>
+            <span class="right-truth">حقیقت علمی: با بزرگ کردن مخرج (مثلاً $\frac{6}{10}$ و $\frac{8}{10}$) بی‌شمار کسر میانی مثل $\frac{7}{10}$ پیدا می‌شود.</span>
+          </div>
+          <div class="misconception-item">
+            <span class="wrong-claim">تصور اشتباه ۳: کسر $\frac{5}{0}$ چون صورت و مخرج صحیح هستند، عدد گویا است.</span>
+            <span class="right-truth">حقیقت علمی: در تعریف عدد گویا شرط $b \neq 0$ الزامی است؛ تقسیم بر صفر در ریاضیات تعریف‌نشده است.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="charter-panel">
+        <div class="section-head" style="margin-top:0; border-top:none;">
+          <h3>تمرین‌های سطح‌بندی‌شده، سؤال مفهومی و سؤالات پرتکرار امتحانی</h3>
+          <span class="section-tag">برای خودآزمایی روی پاسخ تشریحی کلیک کنید</span>
+        </div>
+        <div class="exercise-list" id="l1-exercises-container"></div>
+      </div>
+
+      <!-- 1.D Interactive Mini-Quiz -->
+      <div class="quiz-panel" id="l1-quiz-container"></div>
+    </section>
+
+    <!-- ========================================================== -->
+    <!-- LESSON 2: REAL NUMBERS                                     -->
+    <!-- ========================================================== -->
+    <section id="lesson-2" class="lesson-section">
+      <div class="lesson-banner">
+        <div class="lesson-banner-title">
+          <span class="lesson-kicker">فصل دوم — درس دوم از سه درس</span>
+          <h2>درس دوم: عددهای حقیقی (<span class="math-inline">$\mathbb{R} = \mathbb{Q} \cup \mathbb{Q}'$</span>)</h2>
+        </div>
+        <div class="lesson-banner-meta">
+          <span class="channel-pill"><bdi dir="ltr">@RiaziAfzar</bdi></span>
+          <span class="objective-count">۵ هدف یادگیری + ۱۵ مثال مرحله‌ای</span>
+        </div>
+      </div>
+
+      <!-- 2.A Narrative Lesson & Interactive Visualizers -->
+      <div class="section-head">
+        <h3>
+          <i data-lucide="compass" aria-hidden="true" width="20" height="20"></i>
+          درسنامهٔ مفهومی و آزمایشگاه فیثاغورس و بازه‌ها
+        </h3>
+        <span class="section-tag">اعداد گنگ، مجموعه‌ها، محور و بازه</span>
+      </div>
+
+      <div class="charter-panel">
+        <div class="prose-block">
+          <p>
+            <strong>۱. عدد گنگ (اصم) چیست؟</strong> عددهایی که نمایش اعشاری آن‌ها <strong>نامتناهی</strong> است و <strong>هیچ دورهٔ تناوبی ندارد</strong>، عدد گنگ نامیده می‌شوند و با $\mathbb{Q}'$ (یا $\mathbb{Q}^c$) نمایش داده می‌شوند. اگر $n$ یک عدد مربع کامل نباشد، $\sqrt{n}$ قطعاً عددی گنگ است (مثل $\sqrt{2}, \sqrt{7}, \sqrt{10}$ و همچنین $\pi$ و عددهای الگودار غیرمتناوب مثل <bdi dir="ltr">$0.010010001\dots$</bdi>).
+          </p>
+          <p>
+            <strong>۲. مجموعهٔ عددهای حقیقی ($\mathbb{R}$):</strong> اجتماع عددهای گویا و گنگ، مجموعهٔ عددهای حقیقی را می‌سازد و تمام نقاط روی محور اعداد را پُر می‌کند:
+          </p>
+          $$\mathbb{R} = \mathbb{Q} \cup \mathbb{Q}' \quad , \quad \mathbb{Q} \cap \mathbb{Q}' = \emptyset \quad , \quad \mathbb{N} \subseteq \mathbb{W} \subseteq \mathbb{Z} \subseteq \mathbb{Q} \subseteq \mathbb{R}$$
+          <p>
+            <strong>۳. نمایش عددهای گنگ روی محور با رابطه فیثاغورس و حصر آن‌ها:</strong> برای رسم $\sqrt{n}$، عدد $n$ را به صورت مجموع دو مربع کامل $n = a^2 + b^2$ می‌نویسیم، مثلث قائم‌الزاویه به اضلاع قائمه $a$ و $b$ رسم می‌کنیم و با پرگار به شعاع وتر، کمانی روی محور می‌زنیم. همچنین برای نمایش بازه‌ها، علامت‌های $\le$ و $\ge$ با دایرهٔ <strong>توپر</strong> و علامت‌های $&lt;$ و $&gt;$ با دایرهٔ <strong>توخالی</strong> رسم می‌شوند.
+          </p>
+        </div>
+
+        <div class="lab-grid">
+          <!-- Lab 2.1: Interactive Pythagoras SVG Constructor -->
+          <div class="lab-card">
+            <div class="lab-header">
+              <h4>شبیه‌ساز رسم فیثاغورسی روی محور اعداد</h4>
+              <span class="section-tag">SVG تعاملی</span>
+            </div>
+            <div class="input-row">
+              <div class="field-group">
+                <label for="pyth-select">انتخاب عدد گنگ برای نمایش روی محور:</label>
+                <select id="pyth-select" class="field-select" onchange="updatePythagorasLab()">
+                  <option value="2">√2  (1² + 1²)</option>
+                  <option value="5">√5  (2² + 1²)</option>
+                  <option value="8">√8  (2² + 2²)</option>
+                  <option value="10" selected>√10 (3² + 1²)</option>
+                  <option value="13">√13 (3² + 2²)</option>
+                  <option value="17">√17 (4² + 1²)</option>
+                  <option value="-5">-√5 (سمت منفی محور: 2² + 1²)</option>
+                </select>
+              </div>
+              <div class="field-group" style="flex:0 0 auto;">
+                <label for="pyth-step-btn">مرحلهٔ رسم پرگار</label>
+                <button type="button" id="pyth-step-btn" class="btn btn-primary" onclick="cyclePythStep()">مرحلهٔ بعد رسم</button>
+              </div>
+            </div>
+            <div class="svg-lab-wrap" id="pyth-svg-container"></div>
+            <div class="lab-output" id="pyth-text-out" aria-live="polite"></div>
+          </div>
+
+          <!-- Lab 2.2: Interactive Real Interval Visualizer -->
+          <div class="lab-card">
+            <div class="lab-header">
+              <h4>نمایشگر بازه‌های حقیقی روی محور اعداد</h4>
+              <span class="section-tag">SVG تعاملی</span>
+            </div>
+            <div class="input-row">
+              <div class="field-group">
+                <label for="int-a">کران چپ ($a$)</label>
+                <input type="number" id="int-a" class="field-input" value="2" min="-5" max="4" oninput="updateIntervalLab()">
+              </div>
+              <div class="field-group">
+                <label for="int-left-type">نوع کران چپ</label>
+                <select id="int-left-type" class="field-select" onchange="updateIntervalLab()">
+                  <option value="closed" selected>شامل خود عدد (≤ توپر)</option>
+                  <option value="open">بدون خود عدد (&lt; توخالی)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="int-b">کران راست ($b$)</label>
+                <input type="number" id="int-b" class="field-input" value="3" min="-4" max="6" oninput="updateIntervalLab()">
+              </div>
+              <div class="field-group">
+                <label for="int-right-type">نوع کران راست</label>
+                <select id="int-right-type" class="field-select" onchange="updateIntervalLab()">
+                  <option value="open" selected>بدون خود عدد (&lt; توخالی)</option>
+                  <option value="closed">شامل خود عدد (≤ توپر)</option>
+                </select>
+              </div>
+            </div>
+            <div class="svg-lab-wrap" id="interval-svg-container"></div>
+            <div class="lab-output" id="interval-text-out" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2.B Objectives & 3 Examples Each -->
+      <div class="section-head">
+        <h3>
+          <i data-lucide="layers" aria-hidden="true" width="20" height="20"></i>
+          اهداف یادگیری و مثال‌های حل‌شدهٔ مرحله‌ای درس دوم
+        </h3>
+        <span class="section-tag">۵ هدف × ۳ مثال = ۱۵ مثال گام‌به‌گام</span>
+      </div>
+      <div class="objectives-stack" id="l2-objectives-container"></div>
+
+      <!-- 2.C Notes, Tizhooshan, Misconceptions, Exercises -->
+      <div class="section-head">
+        <h3>
+          <i data-lucide="sparkles" aria-hidden="true" width="20" height="20"></i>
+          نکات تیزهوشانی، بدفهمی‌های دانش‌آموزان و سؤالات امتحانی درس دوم
+        </h3>
+        <span class="section-tag"><bdi dir="ltr">@RiaziAfzar</bdi></span>
+      </div>
+
+      <div class="two-col-grid">
+        <div class="callout-card callout-tiz">
+          <h4 class="callout-title">
+            <i data-lucide="award" aria-hidden="true" width="18" height="18"></i>
+            نکات طلایی و تیزهوشانی درس دوم
+          </h4>
+          <ul>
+            <li><strong>بسته نبودن عددهای گنگ روی جمع و ضرب:</strong> مجموع یا حاصل‌ضرب دو عدد گنگ ممکن است گویا شود! مثلاً $(3 + \sqrt{2}) + (5 - \sqrt{2}) = 8 \in \mathbb{Q}$ و $\sqrt{2} \times \sqrt{8} = \sqrt{16} = 4 \in \mathbb{Q}$.</li>
+            <li><strong>قاعده طلایی ترکیب گویا و گنگ:</strong> جمع یک عدد گویا با یک عدد گنگ همیشه <strong>گنگ</strong> است. ضرب یک عدد گویای <em>غیرصفر</em> در یک عدد گنگ نیز همیشه <strong>گنگ</strong> است (اما اگر گویا صفر باشد حاصل صفر و گویا می‌شود).</li>
+            <li><strong>رسم رادیکال‌هایی مثل $\sqrt{3}$ و $\sqrt{6}$ (تیزهوشانی):</strong> چون $3$ مجموع دو مربع کامل صحیح نیست، ابتدا $\sqrt{2}$ را رسم کرده و از آن به ارتفاع $1$ بالا می‌رویم: $(\sqrt{2})^2 + 1^2 = 3$. برای $\sqrt{6}$ نیز از $2^2 + (\sqrt{2})^2$ یا $(\sqrt{5})^2 + 1^2$ استفاده می‌کنیم.</li>
+          </ul>
+        </div>
+
+        <div class="callout-card callout-warn">
+          <h4 class="callout-title">
+            <i data-lucide="alert-triangle" aria-hidden="true" width="18" height="18"></i>
+            بدفهمی‌های رایج دانش‌آموزان در درس دوم
+          </h4>
+          <div class="misconception-item">
+            <span class="wrong-claim">تصور اشتباه ۱: هر عددی که زیر رادیکال باشد گنگ است (مثل $\sqrt{25}$ یا $\sqrt{0.09}$).</span>
+            <span class="right-truth">حقیقت علمی: تنها رادیکال عددهایی که مربع کامل نیستند گنگ است؛ $\sqrt{25}=5$ طبیعی و گویا است و $\sqrt{0.09}=0.3$ گویا است.</span>
+          </div>
+          <div class="misconception-item">
+            <span class="wrong-claim">تصور اشتباه ۲: اگر تمام عددهای گویا را روی محور رنگ کنیم، محور کاملاً پُر می‌شود.</span>
+            <span class="right-truth">حقیقت علمی: با وجود بی‌شمار عدد گویا، نقاط مربوط به عددهای گنگ (مثل $\sqrt{2}$ و $\pi$) روی محور خالی می‌مانند؛ تنها $\mathbb{R}$ محور را کامل می‌کند.</span>
+          </div>
+          <div class="misconception-item">
+            <span class="wrong-claim">تصور اشتباه ۳: عدد $\pi$ دقیقاً برابر $\frac{22}{7}$ یا $3.14$ است پس گویاست.</span>
+            <span class="right-truth">حقیقت علمی: $3.14$ و $\frac{22}{7}$ تنها مقادیر <strong>تقریبی</strong> عدد $\pi$ هستند؛ خود $\pi$ اعشار نامتناهی غیرمتناوب و گنگ است.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="charter-panel">
+        <div class="section-head" style="margin-top:0; border-top:none;">
+          <h3>تمرین‌های سطح‌بندی‌شده، سؤال مفهومی و سؤالات پرتکرار امتحانی</h3>
+          <span class="section-tag">آسان، متوسط، دشوار و امتحانی</span>
+        </div>
+        <div class="exercise-list" id="l2-exercises-container"></div>
+      </div>
+
+      <!-- 2.D Interactive Mini-Quiz -->
+      <div class="quiz-panel" id="l2-quiz-container"></div>
+    </section>
+
+    <!-- ========================================================== -->
+    <!-- LESSON 3: ABSOLUTE VALUE & APPROXIMATION                   -->
+    <!-- ========================================================== -->
+    <section id="lesson-3" class="lesson-section">
+      <div class="lesson-banner">
+        <div class="lesson-banner-title">
+          <span class="lesson-kicker">فصل دوم — درس سوم از سه درس</span>
+          <h2>درس سوم: قدر مطلق و محاسبهٔ تقریبی (<span class="math-inline">$|a| = \sqrt{a^2}$</span>)</h2>
+        </div>
+        <div class="lesson-banner-meta">
+          <span class="channel-pill"><bdi dir="ltr">@RiaziAfzar</bdi></span>
+          <span class="objective-count">۴ هدف یادگیری + ۱۲ مثال مرحله‌ای</span>
+        </div>
+      </div>
+
+      <!-- 3.A Narrative Lesson & Interactive Lab -->
+      <div class="section-head">
+        <h3>
+          <i data-lucide="ruler" aria-hidden="true" width="20" height="20"></i>
+          درسنامهٔ مفهومی و آزمایشگاه تعاملی قدر مطلق
+        </h3>
+        <span class="section-tag">فاصله از مبدأ، $\sqrt{a^2}=|a|$ و تقریب</span>
+      </div>
+
+      <div class="charter-panel">
+        <div class="prose-block">
+          <p>
+            <strong>۱. مفهوم هندسی و جبری قدر مطلق ($|a|$):</strong> فاصلهٔ نقطهٔ نمایش عدد $a$ تا مبدأ (نقطهٔ صفر) روی محور اعداد را قدر مطلق $a$ می‌نامیم. چون فاصله هرگز منفی نیست، همواره $|a| \ge 0$ است:
+          </p>
+          $$|a| = \begin{cases} a & a &gt; 0 \\ 0 & a = 0 \\ -a & a &lt; 0 \end{cases}$$
+          <p>
+            <strong>۲. ویژگی‌های مهم قدر مطلق:</strong> قدر مطلق حاصل‌ضرب برابر حاصل‌ضرب قدر مطلق‌هاست ($|a \cdot b| = |a| \cdot |b|$)، اما برای جمع، همواره <strong>نابرابری مثلثی</strong> برقرار است: $|a + b| \le |a| + |b|$.
+          </p>
+          <p>
+            <strong>۳. رابطهٔ بنیادی رادیکال و قدر مطلق:</strong> برای هر عدد حقیقی $a$ داریم: $$\sqrt{a^2} = |a|$$
+            برای خارج کردن هر عبارت از قدر مطلق، ابتدا با کمک <strong>محاسبهٔ تقریبی</strong> یا شرط علامت، مثبت یا منفی بودن داخل قدر مطلق را تشخیص می‌دهیم: اگر مثبت بود خودش، و اگر منفی بود <strong>قرینه‌اش</strong> خارج می‌شود.
+          </p>
+        </div>
+
+        <!-- Lab 3.1: Interactive Absolute Value & sqrt(a^2) Slider -->
+        <div class="lab-card">
+          <div class="lab-header">
+            <h4>آزمایشگاه فاصله تا مبدأ و مقایسهٔ $a$ با $\sqrt{a^2} = |a|$</h4>
+            <span class="section-tag">تعاملی</span>
+          </div>
+          <div class="input-row">
+            <div class="field-group">
+              <label for="abs-slider">مقدار عدد $a$ را روی محور تغییر دهید (<span id="abs-val-label">-3.5</span>)</label>
+              <input type="range" id="abs-slider" min="-7" max="7" step="0.5" value="-3.5" oninput="syncAbsFromSlider(this.value)">
+            </div>
+            <div class="field-group" style="flex: 0 1 130px;">
+              <label for="abs-num-input">ورود دقیق $a$</label>
+              <input type="number" id="abs-num-input" class="field-input" min="-7" max="7" step="0.5" value="-3.5" oninput="syncAbsFromNumber(this.value)">
+            </div>
+          </div>
+          <div class="svg-lab-wrap" id="abs-svg-container"></div>
+          <div class="lab-output" id="abs-text-out" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <!-- 3.B Objectives & 3 Examples Each -->
+      <div class="section-head">
+        <h3>
+          <i data-lucide="layers" aria-hidden="true" width="20" height="20"></i>
+          اهداف یادگیری و مثال‌های حل‌شدهٔ مرحله‌ای درس سوم
+        </h3>
+        <span class="section-tag">۴ هدف × ۳ مثال = ۱۲ مثال گام‌به‌گام</span>
+      </div>
+      <div class="objectives-stack" id="l3-objectives-container"></div>
+
+      <!-- 3.C Notes, Tizhooshan, Misconceptions, Exercises -->
+      <div class="section-head">
+        <h3>
+          <i data-lucide="sparkles" aria-hidden="true" width="20" height="20"></i>
+          نکات تیزهوشانی، بدفهمی‌های دانش‌آموزان و سؤالات امتحانی درس سوم
+        </h3>
+        <span class="section-tag"><bdi dir="ltr">@RiaziAfzar</bdi></span>
+      </div>
+
+      <div class="two-col-grid">
+        <div class="callout-card callout-tiz">
+          <h4 class="callout-title">
+            <i data-lucide="award" aria-hidden="true" width="18" height="18"></i>
+            نکات طلایی و تیزهوشانی درس سوم
+          </h4>
+          <ul>
+            <li><strong>قانون «بزرگ‌تر منهای کوچک‌تر»:</strong> اگر بدانید $x &lt; y$ است، بدون نیاز به فکر کردن به علامت، همواره $|x - y| = y - x$ است (مثل $|2 - \sqrt{7}| = \sqrt{7} - 2$).</li>
+            <li><strong>شرط تساوی در نابرابری مثلثی (تیزهوشانی):</strong> در رابطهٔ $|a+b| \le |a| + |b|$، علامت مساوی زمانی رخ می‌دهد که $a$ و $b$ <strong>هم‌علامت</strong> باشند یا حداقل یکی صفر باشد (یعنی $a \cdot b \ge 0$).</li>
+            <li><strong>اتحاد مربع کامل زیر رادیکال (پرتکرار تیزهوشانی):</strong> عبارت‌هایی مانند $\sqrt{x^2 - 6x + 9}$ را ابتدا به $\sqrt{(x-3)^2}$ تبدیل و سپس مساوی $|x-3|$ قرار دهید!</li>
+          </ul>
+        </div>
+
+        <div class="callout-card callout-warn">
+          <h4 class="callout-title">
+            <i data-lucide="alert-triangle" aria-hidden="true" width="18" height="18"></i>
+            بدفهمی‌های رایج دانش‌آموزان در درس سوم
+          </h4>
+          <div class="misconception-item">
+            <span class="wrong-claim">تصور اشتباه ۱: عبارت $-a$ همیشه یک عدد منفی است!</span>
+            <span class="right-truth">حقیقت علمی: اگر $a = -3$ باشد، آنگاه $-a = -(-3) = +3$ عددی مثبت است. به همین دلیل در $|a| = -a$ برای $a &lt; 0$ حاصل مثبت می‌شود.</span>
+          </div>
+          <div class="misconception-item">
+            <span class="wrong-claim">تصور اشتباه ۲: توان ۲ و رادیکال بدون قدر مطلق خط می‌خورند: $\sqrt{(-5)^2} = -5$.</span>
+            <span class="right-truth">حقیقت علمی: حاصل رادیکال با فرجه ۲ هرگز منفی نیست؛ $\sqrt{(-5)^2} = \sqrt{25} = |-5| = 5$.</span>
+          </div>
+          <div class="misconception-item">
+            <span class="wrong-claim">تصور اشتباه ۳: قدر مطلق روی جمع پخش می‌شود: $|a + b| = |a| + |b|$.</span>
+            <span class="right-truth">حقیقت علمی: برای اعداد ناهمسان این تساوی غلط است؛ مثلاً $|-5 + 3| = 2$ در حالی که $|-5| + |3| = 8$.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="charter-panel">
+        <div class="section-head" style="margin-top:0; border-top:none;">
+          <h3>تمرین‌های سطح‌بندی‌شده، سؤال مفهومی و سؤالات پرتکرار امتحانی</h3>
+          <span class="section-tag">آسان، متوسط، دشوار و امتحانی</span>
+        </div>
+        <div class="exercise-list" id="l3-exercises-container"></div>
+      </div>
+
+      <!-- 3.D Interactive Mini-Quiz -->
+      <div class="quiz-panel" id="l3-quiz-container"></div>
+    </section>
+
+    <!-- ========================================================== -->
+    <!-- END-OF-CHAPTER BLOOM'S TAXONOMY ASSESSMENT                 -->
+    <!-- ========================================================== -->
+    <section id="bloom-exam" class="lesson-section">
+      <div class="lesson-banner">
+        <div class="lesson-banner-title">
+          <span class="lesson-kicker">ارزشیابی جامع پایان فصل دوم — طراحی: شهلا مصطفایی</span>
+          <h2>آزمون تستی و بازخوردی فصل عددهای حقیقی بر اساس هرم بلوم</h2>
+        </div>
+        <div class="lesson-banner-meta">
+          <span class="channel-pill"><bdi dir="ltr">@RiaziAfzar</bdi></span>
+          <span class="objective-count">۱۲ سؤال در ۶ طبقهٔ شناختی بلوم</span>
+        </div>
+      </div>
+
+      <!-- Live Bloom Taxonomy Mastery Dashboard -->
+      <div class="bloom-dashboard">
+        <div class="chart-box">
+          <canvas id="bloom-chart" aria-label="نمودار تسلط بر سطوح شش‌گانه هرم بلوم"></canvas>
+        </div>
+        <div style="display:grid; gap:var(--space-md);">
+          <h3 style="margin:0; color:var(--primary);">کارنامهٔ تحلیلی سطوح ۶گانهٔ بلوم</h3>
+          <table class="bloom-table">
+            <thead>
+              <tr>
+                <th>طبقهٔ هرم بلوم</th>
+                <th>پاسخ درست</th>
+                <th>وضعیت تسلط</th>
+              </tr>
+            </thead>
+            <tbody id="bloom-summary-tbody"></tbody>
+          </table>
+          <div class="lab-output" id="bloom-diagnosis-box" aria-live="polite">
+            برای دریافت تحلیل هوشمند بر اساس طبقات هرم بلوم، به پرسش‌های زیر پاسخ دهید.
+          </div>
+        </div>
+      </div>
+
+      <!-- Bloom Questions List -->
+      <div class="quiz-panel" id="bloom-questions-container"></div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">طراح و تدوینگر آموزشی: شهلا مصطفایی</div>
+        <div>کانال تخصصی ریاضی در پیام‌رسان ایتا: <bdi dir="ltr">@RiaziAfzar</bdi></div>
+      </div>
+      <div style="font-size: var(--label-size);">
+        منبع محتوا: کتاب درسی رسمی ریاضی پایه نهم (C905) — فصل دوم: عددهای حقیقی
+      </div>
+    </div>
+  </footer>
+
+  <!-- Required Notebook App API Shim -->
+  <api-shim></api-shim>
+
+  <script>
+    // =========================================================================
+    // DATA DEFINITIONS (All strings use backtick template literals)
+    // =========================================================================
+
+    const MINDMAP_NODES = {
+      root: {
+        title: `فصل دوم: عددهای حقیقی (R)`,
+        tag: `ساختار کلان فصل`,
+        summary: `تمام عددهایی که روی محور اعداد جای می‌گیرند مجموعهٔ عددهای حقیقی را می‌سازند: $\\mathbb{R} = \\mathbb{Q} \\cup \\mathbb{Q}'$ و $\\mathbb{Q} \\cap \\mathbb{Q}' = \\emptyset$.`,
+        jump: `#lesson-1`
+      },
+      q: {
+        title: `درس اول: عددهای گویا (Q)`,
+        tag: `درس ۱`,
+        summary: `هر عددی که به شکل کسر $\\frac{a}{b}$ با صورت و مخرج صحیح و $b \\neq 0$ نوشته شود گویاست. بین هر دو عدد گویا بی‌شمار عدد گویا وجود دارد.`,
+        jump: `#lesson-1`
+      },
+      qdef: {
+        title: `تعریف نمادین عدد گویا`,
+        tag: `هدف ۱ درس ۱`,
+        summary: `$\\mathbb{Q} = \\{\\frac{a}{b} \\mid a, b \\in \\mathbb{Z}, b \\neq 0\\}$. تمام اعداد طبیعی، حسابی، صحیح، اعشار مختوم و اعشار متناوب عضو $\\mathbb{Q}$ هستند.`,
+        jump: `#lesson-1`
+      },
+      density: {
+        title: `خاصیت تراکم در عددهای گویا`,
+        tag: `هدف ۲ درس ۱`,
+        summary: `برای یافتن کسر بین دو کسر از هم‌مخرج کردن (و ضرب صورت و مخرج در عدد بزرگ‌تر)، میانگین‌گیری $\\frac{x+y}{2}$ یا کسر واسط $\\frac{a+c}{b+d}$ استفاده می‌کنیم.`,
+        jump: `#lesson-1`
+      },
+      decimal: {
+        title: `نمایش اعشاری مختوم و متناوب`,
+        tag: `هدف ۳ درس ۱`,
+        summary: `ابتدا کسر را ساده کنید! اگر مخرج ساده‌شده فقط عامل‌های اول $2$ و $5$ داشت اعشار مختوم، و اگر عامل اول دیگری مثل $3$ یا $7$ داشت متناوب است.`,
+        jump: `#lesson-1`
+      },
+      r: {
+        title: `درس دوم: عددهای حقیقی (R)`,
+        tag: `درس ۲`,
+        summary: `مجموعه $\\mathbb{R}$ از اتحاد عددهای گویا و گنگ ساخته می‌شود و زنجیرهٔ $\\mathbb{N} \\subseteq \\mathbb{W} \\subseteq \\mathbb{Z} \\subseteq \\mathbb{Q} \\subseteq \\mathbb{R}$ برقرار است.`,
+        jump: `#lesson-2`
+      },
+      irr: {
+        title: `عددهای گنگ (اصم) — Q'`,
+        tag: `هدف ۱ درس ۲`,
+        summary: `اعشارهای نامتناهی و غیرمتناوب مانند $\\sqrt{2}$، $\\sqrt{10}$، $\\pi$ و $0.010010001\\dots$. اگر $n$ مربع کامل نباشد، $\\sqrt{n}$ گنگ است.`,
+        jump: `#lesson-2`
+      },
+      pyth: {
+        title: `نمایش رادیکال روی محور با فیثاغورس`,
+        tag: `هدف ۳ درس ۲`,
+        summary: `عدد $n$ را به صورت $a^2 + b^2$ بنویسید؛ مثلث قائم‌الزاویه به اضلاع $a$ و $b$ بسازید و با پرگار به شعاع وتر، نقطه را روی محور منتقل کنید.`,
+        jump: `#lesson-2`
+      },
+      interval: {
+        title: `حصر عدد گنگ و بازهٔ حقیقی`,
+        tag: `هدف ۴ و ۵ درس ۲`,
+        summary: `با مربع‌های کامل قبل و بعد، رادیکال را بین دو عدد صحیح حصر می‌کنیم. در بازه روی محور، $\\le$ توپر و $<$ توخالی رسم می‌شود.`,
+        jump: `#lesson-2`
+      },
+      abs: {
+        title: `درس سوم: قدر مطلق و تقریب`,
+        tag: `درس ۳`,
+        summary: `قدر مطلق یعنی فاصله از مبدأ که همواره غیرمنفی است. مهم‌ترین فرمول امتحان: $\\sqrt{a^2} = |a|$.`,
+        jump: `#lesson-3`
+      },
+      dist: {
+        title: `قدر مطلق به عنوان فاصله`,
+        tag: `هدف ۱ و ۲ درس ۳`,
+        summary: `اگر $a \\ge 0$ باشد $|a| = a$ و اگر $a < 0$ باشد $|a| = -a$. همچنین $|a \\cdot b| = |a| \\cdot |b|$ و $|a + b| \\le |a| + |b|$.`,
+        jump: `#lesson-3`
+      },
+      sqabs: {
+        title: `رابطهٔ بنیادی √a² = |a|`,
+        tag: `هدف ۳ درس ۳`,
+        summary: `هرگز رادیکال و توان ۲ را بدون قرار دادن قدر مطلق ساده نکنید! ابتدا قدر مطلق بگذارید و سپس با تعیین علامت داخل آن را خارج کنید.`,
+        jump: `#lesson-3`
+      },
+      approx: {
+        title: `تعیین علامت و محاسبهٔ تقریبی`,
+        tag: `هدف ۴ درس ۳`,
+        summary: `با تقریب رادیکال‌ها (مثلاً $\\sqrt{2} \\approx 1.4$) علامت عبارت داخل قدر مطلق را می‌یابیم: اگر مثبت بود خودش و اگر منفی بود قرینه‌اش خارج می‌شود.`,
+        jump: `#lesson-3`
+      }
+    };
+
+    const LESSONS_DATA = {
+      l1: {
+        objectives: [
+          {
+            id: `l1-o1`,
+            title: `هدف ۱: بازشناسی تعریف دقیق عددهای گویا به زبان نمادین`,
+            examples: [
+              {
+                id: `l1-o1-e1`,
+                title: `مثال ۱: تشخیص گویا بودن عددهای گوناگون`,
+                prompt: `کدام‌یک از عددهای $-4$، $0.25$، $\\frac{0}{7}$، $\\frac{5}{0}$ و $0.\\overline{3}$ عدد گویا هستند؟`,
+                steps: [
+                  `گام ۱: عدد $-4 = \\frac{-4}{1}$ و $0.25 = \\frac{25}{100} = \\frac{1}{4}$ هر دو به شکل کسری با صورت و مخرج صحیح و مخرج غیرصفر نوشته می‌شوند، پس گویا هستند.`,
+                  `گام ۲: در $\\frac{0}{7}$ صورت صفر است و مخرج $7 \\neq 0$؛ پس مقدار آن صفر و یک عدد گویا است. اما $\\frac{5}{0}$ مخرج صفر دارد و تعریف‌نشده (غیرگویا) است.`,
+                  `نتیجه نهایی: اعشار متناوب $0.\\overline{3} = \\frac{1}{3}$ نیز کسر معادل دارد؛ پس همه به جز $\\frac{5}{0}$ عدد گویا هستند.`
+                ]
+              },
+              {
+                id: `l1-o1-e2`,
+                title: `مثال ۲: شرط گویا بودن یک کسر جبری`,
+                prompt: `عبارت کسری $\\frac{2x + 1}{x - 3}$ (به ازای اعداد صحیح $x$) به ازای چه مقداری از $x$ عدد گویا <strong>نیست</strong>؟`,
+                steps: [
+                  `گام ۱: طبق تعریف $\\mathbb{Q} = \\{\\frac{a}{b} \\mid a, b \\in \\mathbb{Z}, b \\neq 0\\}$، وقتی $x$ صحیح باشد صورت و مخرج هر دو صحیح می‌شوند.`,
+                  `گام ۲: تنها شرط باقی‌مانده آن است که مخرج صفر نشود؛ پس مخرج را مساوی صفر قرار می‌دهیم: $x - 3 = 0$.`,
+                  `نتیجه نهایی: $x = 3$ مخرج را صفر می‌کند؛ بنابراین به ازای $x = 3$ این عبارت عدد گویا نیست.`
+                ]
+              },
+              {
+                id: `l1-o1-e3`,
+                title: `مثال ۳: اثبات گویا بودن اعشار متناوب با تبدیل به کسر`,
+                prompt: `نشان دهید عدد $0.1\\overline{6} = 0.1666\\dots$ یک عدد گویا است (آن را به صورت $\\frac{a}{b}$ بنویسید).`,
+                steps: [
+                  `گام ۱: عدد را $x = 0.1666\\dots$ می‌نامیم. برای آن‌که بخش تکراری بلافاصله بعد از ممیز قرار گیرد، دو طرف را در $10$ ضرب می‌کنیم: $10x = 1.666\\dots$.`,
+                  `گام ۲: دو طرف را یک بار دیگر در $10$ ضرب می‌کنیم تا یک دورهٔ تناوب جلو بیفتد: $100x = 16.666\\dots$. اکنون دو رابطه را از هم کم می‌کنیم: $100x - 10x = 16.666\\dots - 1.666\\dots$.`,
+                  `نتیجه نهایی: $90x = 15 \\Rightarrow x = \\frac{15}{90} = \\frac{1}{6}$. چون به صورت کسر صحیح درآمد، عدد گویاست.`
+                ]
+              }
+            ]
+          },
+          {
+            id: `l1-o2`,
+            title: `هدف ۲: تسلط بر روش‌های یافتن کسرهای بین دو عدد (خاصیت تراکم)`,
+            examples: [
+              {
+                id: `l1-o2-e1`,
+                title: `مثال ۱: یافتن دو کسر بین دو کسر با هم‌مخرج کردن (مثال کتاب)`,
+                prompt: `بین دو کسر $\\frac{1}{3}$ و $\\frac{1}{2}$ دو کسر بنویسید.`,
+                steps: [
+                  `گام ۱: مخرج مشترک اولیه $6$ است: $\\frac{1}{3} = \\frac{2}{6}$ و $\\frac{1}{2} = \\frac{3}{6}$.`,
+                  `گام ۲: چون بین $2$ و $3$ عدد صحیحی نیست، صورت و مخرج را در $3$ ضرب می‌کنیم تا مخرج $18$ شود: $\\frac{2}{6} = \\frac{6}{18}$ و $\\frac{3}{6} = \\frac{9}{18}$.`,
+                  `نتیجه نهایی: کسرهای $\\frac{7}{18}$ و $\\frac{8}{18}$ بین این دو کسر قرار دارند.`
+                ]
+              },
+              {
+                id: `l1-o2-e2`,
+                title: `مثال ۲: یافتن سه عدد گویا بین صفر و یک کسر`,
+                prompt: `بین دو عدد $0$ و $\\frac{1}{3}$، سه عدد گویا بنویسید.`,
+                steps: [
+                  `گام ۱: عدد $0$ را با مخرج $3$ می‌نویسیم: $0 = \\frac{0}{3}$ و $\\frac{1}{3}$.`,
+                  `گام ۲: برای ایجاد فاصلهٔ کافی برای سه عدد، صورت و مخرج را در $4$ (یا $10$) ضرب می‌کنیم: $\\frac{0}{12}$ و $\\frac{4}{12}$.`,
+                  `نتیجه نهایی: سه عدد گویای $\\frac{1}{12}$، $\\frac{2}{12} = \\frac{1}{6}$ و $\\frac{3}{12} = \\frac{1}{4}$ بین $0$ و $\\frac{1}{3}$ هستند.`
+                ]
+              },
+              {
+                id: `l1-o2-e3`,
+                title: `مثال ۳: یافتن کسر بین دو عدد گویای منفی با روش میانگین`,
+                prompt: `بین دو عدد $-\\frac{3}{4}$ و $-\\frac{2}{3}$ یک عدد گویا با روش میانگین‌گیری پیدا کنید.`,
+                steps: [
+                  `گام ۱: فرمول میانگین دو عدد $x$ و $y$ برابر $\\frac{x + y}{2}$ است.`,
+                  `گام ۲: ابتدا دو کسر را جمع می‌کنیم: $-\\frac{3}{4} + (-\\frac{2}{3}) = \\frac{-9 - 8}{12} = -\\frac{17}{12}$.`,
+                  `نتیجه نهایی: حاصل جمع را بر $2$ تقسیم می‌کنیم: $\\frac{-17/12}{2} = -\\frac{17}{24}$ که دقیقاً وسط آن دو است.`
+                ]
+              }
+            ]
+          },
+          {
+            id: `l1-o3`,
+            title: `هدف ۳: تشخیص نوع نمایش اعشاری کسرها (مختوم یا متناوب)`,
+            examples: [
+              {
+                id: `l1-o3-e1`,
+                title: `مثال ۱: بررسی مخرج کسرهای ساده‌شده (مثال کتاب)`,
+                prompt: `نوع نمایش اعشاری کسرهای $\\frac{7}{20}$ و $\\frac{5}{6}$ را تعیین کنید.`,
+                steps: [
+                  `گام ۱: کسرها ساده‌شده هستند. مخرج اولی را تجزیه می‌کنیم: $20 = 2^2 \\times 5$. چون فقط عامل‌های اول $2$ و $5$ دارد، $\\frac{7}{20} = 0.35$ <strong>مختوم</strong> است.`,
+                  `گام ۲: مخرج کسر دوم را تجزیه می‌کنیم: $6 = 2 \\times 3$.`,
+                  `نتیجه نهایی: وجود عامل اول $3$ در مخرج باعث می‌شود $\\frac{5}{6} = 0.8333\\dots = 0.8\\overline{3}$ <strong>متناوب</strong> باشد.`
+                ]
+              },
+              {
+                id: `l1-o3-e2`,
+                title: `مثال ۲: تلهٔ کسرهای ساده‌نشده`,
+                prompt: `نوع نمایش اعشاری کسرهای $\\frac{6}{15}$ و $\\frac{21}{28}$ را مشخص کنید.`,
+                steps: [
+                  `گام ۱: پیش از قضاوت دربارهٔ مخرج، کسرها را ساده می‌کنیم! $\\frac{6}{15}$ بر $3$ ساده می‌شود و برابر $\\frac{2}{5}$ است.`,
+                  `گام ۲: کسر $\\frac{21}{28}$ بر $7$ ساده می‌شود و برابر $\\frac{3}{4} = \\frac{3}{2^2}$ است.`,
+                  `نتیجه نهایی: مخرج ساده‌شدهٔ اولی فقط $5$ و دومی فقط $2^2$ دارد؛ پس <strong>هر دو مختوم</strong> هستند ($0.4$ و $0.75$).`
+                ]
+              },
+              {
+                id: `l1-o3-e3`,
+                title: `مثال ۳: یافتن دورهٔ تناوب با تقسیم`,
+                prompt: `نمایش اعشاری کسر $\\frac{7}{22}$ را تا ۴ رقم اعشار نوشته و نماد متناوب آن را مشخص کنید.`,
+                steps: [
+                  `گام ۱: کسر ساده است و $22 = 2 \\times 11$. به دلیل عامل $11$ نمایش اعشاری متناوب است.`,
+                  `گام ۲: تقسیم $7 \\div 22$ را انجام می‌دهیم: $70 \\div 22 = 3$ باقی‌مانده $4$؛ سپس $40 \\div 22 = 1$ باقی‌مانده $18$؛ سپس $180 \\div 22 = 8$ باقی‌مانده $4$؛ سپس $40 \\div 22 = 1$.`,
+                  `نتیجه نهایی: ارقام $18$ تکرار می‌شوند؛ بنابراین $\\frac{7}{22} = 0.3181\\dots = 0.3\\overline{18}$.`
+                ]
+              }
+            ]
+          }
+        ],
+        exercises: [
+          {
+            level: `آسان`,
+            cls: `level-easy`,
+            q: `کسر $\\frac{-12}{15}$ را تا حد امکان ساده کنید و نوع نمایش اعشاری آن را مشخص کنید.`,
+            a: `با تقسیم صورت و مخرج بر $3$ داریم $\\frac{-12}{15} = \\frac{-4}{5}$. چون مخرج ساده‌شده فقط عامل $5$ دارد، نمایش اعشاری آن <strong>مختوم</strong> و برابر $-0.8$ است.`
+          },
+          {
+            level: `متوسط`,
+            cls: `level-mid`,
+            q: `بین دو عدد $0$ و $\\frac{1}{3}$، سه عدد گویا بنویسید.`,
+            a: `با تبدیل $0 = \\frac{0}{12}$ و $\\frac{1}{3} = \\frac{4}{12}$، سه عدد $\\frac{1}{12}$، $\\frac{2}{12}$ و $\\frac{3}{12}$ بین آن‌ها قرار می‌گیرند.`
+          },
+          {
+            level: `دشوار`,
+            cls: `level-hard`,
+            q: `نمایش اعشاری کسر $\\frac{7}{22}$ را بنویسید و مشخص کنید رقم پنجاهم بعد از ممیز چیست.`,
+            a: `$\\frac{7}{22} = 0.3\\overline{18}$؛ رقم اول $3$ است و از رقم دوم به بعد به صورت زوج‌های $(1,8)$ تکرار می‌شود: ارقام زوج $1$ و ارقام فرد (از سوم به بعد) $8$ هستند. پس رقم ۵۰اُم (زوج) برابر <strong>$1$</strong> است.`
+          },
+          {
+            level: `سؤال مفهومی`,
+            cls: `level-mid`,
+            q: `آیا می‌توان اعضای مجموعه عددهای گویا را به صورت یک فهرست تکرارناپذیر پشت سر هم داخل آکولاد (مثلاً از کوچک به بزرگ) نوشت؟ چرا؟`,
+            a: `خیر، به صورت مرتب از کوچک به بزرگ نمی‌توان نوشت؛ زیرا به دلیل <strong>خاصیت تراکم</strong>، بین هر دو عدد گویایی که انتخاب کنید، بی‌شمار عدد گویای دیگر قرار دارد و «بلافاصله بعد از یک عدد گویا» وجود ندارد.`
+          },
+          {
+            level: `امتحانی پرتکرار`,
+            cls: `level-exam`,
+            q: `اگر کسر $\\frac{a}{28}$ دارای نمایش اعشاری مختوم باشد، کمترین مقدار طبیعی برای $a$ کدام است؟`,
+            a: `تجزیهٔ مخرج $28 = 2^2 \\times 7$ است. برای مختوم شدن کسر، عامل $7$ باید با صورت ساده شود؛ پس $a$ باید مضرب $7$ باشد و کمترین مقدار طبیعی آن <strong>$7$</strong> است ($\\frac{7}{28} = \\frac{1}{4} = 0.25$).`
+          }
+        ],
+        quiz: [
+          {
+            id: `l1-q1`,
+            q: `۱. کدام‌یک از کسرهای زیر نمایش اعشاری <strong>مختوم</strong> دارد؟`,
+            options: [`$\\frac{1}{3}$`, `$\\frac{7}{6}$`, `$\\frac{3}{15}$`, `$\\frac{5}{11}$`],
+            correct: 2,
+            feedbackOk: `آفرین! $\\frac{3}{15}$ ابتدا ساده شده و برابر $\\frac{1}{5}$ می‌شود؛ مخرج ساده‌شده فقط عامل $5$ دارد، پس اعشاری مختوم ($0.2$) است.`,
+            feedbackWrong: `دقت کنید! به دام ساده‌نکردن نیفتید: $\\frac{3}{15} = \\frac{1}{5}$ فقط عامل $5$ در مخرج دارد و مختوم است، اما $3$، $6$ و $11$ عامل‌های اول غیر از $2$ و $5$ دارند.`
+          },
+          {
+            id: `l1-q2`,
+            q: `۲. بین دو کسر $\\frac{3}{5}$ و $\\frac{4}{5}$ کدام کسر قرار دارد؟`,
+            options: [`$\\frac{5}{10}$`, `$\\frac{7}{10}$`, `$\\frac{9}{10}$`, `$\\frac{1}{5}$`],
+            correct: 1,
+            feedbackOk: `درست است! با ضرب صورت و مخرج در $2$ داریم $\\frac{6}{10}$ و $\\frac{8}{10}$ که $\\frac{7}{10}$ دقیقاً بین آن دو قرار دارد.`,
+            feedbackWrong: `اگر صورت و مخرج را در $2$ ضرب کنیم به $\\frac{6}{10}$ و $\\frac{8}{10}$ می‌رسیم؛ کسر میانی $\\frac{7}{10}$ است.`
+          },
+          {
+            id: `l1-q3`,
+            q: `۳. کسر تبدیل‌شدهٔ عدد اعشاری متناوب $0.\\overline{45}$ در ساده‌ترین حالت کدام است؟`,
+            options: [`$\\frac{9}{20}$`, `$\\frac{5}{11}$`, `$\\frac{45}{100}$`, `$\\frac{4}{9}$`],
+            correct: 1,
+            feedbackOk: `عالی! $0.\\overline{45} = \\frac{45}{99}$ که با ساده کردن بر $9$ برابر $\\frac{5}{11}$ می‌شود.`,
+            feedbackWrong: `یادآوری: اعشار متناوب روی ۱۰۰ تقسیم نمی‌شود! $0.\\overline{45} = \\frac{45}{99} = \\frac{5}{11}$.`
+          },
+          {
+            id: `l1-q4`,
+            q: `۴. به ازای کدام مقدار $m$ کسر $\\frac{m + 2}{2m - 8}$ نمایش‌دهندهٔ یک عدد گویا <strong>نیست</strong>؟`,
+            options: [`$m = -2$`, `$m = 0$`, `$m = 4$`, `$m = 8$`],
+            correct: 2,
+            feedbackOk: `کاملاً درست! وقتی $m = 4$ باشد مخرج برابر $2(4) - 8 = 0$ می‌شود و تقسیم بر صفر تعریف‌نشده است.`,
+            feedbackWrong: `برای اینکه کسری گویا نباشد باید مخرجش صفر شود: $2m - 8 = 0 \\Rightarrow m = 4$. اگر صورت صفر شود ($m = -2$) کسر برابر صفر و گویاست.`
+          }
+        ]
+      },
+
+      l2: {
+        objectives: [
+          {
+            id: `l2-o1`,
+            title: `هدف ۱: آشنایی با عددهای گنگ (Q') به عنوان اعشارهای نامتناهی و غیرمتناوب`,
+            examples: [
+              {
+                id: `l2-o1-e1`,
+                title: `مثال ۱: تشخیص عددهای گنگ از میان چند عدد`,
+                prompt: `مشخص کنید کدام‌یک از عددهای $\\sqrt{9}$، $\\sqrt{5}$، $\\frac{2}{3}$، $\\pi$ و $0.121121112\\dots$ گنگ هستند.`,
+                steps: [
+                  `گام ۱: $\\sqrt{9} = 3$ چون $9$ مربع کامل است، گویاست. $\\frac{2}{3}$ نیز کسر با صورت و مخرج صحیح است، پس گویاست.`,
+                  `گام ۲: عدد $5$ مربع کامل نیست، بنابراین $\\sqrt{5}$ گنگ است. عدد $\\pi$ نیز مشهورترین عدد گنگ با اعشار نامتناهی غیرمتناوب است.`,
+                  `نتیجه نهایی: در $0.121121112\\dots$ تعداد یک‌ها مدام افزایش می‌یابد و دورهٔ تکرار ثابتی ندارد؛ پس سه عدد $\\sqrt{5}$، $\\pi$ و $0.121121112\\dots$ گنگ هستند.`
+                ]
+              },
+              {
+                id: `l2-o1-e2`,
+                title: `مثال ۲: تشخیص گنگ یا گویا بودن پس از ساده‌سازی`,
+                prompt: `گویا یا گنگ بودن عبارت‌های $\\sqrt{16} + \\sqrt{3}$ و $\\frac{\\sqrt{8}}{\\sqrt{2}}$ را تعیین کنید.`,
+                steps: [
+                  `گام ۱: در اولی $\\sqrt{16} = 4$ گویا است، اما با عدد گنگ $\\sqrt{3}$ جمع می‌شود: $4 + \\sqrt{3}$.`,
+                  `گام ۲: در دومی دو رادیکال را تحت یک رادیکال ساده می‌کنیم: $\\frac{\\sqrt{8}}{\\sqrt{2}} = \\sqrt{\\frac{8}{2}} = \\sqrt{4} = 2$.`,
+                  `نتیجه نهایی: عبارت $4 + \\sqrt{3}$ <strong>گنگ</strong> است (جمع گویا و گنگ)؛ اما $\\frac{\\sqrt{8}}{\\sqrt{2}} = 2$ <strong>گویا</strong> است.`
+                ]
+              },
+              {
+                id: `l2-o1-e3`,
+                title: `مثال ۳: ساختن عددهای گنگ اعشاری بین دو عدد`,
+                prompt: `دو عدد گنگ به صورت اعشاری بین $1$ و $2$ بسازید.`,
+                steps: [
+                  `گام ۱: برای آن‌که عدد بین $1$ و $2$ باشد، قسمت صحیح آن باید $1$ باشد.`,
+                  `گام ۲: بعد از ممیز الگویی می‌سازیم که پایان نپذیرد و هیچ بلوکی عیناً تکرار نشود (مثلاً افزایش تعداد صفرها یا یک‌ها).`,
+                  `نتیجه نهایی: دو نمونه عدد گنگ: $1.010010001\\dots$ و $1.232232223\\dots$.`
+                ]
+              }
+            ]
+          },
+          {
+            id: `l2-o2`,
+            title: `هدف ۲: درک مجموعه عددهای حقیقی (R) و روابط زیرمجموعه‌ای`,
+            examples: [
+              {
+                id: `l2-o2-e1`,
+                title: `مثال ۱: عملیات روی مجموعه‌های عددی`,
+                prompt: `حاصل عبارت‌های $\\mathbb{R} - \\mathbb{Q}'$، $\\mathbb{Q} \\cap \\mathbb{Q}'$ و $\\mathbb{Z} - \\mathbb{W}$ را مشخص کنید.`,
+                steps: [
+                  `گام ۱: چون $\\mathbb{R} = \\mathbb{Q} \\cup \\mathbb{Q}'$ و گویا و گنگ اشتراک ندارند، با حذف گنگ‌ها از حقیقی‌ها، گویاها می‌مانند: $\\mathbb{R} - \\mathbb{Q}' = \\mathbb{Q}$.`,
+                  `گام ۲: هیچ عددی نمی‌تواند هم گویا باشد و هم گنگ؛ پس $\\mathbb{Q} \\cap \\mathbb{Q}' = \\emptyset$.`,
+                  `نتیجه نهایی: مجموعه $\\mathbb{Z}$ شامل اعداد منفی، صفر و مثبت است و $\\mathbb{W} = \\{0, 1, 2, \\dots\\}$؛ پس $\\mathbb{Z} - \\mathbb{W} = \\{-1, -2, -3, \\dots\\}$ (صحیح منفی).`
+                ]
+              },
+              {
+                id: `l2-o2-e2`,
+                title: `مثال ۲: تعیین عضویت یک عدد در مجموعه‌های مختلف`,
+                prompt: `برای هر یک از عددهای $-\\sqrt{36}$ و $\\frac{\\pi}{2}$، کوچک‌ترین مجموعهٔ عددی شامل آن را نام ببرید.`,
+                steps: [
+                  `گام ۱: ابتدا $-\\sqrt{36} = -6$ را ساده می‌کنیم. این عدد صحیح منفی است؛ پس در $\\mathbb{N}$ و $\\mathbb{W}$ نیست، اما عضو $\\mathbb{Z}$، $\\mathbb{Q}$ و $\\mathbb{R}$ است.`,
+                  `گام ۲: عدد $\\frac{\\pi}{2}$ حاصل تقسیم یک عدد گنگ بر $2$ (غیرصفر) است، پس خود عدد گنگ است.`,
+                  `نتیجه نهایی: کوچک‌ترین مجموعه برای $-\\sqrt{36}$ برابر $\\mathbb{Z}$ و برای $\\frac{\\pi}{2}$ مجموعهٔ $\\mathbb{Q}'$ است.`
+                ]
+              },
+              {
+                id: `l2-o2-e3`,
+                title: `مثال ۳: بررسی درستی گزاره‌های زیرمجموعه‌ای`,
+                prompt: `درستی یا نادرستی دو گزارهٔ «$\\mathbb{W} \\subseteq \\mathbb{Q}$» و «$\\mathbb{Z} \\subseteq \\mathbb{Q}'$» را با دلیل بررسی کنید.`,
+                steps: [
+                  `گام ۱: زنجیرهٔ زیرمجموعه‌های اعداد گویا چنین است: $\\mathbb{N} \\subseteq \\mathbb{W} \\subseteq \\mathbb{Z} \\subseteq \\mathbb{Q} \\subseteq \\mathbb{R}$.`,
+                  `گام ۲: بنابراین همهٔ اعداد حسابی ($\\mathbb{W}$) گویا هستند و گزاره اول <strong>درست</strong> است.`,
+                  `نتیجه نهایی: اما همهٔ اعداد صحیح گویا هستند و هیچ عضو مشترکی با $\\mathbb{Q}'$ ندارند؛ پس گزاره دوم <strong>نادرست</strong> است.`
+                ]
+              }
+            ]
+          },
+          {
+            id: `l2-o3`,
+            title: `هدف ۳: نمایش عددهای گنگ رادیکالی روی محور با رابطه فیثاغورس`,
+            examples: [
+              {
+                id: `l2-o3-e1`,
+                title: `مثال ۱: پیدا کردن نقطهٔ √10 روی محور (مثال کتاب)`,
+                prompt: `نحوهٔ پیدا کردن جایگاه دقیق نقطهٔ $\\sqrt{10}$ روی محور اعداد را توضیح دهید.`,
+                steps: [
+                  `گام ۱: عدد $10$ را به صورت مجموع دو مربع کامل می‌نویسیم: $10 = 3^2 + 1^2$.`,
+                  `گام ۲: روی محور از مبدأ (صفر)، $3$ واحد به سمت راست رفته و عمودی به ارتفاع $1$ واحد رسم می‌کنیم تا مثلث قائم‌الزاویه ساخته شود. وتر آن برابر $\\sqrt{3^2+1^2} = \\sqrt{10}$ است.`,
+                  `نتیجه نهایی: به مرکز مبدأ و به شعاع این وتر، کمانی می‌زنیم تا محور را در سمت راست و در نقطهٔ $\\sqrt{10}$ قطع کند.`
+                ]
+              },
+              {
+                id: `l2-o3-e2`,
+                title: `مثال ۲: نمایش عدد گنگ منفی -√5 روی محور`,
+                prompt: `نقطهٔ $-\\sqrt{5}$ را چگونه روی محور اعداد رسم می‌کنیم؟`,
+                steps: [
+                  `گام ۱: عدد $5$ را می‌شکنیم: $5 = 2^2 + 1^2$. پس اضلاع قائمه $2$ و $1$ هستند.`,
+                  `گام ۲: چون علامت منفی است، از مبدأ $2$ واحد به سمت <strong>چپ</strong> (تا $-2$) می‌رویم و به ارتفاع $1$ واحد عمود رسم می‌کنیم. طول وتر برابر $\\sqrt{5}$ است.`,
+                  `نتیجه نهایی: با پرگار به مرکز صفر و شعاع وتر کمانی به سمت چپ می‌زنیم تا محور را در نقطهٔ $-\\sqrt{5}$ (کمی قبل از $-2$) قطع کند.`
+                ]
+              },
+              {
+                id: `l2-o3-e3`,
+                title: `مثال ۳: نمایش ترکیبی 1 + √2 روی محور اعداد`,
+                prompt: `برای نمایش نقطهٔ $1 + \\sqrt{2}$ از چه نقطهٔ شروعی روی محور استفاده کنیم؟`,
+                steps: [
+                  `گام ۱: این عدد یعنی «$1$ واحد روی محور به علاوهٔ طول $\\sqrt{2}$ به سمت راست».`,
+                  `گام ۲: به جای مبدأ صفر، از نقطهٔ $1$ روی محور مثلث قائم‌الزاویه با اضلاع $1$ و $1$ می‌سازیم که وترش $\\sqrt{1^2+1^2} = \\sqrt{2}$ است.`,
+                  `نتیجه نهایی: سوزن پرگار را روی نقطهٔ $1$ گذاشته و به شعاع وتر کمان می‌زنیم تا محور را در نقطهٔ $1 + \\sqrt{2}$ قطع کند.`
+                ]
+              }
+            ]
+          },
+          {
+            id: `l2-o4`,
+            title: `هدف ۴: برآورد و حصر عددهای گنگ بین دو عدد صحیح متوالی`,
+            examples: [
+              {
+                id: `l2-o4-e1`,
+                title: `مثال ۱: حصر √7 بین دو عدد صحیح (مثال کتاب)`,
+                prompt: `عدد $\\sqrt{7}$ بین کدام دو عدد صحیح متوالی قرار دارد؟`,
+                steps: [
+                  `گام ۱: نزدیک‌ترین عددهای مربع کامل قبل و بعد از $7$ عبارت‌اند از $4$ و $9$.`,
+                  `گام ۲: نامساوی را می‌نویسیم: $4 < 7 < 9$.`,
+                  `نتیجه نهایی: از طرفین جذر می‌گیریم: $\\sqrt{4} < \\sqrt{7} < \\sqrt{9} \\Rightarrow 2 < \\sqrt{7} < 3$.`
+                ]
+              },
+              {
+                id: `l2-o4-e2`,
+                title: `مثال ۲: حصر عدد گنگ منفی -√17`,
+                prompt: `عدد $-\\sqrt{17}$ بین کدام دو عدد صحیح متوالی قرار دارد؟`,
+                steps: [
+                  `گام ۱: ابتدا خود $\\sqrt{17}$ را حصر می‌کنیم: چون $16 < 17 < 25$ است، پس $4 < \\sqrt{17} < 5$.`,
+                  `گام ۲: با ضرب کردن نامساوی در $-1$، جهت علامت‌های نامساوی برعکس می‌شود!`,
+                  `نتیجه نهایی: $-5 < -\\sqrt{17} < -4$؛ بنابراین بین $-5$ و $-4$ قرار دارد.`
+                ]
+              },
+              {
+                id: `l2-o4-e3`,
+                title: `مثال ۳: یافتن عدد گنگ و گویا بین دو رادیکال`,
+                prompt: `بین دو عدد $\\sqrt{2}$ (حدود $1.41$) و $\\sqrt{3}$ (حدود $1.73$)، دو عدد گنگ و یک عدد گویا بنویسید.`,
+                steps: [
+                  `گام ۱: هر عدد اعشاری مختوم بین $1.41$ و $1.73$ گویاست؛ مثلاً $1.5 = \\frac{3}{2}$ یا $1.6$.`,
+                  `گام ۲: برای عدد گنگ می‌توانیم از رادیکال‌ها کمک بگیریم: چون $2 < 2.2 < 2.5 < 3$ است، جذر آن‌ها یعنی $\\sqrt{2.2}$ و $\\sqrt{2.5}$ بین $\\sqrt{2}$ و $\\sqrt{3}$ هستند (یا اعشار الگودار $1.5050050005\\dots$).`,
+                  `نتیجه نهایی: عدد گویا: $1.5$؛ دو عدد گنگ: $\\sqrt{2.5}$ (یعنی $\\sqrt{\\frac{5}{2}}$) و $1.6060060006\\dots$.`
+                ]
+              }
+            ]
+          },
+          {
+            id: `l2-o5`,
+            title: `هدف ۵: نمایش زیرمجموعه‌های عددهای حقیقی به صورت بازه روی محور`,
+            examples: [
+              {
+                id: `l2-o5-e1`,
+                title: `مثال ۱: رسم بازهٔ نیمه‌باز روی محور`,
+                prompt: `مجموعهٔ $B = \\{x \\in \\mathbb{R} \\mid 2 \\le x < 3\\}$ را چگونه روی محور اعداد نمایش می‌دهیم؟`,
+                steps: [
+                  `گام ۱: چون علامت برای $2$ به صورت $2 \\le x$ است، خود عدد $2$ عضو مجموعه است و با دایرهٔ <strong>توپر</strong> نشان داده می‌شود.`,
+                  `گام ۲: چون برای $3$ علامت $x < 3$ است، عدد $3$ عضو نیست و با دایرهٔ <strong>توخالی</strong> رسم می‌شود.`,
+                  `نتیجه نهایی: چون $x \\in \\mathbb{R}$ است، فاصلهٔ بین $2$ تا $3$ را با یک خط پررنگ پیوسته به هم وصل می‌کنیم.`
+                ]
+              },
+              {
+                id: `l2-o5-e2`,
+                title: `مثال ۲: نمایش بازهٔ بسته شامل اعداد منفی`,
+                prompt: `مجموعهٔ $A = \\{x \\in \\mathbb{R} \\mid -1 \\le x \\le 4\\}$ چند عدد صحیح و چند عدد حقیقی دارد؟`,
+                steps: [
+                  `گام ۱: روی محور، بالای $-1$ و $4$ دایرهٔ توپر می‌گذاریم و خط پیوسته بین آن‌ها رسم می‌کنیم.`,
+                  `گام ۲: عددهای صحیح این بازه عبارت‌اند از: $-1, 0, 1, 2, 3, 4$ که تعدادشان $6$ عدد است.`,
+                  `نتیجه نهایی: اما به عنوان زیرمجموعهٔ $\\mathbb{R}$، این بازه دارای <strong>بی‌شمار</strong> عدد حقیقی است.`
+                ]
+              },
+              {
+                id: `l2-o5-e3`,
+                title: `مثال ۳: تفاوت عضویت در Z و R روی بازه‌ها`,
+                prompt: `نمایش مجموعهٔ $C = \\{x \\in \\mathbb{Z} \\mid -1 \\le x < 3\\}$ چه فرقی با $D = \\{x \\in \\mathbb{R} \\mid -1 \\le x < 3\\}$ دارد؟`,
+                steps: [
+                  `گام ۱: در مجموعهٔ $C$ شرط $x \\in \\mathbb{Z}$ است؛ یعنی فقط عددهای صحیح مجازند: $\\{-1, 0, 1, 2\\}$.`,
+                  `گام ۲: پس روی محور برای $C$ خط پیوسته نمی‌کشیم، بلکه فقط چهار نقطهٔ مجزا و توپر روی $-1, 0, 1, 2$ می‌گذاریم.`,
+                  `نتیجه نهایی: در حالی که برای $D$ که عضو $\\mathbb{R}$ است، خط پیوسته از نقطهٔ توپر $-1$ تا نقطهٔ توخالی $3$ کشیده می‌شود.`
+                ]
+              }
+            ]
+          }
+        ],
+        exercises: [
+          {
+            level: `آسان`,
+            cls: `level-easy`,
+            q: `مشخص کنید کدام‌یک از عددهای $\\sqrt{9}$، $\\sqrt{5}$، $\\frac{2}{3}$ و $\\pi$ گنگ هستند.`,
+            a: `عددهای $\\sqrt{5}$ و $\\pi$ گنگ هستند؛ زیرا $\\sqrt{9} = 3$ گویا و $\\frac{2}{3}$ نیز کسر گویا است.`
+          },
+          {
+            level: `متوسط`,
+            cls: `level-mid`,
+            q: `مجموعه $A = \\{x \\in \\mathbb{R} \\mid -1 \\le x \\le 4\\}$ را به زبان فارسی توصیف و نقاط ابتدا و انتهای آن را مشخص کنید.`,
+            a: `تمام عددهای حقیقی بزرگ‌تر یا مساوی $-1$ و کوچک‌تر یا مساوی $4$؛ هر دو سر بازه ($-1$ و $4$) روی محور با دایرهٔ <strong>توپر</strong> و خط پیوسته بین آن دو رسم می‌شوند.`
+          },
+          {
+            level: `دشوار`,
+            cls: `level-hard`,
+            q: `بین دو عدد $\\sqrt{2}$ و $\\sqrt{3}$، دو عدد گنگ و یک عدد گویا بنویسید.`,
+            a: `چون $\\sqrt{2} \\approx 1.41$ و $\\sqrt{3} \\approx 1.73$ است، عدد $1.5 = \\frac{3}{2}$ گویا است؛ و عددهای $1.515115111\\dots$ و $\\frac{\\sqrt{2}+\\sqrt{3}}{2}$ (یا $\\sqrt{2.5}$) دو عدد گنگ بین آن‌ها هستند.`
+          },
+          {
+            level: `سؤال مفهومی`,
+            cls: `level-mid`,
+            q: `آیا عددی وجود دارد که هم گویا باشد و هم گنگ؟ دلیل خود را با توجه به تعریف $\\mathbb{R} = \\mathbb{Q} \\cup \\mathbb{Q}'$ و $\\mathbb{Q} \\cap \\mathbb{Q}' = \\emptyset$ توضیح دهید.`,
+            a: `خیر؛ چون $\\mathbb{Q} \\cap \\mathbb{Q}' = \\emptyset$ اشتراک این دو مجموعه تهی است. به بیان دیگر، هیچ عددی نمی‌تواند هم دارای نمایش اعشاری مختوم/متناوب باشد و هم نامتناهیِ غیرمتناوب.`
+          },
+          {
+            level: `امتحانی پرتکرار`,
+            cls: `level-exam`,
+            q: `به جای علامت سؤال عدد مناسب بگذارید تا نقطهٔ نمایش‌داده‌شده روی محور به روش فیثاغورس مربوط به $\\sqrt{29}$ باشد: $\\text{?} = 5^2 + \\text{?}^2$.`,
+            a: `چون $29 = 25 + 4 = 5^2 + 2^2$ است، یک ضلع قائمه $5$ و ضلع دیگر برابر <strong>$2$</strong> است.`
+          }
+        ],
+        quiz: [
+          {
+            id: `l2-q1`,
+            q: `۱. حاصل عبارت $\\mathbb{R} - \\mathbb{Q}'$ کدام مجموعه است؟`,
+            options: [`$\\mathbb{Z}$`, `$\\mathbb{N}$`, `$\\mathbb{Q}$`, `$\\emptyset$`],
+            correct: 2,
+            feedbackOk: `آفرین! چون $\\mathbb{R}$ از گویاها و گنگ‌ها تشکیل شده، با حذف گنگ‌ها ($\\mathbb{Q}'$) مجموعهٔ عددهای گویا ($\\mathbb{Q}$) باقی می‌ماند.`,
+            feedbackWrong: `توجه کنید: $\\mathbb{R} = \\mathbb{Q} \\cup \\mathbb{Q}'$؛ بنابراین با برداشتن $\\mathbb{Q}'$ کل $\\mathbb{Q}$ می‌ماند، نه فقط $\\mathbb{Z}$ یا $\\mathbb{N}$.`
+          },
+          {
+            id: `l2-q2`,
+            q: `۲. عدد $\\sqrt{17}$ بین کدام دو عدد صحیح متوالی قرار دارد؟`,
+            options: [`$3$ و $4$`, `$4$ و $5$`, `$5$ و $6$`, `$16$ و $18$`],
+            correct: 1,
+            feedbackOk: `درست است! چون $16 < 17 < 25$ پس $\\sqrt{16} < \\sqrt{17} < \\sqrt{25}$ یعنی $4 < \\sqrt{17} < 5$.`,
+            feedbackWrong: `باید مربع‌های کامل قبل و بعد از $17$ یعنی $16$ و $25$ را پیدا کرده و جذر بگیرید: بین $4$ و $5$.`
+          },
+          {
+            id: `l2-q3`,
+            q: `۳. حاصل کدام عبارت یک عدد <strong>گویا</strong> است؟`,
+            options: [`$\\sqrt{2} + \\sqrt{3}$`, `$\\sqrt{3} \\times \\sqrt{12}$`, `$\\pi - 3.14$`, `$\\sqrt{10} + 1$`],
+            correct: 1,
+            feedbackOk: `عالی! $\\sqrt{3} \\times \\sqrt{12} = \\sqrt{36} = 6$ که یک عدد طبیعی و گویا است.`,
+            feedbackWrong: `دقت کنید: $\\pi$ دقیقاً برابر $3.14$ نیست! اما $\\sqrt{3} \\times \\sqrt{12} = \\sqrt{36} = 6$ گویاست.`
+          },
+          {
+            id: `l2-q4`,
+            q: `۴. در بازهٔ $\\{x \\in \\mathbb{R} \\mid -2 < x \\le 3\\}$ بزرگ‌ترین عدد صحیح عضو بازه کدام است؟`,
+            options: [`$2$`, `$3$`, `$-2$`, `$-1$`],
+            correct: 1,
+            feedbackOk: `کاملاً درست! چون علامت سمت $3$ به صورت $\\le$ (توپر) است، خود عدد $3$ عضو بازه و بزرگ‌ترین عدد صحیح آن است.`,
+            feedbackWrong: `به علامت نامساوی دقت کنید: $x \\le 3$ یعنی خود $3$ نیز جزو مجموعه است!`
+          }
+        ]
+      },
+
+      l3: {
+        objectives: [
+          {
+            id: `l3-o1`,
+            title: `هدف ۱: درک مفهوم قدر مطلق به عنوان فاصله از مبدأ و قواعد علامت`,
+            examples: [
+              {
+                id: `l3-o1-e1`,
+                title: `مثال ۱: محاسبهٔ عبارت عددی قدر مطلقی`,
+                prompt: `حاصل عبارت $|-5| + |3| - |-2|$ را به دست آورید.`,
+                steps: [
+                  `گام ۱: فاصلهٔ $-5$ تا مبدأ برابر $5$ است ($|-5| = 5$) و فاصلهٔ $3$ تا مبدأ برابر $3$ است ($|3| = 3$).`,
+                  `گام ۲: فاصلهٔ $-2$ تا مبدأ برابر $2$ است ($|-2| = 2$)؛ توجه کنید منها پشت قدر مطلق است و پاک نمی‌شود.`,
+                  `نتیجه نهایی: جایگذاری می‌کنیم: $5 + 3 - 2 = 6$.`
+                ]
+              },
+              {
+                id: `l3-o1-e2`,
+                title: `مثال ۲: حل معادله قدر مطلقی با مفهوم فاصله`,
+                prompt: `با مفهوم فاصله روی محور اعداد، مقادیر $x$ در معادلهٔ $|x - 2| = 3$ را بیابید.`,
+                steps: [
+                  `گام ۱: عبارت $|x - 2| = 3$ یعنی «فاصلهٔ نقطهٔ $x$ تا نقطهٔ $2$ روی محور برابر $3$ واحد است».`,
+                  `گام ۲: از نقطهٔ $2$ یک بار $3$ واحد به راست می‌رویم ($2 + 3 = 5$) و یک بار $3$ واحد به چپ ($2 - 3 = -1$).`,
+                  `نتیجه نهایی: جواب‌های معادله عبارت‌اند از $x = 5$ و $x = -1$.`
+                ]
+              },
+              {
+                id: `l3-o1-e3`,
+                title: `مثال ۳: ساده کردن عبارت جبری با شرط علامت`,
+                prompt: `اگر $x < 0$ باشد، حاصل عبارت $|x| + x$ چقدر است؟`,
+                steps: [
+                  `گام ۱: چون $x$ منفی است ($x < 0$)، طبق تعریف قدر مطلق، قرینهٔ آن خارج می‌شود: $|x| = -x$.`,
+                  `گام ۲: مقدار $-x$ را به جای $|x|$ در عبارت جایگذاری می‌کنیم: $(-x) + x$.`,
+                  `نتیجه نهایی: قرینهٔ یک عدد با خودش جمع و صفر می‌شود: $|x| + x = 0$.`
+                ]
+              }
+            ]
+          },
+          {
+            id: `l3-o2`,
+            title: `هدف ۲: تسلط بر ویژگی‌های قدر مطلق (ضرب و نابرابری مثلثی)`,
+            examples: [
+              {
+                id: `l3-o2-e1`,
+                title: `مثال ۱: خاصیت قدر مطلق حاصل‌ضرب`,
+                prompt: `با قرار دادن $a = -3$ و $b = 4$ درستی رابطهٔ $|a \\cdot b| = |a| \\cdot |b|$ را بررسی کرده و حاصل $|{-2x}|$ را وقتی $x > 0$ است بنویسید.`,
+                steps: [
+                  `گام ۱: سمت چپ: $|(-3)(4)| = |-12| = 12$. سمت راست: $|-3| \\cdot |4| = 3 \\cdot 4 = 12$؛ پس تساوی برقرار است.`,
+                  `گام ۲: برای $|{-2x}|$ آن را به صورت $|-2| \\cdot |x|$ باز می‌کنیم که برابر $2|x|$ است.`,
+                  `نتیجه نهایی: چون $x > 0$ است، $|x| = x$ و حاصل نهایی برابر $2x$ می‌شود.`
+                ]
+              },
+              {
+                id: `l3-o2-e2`,
+                title: `مثال ۲: بررسی نابرابری مثلثی برای اعداد ناهمسان`,
+                prompt: `درست بودن نابرابری مثلثی $|a + b| \\le |a| + |b|$ را برای $a = -5$ و $b = 2$ نشان دهید.`,
+                steps: [
+                  `گام ۱: سمت چپ را محاسبه می‌کنیم: $|a + b| = |-5 + 2| = |-3| = 3$.`,
+                  `گام ۲: سمت راست را محاسبه می‌کنیم: $|a| + |b| = |-5| + |2| = 5 + 2 = 7$.`,
+                  `نتیجه نهایی: مشاهده می‌شود $3 \\le 7$ برقرار است و چون علامت‌ها مخالف بود، اکیداً کوچک‌تر شد.`
+                ]
+              },
+              {
+                id: `l3-o2-e3`,
+                title: `مثال ۳: کاربرد قدر مطلق در محاسبهٔ خطا (مثال کاربردی)`,
+                prompt: `دمای استاندارد یک گلخانه ۲۰ درجهٔ سانتی‌گراد است. اگر دمای صبح ۱۸ و دمای ظهر ۲۲ درجه باشد، انحراف از دمای استاندارد را با قدر مطلق مقایسه کنید.`,
+                steps: [
+                  `گام ۱: انحراف دمای صبح برابر $|18 - 20| = |-2| = 2$ درجه است.`,
+                  `گام ۲: انحراف دمای ظهر برابر $|22 - 20| = |2| = 2$ درجه است.`,
+                  `نتیجه نهایی: قدر مطلق میزان خطا یا اختلاف را <strong>بدون توجه به جهت</strong> (سردتر یا گرم‌تر) دقیقاً ۲ درجه نشان می‌دهد.`
+                ]
+              }
+            ]
+          },
+          {
+            id: `l3-o3`,
+            title: `هدف ۳: درک و به‌کارگیری رابطه بنیادی √a² = |a|`,
+            examples: [
+              {
+                id: `l3-o3-e1`,
+                title: `مثال ۱: محاسبهٔ رادیکال توان دو برای عدد منفی`,
+                prompt: `حاصل عبارت $\\sqrt{(-5)^2} - \\sqrt{3^2}$ را به دست آورید.`,
+                steps: [
+                  `گام ۱: از رابطهٔ بنیادی $\\sqrt{a^2} = |a|$ استفاده می‌کنیم: $\\sqrt{(-5)^2} = |-5|$ و $\\sqrt{3^2} = |3|$.`,
+                  `گام ۲: قدر مطلق‌ها را محاسبه می‌کنیم: $|-5| = 5$ و $|3| = 3$.`,
+                  `نتیجه نهایی: $5 - 3 = 2$ (توجه کنید نوشتن $-5 - 3 = -8$ اشتباه رایج است!).`
+                ]
+              },
+              {
+                id: `l3-o3-e2`,
+                title: `مثال ۲: ساده کردن رادیکال شامل عدد گنگ مثبت (مثال کتاب)`,
+                prompt: `حاصل عبارت $\\sqrt{(3 - \\sqrt{5})^2}$ را به دست آورید.`,
+                steps: [
+                  `گام ۱: ابتدا رابطهٔ $\\sqrt{a^2} = |a|$ را می‌نویسیم: $\\sqrt{(3 - \\sqrt{5})^2} = |3 - \\sqrt{5}|$.`,
+                  `گام ۲: علامت داخل قدر مطلق را بررسی می‌کنیم: چون $3 = \\sqrt{9}$ و $\\sqrt{9} > \\sqrt{5}$ است، پس $3 - \\sqrt{5} > 0$ (مثبت) است.`,
+                  `نتیجه نهایی: چون داخل قدر مطلق مثبت است، خود عبارت بدون تغییر خارج می‌شود: $3 - \\sqrt{5}$.`
+                ]
+              },
+              {
+                id: `l3-o3-e3`,
+                title: `مثال ۳: جمع دو رادیکال با علامت منفی داخل قدر مطلق`,
+                prompt: `حاصل عبارت $\\sqrt{(1 - \\sqrt{3})^2} + \\sqrt{(2 - \\sqrt{7})^2}$ را ساده کنید.`,
+                steps: [
+                  `گام ۱: ابتدا با قدر مطلق می‌نویسیم: $|1 - \\sqrt{3}| + |2 - \\sqrt{7}|$.`,
+                  `گام ۲: چون $1 = \\sqrt{1} < \\sqrt{3}$ و $2 = \\sqrt{4} < \\sqrt{7}$ است، هر دو عبارت داخل قدر مطلق <strong>منفی</strong> هستند؛ پس قرینهٔ هر دو خارج می‌شود.`,
+                  `نتیجه نهایی: $(\\sqrt{3} - 1) + (\\sqrt{7} - 2) = \\sqrt{3} + \\sqrt{7} - 3$.`
+                ]
+              }
+            ]
+          },
+          {
+            id: `l3-o4`,
+            title: `هدف ۴: خارج کردن عبارت‌های رادیکالی و جبری از قدر مطلق و تقریب`,
+            examples: [
+              {
+                id: `l3-o4-e1`,
+                title: `مثال ۱: استفاده از تقریب برای تعیین علامت (مثال کتاب)`,
+                prompt: `حاصل $|1 - \\sqrt{2}|$ را بدون نماد قدر مطلق بنویسید و مقدار تقریبی آن را با یک رقم اعشار بیابید.`,
+                steps: [
+                  `گام ۱: با مقدار تقریبی $\\sqrt{2} \\approx 1.4$ داریم: $1 - \\sqrt{2} \\approx 1 - 1.4 = -0.4 < 0$ (منفی است).`,
+                  `گام ۲: چون عبارت داخل قدر مطلق منفی است، قرینهٔ آن خارج می‌شود: $-(1 - \\sqrt{2}) = -1 + \\sqrt{2} = \\sqrt{2} - 1$.`,
+                  `نتیجه نهایی: حاصل دقیق $\\sqrt{2} - 1$ و مقدار تقریبی آن $1.4 - 1 = 0.4$ است.`
+                ]
+              },
+              {
+                id: `l3-o4-e2`,
+                title: `مثال ۲: ساده کردن عبارت جبری چندتایی از قدر مطلق`,
+                prompt: `اگر $a < 0$ و $b > 0$ باشد، عبارت $|a| - |b| + |a - b|$ را ساده کنید.`,
+                steps: [
+                  `گام ۱: چون $a < 0$ است $|a| = -a$. چون $b > 0$ است $|b| = b$.`,
+                  `گام ۲: برای $|a - b|$: چون یک عدد منفی ($a$) منهای یک عدد مثبت ($b$) می‌شود، حاصل حتماً <strong>منفی</strong> است ($a - b < 0$). پس $|a - b| = -(a - b) = b - a$.`,
+                  `نتیجه نهایی: جایگذاری می‌کنیم: $(-a) - (b) + (b - a) = -a - b + b - a = -2a$.`
+                ]
+              },
+              {
+                id: `l3-o4-e3`,
+                title: `مثال ۳: ترکیب رادیکال، قدر مطلق و تقریب`,
+                prompt: `عبارت $\\sqrt{(2 - \\sqrt{7})^2} + |3 - \\sqrt{7}|$ را ساده کنید.`,
+                steps: [
+                  `گام ۱: رادیکال را به قدر مطلق تبدیل می‌کنیم: $|2 - \\sqrt{7}| + |3 - \\sqrt{7}|$.`,
+                  `گام ۲: چون $2 = \\sqrt{4} < \\sqrt{7}$ است، اولی منفی و قرینه‌اش یعنی $\\sqrt{7} - 2$ خارج می‌شود. اما $3 = \\sqrt{9} > \\sqrt{7}$ است؛ پس دومی مثبت و خودش یعنی $3 - \\sqrt{7}$ خارج می‌شود.`,
+                  `نتیجه نهایی: $(\\sqrt{7} - 2) + (3 - \\sqrt{7}) = 1$ (جالب است که رادیکال‌ها خط می‌خورند!).`
+                ]
+              }
+            ]
+          }
+        ],
+        exercises: [
+          {
+            level: `آسان`,
+            cls: `level-easy`,
+            q: `حاصل عبارت $|-5| + |3| - |-2|$ را به دست آورید.`,
+            a: `$5 + 3 - 2 = 6$.`
+          },
+          {
+            level: `متوسط`,
+            cls: `level-mid`,
+            q: `اگر $a < 0$ و $b > 0$ باشد، حاصل عبارت $|a| - |b| + |a - b|$ را ساده کنید.`,
+            a: `$|a| = -a$، $|b| = b$ و چون $a - b < 0$ است $|a - b| = -a + b$. در نتیجه: $-a - b - a + b = -2a$.`
+          },
+          {
+            level: `دشوار`,
+            cls: `level-hard`,
+            q: `حاصل عبارت $\\sqrt{(2 - \\sqrt{7})^2} + |3 - \\sqrt{7}|$ را به ساده‌ترین صورت بنویسید.`,
+            a: `$|2 - \\sqrt{7}| + |3 - \\sqrt{7}| = (\\sqrt{7} - 2) + (3 - \\sqrt{7}) = 1$.`
+          },
+          {
+            level: `سؤال مفهومی`,
+            cls: `level-mid`,
+            q: `آیا تساوی $\\sqrt{x^2} = x$ همواره برای هر عدد حقیقی $x$ درست است؟ با آوردن یک مثال نقض برای اعداد منفی توضیح دهید.`,
+            a: `خیر؛ این تساوی فقط برای $x \\ge 0$ درست است. مثال نقض برای $x = -4$: $\\sqrt{(-4)^2} = \\sqrt{16} = 4 \\neq -4$. فرمول همیشگی $\\sqrt{x^2} = |x|$ است.`
+          },
+          {
+            level: `امتحانی پرتکرار`,
+            cls: `level-exam`,
+            q: `اگر $1 < x < 3$ باشد، حاصل عبارت $\\sqrt{(x - 1)^2} + |x - 3|$ را ساده کنید.`,
+            a: `از $1 < x < 3$ نتیجه می‌گیریم $x - 1 > 0$ و $x - 3 < 0$. پس $|x - 1| + |x - 3| = (x - 1) + (3 - x) = 2$.`
+          }
+        ],
+        quiz: [
+          {
+            id: `l3-q1`,
+            q: `۱. حاصل $\\sqrt{(1 - \\sqrt{3})^2}$ برابر کدام گزینه است؟`,
+            options: [`$1 - \\sqrt{3}$`, `$\\sqrt{3} - 1$`, `$-1 - \\sqrt{3}$`, `$2$`],
+            correct: 1,
+            feedbackOk: `آفرین! $\\sqrt{(1 - \\sqrt{3})^2} = |1 - \\sqrt{3}|$ و چون $1 < \\sqrt{3}$ داخل قدر مطلق منفی است، پس قرینه آن یعنی $\\sqrt{3} - 1$ خارج می‌شود.`,
+            feedbackWrong: `دقت کنید: $1 < \\sqrt{3}$ است؛ بنابراین $1 - \\sqrt{3}$ منفی است و حاصل رادیکال نمی‌تواند منفی باشد! قرینهٔ آن یعنی $\\sqrt{3} - 1$ درست است.`
+          },
+          {
+            id: `l3-q2`,
+            q: `۲. اگر $x < 0$ باشد، حاصل عبارت $|x| + x$ کدام است؟`,
+            options: [`$2x$`, `$-2x$`, `$0$`, `$1$`],
+            correct: 2,
+            feedbackOk: `کاملاً درست! چون $x < 0$ است، $|x| = -x$ می‌شود؛ پس $-x + x = 0$.`,
+            feedbackWrong: `یادآوری: اگر $x$ منفی باشد (مثلاً $x = -3$)، آنگاه $|-3| + (-3) = 3 - 3 = 0$.`
+          },
+          {
+            id: `l3-q3`,
+            q: `۳. به ازای کدام گزینه، تساوی $|a + b| = |a| + |b|$ <strong>برقرار نیست</strong>؟`,
+            options: [`$a = 2, b = 5$`, `$a = -2, b = -5$`, `$a = 0, b = -4$`, `$a = -2, b = 5$`],
+            correct: 3,
+            feedbackOk: `درست است! وقتی $a = -2$ و $b = 5$ ناهمسان باشند: $|-2 + 5| = 3$ اما $|-2| + |5| = 7$.`,
+            feedbackWrong: `هرگاه دو عدد هم‌علامت باشند تساوی برقرار است؛ تنها زمانی که یکی مثبت و دیگری منفی باشد ($a = -2, b = 5$) کوچکتر می‌شود.`
+          },
+          {
+            id: `l3-q4`,
+            q: `۴. اگر $a < 0$ باشد، حاصل $\\sqrt{4a^2} - |a|$ برابر کدام است؟`,
+            options: [`$a$`, `$-a$`, `$3a$`, `$-3a$`],
+            correct: 1,
+            feedbackOk: `فوق‌العاده! $\\sqrt{4a^2} = |2a| = -2a$ و $|a| = -a$؛ بنابراین $-2a - (-a) = -2a + a = -a$ (که عددی مثبت است).`,
+            feedbackWrong: `گام‌به‌گام: $\\sqrt{4a^2} = |2a| = -2a$ (چون $a < 0$) و $|a| = -a$. تفاضل آن‌ها $-2a - (-a) = -a$ می‌شود.`
+          }
+        ]
+      }
+    };
+
+    const BLOOM_LEVELS = [
+      { key: `remember`, name: `۱. دانش (یادآوری)` },
+      { key: `understand`, name: `۲. درک و فهم` },
+      { key: `apply`, name: `۳. کاربست (کاربرد)` },
+      { key: `analyze`, name: `۴. تحلیل` },
+      { key: `evaluate`, name: `۵. ارزشیابی` },
+      { key: `create`, name: `۶. آفرینش (ترکیب)` }
+    ];
+
+    const BLOOM_QUESTIONS = [
+      {
+        id: `b-1`,
+        levelKey: `remember`,
+        levelLabel: `دانش (یادآوری)`,
+        q: `۱. شرط لازم و کافی برای آن‌که نمایش اعشاری یک کسر <strong>ساده‌شده</strong> «مختوم» باشد چیست؟`,
+        options: [
+          `مخرج کسر عددی زوج باشد.`,
+          `مخرج کسر در تجزیه به عوامل اول فقط شمارنده‌های $2$ یا $5$ داشته باشد.`,
+          `صورت کسر بر مخرج بخش‌پذیر باشد.`,
+          `مخرج کسر مضربی از $10$ باشد.`
+        ],
+        correct: 1,
+        feedbackOk: `دقیقاً درست است! شرط کتاب درسی این است که مخرج کسر پس از ساده‌شدن، شمارندهٔ اولی به جز $2$ و $5$ نداشته باشد.`,
+        feedbackWrong: `مرور درس ۱: مخرج مثلاً $4$ یا $25$ مضرب $10$ نیستند اما چون فقط عامل $2$ یا $5$ دارند، اعشارشان مختوم است.`
+      },
+      {
+        id: `b-2`,
+        levelKey: `remember`,
+        levelLabel: `دانش (یادآوری)`,
+        q: `۲. کدام تساوی زیرمجموعه‌ای برای مجموعه‌های اعداد همواره درست است؟`,
+        options: [
+          `$\\mathbb{Q} \\subseteq \\mathbb{Z} \\subseteq \\mathbb{R}$`,
+          `$\\mathbb{N} \\subseteq \\mathbb{W} \\subseteq \\mathbb{Z} \\subseteq \\mathbb{Q} \\subseteq \\mathbb{R}$`,
+          `$\\mathbb{Q}' \\subseteq \\mathbb{Q} \\subseteq \\mathbb{R}$`,
+          `$\\mathbb{R} \\subseteq \\mathbb{Q} \\cup \\mathbb{Z}$`
+        ],
+        correct: 1,
+        feedbackOk: `کاملاً درست! زنجیرهٔ استاندارد از کوچک‌ترین (طبیعی) تا بزرگ‌ترین (حقیقی) همین ترتیب است.`,
+        feedbackWrong: `دقت کنید: اعداد صحیح زیرمجموعهٔ گویا هستند نه برعکس! و $\\mathbb{Q}'$ زیرمجموعهٔ $\\mathbb{Q}$ نیست.`
+      },
+      {
+        id: `b-3`,
+        levelKey: `understand`,
+        levelLabel: `درک و فهم`,
+        q: `۳. مفهوم هندسی عبارت $|x - (-3)| = 5$ روی محور اعداد به زبان ساده چیست؟`,
+        options: [
+          `مجموع عدد $x$ و $3$ برابر $5$ است.`,
+          `فاصلهٔ نقطهٔ $x$ تا مبدأ صفر برابر $5$ است.`,
+          `فاصلهٔ نقطهٔ $x$ تا نقطهٔ $-3$ روی محور برابر $5$ واحد است.`,
+          `عدد $x$ حتماً بزرگ‌تر از $-3$ است.`
+        ],
+        correct: 2,
+        feedbackOk: `آفرین! قدر مطلق تفاضل $|x - a|$ همیشه یعنی «فاصلهٔ $x$ تا نقطهٔ $a$»؛ اینجا $a = -3$ است.`,
+        feedbackWrong: `عبارت $|x - (-3)|$ یعنی فاصلهٔ نقطهٔ $x$ تا نقطهٔ $-3$ برابر $5$ واحد است (دو جواب: $2$ و $-8$).`
+      },
+      {
+        id: `b-4`,
+        levelKey: `understand`,
+        levelLabel: `درک و فهم`,
+        q: `۴. چرا عبارت «جمع دو عدد گنگ همواره عددی گنگ است» نادرست است؟`,
+        options: [
+          `زیرا جمع اعداد گنگ همیشه اعشار مختوم می‌سازد.`,
+          `زیرا دو عدد گنگ قرینه یا مکمل مانند $(2+\\sqrt{5})$ و $(3-\\sqrt{5})$ می‌توانند بخش گنگ هم را خنثی کرده و عددی گویا بسازند.`,
+          `زیرا رادیکال‌ها زیر جمع با هم ترکیب نمی‌شوند.`,
+          `زیرا مجموع هر دو عدد گنگ برابر صفر است.`
+        ],
+        correct: 1,
+        feedbackOk: `درک مفهومی فوق‌العاده! بخش‌های گنگ در جمع می‌توانند یکدیگر را حذف کنند و عدد گویا ($5$) بسازند.`,
+        feedbackWrong: `مثال نقض را به خاطر بسپارید: $(2+\\sqrt{5}) + (3-\\sqrt{5}) = 5 \\in \\mathbb{Q}$.`
+      },
+      {
+        id: `b-5`,
+        levelKey: `apply`,
+        levelLabel: `کاربست (کاربرد)`,
+        q: `۵. برای نمایش عدد $\\sqrt{13}$ روی محور اعداد با استفاده از یک مثلث قائم‌الزاویه، اضلاع قائمه کدام جفت عدد صحیح می‌توانند باشند؟`,
+        options: [`$1$ و $12$`, `$2$ و $3$`, `$4$ و $9$`, `$3$ و $4$`],
+        correct: 1,
+        feedbackOk: `عالی! طبق فیثاغورس $2^2 + 3^2 = 4 + 9 = 13$؛ پس وتر مثلث دقیقاً $\\sqrt{13}$ می‌شود.`,
+        feedbackWrong: `حواستان باشد $13$ باید مجموع <strong>مربع‌های</strong> دو ضلع باشد ($a^2+b^2=13$)، نه مجموع خود دو ضلع!`
+      },
+      {
+        id: `b-6`,
+        levelKey: `apply`,
+        levelLabel: `کاربست (کاربرد)`,
+        q: `۶. حاصل عبارت $\\sqrt{(2 - \\sqrt{5})^2} + |\\sqrt{5} - 3|$ در ساده‌ترین حالت کدام است؟`,
+        options: [`$5 - 2\\sqrt{5}$`, `$-1$`, `$1$`, `$2\\sqrt{5} - 1$`],
+        correct: 2,
+        feedbackOk: `دقیق! اولی $|2 - \\sqrt{5}| = \\sqrt{5} - 2$ و دومی $|\\sqrt{5} - 3| = 3 - \\sqrt{5}$ می‌شود؛ جمع آن‌ها برابر $(\\sqrt{5}-2)+(3-\\sqrt{5}) = 1$ است.`,
+        feedbackWrong: `علامت هر دو را چک کنید: $2 = \\sqrt{4} < \\sqrt{5} < \\sqrt{9} = 3$. پس اولی می‌شود $\\sqrt{5}-2$ و دومی $3-\\sqrt{5}$.`
+      },
+      {
+        id: `b-7`,
+        levelKey: `analyze`,
+        levelLabel: `تحلیل`,
+        q: `۷. اگر بدانیم $a < 0 < b$ و همچنین $|a| > |b|$ است، حاصل سادهٔ عبارت $|a + b| + |b - a|$ کدام است؟`,
+        options: [`$2b$`, `$-2a$`, `$-2b$`, `$0$`],
+        correct: 1,
+        feedbackOk: `تحلیل عالی! چون $a$ منفی و قدر مطلقش بزرگ‌تر از $b$ است، $a+b < 0$ (پس $|a+b| = -a-b$). همچنین $b > a$ است پس $b-a > 0$ (پس $|b-a| = b-a$). جمع این دو برابر $-2a$ است.`,
+        feedbackWrong: `عدد فرضی بگذارید تا راحت تحلیل کنید: $a = -5, b = 2$. آنگاه $|-5+2| + |2-(-5)| = 3 + 7 = 10$ که برابر $-2a$ است!`
+      },
+      {
+        id: `b-8`,
+        levelKey: `analyze`,
+        levelLabel: `تحلیل`,
+        q: `۸. چند عدد صحیح در اشتراک دو بازهٔ $A = \\{x \\in \\mathbb{R} \\mid -2 \\le x < 4\\}$ و $B = \\{x \\in \\mathbb{R} \\mid 0 < x \\le 5\\}$ قرار دارند؟`,
+        options: [`$2$ عدد`, `$3$ عدد`, `$4$ عدد`, `$5$ عدد`],
+        correct: 1,
+        feedbackOk: `درست است! اشتراک دو بازه می‌شود $0 < x < 4$؛ اعداد صحیح آن فقط $\\{1, 2, 3\\}$ یعنی ۳ عدد هستند.`,
+        feedbackWrong: `به توخالی و توپرها دقت کنید: $0$ در $B$ توخالی و $4$ در $A$ توخالی است؛ پس اشتراک یعنی $0 < x < 4$ که فقط $1, 2, 3$ را دارد.`
+      },
+      {
+        id: `b-9`,
+        levelKey: `evaluate`,
+        levelLabel: `ارزشیابی`,
+        q: `۹. دانش‌آموزی برای کسر $\\frac{21}{30}$ با دیدن عدد $3$ در تجزیهٔ $30 = 2 \\times 3 \\times 5$ نتیجه گرفته اعشار کسر متناوب است. ارزیابی شما از استدلال او چیست؟`,
+        options: [
+          `استدلالش کاملاً درست است چون $3$ در مخرج وجود دارد.`,
+          `استدلالش نادرست است؛ زیرا پیش از تجزیه کسر را ساده نکرده و در حالت ساده‌شده $\\frac{7}{10}$ مخرج فقط $2$ و $5$ دارد.`,
+          `استدلالش نادرست است؛ زیرا صورت کسر فرد است.`,
+          `استدلالش درست است؛ زیرا هر کسری که صورتش مضرب $7$ باشد متناوب است.`
+        ],
+        correct: 1,
+        feedbackOk: `ارزشیابی دقیق! شرط تجزیهٔ مخرج فقط برای کسر <strong>ساده‌شده</strong> اعتبار دارد؛ $\\frac{21}{30} = \\frac{7}{10} = 0.7$ مختوم است.`,
+        feedbackWrong: `فراموش نکنید: ابتدا باید کسر را ساده کرد! $\\frac{21}{30}$ بر $3$ ساده می‌شود و $\\frac{7}{10}$ (مختوم) به دست می‌آید.`
+      },
+      {
+        id: `b-10`,
+        levelKey: `evaluate`,
+        levelLabel: `ارزشیابی`,
+        q: `۱۰. مریم نوشته است $\\sqrt{x^2 - 4x + 4} = x - 2$ به ازای همهٔ اعداد حقیقی $x$. این ادعا را چگونه ارزیابی می‌کنید؟`,
+        options: [
+          `همواره درست است؛ چون رادیکال و توان ۲ هم را خنثی می‌کنند.`,
+          `نادرست است؛ حاصل برابر $|x - 2|$ است و به ازای $x < 2$ (مثلاً $x=0$) رابطهٔ او مقدار منفی $-2$ می‌دهد که غلط است.`,
+          `نادرست است؛ زیرا زیر رادیکال اتحاد نیست.`,
+          `تنها برای $x = 2$ نادرست است.`
+        ],
+        correct: 1,
+        feedbackOk: `آفرین بر داوری دقیق شما! $\\sqrt{(x-2)^2} = |x-2|$؛ برای $x=0$ حاصل واقعی $2$ است نه $-2$.`,
+        feedbackWrong: `این یکی از معروف‌ترین تله‌های امتحانی است: $\\sqrt{(x-2)^2} = |x-2|$ و برای $x < 2$ قرینه یعنی $2-x$ می‌شود.`
+      },
+      {
+        id: `b-11`,
+        levelKey: `create`,
+        levelLabel: `آفرینش (ترکیب)`,
+        q: `۱۱. می‌خواهیم عددی بسازیم که هم <strong>گنگ</strong> باشد و هم دقیقاً بین $\\frac{3}{2}$ و $\\sqrt{3}$ (حدود $1.732$) قرار گیرد. کدام گزینه این دو شرط را هم‌زمان می‌سازد؟`,
+        options: [
+          `$1.65$`,
+          `$\\sqrt{2}$`,
+          `$1.6060060006\\dots$`,
+          `$\\frac{1.5 + 1.7}{2}$`
+        ],
+        correct: 2,
+        feedbackOk: `آفرینش درست! عدد $1.6060060006\\dots$ هم اعشار نامتناهی غیرمتناوب (گنگ) است و هم بین $1.5$ و $1.732$ قرار دارد.`,
+        feedbackWrong: `گزینه‌های $1.65$ و $\\frac{1.5+1.7}{2}=1.6$ گویا هستند و $\\sqrt{2} \\approx 1.41$ کوچک‌تر از $\\frac{3}{2}=1.5$ است.`
+      },
+      {
+        id: `b-12`,
+        levelKey: `create`,
+        levelLabel: `آفرینش (ترکیب)`,
+        q: `۱۲. اگر بخواهیم بازه‌ای بسازیم که شامل تمام عددهای حقیقی با «فاصلهٔ کمتر از ۳ واحد از نقطهٔ $1$» باشد، نمایش مجموعه‌ای آن و تعداد اعداد صحیحش کدام است؟`,
+        options: [
+          `$\\{x \\in \\mathbb{R} \\mid -2 < x < 4\\}$ — دارای ۵ عدد صحیح`,
+          `$\\{x \\in \\mathbb{R} \\mid -2 \\le x \\le 4\\}$ — دارای ۷ عدد صحیح`,
+          `$\\{x \\in \\mathbb{R} \\mid -3 < x < 3\\}$ — دارای ۵ عدد صحیح`,
+          `$\\{x \\in \\mathbb{R} \\mid -1 < x < 4\\}$ — دارای ۴ عدد صحیح`
+        ],
+        correct: 0,
+        feedbackOk: `ترکیب بی‌نقص! فاصلهٔ کمتر از $3$ از نقطهٔ $1$ یعنی $|x - 1| < 3 \\Rightarrow -2 < x < 4$ که ۵ عدد صحیح ($-1, 0, 1, 2, 3$) دارد.`,
+        feedbackWrong: `دقت کنید: «کمتر از ۳ واحد» یعنی بازهٔ باز ($<$)؛ ۳ واحد چپ $1$ می‌شود $-2$ و ۳ واحد راست $1$ می‌شود $4$. بین $-2$ و $4$ پنج عدد صحیح هست.`
+      }
+    ];
+
+    // =========================================================================
+    // PERSISTENT APP STATE
+    // =========================================================================
+    const DEFAULT_STATE = {
+      exampleSteps: {},       // { 'l1-o1-e1': numberOfRevealedSteps }
+      quizAnswers: {},        // { 'l1-q1': selectedIdx }
+      bloomAnswers: {},       // { 'b-1': selectedIdx }
+      activeMindNode: `root`
+    };
+
+    let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    let pythStep = 3; // 1: base+height, 2: hypotenuse, 3: compass arc
+    let bloomChartInstance = null;
+
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Ignore transient storage errors in viewer
+      }
+    }
+
+    // =========================================================================
+    // KATEX RENDER HELPER
+    // =========================================================================
+    function renderMath(targetEl) {
+      if (!targetEl || typeof renderMathInElement !== 'function') return;
+      renderMathInElement(targetEl, {
+        delimiters: [
+          { left: `$$`, right: `$$`, display: true },
+          { left: `$`, right: `$`, display: false }
+        ],
+        throwOnError: false
+      });
+    }
+
+    // =========================================================================
+    // 1. MIND MAP LOGIC
+    // =========================================================================
+    function renderMindMapControls() {
+      const chipBar = document.getElementById(`mindmap-chip-bar`);
+      if (!chipBar) return;
+      const keys = Object.keys(MINDMAP_NODES);
+      chipBar.innerHTML = keys.map(k => {
+        const activeCls = appState.activeMindNode === k ? `active` : ``;
+        return `<button type="button" class="mm-chip ${activeCls}" onclick="selectMindNode('${k}')">${MINDMAP_NODES[k].title.split(`:`)[0]}</button>`;
+      }).join(``);
+      updateMindMapDetail();
+    }
+
+    function selectMindNode(key) {
+      if (!MINDMAP_NODES[key]) return;
+      appState.activeMindNode = key;
+      Object.keys(MINDMAP_NODES).forEach(k => {
+        const g = document.getElementById(`mm-svg-${k}`);
+        if (g) {
+          if (k === key) g.classList.add(`active`);
+          else g.classList.remove(`active`);
+        }
+      });
+      renderMindMapControls();
+      saveState();
+    }
+
+    function updateMindMapDetail() {
+      const box = document.getElementById(`mindmap-detail-body`);
+      if (!box) return;
+      const node = MINDMAP_NODES[appState.activeMindNode] || MINDMAP_NODES.root;
+      box.innerHTML = `
+        <div style="display:grid; gap:var(--space-sm);">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-xs);">
+            <strong style="font-size:1.1rem; color:var(--primary);">${node.title}</strong>
+            <span class="section-tag">${node.tag}</span>
+          </div>
+          <p style="margin:0; line-height:1.75;">${node.summary}</p>
+          <div>
+            <a class="btn btn-primary" href="${node.jump}">رفتن به بخش مربوطه</a>
+          </div>
+        </div>
+      `;
+      renderMath(box);
+    }
+
+    // =========================================================================
+    // 2. LESSON 1 INTERACTIVE LABS
+    // =========================================================================
+    function gcd(a, b) {
+      let x = Math.abs(a), y = Math.abs(b);
+      while (y !== 0) {
+        const t = y;
+        y = x % y;
+        x = t;
+      }
+      return x || 1;
+    }
+
+    function factorPrimes(n) {
+      const factors = {};
+      let d = 2, val = n;
+      while (d * d <= val) {
+        while (val % d === 0) {
+          factors[d] = (factors[d] || 0) + 1;
+          val = val / d;
+        }
+        d++;
+      }
+      if (val > 1) factors[val] = (factors[val] || 0) + 1;
+      return factors;
+    }
+
+    function computeDecimalExpansion(num, den) {
+      const sign = (num < 0) !== (den < 0) && num !== 0 ? `-` : ``;
+      let a = Math.abs(num);
+      const b = Math.abs(den);
+      const intPart = Math.floor(a / b);
+      let rem = a % b;
+      if (rem === 0) return `${sign}${intPart}`;
+      const seen = {};
+      let digits = ``;
+      let idx = 0;
+      while (rem !== 0 && seen[rem] === undefined && idx < 18) {
+        seen[rem] = idx;
+        rem *= 10;
+        digits += Math.floor(rem / b);
+        rem = rem % b;
+        idx++;
+      }
+      if (rem === 0) {
+        return `${sign}${intPart}.${digits}`;
+      }
+      if (seen[rem] !== undefined) {
+        const nonRep = digits.slice(0, seen[rem]);
+        const rep = digits.slice(seen[rem]);
+        return `${sign}${intPart}.${nonRep}\\overline{${rep}}`;
+      }
+      return `${sign}${intPart}.${digits}\\dots`;
+    }
+
+    function setDecimalPreset(a, b) {
+      const numEl = document.getElementById(`l1-num`);
+      const denEl = document.getElementById(`l1-den`);
+      if (numEl) numEl.value = a;
+      if (denEl) denEl.value = b;
+      updateDecimalLab();
+    }
+
+    function updateDecimalLab() {
+      const numEl = document.getElementById(`l1-num`);
+      const denEl = document.getElementById(`l1-den`);
+      const out = document.getElementById(`l1-decimal-out`);
+      if (!numEl || !denEl || !out) return;
+
+      const a = parseInt(numEl.value, 10);
+      const b = parseInt(denEl.value, 10);
+      if (isNaN(a) || isNaN(b) || b === 0) {
+        out.innerHTML = `<span style="color:var(--error); font-weight:700;">مخرج نمی‌تواند صفر یا خالی باشد! (کسر با مخرج صفر گویا نیست)</span>`;
+        return;
+      }
+
+      const g = gcd(a, b);
+      const sa = (b < 0 ? -a : a) / g;
+      const sb = Math.abs(b) / g;
+      const factors = factorPrimes(sb);
+      const primeKeys = Object.keys(factors).map(Number);
+      const hasOther = primeKeys.some(p => p !== 2 && p !== 5);
+      const factorText = sb === 1 ? `1` : primeKeys.map(p => factors[p] > 1 ? `${p}^{${factors[p]}}` : `${p}`).join(` \\times `);
+      const decLatex = computeDecimalExpansion(sa, sb);
+
+      const typeLabel = hasOther
+        ? `<strong style="color:var(--error);">اعشاری متناوب</strong> (به دلیل وجود عامل اول غیر از ۲ و ۵)`
+        : `<strong style="color:var(--secondary);">اعشاری مختوم</strong> (مخرج ساده‌شده فقط عامل ۲ و ۵ دارد)`;
+
+      out.innerHTML = `
+        <div>۱. ساده‌سازی کسر: $\\frac{${a}}{${b}} ${g > 1 || b < 0 ? `= \\frac{${sa}}{${sb}}` : `\\text{ (ساده‌شده است)}`}$</div>
+        <div>۲. تجزیهٔ مخرج ساده‌شده: $${sb} = ${factorText}$</div>
+        <div>۳. نتیجه: ${typeLabel}</div>
+        <div>۴. نمایش اعشاری: $${decLatex}$</div>
+      `;
+      renderMath(out);
+    }
+
+    function updateDensityLab() {
+      const a1El = document.getElementById(`d-a1`);
+      const b1El = document.getElementById(`d-b1`);
+      const a2El = document.getElementById(`d-a2`);
+      const b2El = document.getElementById(`d-b2`);
+      const multEl = document.getElementById(`d-mult`);
+      const out = document.getElementById(`l1-density-out`);
+      if (!a1El || !b1El || !a2El || !b2El || !multEl || !out) return;
+
+      const a1 = parseInt(a1El.value, 10) || 0;
+      const b1 = parseInt(b1El.value, 10) || 1;
+      const a2 = parseInt(a2El.value, 10) || 0;
+      const b2 = parseInt(b2El.value, 10) || 1;
+      const k = parseInt(multEl.value, 10) || 1;
+
+      if (b1 === 0 || b2 === 0) {
+        out.innerHTML = `<span style="color:var(--error); font-weight:700;">مخرج کسرها نمی‌تواند صفر باشد.</span>`;
+        return;
+      }
+
+      const lcmBase = Math.abs(b1 * b2) / gcd(b1, b2);
+      const commonDen = lcmBase * k;
+      const n1 = (a1 * (commonDen / b1));
+      const n2 = (a2 * (commonDen / b2));
+      const low = Math.min(n1, n2);
+      const high = Math.max(n1, n2);
+
+      const midList = [];
+      for (let num = low + 1; num < high && midList.length < 5; num++) {
+        midList.push(`\\frac{${num}}{${commonDen}}`);
+      }
+
+      const avgNum = (a1 * b2 + a2 * b1);
+      const avgDen = 2 * b1 * b2;
+      const gAvg = gcd(avgNum, avgDen);
+
+      out.innerHTML = `
+        <div>هم‌مخرج با ضریب $k=${k}$: $\\frac{${n1}}{${commonDen}}$ و $\\frac{${n2}}{${commonDen}}$</div>
+        <div>${midList.length ? `کسرهای میانی یافت‌شده: $${midList.join(` \\; , \\; `)}$` : `برای یافتن کسر بین این دو، ضریب $k$ را افزایش دهید!`}</div>
+        <div>میانگین دقیق دو کسر: $\\frac{${avgNum / gAvg}}{${avgDen / gAvg}}$</div>
+      `;
+      renderMath(out);
+    }
+
+    // =========================================================================
+    // 3. LESSON 2 INTERACTIVE LABS (PYTHAGORAS SVG & INTERVAL SVG)
+    // =========================================================================
+    const PYTH_CONFIG = {
+      '2': { rad: 2, a: 1, b: 1, sign: 1, label: `√2 ≈ 1.41`, text: `$2 = 1^2 + 1^2$` },
+      '5': { rad: 5, a: 2, b: 1, sign: 1, label: `√5 ≈ 2.24`, text: `$5 = 2^2 + 1^2$` },
+      '8': { rad: 8, a: 2, b: 2, sign: 1, label: `√8 ≈ 2.83`, text: `$8 = 2^2 + 2^2$` },
+      '10': { rad: 10, a: 3, b: 1, sign: 1, label: `√10 ≈ 3.16`, text: `$10 = 3^2 + 1^2$` },
+      '13': { rad: 13, a: 3, b: 2, sign: 1, label: `√13 ≈ 3.61`, text: `$13 = 3^2 + 2^2$` },
+      '17': { rad: 17, a: 4, b: 1, sign: 1, label: `√17 ≈ 4.12`, text: `$17 = 4^2 + 1^2$` },
+      '-5': { rad: 5, a: 2, b: 1, sign: -1, label: `-√5 ≈ -2.24`, text: `$5 = 2^2 + 1^2$ (در جهت منفی)` }
+    };
+
+    function cyclePythStep() {
+      pythStep = pythStep >= 3 ? 1 : pythStep + 1;
+      updatePythagorasLab();
+    }
+
+    function updatePythagorasLab() {
+      const sel = document.getElementById(`pyth-select`);
+      const svgBox = document.getElementById(`pyth-svg-container`);
+      const txtBox = document.getElementById(`pyth-text-out`);
+      const btn = document.getElementById(`pyth-step-btn`);
+      if (!sel || !svgBox || !txtBox) return;
+
+      const cfg = PYTH_CONFIG[sel.value] || PYTH_CONFIG['10'];
+      const rVal = Math.sqrt(cfg.rad) * cfg.sign;
+      const minX = cfg.sign < 0 ? -4 : -1;
+      const maxX = cfg.sign < 0 ? 2 : 5;
+      const W = 540, H = 220;
+      const pad = 42;
+      const yAxis = 165;
+      const scaleX = (W - 2 * pad) / (maxX - minX);
+      const scaleY = 46;
+      const toX = x => pad + (x - minX) * scaleX;
+      const originX = toX(0);
+      const baseX = toX(cfg.a * cfg.sign);
+      const topY = yAxis - cfg.b * scaleY;
+      const targetX = toX(rVal);
+      const arcRadius = Math.abs(targetX - originX);
+
+      let ticks = ``;
+      for (let i = minX; i <= maxX; i++) {
+        const tx = toX(i);
+        ticks += `
+          <line x1="${tx}" y1="${yAxis - 6}" x2="${tx}" y2="${yAxis + 6}" stroke="var(--primary)" stroke-width="2" />
+          <text x="${tx}" y="${yAxis + 24}" text-anchor="middle" fill="var(--primary)" font-size="13" font-weight="700" font-family="IBM Plex Mono, monospace">${i}</text>
+        `;
+      }
+
+      const step1Svg = `
+        <line x1="${originX}" y1="${yAxis}" x2="${baseX}" y2="${yAxis}" stroke="var(--secondary)" stroke-width="4" />
+        <line x1="${baseX}" y1="${yAxis}" x2="${baseX}" y2="${topY}" stroke="var(--secondary)" stroke-width="3" />
+        <text x="${(originX + baseX) / 2}" y="${yAxis - 8}" text-anchor="middle" fill="var(--secondary)" font-size="12" font-weight="700">${cfg.a}</text>
+        <text x="${baseX + (cfg.sign > 0 ? 12 : -12)}" y="${(yAxis + topY) / 2}" text-anchor="middle" fill="var(--secondary)" font-size="12" font-weight="700">${cfg.b}</text>
+      `;
+
+      const step2Svg = pythStep >= 2 ? `
+        <line x1="${originX}" y1="${yAxis}" x2="${baseX}" y2="${topY}" stroke="var(--outline)" stroke-width="3" />
+        <text x="${(originX + baseX) / 2}" y="${(yAxis + topY) / 2 - 10}" text-anchor="middle" fill="var(--tertiary)" font-size="13" font-weight="800">${cfg.label.split(' ')[0]}</text>
+      ` : ``;
+
+      const sweepFlag = cfg.sign > 0 ? 1 : 0;
+      const step3Svg = pythStep >= 3 ? `
+        <path d="M ${baseX} ${topY} A ${arcRadius} ${arcRadius} 0 0 ${sweepFlag} ${targetX} ${yAxis}" fill="none" stroke="var(--error)" stroke-width="2" stroke-dasharray="5 4" />
+        <circle cx="${targetX}" cy="${yAxis}" r="6" fill="var(--error)" stroke="var(--surface-container-low)" stroke-width="2" />
+        <text x="${targetX}" y="${yAxis - 16}" text-anchor="middle" fill="var(--error)" font-size="13" font-weight="800">${cfg.label}</text>
+      ` : ``;
+
+      svgBox.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="نمودار رسم فیثاغورسی روی محور اعداد">
+          <line x1="${pad - 18}" y1="${yAxis}" x2="${W - pad + 18}" y2="${yAxis}" stroke="var(--primary)" stroke-width="2" />
+          ${ticks}
+          ${step1Svg}
+          ${step2Svg}
+          ${step3Svg}
+        </svg>
+      `;
+
+      const stepMsgs = [
+        ``,
+        `مرحله ۱ از ۳: رسم ضلع افقی به طول $${cfg.a}$ و ارتفاع عمودی به طول $${cfg.b}$ (${cfg.text}).`,
+        `مرحله ۲ از ۳: رسم وتر مثلث قائم‌الزاویه به طول $\\sqrt{${cfg.a}^2 + ${cfg.b}^2} = \\sqrt{${cfg.rad}}$.`,
+        `مرحله ۳ از ۳: زدن کمان با پرگار به مرکز صفر و شعاع وتر برای یافتن نقطهٔ دقیق $${cfg.sign < 0 ? `-` : ``}\\sqrt{${cfg.rad}}$ روی محور.`
+      ];
+      txtBox.innerHTML = stepMsgs[pythStep];
+      if (btn) btn.textContent = pythStep >= 3 ? `شروع دوباره رسم` : `مرحلهٔ بعد (${pythStep + 1} از ۳)`;
+      renderMath(txtBox);
+    }
+
+    function updateIntervalLab() {
+      const aEl = document.getElementById(`int-a`);
+      const bEl = document.getElementById(`int-b`);
+      const lEl = document.getElementById(`int-left-type`);
+      const rEl = document.getElementById(`int-right-type`);
+      const svgBox = document.getElementById(`interval-svg-container`);
+      const txtBox = document.getElementById(`interval-text-out`);
+      if (!aEl || !bEl || !lEl || !rEl || !svgBox || !txtBox) return;
+
+      const a = parseInt(aEl.value, 10) || 0;
+      const b = parseInt(bEl.value, 10) || 0;
+      const leftClosed = lEl.value === `closed`;
+      const rightClosed = rEl.value === `closed`;
+
+      if (a >= b) {
+        svgBox.innerHTML = ``;
+        txtBox.innerHTML = `<span style="color:var(--error); font-weight:700;">کران چپ ($a$) باید کوچک‌تر از کران راست ($b$) باشد تا بازه غیرتهی تشکیل شود.</span>`;
+        return;
+      }
+
+      const minX = Math.min(-4, a - 1);
+      const maxX = Math.max(5, b + 1);
+      const W = 540, H = 135;
+      const pad = 36, y = 68;
+      const scale = (W - 2 * pad) / (maxX - minX);
+      const toX = x => pad + (x - minX) * scale;
+
+      let ticks = ``;
+      for (let i = minX; i <= maxX; i++) {
+        const tx = toX(i);
+        ticks += `
+          <line x1="${tx}" y1="${y - 6}" x2="${tx}" y2="${y + 6}" stroke="var(--primary)" stroke-width="1.5" />
+          <text x="${tx}" y="${y + 26}" text-anchor="middle" fill="var(--primary)" font-size="13" font-weight="600" font-family="IBM Plex Mono, monospace">${i}</text>
+        `;
+      }
+
+      const xA = toX(a), xB = toX(b);
+      svgBox.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="نمایش بازه روی محور اعداد حقیقی">
+          <line x1="${pad - 16}" y1="${y}" x2="${W - pad + 16}" y2="${y}" stroke="var(--primary)" stroke-width="2" />
+          ${ticks}
+          <line x1="${xA}" y1="${y}" x2="${xB}" y2="${y}" stroke="var(--secondary)" stroke-width="7" />
+          <circle cx="${xA}" cy="${y}" r="7" fill="${leftClosed ? `var(--secondary)` : `var(--surface-container-low)`}" stroke="var(--secondary)" stroke-width="3" />
+          <circle cx="${xB}" cy="${y}" r="7" fill="${rightClosed ? `var(--secondary)` : `var(--surface-container-low)`}" stroke="var(--secondary)" stroke-width="3" />
+        </svg>
+      `;
+
+      const symL = leftClosed ? `\\le` : `<`;
+      const symR = rightClosed ? `\\le` : `<`;
+      const intMembers = [];
+      for (let i = a; i <= b; i++) {
+        if ((i > a || leftClosed) && (i < b || rightClosed)) intMembers.push(i);
+      }
+      txtBox.innerHTML = `
+        <div>نمایش ریاضی مجموعه: $\\{x \\in \\mathbb{R} \\mid ${a} ${symL} x ${symR} ${b}\\}$</div>
+        <div>وضعیت نقاط: کران چپ (${a}) <strong>${leftClosed ? `توپر` : `توخالی`}</strong> | کران راست (${b}) <strong>${rightClosed ? `توپر` : `توخالی`}</strong></div>
+        <div>عددهای صحیح عضو این بازه: ${intMembers.length ? `<bdi dir="ltr">{ ${intMembers.join(`, `)} }</bdi>` : `تهی (هیچ عدد صحیحی ندارد)`}</div>
+      `;
+      renderMath(txtBox);
+    }
+
+    // =========================================================================
+    // 4. LESSON 3 INTERACTIVE LAB (ABSOLUTE VALUE SLIDER + DUAL SYNC)
+    // =========================================================================
+    function syncAbsFromSlider(val) {
+      const numEl = document.getElementById(`abs-num-input`);
+      if (numEl) numEl.value = val;
+      renderAbsLab(parseFloat(val));
+    }
+
+    function syncAbsFromNumber(val) {
+      const parsed = parseFloat(val);
+      if (isNaN(parsed)) return;
+      const clamped = Math.max(-7, Math.min(7, parsed));
+      const sliderEl = document.getElementById(`abs-slider`);
+      if (sliderEl) sliderEl.value = clamped;
+      renderAbsLab(clamped);
+    }
+
+    function renderAbsLab(a) {
+      const lbl = document.getElementById(`abs-val-label`);
+      const svgBox = document.getElementById(`abs-svg-container`);
+      const txtBox = document.getElementById(`abs-text-out`);
+      if (!svgBox || !txtBox) return;
+      if (lbl) lbl.textContent = a;
+
+      const W = 560, H = 135, pad = 34, y = 78;
+      const minX = -7, maxX = 7;
+      const scale = (W - 2 * pad) / (maxX - minX);
+      const toX = x => pad + (x - minX) * scale;
+
+      let ticks = ``;
+      for (let i = minX; i <= maxX; i++) {
+        const tx = toX(i);
+        ticks += `
+          <line x1="${tx}" y1="${y - 5}" x2="${tx}" y2="${y + 5}" stroke="var(--primary)" stroke-width="1.5" />
+          <text x="${tx}" y="${y + 24}" text-anchor="middle" fill="var(--primary)" font-size="11.5" font-family="IBM Plex Mono, monospace">${i}</text>
+        `;
+      }
+
+      const x0 = toX(0), xA = toX(a);
+      const dist = Math.abs(a);
+      const barStart = Math.min(x0, xA);
+      const barWidth = Math.abs(xA - x0);
+
+      svgBox.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="فاصله عدد تا مبدأ روی محور">
+          <line x1="${pad - 14}" y1="${y}" x2="${W - pad + 14}" y2="${y}" stroke="var(--primary)" stroke-width="2" />
+          ${ticks}
+          <rect x="${barStart}" y="${y - 32}" width="${Math.max(barWidth, 2)}" height="12" rx="2" fill="var(--outline)" />
+          <line x1="${x0}" y1="${y}" x2="${x0}" y2="${y - 36}" stroke="var(--primary)" stroke-width="2" stroke-dasharray="3 2" />
+          <line x1="${xA}" y1="${y}" x2="${xA}" y2="${y - 36}" stroke="var(--secondary)" stroke-width="2" stroke-dasharray="3 2" />
+          <circle cx="${xA}" cy="${y}" r="6.5" fill="var(--secondary)" />
+          <text x="${(x0 + xA) / 2}" y="${y - 40}" text-anchor="middle" fill="var(--primary)" font-size="13" font-weight="800">|a| = ${dist}</text>
+        </svg>
+      `;
+
+      const ruleMsg = a > 0
+        ? `چون $a = ${a} > 0$ مثبت است، خود عدد خارج می‌شود: $|${a}| = ${a}$.`
+        : a < 0
+          ? `چون $a = ${a} < 0$ منفی است، <strong>قرینهٔ عدد</strong> خارج می‌شود: $|${a}| = -(${a}) = ${dist}$.`
+          : `فاصلهٔ صفر تا خودش برابر صفر است: $|0| = 0$.`;
+
+      txtBox.innerHTML = `
+        <div>${ruleMsg}</div>
+        <div>بررسی رابطهٔ بنیادی: $\\sqrt{(${a})^2} = \\sqrt{${a * a}} = |${a}| = ${dist}$</div>
+      `;
+      renderMath(txtBox);
+    }
+
+    // =========================================================================
+    // 5. RENDERING OBJECTIVES & STEP-BY-STEP EXAMPLES
+    // =========================================================================
+    function renderLessonObjectives(lessonKey, containerId) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      const data = LESSONS_DATA[lessonKey];
+      if (!data) return;
+
+      container.innerHTML = data.objectives.map(obj => {
+        const examplesHtml = obj.examples.map(ex => {
+          const revealed = appState.exampleSteps[ex.id] || 0;
+          const total = ex.steps.length;
+          let stepsHtml = ``;
+          if (revealed === 0) {
+            stepsHtml = `<div class="step-placeholder">برای دیدن گام نخست حل، دکمهٔ «مرحله بعد» را بزنید.</div>`;
+          } else {
+            for (let i = 0; i < revealed && i < total; i++) {
+              const isFinal = i === total - 1;
+              stepsHtml += `
+                <div class="step-item ${isFinal ? `final-answer` : ``}">
+                  <span class="step-label">مرحله ${i + 1} از ${total}</span>
+                  <div>${ex.steps[i]}</div>
+                </div>
+              `;
+            }
+          }
+
+          return `
+            <div class="example-card-wrap">
+              <article class="example-card">
+                <div class="example-top">
+                  <div class="example-badge-row">
+                    <span class="example-num">${ex.title}</span>
+                    <span class="step-indicator">${revealed} از ${total}</span>
+                  </div>
+                  <div class="example-prompt">${ex.prompt}</div>
+                  <div class="steps-list">${stepsHtml}</div>
+                </div>
+                <div class="example-controls">
+                  <button type="button" class="btn btn-primary" onclick="advanceExampleStep('${ex.id}', ${total}, '${lessonKey}', '${containerId}')" ${revealed >= total ? `disabled` : ``}>
+                    ${revealed === 0 ? `شروع حل (مرحله ۱)` : revealed >= total ? `حل کامل شد` : `مرحله بعد`}
+                  </button>
+                  <button type="button" class="btn btn-secondary" onclick="showAllExampleSteps('${ex.id}', ${total}, '${lessonKey}', '${containerId}')" ${revealed >= total ? `disabled` : ``}>
+                    همه مراحل
+                  </button>
+                  <button type="button" class="btn btn-secondary" onclick="resetExampleStep('${ex.id}', '${lessonKey}', '${containerId}')" ${revealed === 0 ? `disabled` : ``}>
+                    از نو
+                  </button>
+                </div>
+              </article>
+            </div>
+          `;
+        }).join(``);
+
+        return `
+          <div class="objective-block">
+            <div class="objective-header">
+              <h4>${obj.title}</h4>
+              <span class="objective-count">۳ مثال مرحله‌ای</span>
+            </div>
+            <div class="examples-grid">${examplesHtml}</div>
+          </div>
+        `;
+      }).join(``);
+
+      renderMath(container);
+    }
+
+    function advanceExampleStep(exId, total, lessonKey, containerId) {
+      const curr = appState.exampleSteps[exId] || 0;
+      if (curr < total) {
+        appState.exampleSteps[exId] = curr + 1;
+        renderLessonObjectives(lessonKey, containerId);
+        updateGlobalStats();
+        saveState();
+      }
+    }
+
+    function showAllExampleSteps(exId, total, lessonKey, containerId) {
+      appState.exampleSteps[exId] = total;
+      renderLessonObjectives(lessonKey, containerId);
+      updateGlobalStats();
+      saveState();
+    }
+
+    function resetExampleStep(exId, lessonKey, containerId) {
+      appState.exampleSteps[exId] = 0;
+      renderLessonObjectives(lessonKey, containerId);
+      updateGlobalStats();
+      saveState();
+    }
+
+    // =========================================================================
+    // 6. EXERCISES & EXAM QUESTIONS
+    // =========================================================================
+    function renderExercises(lessonKey, containerId) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      const items = LESSONS_DATA[lessonKey].exercises;
+
+      container.innerHTML = items.map((item, idx) => {
+        const ansId = `${lessonKey}-ex-ans-${idx}`;
+        return `
+          <div class="exercise-item">
+            <div class="exercise-meta">
+              <span class="level-tag ${item.cls}">${item.level}</span>
+              <button type="button" class="btn btn-secondary" onclick="toggleExerciseAnswer('${ansId}', this)">مشاهده پاسخ تشریحی</button>
+            </div>
+            <div style="font-weight:600;">${item.q}</div>
+            <div class="answer-drawer" id="${ansId}" hidden>${item.a}</div>
+          </div>
+        `;
+      }).join(``);
+      renderMath(container);
+    }
+
+    function toggleExerciseAnswer(ansId, btn) {
+      const el = document.getElementById(ansId);
+      if (!el || !btn) return;
+      const isHidden = el.hasAttribute(`hidden`);
+      if (isHidden) {
+        el.removeAttribute(`hidden`);
+        btn.textContent = `بستن پاسخ`;
+      } else {
+        el.setAttribute(`hidden`, ``);
+        btn.textContent = `مشاهده پاسخ تشریحی`;
+      }
+    }
+
+    // =========================================================================
+    // 7. LESSON MINI-QUIZZES
+    // =========================================================================
+    const PERSIAN_LETTERS = [`الف`, `ب`, `ج`, `د`];
+
+    function renderLessonQuiz(lessonKey, containerId, titleText) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      const questions = LESSONS_DATA[lessonKey].quiz;
+      let answeredCount = 0;
+      let correctCount = 0;
+
+      questions.forEach(q => {
+        const ans = appState.quizAnswers[q.id];
+        if (ans !== undefined) {
+          answeredCount++;
+          if (ans === q.correct) correctCount++;
+        }
+      });
+
+      const qHtml = questions.map(q => {
+        const selected = appState.quizAnswers[q.id];
+        const isAnswered = selected !== undefined;
+        const isRight = selected === q.correct;
+
+        const optsHtml = q.options.map((opt, idx) => {
+          let cls = ``;
+          if (isAnswered) {
+            if (idx === selected && isRight) cls = `selected-correct`;
+            else if (idx === selected && !isRight) cls = `selected-wrong`;
+            else if (idx === q.correct) cls = `reveal-right`;
+          }
+          return `
+            <button type="button" class="option-btn ${cls}" onclick="answerLessonQuiz('${q.id}', ${idx}, '${lessonKey}', '${containerId}', '${titleText}')">
+              <strong>${PERSIAN_LETTERS[idx]})</strong>
+              <span>${opt}</span>
+            </button>
+          `;
+        }).join(``);
+
+        const fbHtml = isAnswered ? `
+          <div class="feedback-box ${isRight ? `feedback-correct` : `feedback-wrong`}">
+            <strong>${isRight ? `پاسخ صحیح!` : `پاسخ نادرست — نکتهٔ اصلاحی:`}</strong>
+            <span>${isRight ? q.feedbackOk : q.feedbackWrong}</span>
+          </div>
+        ` : ``;
+
+        return `
+          <div class="quiz-q-card">
+            <div style="font-weight:700;">${q.q}</div>
+            <div class="options-grid">${optsHtml}</div>
+            ${fbHtml}
+          </div>
+        `;
+      }).join(``);
+
+      container.innerHTML = `
+        <div class="quiz-top-bar">
+          <h3 style="margin:0; color:var(--primary);">${titleText}</h3>
+          <span class="section-tag">امتیاز این آزمونک: ${correctCount} از ${questions.length} (پاسخ‌داده‌شده: ${answeredCount})</span>
+        </div>
+        ${qHtml}
+      `;
+      renderMath(container);
+    }
+
+    function answerLessonQuiz(qId, optIdx, lessonKey, containerId, titleText) {
+      appState.quizAnswers[qId] = optIdx;
+      renderLessonQuiz(lessonKey, containerId, titleText);
+      updateGlobalStats();
+      saveState();
+    }
+
+    // =========================================================================
+    // 8. BLOOM'S TAXONOMY FINAL EXAM & CHART
+    // =========================================================================
+    function renderBloomExam() {
+      const container = document.getElementById(`bloom-questions-container`);
+      if (!container) return;
+
+      const qHtml = BLOOM_QUESTIONS.map(q => {
+        const selected = appState.bloomAnswers[q.id];
+        const isAnswered = selected !== undefined;
+        const isRight = selected === q.correct;
+
+        const optsHtml = q.options.map((opt, idx) => {
+          let cls = ``;
+          if (isAnswered) {
+            if (idx === selected && isRight) cls = `selected-correct`;
+            else if (idx === selected && !isRight) cls = `selected-wrong`;
+            else if (idx === q.correct) cls = `reveal-right`;
+          }
+          return `
+            <button type="button" class="option-btn ${cls}" onclick="answerBloomQuestion('${q.id}', ${idx})">
+              <strong>${PERSIAN_LETTERS[idx]})</strong>
+              <span>${opt}</span>
+            </button>
+          `;
+        }).join(``);
+
+        const fbHtml = isAnswered ? `
+          <div class="feedback-box ${isRight ? `feedback-correct` : `feedback-wrong`}">
+            <strong>${isRight ? `آفرین — تسلط در سطح ${q.levelLabel}` : `نیاز به مرور در سطح ${q.levelLabel}`}</strong>
+            <span>${isRight ? q.feedbackOk : q.feedbackWrong}</span>
+          </div>
+        ` : ``;
+
+        return `
+          <div class="quiz-q-card">
+            <div class="quiz-q-header">
+              <span class="bloom-badge">طبقه بلوم: ${q.levelLabel}</span>
+              <span class="section-tag"><bdi dir="ltr">@RiaziAfzar</bdi></span>
+            </div>
+            <div style="font-weight:700;">${q.q}</div>
+            <div class="options-grid">${optsHtml}</div>
+            ${fbHtml}
+          </div>
+        `;
+      }).join(``);
+
+      container.innerHTML = `
+        <div class="quiz-top-bar">
+          <h3 style="margin:0; color:var(--primary);">پرسش‌های آزمون جامع (۱۲ سؤال — ۲ سؤال در هر سطح هرم بلوم)</h3>
+          <span class="section-tag">طراح: شهلا مصطفایی</span>
+        </div>
+        ${qHtml}
+      `;
+      renderMath(container);
+      updateBloomAnalytics();
+    }
+
+    function answerBloomQuestion(qId, optIdx) {
+      appState.bloomAnswers[qId] = optIdx;
+      renderBloomExam();
+      updateGlobalStats();
+      saveState();
+    }
+
+    function updateBloomAnalytics() {
+      const tbody = document.getElementById(`bloom-summary-tbody`);
+      const diagBox = document.getElementById(`bloom-diagnosis-box`);
+      const canvas = document.getElementById(`bloom-chart`);
+      if (!tbody || !diagBox) return;
+
+      const scoresByLevel = [];
+      const weakLevels = [];
+      let totalAnswered = 0;
+      let totalRight = 0;
+
+      tbody.innerHTML = BLOOM_LEVELS.map(lvl => {
+        const qs = BLOOM_QUESTIONS.filter(q => q.levelKey === lvl.key);
+        let answered = 0, right = 0;
+        qs.forEach(q => {
+          if (appState.bloomAnswers[q.id] !== undefined) {
+            answered++;
+            totalAnswered++;
+            if (appState.bloomAnswers[q.id] === q.correct) {
+              right++;
+              totalRight++;
+            }
+          }
+        });
+        const pct = Math.round((right / qs.length) * 100);
+        scoresByLevel.push(pct);
+        if (answered > 0 && right < qs.length) weakLevels.push(lvl.name);
+
+        let statusText = `پاسخ داده نشده`;
+        if (answered > 0) {
+          if (right === qs.length) statusText = `تسلط کامل (۱۰۰٪)`;
+          else if (right >= 1) statusText = `تسلط نسبی (۵۰٪)`;
+          else statusText = `نیازمند مرور`;
+        }
+
+        return `
+          <tr>
+            <td><strong>${lvl.name}</strong></td>
+            <td>${right} از ${qs.length}</td>
+            <td>${statusText}</td>
+          </tr>
+        `;
+      }).join(``);
+
+      if (totalAnswered === 0) {
+        diagBox.innerHTML = `با انتخاب گزینه‌ها در آزمون جامع هرم بلوم، نمودار تسلط شناختی و توصیهٔ مطالعهٔ شخصی شما در اینجا نمایش داده می‌شود.`;
+      } else {
+        const overallPct = Math.round((totalRight / BLOOM_QUESTIONS.length) * 100);
+        diagBox.innerHTML = `
+          <div><strong>جمع‌بندی وضعیت (${totalAnswered} از ۱۲ سؤال پاسخ‌داده‌شده):</strong> امتیاز فعلی شما <strong>${totalRight} از ۱۲ (${overallPct}٪)</strong> است.</div>
+          <div>${weakLevels.length ? `سطوح نیازمند تقویت: <strong>${weakLevels.join(`، `)}</strong>. پیشنهاد می‌کنیم مثال‌های مرحله‌ای و بخش بدفهمی‌های درس‌های مرتبط را دوباره مرور کنید.` : `عالی! در تمام سطوح پاسخ‌داده‌شده تسلط کامل دارید.`}</div>
+        `;
+      }
+
+      if (canvas && typeof Chart === `function`) {
+        const styles = getComputedStyle(document.documentElement);
+        const primaryCol = styles.getPropertyValue(`--primary`).trim();
+        const goldCol = styles.getPropertyValue(`--outline`).trim();
+        const textCol = styles.getPropertyValue(`--on-surface`).trim();
+
+        const labels = BLOOM_LEVELS.map(l => l.name);
+        if (bloomChartInstance) {
+          bloomChartInstance.data.datasets[0].data = scoresByLevel;
+          bloomChartInstance.update();
+        } else {
+          bloomChartInstance = new Chart(canvas.getContext(`2d`), {
+            type: `bar`,
+            data: {
+              labels,
+              datasets: [{
+                label: `درصد تسلط`,
+                data: scoresByLevel,
+                backgroundColor: primaryCol,
+                borderColor: goldCol,
+                borderWidth: 2
+              }]
+            },
+            options: {
+              indexAxis: `y`,
+              responsive: true,
+              maintainAspectRatio: false,
+              scales: {
+                x: {
+                  min: 0,
+                  max: 100,
+                  ticks: { color: textCol, callback: v => `${v}%` }
+                },
+                y: {
+                  ticks: { color: textCol, font: { family: `Vazirmatn`, size: 12 } }
+                }
+              },
+              plugins: {
+                legend: { display: false }
+              }
+            }
+          });
+        }
+      }
+    }
+
+    // =========================================================================
+    // 9. GLOBAL PROGRESS, RESET & REPORT EXPORT
+    // =========================================================================
+    function updateGlobalStats() {
+      let totalExamples = 0, completedExamples = 0;
+      [`l1`, `l2`, `l3`].forEach(lk => {
+        LESSONS_DATA[lk].objectives.forEach(obj => {
+          obj.examples.forEach(ex => {
+            totalExamples++;
+            if ((appState.exampleSteps[ex.id] || 0) >= ex.steps.length) {
+              completedExamples++;
+            }
+          });
+        });
+      });
+
+      let totalQuiz = 0, rightQuiz = 0, answeredQuiz = 0;
+      [`l1`, `l2`, `l3`].forEach(lk => {
+        LESSONS_DATA[lk].quiz.forEach(q => {
+          totalQuiz++;
+          if (appState.quizAnswers[q.id] !== undefined) {
+            answeredQuiz++;
+            if (appState.quizAnswers[q.id] === q.correct) rightQuiz++;
+          }
+        });
+      });
+
+      let answeredBloom = 0, rightBloom = 0;
+      BLOOM_QUESTIONS.forEach(q => {
+        if (appState.bloomAnswers[q.id] !== undefined) {
+          answeredBloom++;
+          if (appState.bloomAnswers[q.id] === q.correct) rightBloom++;
+        }
+      });
+
+      const kpiEx = document.getElementById(`kpi-examples`);
+      const kpiQz = document.getElementById(`kpi-quizzes`);
+      const kpiBl = document.getElementById(`kpi-bloom`);
+      const progTxt = document.getElementById(`global-progress-text`);
+
+      if (kpiEx) kpiEx.textContent = `${completedExamples} از ${totalExamples}`;
+      if (kpiQz) kpiQz.textContent = `${rightQuiz} از ${totalQuiz} (پاسخ: ${answeredQuiz})`;
+      if (kpiBl) kpiBl.textContent = `${rightBloom} از ${BLOOM_QUESTIONS.length} (پاسخ: ${answeredBloom})`;
+
+      const totalTasks = totalExamples + totalQuiz + BLOOM_QUESTIONS.length;
+      const doneTasks = completedExamples + answeredQuiz + answeredBloom;
+      const pct = Math.round((doneTasks / totalTasks) * 100);
+      if (progTxt) progTxt.textContent = `پیشرفت یادگیری: ${pct}٪`;
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.innerHTML = `<i data-lucide="alert-circle" aria-hidden="true" width="16" height="16"></i> تایید بازنشانی؟`;
+        if (window.lucide) window.lucide.createIcons();
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true" width="16" height="16"></i> بازنشانی پیشرفت`;
+            if (window.lucide) window.lucide.createIcons();
+          }
+        }, 4000);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true" width="16" height="16"></i> بازنشانی پیشرفت`;
+      appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      renderAllDynamicContent();
+      saveState();
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function exportProgressReport() {
+      const lines = [
+        `کارنامه آموزشی فصل دوم ریاضی پایه نهم (عددهای حقیقی)`,
+        `طراح: شهلا مصطفایی | کانال ایتا: @RiaziAfzar`,
+        `----------------------------------------------------`
+      ];
+
+      let exDone = 0, exTotal = 0;
+      [`l1`, `l2`, `l3`].forEach(lk => {
+        LESSONS_DATA[lk].objectives.forEach(o => o.examples.forEach(e => {
+          exTotal++;
+          if ((appState.exampleSteps[e.id] || 0) >= e.steps.length) exDone++;
+        }));
+      });
+      lines.push(`مثال‌های مرحله‌ای تکمیل‌شده: ${exDone} از ${exTotal}`);
+
+      [`l1`, `l2`, `l3`].forEach((lk, i) => {
+        const qs = LESSONS_DATA[lk].quiz;
+        let r = 0;
+        qs.forEach(q => { if (appState.quizAnswers[q.id] === q.correct) r++; });
+        lines.push(`آزمونک درس ${i + 1}: ${r} از ${qs.length}`);
+      });
+
+      lines.push(`--- نتایج آزمون جامع هرم بلوم ---`);
+      BLOOM_LEVELS.forEach(lvl => {
+        const qs = BLOOM_QUESTIONS.filter(q => q.levelKey === lvl.key);
+        let r = 0;
+        qs.forEach(q => { if (appState.bloomAnswers[q.id] === q.correct) r++; });
+        lines.push(`${lvl.name}: ${r} از ${qs.length}`);
+      });
+
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `riazi9-ch2-report.txt`
+        });
+      }
+    }
+
+    // =========================================================================
+    // 10. INITIALIZATION
+    // =========================================================================
+    function renderAllDynamicContent() {
+      renderMindMapControls();
+      selectMindNode(appState.activeMindNode || `root`);
+
+      updateDecimalLab();
+      updateDensityLab();
+      updatePythagorasLab();
+      updateIntervalLab();
+      renderAbsLab(parseFloat((document.getElementById(`abs-slider`) || {}).value || `-3.5`));
+
+      renderLessonObjectives(`l1`, `l1-objectives-container`);
+      renderLessonObjectives(`l2`, `l2-objectives-container`);
+      renderLessonObjectives(`l3`, `l3-objectives-container`);
+
+      renderExercises(`l1`, `l1-exercises-container`);
+      renderExercises(`l2`, `l2-exercises-container`);
+      renderExercises(`l3`, `l3-exercises-container`);
+
+      renderLessonQuiz(`l1`, `l1-quiz-container`, `آزمونک تعاملی درس اول (عددهای گویا)`);
+      renderLessonQuiz(`l2`, `l2-quiz-container`, `آزمونک تعاملی درس دوم (عددهای حقیقی)`);
+      renderLessonQuiz(`l3`, `l3-quiz-container`, `آزمونک تعاملی درس سوم (قدر مطلق و تقریب)`);
+
+      renderBloomExam();
+      updateGlobalStats();
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              exampleSteps: saved.exampleSteps || {},
+              quizAnswers: saved.quizAnswers || {},
+              bloomAnswers: saved.bloomAnswers || {},
+              activeMindNode: saved.activeMindNode || `root`
+            };
+          }
+        }
+      } catch (e) {
+        // Fallback to clean state
+      }
+
+      renderAllDynamicContent();
+      renderMath(document.body);
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
