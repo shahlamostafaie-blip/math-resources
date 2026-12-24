@@ -1,0 +1,2905 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="charter">
+  <title>درسنامه تعاملی فصل اول ریاضی هشتم — عددهای صحیح و گویا</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Naskh+Arabic:wght@500;600;700&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+  <script defer src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Charter base palette adapted to user specification */
+      --background: #F8F6EE;
+      --surface-container-low: #FFFDF8;
+      --surface-container: #EFEAD8;
+      --surface-container-high: #E5DEC6;
+
+      --on-surface: #142230;
+      --on-surface-variant: #465463;
+
+      --outline: #DFA63D;
+      --outline-strong: #B88323;
+      --outline-variant: #D9CFAF;
+
+      --primary: #102E45;
+      --primary-deep: #0A2031;
+      --on-primary: #F8F6EE;
+      --primary-container: #E3EAF1;
+      --on-primary-container: #102E45;
+      --secondary: #1F6E4A;
+      --secondary-container: #E4F2EB;
+      --tertiary: #7A5613;
+      --tertiary-container: #FBF1D7;
+      --error: #9B2C2C;
+      --error-container: #FCEAEA;
+      --on-error: #FFFDF8;
+
+      --accent-gold: #DFA63D;
+      --accent-gold-soft: #F3D999;
+
+      /* Data visualization series */
+      --data-1: #102E45;
+      --data-2: #7A5613;
+      --data-3: #1F6E4A;
+      --data-4: #3E6B89;
+      --data-context: #C7BEA2;
+
+      /* Fonts */
+      --font-headline: 'Noto Naskh Arabic', 'Vazirmatn', serif;
+      --font-body: 'Vazirmatn', sans-serif;
+      --font-label: 'Vazirmatn', 'IBM Plex Mono', sans-serif;
+      --font-mono: 'IBM Plex Mono', 'Vazirmatn', monospace;
+
+      /* Shape (Charter crisp institutional corners) */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --brass-rule: 2px solid var(--outline);
+      --navy-rule: 2px solid var(--primary);
+      --hairline: 1px solid var(--outline-variant);
+      --leaf-underline: 0 1px 0 var(--outline-variant);
+
+      /* 2. Semantic & focus tokens */
+      --positive: #1F6E4A;
+      --warning: #9C5700;
+      --focus: #DFA63D;
+
+      /* 3. Type scale (Narrative) */
+      --display-size: clamp(1.85rem, 1.35rem + 2.1vw, 2.85rem);
+      --headline-size: clamp(1.35rem, 1.1rem + 1.1vw, 1.85rem);
+      --subhead-size: clamp(1.1rem, 1rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.1rem);
+      --label-size: clamp(0.78rem, 0.75rem + 0.12vw, 0.85rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 3.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 400ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.75;
+      letter-spacing: 0;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+    }
+
+    .katex, .katex-display {
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: var(--space-xs) 0;
+      margin: var(--space-sm) 0;
+    }
+    bdi[dir="ltr"] {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Charter Title Band */
+    .title-band {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-bottom: 4px solid var(--accent-gold);
+      padding: var(--space-xl) var(--space-lg) var(--space-lg);
+    }
+    .title-band-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+    .band-kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-strong);
+      font-size: var(--label-size);
+      color: var(--accent-gold-soft);
+    }
+    .designer-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-xs) var(--space-md);
+      background-color: var(--primary-deep);
+      border: 1px solid var(--accent-gold);
+      border-radius: var(--rounded);
+      color: var(--accent-gold);
+      font-weight: 600;
+      font-size: var(--label-size);
+    }
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--accent-gold);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .title-band .lede {
+      font-size: var(--subhead-size);
+      color: var(--on-primary);
+      max-width: 68ch;
+      margin: 0 0 var(--space-lg) 0;
+      line-height: 1.65;
+    }
+    .hero-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .hero-stat {
+      background-color: var(--primary-deep);
+      border: 1px solid var(--outline-strong);
+      border-top: 3px solid var(--accent-gold);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .hero-stat-label {
+      font-size: var(--label-size);
+      color: var(--accent-gold-soft);
+      display: block;
+    }
+    .hero-stat-value {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--accent-gold);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Quick Index Strip */
+    .index-nav {
+      background-color: var(--surface-container-low);
+      border-bottom: 2px solid var(--primary);
+      padding: var(--space-sm) var(--space-lg);
+    }
+    .index-nav-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .index-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .index-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background-color: var(--background);
+      color: var(--primary);
+      text-decoration: none;
+      font-size: var(--label-size);
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .index-link:hover {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .progress-summary {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Main Page Grid */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg);
+      max-width: 1160px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Section Header Bar (Navy & Mustard Gold) */
+    .section-band-head {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-right: 6px solid var(--accent-gold);
+      border-bottom: 2px solid var(--accent-gold);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .section-band-kicker {
+      font-size: var(--label-size);
+      color: var(--accent-gold-soft);
+      font-weight: 600;
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .section-band-head h2 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      color: var(--accent-gold);
+      margin: 0;
+      line-height: 1.3;
+    }
+    .section-band-tag {
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--accent-gold);
+      border-radius: var(--rounded);
+      color: var(--accent-gold-soft);
+      font-size: var(--label-size);
+      font-weight: 600;
+      background-color: var(--primary-deep);
+    }
+
+    /* Charter Figure / Content Card */
+    .charter-card {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--primary);
+      border-top: 3px solid var(--accent-gold);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+    .charter-card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+    .charter-card-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Badges & Callout Variants */
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 600;
+      border: 1px solid var(--primary);
+      background-color: var(--primary-container);
+      color: var(--primary);
+    }
+    .tag-pill--gold {
+      border-color: var(--outline-strong);
+      background-color: var(--tertiary-container);
+      color: var(--tertiary);
+    }
+    .tag-pill--green {
+      border-color: var(--secondary);
+      background-color: var(--secondary-container);
+      color: var(--secondary);
+    }
+    .tag-pill--error {
+      border-color: var(--error);
+      background-color: var(--error-container);
+      color: var(--error);
+    }
+
+    /* Two-column editorial grid for Objectives + Core Lesson */
+    .lesson-split {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+
+    /* Specialized Pedagogical Boxes (Tip, Misconception, Sampad) */
+    .pedagogy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .ped-box {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .ped-box--tip {
+      border-right: 5px solid var(--secondary);
+    }
+    .ped-box--trap {
+      border-right: 5px solid var(--error);
+    }
+    .ped-box--sampad {
+      border-right: 5px solid var(--accent-gold);
+      background-color: var(--tertiary-container);
+      border-color: var(--outline);
+    }
+    .ped-box h4 {
+      margin: 0 0 var(--space-sm) 0;
+      font-size: var(--body-size);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .ped-box--tip h4 { color: var(--secondary); }
+    .ped-box--trap h4 { color: var(--error); }
+    .ped-box--sampad h4 { color: var(--tertiary); }
+
+    .ped-box p, .ped-box ul {
+      margin: 0;
+      font-size: 0.96rem;
+      line-height: 1.7;
+    }
+    .ped-box ul {
+      padding-right: 1.25rem;
+    }
+
+    /* Misconception Table */
+    .trap-compare {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+    .trap-wrong {
+      background-color: var(--error-container);
+      border-right: 3px solid var(--error);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+    }
+    .trap-right {
+      background-color: var(--secondary-container);
+      border-right: 3px solid var(--secondary);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+    }
+
+    /* Interactive Step-by-Step Example Box */
+    .example-stepper {
+      background-color: var(--surface-container-low);
+      border: 2px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      margin-bottom: var(--space-lg);
+    }
+    .example-stepper-head {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-sm) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: 2px solid var(--accent-gold);
+    }
+    .example-stepper-head h4 {
+      margin: 0;
+      color: var(--accent-gold);
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+    }
+    .example-stepper-body {
+      padding: var(--space-lg);
+    }
+    .example-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .example-problem-box {
+      background-color: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-bottom: var(--space-md);
+      font-weight: 600;
+    }
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-right: 4px solid var(--primary);
+      border-radius: var(--rounded);
+      animation: stepSlide var(--dur-short) var(--ease-out);
+    }
+    .step-item--final {
+      border-right-color: var(--secondary);
+      background-color: var(--secondary-container);
+    }
+    .step-num-badge {
+      flex-shrink: 0;
+      min-width: 30px;
+      height: 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--primary);
+      color: var(--accent-gold);
+      font-weight: 700;
+      border-radius: var(--rounded);
+      font-variant-numeric: tabular-nums;
+      font-size: var(--label-size);
+    }
+    .step-item--final .step-num-badge {
+      background-color: var(--secondary);
+      color: var(--on-primary);
+    }
+
+    @keyframes stepSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--primary);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--accent-gold);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--primary-deep);
+    }
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--primary-container);
+    }
+    .btn-gold {
+      background-color: var(--accent-gold);
+      color: var(--primary-deep);
+      border-color: var(--outline-strong);
+    }
+    .btn-gold:hover:not(:disabled) {
+      background-color: var(--accent-gold-soft);
+    }
+    .btn-tab-active {
+      background-color: var(--primary);
+      color: var(--accent-gold);
+    }
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: var(--space-sm);
+    }
+
+    /* Interactive Mind Map */
+    .mindmap-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .mindmap-svg-wrap {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm);
+      min-height: 360px;
+    }
+    .mindmap-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .mm-node {
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out);
+    }
+    .mm-node:hover rect {
+      stroke-width: 3;
+    }
+    .mm-node-rect {
+      fill: var(--surface-container-low);
+      stroke: var(--primary);
+      stroke-width: 2;
+      rx: 6;
+    }
+    .mm-node--center .mm-node-rect {
+      fill: var(--primary);
+      stroke: var(--accent-gold);
+      stroke-width: 3;
+    }
+    .mm-node--active .mm-node-rect {
+      fill: var(--tertiary-container);
+      stroke: var(--accent-gold);
+      stroke-width: 3;
+    }
+    .mm-node--center .mm-node-text {
+      fill: var(--accent-gold);
+      font-weight: 700;
+    }
+    .mm-node-text {
+      fill: var(--primary);
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .mm-node-sub {
+      fill: var(--on-surface-variant);
+      font-family: var(--font-body);
+      font-size: 11px;
+    }
+    .mm-branch-line {
+      stroke: var(--outline-strong);
+      stroke-width: 2;
+      fill: none;
+    }
+    .mm-detail-panel {
+      background-color: var(--surface-container-low);
+      border: 2px solid var(--primary);
+      border-top: 4px solid var(--accent-gold);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    /* Math Lab Containers */
+    .math-lab {
+      background-color: var(--surface-container-low);
+      border: 2px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      margin-bottom: var(--space-lg);
+      overflow: hidden;
+      container-type: inline-size;
+    }
+    .math-lab-head {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-sm) var(--space-lg);
+      border-bottom: 2px solid var(--accent-gold);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .math-lab-head h4 {
+      margin: 0;
+      color: var(--accent-gold);
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .math-lab-body {
+      padding: var(--space-lg);
+    }
+    .lab-inputs-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-group label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .field-input, .field-select {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-size: 1rem;
+      font-variant-numeric: tabular-nums;
+      min-width: 82px;
+    }
+    .field-select {
+      padding-left: var(--space-lg);
+    }
+    .lab-viz-box {
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .lab-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Interactive Quizzes */
+    .quiz-box {
+      background-color: var(--surface-container-low);
+      border: 2px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      margin-top: var(--space-lg);
+    }
+    .quiz-head {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-md) var(--space-lg);
+      border-bottom: 3px solid var(--accent-gold);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .quiz-head h4 {
+      margin: 0;
+      color: var(--accent-gold);
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+    }
+    .quiz-score-pill {
+      padding: var(--space-xs) var(--space-md);
+      background-color: var(--primary-deep);
+      border: 1px solid var(--accent-gold);
+      border-radius: var(--rounded);
+      color: var(--accent-gold);
+      font-weight: 700;
+      font-size: var(--label-size);
+      font-variant-numeric: tabular-nums;
+    }
+    .quiz-body {
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .quiz-q-card {
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .quiz-q-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-sm);
+    }
+    .quiz-q-text {
+      font-weight: 600;
+      margin: 0 0 var(--space-md) 0;
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-opt-btn {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      text-align: start;
+      gap: var(--space-sm);
+      min-height: 46px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.96rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt-btn:hover:not(:disabled) {
+      background-color: var(--primary-container);
+    }
+    .quiz-opt-btn.opt-correct {
+      background-color: var(--secondary-container);
+      border-color: var(--secondary);
+      box-shadow: inset 0 0 0 1px var(--secondary);
+      font-weight: 700;
+    }
+    .quiz-opt-btn.opt-wrong {
+      background-color: var(--error-container);
+      border-color: var(--error);
+      box-shadow: inset 0 0 0 1px var(--error);
+    }
+    .quiz-opt-label {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .quiz-feedback {
+      margin-top: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.92rem;
+      line-height: 1.65;
+    }
+    .quiz-feedback--ok {
+      background-color: var(--secondary-container);
+      border-right: 4px solid var(--secondary);
+      color: var(--on-surface);
+    }
+    .quiz-feedback--err {
+      background-color: var(--error-container);
+      border-right: 4px solid var(--error);
+      color: var(--on-surface);
+    }
+
+    /* Bloom Taxonomy Analysis Panel */
+    .bloom-report {
+      background-color: var(--surface-container-low);
+      border: 2px solid var(--primary);
+      border-top: 4px solid var(--accent-gold);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .bloom-bars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+    .bloom-level-row {
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .bloom-level-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: var(--label-size);
+      font-weight: 700;
+      margin-bottom: var(--space-xs);
+    }
+    .bloom-track {
+      height: 10px;
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .bloom-fill {
+      height: 100%;
+      background-color: var(--primary);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .bloom-fill--high { background-color: var(--secondary); }
+    .bloom-fill--mid { background-color: var(--accent-gold); }
+    .bloom-fill--low { background-color: var(--error); }
+
+    /* Signature Strip & Footer */
+    .mid-signature-strip {
+      background-color: var(--surface-container);
+      border-top: 1px solid var(--outline);
+      border-bottom: 1px solid var(--outline);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: var(--label-size);
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .site-footer {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-top: 4px solid var(--accent-gold);
+      padding: var(--space-xl) var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+    .site-footer-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .site-footer strong {
+      color: var(--accent-gold);
+    }
+
+    /* Container & Responsive Breakpoints */
+    @container (max-width: 520px) {
+      .lab-inputs-grid { flex-direction: column; align-items: stretch; }
+    }
+
+    @media (max-width: 860px) {
+      .mindmap-layout { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md) var(--space-sm); gap: var(--space-lg); }
+      .title-band { padding: var(--space-lg) var(--space-md); }
+      .index-nav { padding: var(--space-sm); }
+      .charter-card { padding: var(--space-md); }
+      .quiz-body { padding: var(--space-md); }
+      .quiz-options { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Charter Navy & Gold Header Band -->
+  <header class="title-band">
+    <div class="title-band-inner">
+      <div class="band-kicker-row">
+        <span>ریاضی پایه هشتم — بسته آموزشی جامع کتاب درسی و تکمیلی سمپاد</span>
+        <div class="designer-badge">
+          <i data-lucide="award" aria-hidden="true"></i>
+          <span>طراح: شهلا مصطفایی</span>
+          <span>|</span>
+          <span>کانال ایتا: <bdi dir="ltr">@RiaziAfzar</bdi></span>
+        </div>
+      </div>
+
+      <h1>فصل اول: عددهای صحیح و گویا</h1>
+      <p class="lede">
+        درسنامه تعاملی، نقشه ذهنی، مثال‌های حل گام‌به‌گام، تله‌های امتحانی، نکات تیزهوشانی سمپاد، چهار آزمایشگاه ریاضی، آزمونک‌های ۵ سوالی هر درس و آزمون جامع ۱۰ سوالی مبتنی بر هرم بلوم.
+      </p>
+
+      <div class="hero-stats-grid">
+        <div class="hero-stat">
+          <span class="hero-stat-label">ساختار فصل</span>
+          <span class="hero-stat-value">۴ درس هدف‌محور</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-label">آزمایشگاه تعاملی</span>
+          <span class="hero-stat-value">۴ کارگاه بصری زنده</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-label">سنجش مرحله‌ای</span>
+          <span class="hero-stat-value">۲۰ سوال آزمونک دروس</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-label">ارزشیابی پایانی</span>
+          <span class="hero-stat-value">۱۰ سوال هرم بلوم</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Quick Navigation & Saved Progress Bar -->
+  <nav class="index-nav" aria-label="فهرست بخش‌های درسنامه">
+    <div class="index-nav-inner">
+      <div class="index-links">
+        <a class="index-link" href="#mindmap-section">نقشه ذهنی</a>
+        <a class="index-link" href="#lesson-1">درس ۱: عددهای صحیح</a>
+        <a class="index-link" href="#lesson-2">درس ۲: عددهای گویا</a>
+        <a class="index-link" href="#lesson-3">درس ۳: جمع و تفریق</a>
+        <a class="index-link" href="#lesson-4">درس ۴: ضرب و تقسیم</a>
+        <a class="index-link" href="#bloom-exam">آزمون هرم بلوم</a>
+      </div>
+      <div class="progress-summary">
+        <span id="global-progress-text">پیشرفت شما: ۰ از ۳۰ پرسش</span>
+        <button type="button" class="btn btn-secondary" id="reset-progress-btn" onclick="handleResetProgress(this)">بازنشانی پیشرفت</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-grid">
+
+    <!-- ========================================================= -->
+    <!-- 0. INTERACTIVE MIND MAP                                   -->
+    <!-- ========================================================= -->
+    <section id="mindmap-section" aria-labelledby="mindmap-title">
+      <div class="section-band-head">
+        <div>
+          <span class="section-band-kicker">پیش‌سازمان‌دهنده مفهومی فصل اول</span>
+          <h2 id="mindmap-title">نقشه ذهنی تعاملی عددهای صحیح و گویا</h2>
+        </div>
+        <span class="section-band-tag">روی هر شاخه کلیک کنید</span>
+      </div>
+
+      <div class="mindmap-layout">
+        <div class="mindmap-svg-wrap">
+          <svg class="mindmap-svg" viewBox="0 0 640 380" role="img" aria-label="نقشه ذهنی فصل اول ریاضی هشتم">
+            <!-- Connecting branches -->
+            <path class="mm-branch-line" d="M320,190 C240,190 220,75 140,75" />
+            <path class="mm-branch-line" d="M320,190 C240,190 220,305 140,305" />
+            <path class="mm-branch-line" d="M320,190 C400,190 420,75 500,75" />
+            <path class="mm-branch-line" d="M320,190 C400,190 420,305 500,305" />
+            <path class="mm-branch-line" d="M320,190 L320,55" />
+            <path class="mm-branch-line" d="M320,190 L320,325" />
+
+            <!-- Center Node -->
+            <g class="mm-node mm-node--center mm-node--active" id="mm-node-center" tabindex="0" role="button" onclick="selectMindNode('center')" onkeydown="if(event.key==='Enter'||event.key===' ')selectMindNode('center')">
+              <rect class="mm-node-rect" x="235" y="155" width="170" height="70" />
+              <text class="mm-node-text" x="320" y="185" text-anchor="middle">فصل اول ریاضی هشتم</text>
+              <text class="mm-node-sub" x="320" y="207" text-anchor="middle" style="fill: var(--accent-gold-soft);">عددهای صحیح و گویا</text>
+            </g>
+
+            <!-- Lesson 1 -->
+            <g class="mm-node" id="mm-node-l1" tabindex="0" role="button" onclick="selectMindNode('l1')" onkeydown="if(event.key==='Enter'||event.key===' ')selectMindNode('l1')">
+              <rect class="mm-node-rect" x="395" y="40" width="210" height="68" />
+              <text class="mm-node-text" x="500" y="68" text-anchor="middle">درس ۱: عددهای صحیح (ℤ)</text>
+              <text class="mm-node-sub" x="500" y="90" text-anchor="middle">مختصر کردن علامت و اولویت عملیات</text>
+            </g>
+
+            <!-- Lesson 2 -->
+            <g class="mm-node" id="mm-node-l2" tabindex="0" role="button" onclick="selectMindNode('l2')" onkeydown="if(event.key==='Enter'||event.key===' ')selectMindNode('l2')">
+              <rect class="mm-node-rect" x="35" y="40" width="210" height="68" />
+              <text class="mm-node-text" x="140" y="68" text-anchor="middle">درس ۲: معرفی عددهای گویا (ℚ)</text>
+              <text class="mm-node-sub" x="140" y="90" text-anchor="middle">تعریف a/b، محور و خاصیت چگالی</text>
+            </g>
+
+            <!-- Lesson 3 -->
+            <g class="mm-node" id="mm-node-l3" tabindex="0" role="button" onclick="selectMindNode('l3')" onkeydown="if(event.key==='Enter'||event.key===' ')selectMindNode('l3')">
+              <rect class="mm-node-rect" x="395" y="272" width="210" height="68" />
+              <text class="mm-node-text" x="500" y="300" text-anchor="middle">درس ۳: جمع و تفریق گویا</text>
+              <text class="mm-node-sub" x="500" y="322" text-anchor="middle">ک.م.م مخرج‌ها و اعداد مخلوط</text>
+            </g>
+
+            <!-- Lesson 4 -->
+            <g class="mm-node" id="mm-node-l4" tabindex="0" role="button" onclick="selectMindNode('l4')" onkeydown="if(event.key==='Enter'||event.key===' ')selectMindNode('l4')">
+              <rect class="mm-node-rect" x="35" y="272" width="210" height="68" />
+              <text class="mm-node-text" x="140" y="300" text-anchor="middle">درس ۴: ضرب، تقسیم و معکوس</text>
+              <text class="mm-node-sub" x="140" y="322" text-anchor="middle">تعیین علامت، ساده‌سازی، صفر بی‌معکوس</text>
+            </g>
+
+            <!-- Top Node: Traps -->
+            <g class="mm-node" id="mm-node-traps" tabindex="0" role="button" onclick="selectMindNode('traps')" onkeydown="if(event.key==='Enter'||event.key===' ')selectMindNode('traps')">
+              <rect class="mm-node-rect" x="235" y="10" width="170" height="54" />
+              <text class="mm-node-text" x="320" y="34" text-anchor="middle">تله‌ها و بدفهمی‌ها</text>
+              <text class="mm-node-sub" x="320" y="52" text-anchor="middle">۴ خطای پرتکرار امتحانی</text>
+            </g>
+
+            <!-- Bottom Node: Sampad -->
+            <g class="mm-node" id="mm-node-sampad" tabindex="0" role="button" onclick="selectMindNode('sampad')" onkeydown="if(event.key==='Enter'||event.key===' ')selectMindNode('sampad')">
+              <rect class="mm-node-rect" x="235" y="316" width="170" height="54" />
+              <text class="mm-node-text" x="320" y="340" text-anchor="middle">نکات تیزهوشانی سمپاد</text>
+              <text class="mm-node-sub" x="320" y="358" text-anchor="middle">کسر مرکب و واسطه <bdi dir="ltr">(a+c)/(b+d)</bdi></text>
+            </g>
+          </svg>
+        </div>
+
+        <aside class="mm-detail-panel" id="mindmap-detail" aria-live="polite">
+          <!-- Populated dynamically via JS -->
+        </aside>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- LESSON 1: INTEGERS REVIEW                                 -->
+    <!-- ========================================================= -->
+    <section id="lesson-1" aria-labelledby="l1-title">
+      <div class="section-band-head">
+        <div>
+          <span class="section-band-kicker">هدف اول — یادآوری و تسلط بر محاسبات عددهای صحیح</span>
+          <h2 id="l1-title">درس اول: یادآوری عددهای صحیح</h2>
+        </div>
+        <span class="section-band-tag">اولویت عملیات و قواعد علامت</span>
+      </div>
+
+      <!-- Objectives & Core Lesson -->
+      <div class="lesson-split">
+        <div class="charter-card">
+          <div class="charter-card-header">
+            <h3 class="charter-card-title">اهداف و زیرهدف‌های درس اول</h3>
+            <span class="tag-pill">هدف ۱</span>
+          </div>
+          <p><strong>هدف کلی:</strong> مرور محاسبات عددهای صحیح، رعایت دقیق ترتیب اولویت عملیات و تعیین علامت صحیح حاصل.</p>
+          <ul>
+            <li>محاسبه جمع و تفریق عددهای صحیح با قانون مختصر کردن علامت‌ها.</li>
+            <li>ضرب و تقسیم عددهای صحیح و تعیین درست علامت حاصل.</li>
+            <li>رعایت ترتیب اولویت عملیات: پرانتز، توان و جذر، ضرب و تقسیم (چپ به راست)، جمع و تفریق.</li>
+          </ul>
+        </div>
+
+        <div class="charter-card">
+          <div class="charter-card-header">
+            <h3 class="charter-card-title">درسنامه جامع درس اول</h3>
+            <span class="tag-pill tag-pill--gold">خلاصه قواعد</span>
+          </div>
+          <p><strong>۱. مختصر کردن علامت‌های متوالی:</strong></p>
+          <ul>
+            <li>دو علامت منفی پشت سر هم، مثبت می‌شوند: $-(-a) = +a$</li>
+            <li>علامت مثبت و منفی پشت سر هم، منفی می‌شوند: $+(-a) = -a$</li>
+          </ul>
+          <p><strong>۲. قانون علامت‌ها در ضرب و تقسیم:</strong></p>
+          <ul>
+            <li>هم‌علامت‌ها مثبت‌اند: $(+) \times (+) = (+)$ و $(-) \times (-) = (+)$</li>
+            <li>ناهم‌علامت‌ها منفی‌اند: $(+) \times (-) = (-)$ و $(-) \times (+) = (-)$</li>
+          </ul>
+          <p><strong>۳. اولویت انجام عملیات:</strong> ۱) داخل پرانتز یا کروشه و آکولاد، ۲) توان و جذر، ۳) ضرب و تقسیم <strong>از چپ به راست</strong>، ۴) جمع و تفریق.</p>
+        </div>
+      </div>
+
+      <!-- Pedagogical Trio: Tip, Misconception, Sampad -->
+      <div class="pedagogy-grid">
+        <div class="ped-box ped-box--tip">
+          <h4><i data-lucide="lightbulb" aria-hidden="true"></i> نکته آموزشی</h4>
+          <p>در عبارت‌های طولانی، به جای حدس ذهنی، در هر خط <strong>فقط یک گام اولویت‌دار</strong> را اجرا کنید و بقیه عبارت را عیناً پایین بیاورید. اگر علامت منفی پشت پرانتزی باشد، در واقع $-1$ در تمام جملات داخل پرانتز ضرب می‌شود: $-(3 - 8) = -3 + 8 = +5$.</p>
+        </div>
+
+        <div class="ped-box ped-box--trap">
+          <h4><i data-lucide="alert-triangle" aria-hidden="true"></i> بدفهمی رایج و تله امتحانی</h4>
+          <div class="trap-compare">
+            <div class="trap-wrong"><strong>اشتباه رایج:</strong> در عبارت $-16 \div 2 \times 3$ ابتدا ضرب را انجام می‌دهند: $-16 \div 6$! همچنین $-3^2$ را با $(-3)^2$ یکی می‌گیرند.</div>
+            <div class="trap-right"><strong>روش درست:</strong> ضرب و تقسیم هم‌اولویت هستند و از چپ به راست اجرا می‌شوند: $(-16 \div 2) \times 3 = -24$. همچنین $-3^2 = -9$ ولی $(-3)^2 = +9$ است.</div>
+          </div>
+        </div>
+
+        <div class="ped-box ped-box--sampad">
+          <h4><i data-lucide="sparkles" aria-hidden="true"></i> نکته تیزهوشانی (سطح سمپاد)</h4>
+          <p>در ضرب چندین عدد صحیح غیرصفر، کافی است تعداد عوامل منفی را بشمارید: اگر تعداد منفی‌ها <strong>زوج</strong> باشد حاصل مثبت (+) و اگر <strong>فرد</strong> باشد حاصل منفی (−) است. در پرانتزهای تو در تو (پرانتز ← کروشه ← آکولاد) همیشه از داخلی‌ترین قفل شروع کنید.</p>
+        </div>
+      </div>
+
+      <!-- Step-by-Step Interactive Examples (Lesson 1) -->
+      <div class="example-stepper" id="stepper-l1">
+        <div class="example-stepper-head">
+          <h4>مثال‌های حل گام‌به‌گام درس اول</h4>
+          <span class="tag-pill tag-pill--gold">توسط دانش‌آموز پیش ببرید</span>
+        </div>
+        <div class="example-stepper-body">
+          <div class="example-tabs">
+            <button type="button" class="btn btn-tab-active" id="ex-tab-l1-0" onclick="selectExample('l1', 0)">مثال ۱: ترتیب عملیات (امتحانی)</button>
+            <button type="button" class="btn btn-secondary" id="ex-tab-l1-1" onclick="selectExample('l1', 1)">مثال ۲: پرانتز و توان (تیزهوشانی)</button>
+          </div>
+          <div class="example-problem-box" id="ex-problem-l1"></div>
+          <div class="steps-list" id="ex-steps-l1"></div>
+          <div class="controls-row">
+            <button type="button" class="btn btn-primary" id="ex-next-l1" onclick="nextExampleStep('l1')">مرحله بعد</button>
+            <button type="button" class="btn btn-secondary" id="ex-all-l1" onclick="showAllExampleSteps('l1')">نمایش کل مراحل</button>
+            <button type="button" class="btn btn-secondary" id="ex-reset-l1" onclick="resetExample('l1')">از ابتدا</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Math Lab 1: Order of Operations & Sign Explorer -->
+      <div class="math-lab">
+        <div class="math-lab-head">
+          <h4><i data-lucide="flask-conical" aria-hidden="true"></i> آزمایشگاه ریاضی ۱: شبیه‌ساز اولویت عملیات عددهای صحیح</h4>
+          <span class="tag-pill tag-pill--gold">عبارت را بسازید و ترتیب اجرا را ببینید</span>
+        </div>
+        <div class="math-lab-body">
+          <p>در الگوی <bdi dir="ltr">a ÷ b × c - (-d)²</bdi> مقادیر صحیح را تغییر دهید تا ببینید چرا ترتیب چپ به راست در تقسیم و ضرب و همچنین توان منفی سرنوشت پاسخ را عوض می‌کند:</p>
+          <div class="lab-inputs-grid">
+            <div class="field-group">
+              <label for="lab1-a">عدد a</label>
+              <select class="field-select" id="lab1-a" onchange="updateLab1()">
+                <option value="-24">-24</option>
+                <option value="-16" selected>-16</option>
+                <option value="36">36</option>
+                <option value="-48">-48</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="lab1-b">عدد b (مقسوم‌علیه)</label>
+              <select class="field-select" id="lab1-b" onchange="updateLab1()">
+                <option value="2" selected>2</option>
+                <option value="-2">-2</option>
+                <option value="4">4</option>
+                <option value="-4">-4</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="lab1-c">عدد c (ضرب‌شونده)</label>
+              <select class="field-select" id="lab1-c" onchange="updateLab1()">
+                <option value="3" selected>3</option>
+                <option value="-3">-3</option>
+                <option value="5">5</option>
+                <option value="-2">-2</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="lab1-d">عدد d (پایه توان ۲)</label>
+              <select class="field-select" id="lab1-d" onchange="updateLab1()">
+                <option value="2" selected>2</option>
+                <option value="3">3</option>
+                <option value="-4">-4</option>
+                <option value="5">5</option>
+              </select>
+            </div>
+          </div>
+          <div class="lab-viz-box" id="lab1-output" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <!-- 5-Question Quiz: Lesson 1 -->
+      <div class="quiz-box" id="quiz-l1">
+        <div class="quiz-head">
+          <h4>آزمونک تعاملی درس اول (۵ سوال امتحانی و پرتکرار)</h4>
+          <span class="quiz-score-pill" id="quiz-score-l1">امتیاز: ۰ از ۵</span>
+        </div>
+        <div class="quiz-body" id="quiz-body-l1"></div>
+      </div>
+
+      <div class="mid-signature-strip">
+        <span>پایان درس اول — برای تثبیت اولویت عملیات، مثال ۲ را یک بار بدون نگاه کردن حل کنید.</span>
+        <span>طراح: شهلا مصطفایی | کانال ایتا: <bdi dir="ltr">@RiaziAfzar</bdi></span>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- LESSON 2: INTRODUCING RATIONAL NUMBERS                    -->
+    <!-- ========================================================= -->
+    <section id="lesson-2" aria-labelledby="l2-title">
+      <div class="section-band-head">
+        <div>
+          <span class="section-band-kicker">هدف دوم — شناخت مجموعه اعداد گویا، محور اعداد و خاصیت چگالی</span>
+          <h2 id="l2-title">درس دوم: معرفی عددهای گویا</h2>
+        </div>
+        <span class="section-band-tag">تعریف، محور و چگالی</span>
+      </div>
+
+      <div class="lesson-split">
+        <div class="charter-card">
+          <div class="charter-card-header">
+            <h3 class="charter-card-title">اهداف و زیرهدف‌های درس دوم</h3>
+            <span class="tag-pill">هدف ۲</span>
+          </div>
+          <p><strong>هدف کلی:</strong> شناخت کسرها و عددهای گویا، نمایش دقیق روی محور و تسلط بر کسرهای مساوی.</p>
+          <ul>
+            <li>درک تعریف صوری عدد گویا به صورت $\frac{a}{b}$ که $a, b \in \mathbb{Z}$ و $b \neq 0$.</li>
+            <li>نمایش دقیق عددهای گویا (مثبت، منفی و عدد مخلوط) روی محور اعداد.</li>
+            <li>شناخت قرینه عددهای گویا و یکسانی علامت منفی در صورت، مخرج یا پشت کسر.</li>
+            <li>درک خاصیت چگالی (وجود بی‌شمار عدد گویا بین هر دو عدد گویا).</li>
+          </ul>
+        </div>
+
+        <div class="charter-card">
+          <div class="charter-card-header">
+            <h3 class="charter-card-title">درسنامه جامع درس دوم</h3>
+            <span class="tag-pill tag-pill--gold">ساختار $\mathbb{Q}$</span>
+          </div>
+          <p><strong>۱. تعریف عدد گویا:</strong> هر عددی که بتوان آن را به صورت کسر $\frac{a}{b}$ نوشت که $a, b$ عدد صحیح باشند و $b \neq 0$، عدد گویاست. تمام اعداد طبیعی، صحیح، اعشاری متناهی و کسری زیرمجموعه $\mathbb{Q}$ هستند.</p>
+          <p><strong>۲. جابه‌جایی علامت منفی:</strong> یک علامت منفی در کل کسر آزادانه بین پشت کسر، صورت و مخرج جابه‌جا می‌شود:</p>
+          <p>$$-\frac{a}{b} = \frac{-a}{b} = \frac{a}{-b} \qquad , \qquad \frac{-a}{-b} = +\frac{a}{b}$$</p>
+          <p><strong>۳. خاصیت چگالی:</strong> بین هر دو عدد گویای متمایز، بی‌شمار عدد گویای دیگر وجود دارد.</p>
+        </div>
+      </div>
+
+      <div class="pedagogy-grid">
+        <div class="ped-box ped-box--tip">
+          <h4><i data-lucide="lightbulb" aria-hidden="true"></i> نکته آموزشی</h4>
+          <p>برای نمایش کسر منفی مثل $-2\frac{1}{3}$ روی محور، از صفر به سمت <strong>چپ</strong> تا $-2$ بروید و واحدِ بین $-2$ و $-3$ را به ۳ قسمت مساوی تقسیم کرده، ۱ قسمت به چپ حرکت کنید. عدد صفر ($\frac{0}{5}$) گویاست چون مخرجش مخالف صفر است.</p>
+        </div>
+
+        <div class="ped-box ped-box--trap">
+          <h4><i data-lucide="alert-triangle" aria-hidden="true"></i> بدفهمی رایج و تله امتحانی</h4>
+          <div class="trap-compare">
+            <div class="trap-wrong"><strong>اشتباه رایج:</strong> تصور می‌کنند $\frac{5}{0}$ هم یک عدد گویاست، یا عدد $-2\frac{1}{3}$ را بین $-1$ و $-2$ قرار می‌دهند!</div>
+            <div class="trap-right"><strong>روش درست:</strong> در تعریف عدد گویا مخرج <strong>هرگز</strong> نمی‌تواند صفر باشد ($\frac{5}{0}$ تعریف‌نشده است). عدد $-2\frac{1}{3}$ از $-2$ کوچک‌تر است، پس بین $-2$ و $-3$ قرار دارد.</div>
+          </div>
+        </div>
+
+        <div class="ped-box ped-box--sampad">
+          <h4><i data-lucide="sparkles" aria-hidden="true"></i> نکته تیزهوشانی (سطح سمپاد)</h4>
+          <p><strong>روش واسطه سمپادی بدون مخرج مشترک:</strong> برای یافتن کسری بین دو کسر مثبت $\frac{a}{b} < \frac{c}{d}$ می‌توان صورت‌ها را با هم و مخرج‌ها را با هم جمع کرد: $$\frac{a}{b} < \frac{a+c}{b+d} < \frac{c}{d}$$ همچنین اعداد رادیکالی گنگ مثل $\frac{\sqrt{2}}{3}$ چون صورتشان صحیح نیست گویا محسوب نمی‌شوند.</p>
+        </div>
+      </div>
+
+      <div class="example-stepper" id="stepper-l2">
+        <div class="example-stepper-head">
+          <h4>مثال‌های حل گام‌به‌گام درس دوم</h4>
+          <span class="tag-pill tag-pill--gold">توسط دانش‌آموز پیش ببرید</span>
+        </div>
+        <div class="example-stepper-body">
+          <div class="example-tabs">
+            <button type="button" class="btn btn-tab-active" id="ex-tab-l2-0" onclick="selectExample('l2', 0)">مثال ۱: یافتن کسر بین دو عدد (مخرج مشترک)</button>
+            <button type="button" class="btn btn-secondary" id="ex-tab-l2-1" onclick="selectExample('l2', 1)">مثال ۲: واسطه سریع سمپادی</button>
+          </div>
+          <div class="example-problem-box" id="ex-problem-l2"></div>
+          <div class="steps-list" id="ex-steps-l2"></div>
+          <div class="controls-row">
+            <button type="button" class="btn btn-primary" id="ex-next-l2" onclick="nextExampleStep('l2')">مرحله بعد</button>
+            <button type="button" class="btn btn-secondary" id="ex-all-l2" onclick="showAllExampleSteps('l2')">نمایش کل مراحل</button>
+            <button type="button" class="btn btn-secondary" id="ex-reset-l2" onclick="resetExample('l2')">از ابتدا</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Math Lab 2: Interactive Rational Number Line & Density Explorer -->
+      <div class="math-lab">
+        <div class="math-lab-head">
+          <h4><i data-lucide="ruler" aria-hidden="true"></i> آزمایشگاه ریاضی ۲: محور اعداد گویا و کاوشگر خاصیت چگالی</h4>
+          <span class="tag-pill tag-pill--gold">روی بازه بین دو عدد کسرهای میانی بسازید</span>
+        </div>
+        <div class="math-lab-body">
+          <p>دو کسر دلخواه وارد کنید تا جایگاه دقیق آن‌ها روی محور اعداد رسم شود. سپس با دکمه‌های «تولید کسر میانی»، ببینید چگونه بین هر دو عدد گویا بی‌شمار عدد دیگر جا می‌گیرد:</p>
+          <div class="lab-inputs-grid">
+            <div class="field-group">
+              <label for="lab2-p1">صورت کسر اول</label>
+              <input class="field-input" type="number" id="lab2-p1" value="1" min="-10" max="10" oninput="updateLab2(true)">
+            </div>
+            <div class="field-group">
+              <label for="lab2-q1">مخرج کسر اول</label>
+              <input class="field-input" type="number" id="lab2-q1" value="3" min="1" max="12" oninput="updateLab2(true)">
+            </div>
+            <div class="field-group">
+              <label for="lab2-p2">صورت کسر دوم</label>
+              <input class="field-input" type="number" id="lab2-p2" value="1" min="-10" max="10" oninput="updateLab2(true)">
+            </div>
+            <div class="field-group">
+              <label for="lab2-q2">مخرج کسر دوم</label>
+              <input class="field-input" type="number" id="lab2-q2" value="2" min="1" max="12" oninput="updateLab2(true)">
+            </div>
+            <button type="button" class="btn btn-primary" onclick="insertMidMean()">میانگین دو عدد</button>
+            <button type="button" class="btn btn-gold" onclick="insertMidMediant()">واسطه سمپادی <bdi dir="ltr">(a+c)/(b+d)</bdi></button>
+            <button type="button" class="btn btn-secondary" onclick="updateLab2(true)">پاک‌سازی نقاط میانی</button>
+          </div>
+          <div class="lab-viz-box">
+            <svg class="lab-svg" id="lab2-svg" viewBox="0 0 700 170" role="img" aria-label="محور اعداد گویا و خاصیت چگالی"></svg>
+            <div id="lab2-info" style="margin-top: var(--space-sm);"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="quiz-box" id="quiz-l2">
+        <div class="quiz-head">
+          <h4>آزمونک تعاملی درس دوم (۵ سوال امتحانی و پرتکرار)</h4>
+          <span class="quiz-score-pill" id="quiz-score-l2">امتیاز: ۰ از ۵</span>
+        </div>
+        <div class="quiz-body" id="quiz-body-l2"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- LESSON 3: ADDITION & SUBTRACTION OF RATIONALS             -->
+    <!-- ========================================================= -->
+    <section id="lesson-3" aria-labelledby="l3-title">
+      <div class="section-band-head">
+        <div>
+          <span class="section-band-kicker">هدف سوم — هم‌مخرج‌سازی با ک.م.م و محاسبه اعداد مخلوط</span>
+          <h2 id="l3-title">درس سوم: جمع و تفریق عددهای گویا</h2>
+        </div>
+        <span class="section-band-tag">ک.م.م و اعداد مخلوط</span>
+      </div>
+
+      <div class="lesson-split">
+        <div class="charter-card">
+          <div class="charter-card-header">
+            <h3 class="charter-card-title">اهداف و زیرهدف‌های درس سوم</h3>
+            <span class="tag-pill">هدف ۳</span>
+          </div>
+          <p><strong>هدف کلی:</strong> توانایی جمع و تفریق کسرها، اعداد مخلوط و عددهای اعشاری با علامت‌های مختلف.</p>
+          <ul>
+            <li>تبدیل تفریق به جمع با عدد قرینه.</li>
+            <li>مخرج‌مشترک‌گیری به کمک کوچک‌ترین مضرب مشترک (ک.م.م).</li>
+            <li>تبدیل اعداد مخلوط به کسر یا تفکیک صحیح آن‌ها به بخش صحیح و کسری.</li>
+          </ul>
+        </div>
+
+        <div class="charter-card">
+          <div class="charter-card-header">
+            <h3 class="charter-card-title">درسنامه جامع درس سوم</h3>
+            <span class="tag-pill tag-pill--gold">قواعد محاسبه</span>
+          </div>
+          <p><strong>۱. گام‌های جمع و تفریق:</strong></p>
+          <ul>
+            <li>ابتدا علامت‌های پشت سر هم را مختصر کنید و علامت منفی را از مخرج به صورت یا پشت کسر منتقل کنید.</li>
+            <li>در صورت برابر نبودن مخرج‌ها، با <strong>ک.م.م مخرج‌ها</strong> مخرج مشترک بگیرید.</li>
+            <li>مخرج مشترک ثابت می‌ماند و تنها صورت‌ها با هم جمع یا تفریق می‌شوند.</li>
+          </ul>
+          <p><strong>۲. عددهای مخلوط منفی:</strong> علامت منفی برای هر دو بخش صحیح و کسری است:</p>
+          <p>$$-2\frac{1}{2} = -2 + \left(-\frac{1}{2}\right) = -\frac{5}{2}$$</p>
+        </div>
+      </div>
+
+      <div class="pedagogy-grid">
+        <div class="ped-box ped-box--tip">
+          <h4><i data-lucide="lightbulb" aria-hidden="true"></i> نکته آموزشی</h4>
+          <p>اگر در یک عبارت هم عدد اعشاری و هم کسر وجود دارد (مثلاً $0.75 + \frac{1}{6}$)، ابتدا عدد اعشاری را به کسر ساده تبدیل کنید ($0.75 = \frac{3}{4}$) تا محاسبات دقیق بمانند و خطای گرد کردن ایجاد نشود.</p>
+        </div>
+
+        <div class="ped-box ped-box--trap">
+          <h4><i data-lucide="alert-triangle" aria-hidden="true"></i> بدفهمی رایج و تله امتحانی</h4>
+          <div class="trap-compare">
+            <div class="trap-wrong"><strong>اشتباه رایج:</strong> مخرج‌ها را مستقیماً با هم جمع می‌کنند: $\frac{1}{2} + \frac{1}{3} = \frac{2}{5}$! یا $-2\frac{1}{2}$ را برابر $-2 + \frac{1}{2}$ می‌گیرند!</div>
+            <div class="trap-right"><strong>روش درست:</strong> مخرج مشترک ۶ است: $\frac{3}{6} + \frac{2}{6} = \frac{5}{6}$. همچنین $-2\frac{1}{2}$ برابر با $-2 - \frac{1}{2} = -2.5$ است نه $-1.5$.</div>
+          </div>
+        </div>
+
+        <div class="ped-box ped-box--sampad">
+          <h4><i data-lucide="sparkles" aria-hidden="true"></i> نکته تیزهوشانی (سطح سمپاد)</h4>
+          <p>در جمع کسرهای متوالی با مخرج‌های ضربی مانند $\frac{1}{1\times 2} + \frac{1}{2\times 3} + \dots + \frac{1}{n(n+1)}$ از تجزیه تلسکوپی $\frac{1}{k(k+1)} = \frac{1}{k} - \frac{1}{k+1}$ استفاده کنید تا جملات میانی دو به دو حذف شوند!</p>
+        </div>
+      </div>
+
+      <div class="example-stepper" id="stepper-l3">
+        <div class="example-stepper-head">
+          <h4>مثال‌های حل گام‌به‌گام درس سوم</h4>
+          <span class="tag-pill tag-pill--gold">توسط دانش‌آموز پیش ببرید</span>
+        </div>
+        <div class="example-stepper-body">
+          <div class="example-tabs">
+            <button type="button" class="btn btn-tab-active" id="ex-tab-l3-0" onclick="selectExample('l3', 0)">مثال ۱: سه کسر با مخرج نامساوی</button>
+            <button type="button" class="btn btn-secondary" id="ex-tab-l3-1" onclick="selectExample('l3', 1)">مثال ۲: جمع با عدد مخلوط منفی</button>
+          </div>
+          <div class="example-problem-box" id="ex-problem-l3"></div>
+          <div class="steps-list" id="ex-steps-l3"></div>
+          <div class="controls-row">
+            <button type="button" class="btn btn-primary" id="ex-next-l3" onclick="nextExampleStep('l3')">مرحله بعد</button>
+            <button type="button" class="btn btn-secondary" id="ex-all-l3" onclick="showAllExampleSteps('l3')">نمایش کل مراحل</button>
+            <button type="button" class="btn btn-secondary" id="ex-reset-l3" onclick="resetExample('l3')">از ابتدا</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Math Lab 3: LCM & Visual Fraction Addition Bar -->
+      <div class="math-lab">
+        <div class="math-lab-head">
+          <h4><i data-lucide="layers" aria-hidden="true"></i> آزمایشگاه ریاضی ۳: کاوشگر ک.م.م و هم‌مخرج‌سازی بصری</h4>
+          <span class="tag-pill tag-pill--gold">ببینید چرا مخرج‌ها مستقیم جمع نمی‌شوند</span>
+        </div>
+        <div class="math-lab-body">
+          <p>دو کسر و علامت بین آن‌ها را انتخاب کنید تا ک.م.م مخرج‌ها، تبدیل به قطعات مساوی و جواب نهایی هم به صورت عددی و هم روی نوار واحد نمایش داده شود:</p>
+          <div class="lab-inputs-grid">
+            <div class="field-group">
+              <label for="lab3-a">صورت اول</label>
+              <input class="field-input" type="number" id="lab3-a" value="-1" min="-12" max="12" oninput="updateLab3()">
+            </div>
+            <div class="field-group">
+              <label for="lab3-b">مخرج اول</label>
+              <input class="field-input" type="number" id="lab3-b" value="3" min="1" max="12" oninput="updateLab3()">
+            </div>
+            <div class="field-group">
+              <label for="lab3-op">عملگر</label>
+              <select class="field-select" id="lab3-op" onchange="updateLab3()">
+                <option value="+" selected>جمع (+)</option>
+                <option value="-">تفریق (−)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="lab3-c">صورت دوم</label>
+              <input class="field-input" type="number" id="lab3-c" value="3" min="-12" max="12" oninput="updateLab3()">
+            </div>
+            <div class="field-group">
+              <label for="lab3-d">مخرج دوم</label>
+              <input class="field-input" type="number" id="lab3-d" value="4" min="1" max="12" oninput="updateLab3()">
+            </div>
+          </div>
+          <div class="lab-viz-box">
+            <div id="lab3-math" style="margin-bottom: var(--space-sm);"></div>
+            <svg class="lab-svg" id="lab3-svg" viewBox="0 0 680 185" role="img" aria-label="نمایش بصری هم‌مخرج کردن دو کسر"></svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="quiz-box" id="quiz-l3">
+        <div class="quiz-head">
+          <h4>آزمونک تعاملی درس سوم (۵ سوال امتحانی و پرتکرار)</h4>
+          <span class="quiz-score-pill" id="quiz-score-l3">امتیاز: ۰ از ۵</span>
+        </div>
+        <div class="quiz-body" id="quiz-body-l3"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- LESSON 4: MULTIPLICATION, DIVISION & COMPOUND FRACTIONS   -->
+    <!-- ========================================================= -->
+    <section id="lesson-4" aria-labelledby="l4-title">
+      <div class="section-band-head">
+        <div>
+          <span class="section-band-kicker">هدف چهارم — ضرب، تقسیم، معکوس و کسرهای مرکب سمپادی</span>
+          <h2 id="l4-title">درس چهارم: ضرب و تقسیم عددهای گویا</h2>
+        </div>
+        <span class="section-band-tag">معکوس، تقسیم و کسر چندطبقه</span>
+      </div>
+
+      <div class="lesson-split">
+        <div class="charter-card">
+          <div class="charter-card-header">
+            <h3 class="charter-card-title">اهداف و زیرهدف‌های درس چهارم</h3>
+            <span class="tag-pill">هدف ۴</span>
+          </div>
+          <p><strong>هدف کلی:</strong> تسلط بر ضرب و تقسیم کسرهای مثبت و منفی، یافتن معکوس و حل کسرهای مرکب.</p>
+          <ul>
+            <li>تعیین علامت حاصل‌ضرب و تقسیم قبل از ساده‌سازی کسرها.</li>
+            <li>یافتن معکوس عددهای گویا و درک این‌که حاصل‌ضرب هر عدد غیرصفر در معکوسش برابر $1$ است.</li>
+            <li>درک دلایل ریاضی تعریف‌نشده بودن معکوس عدد صفر.</li>
+          </ul>
+        </div>
+
+        <div class="charter-card">
+          <div class="charter-card-header">
+            <h3 class="charter-card-title">درسنامه جامع درس چهارم</h3>
+            <span class="tag-pill tag-pill--gold">قواعد ضرب و تقسیم</span>
+          </div>
+          <p><strong>۱. ضرب کسرها:</strong> ابتدا علامت را تعیین کنید، سپس صورت‌ها را با مخرج‌ها تا جای ممکن ساده کرده و صورت در صورت و مخرج در مخرج ضرب کنید.</p>
+          <p><strong>۲. تقسیم کسرها:</strong> کسر اول ثابت می‌ماند و در <strong>معکوس کسر دوم</strong> ضرب می‌شود:</p>
+          <p>$$\frac{a}{b} \div \frac{c}{d} = \frac{a}{b} \times \frac{d}{c} \quad (b, c, d \neq 0)$$</p>
+          <p><strong>۳. معکوس عدد:</strong> فقط جای صورت و مخرج عوض می‌شود <strong>بدون تغییر علامت</strong>. عدد صفر معکوس ندارد.</p>
+        </div>
+      </div>
+
+      <div class="pedagogy-grid">
+        <div class="ped-box ped-box--tip">
+          <h4><i data-lucide="lightbulb" aria-hidden="true"></i> نکته آموزشی</h4>
+          <p>در تقسیم اعداد مخلوط مثل $(-2\frac{1}{4}) \div (-1\frac{1}{8})$ هرگز عدد مخلوط را مستقیماً معکوس نکنید! ابتدا هر دو را به کسر تبدیل کنید ($-\frac{9}{4}$ و $-\frac{9}{8}$) و بعد کسر دوم را معکوس نمایید.</p>
+        </div>
+
+        <div class="ped-box ped-box--trap">
+          <h4><i data-lucide="alert-triangle" aria-hidden="true"></i> بدفهمی رایج و تله امتحانی</h4>
+          <div class="trap-compare">
+            <div class="trap-wrong"><strong>اشتباه ۱:</strong> معکوس $-\frac{2}{3}$ را $+\frac{3}{2}$ می‌نویسند! <strong>اشتباه ۲:</strong> در کسر $\frac{a+b}{a}$ متغیر $a$ را خط می‌زنند و $b$ می‌نویسند! <strong>اشتباه ۳:</strong> معکوس صفر را صفر می‌دانند!</div>
+            <div class="trap-right"><strong>روش درست:</strong> معکوس $-\frac{2}{3}$ برابر $-\frac{3}{2}$ است (علامت تغییر نمی‌کند). فقط عوامل ضربی ساده می‌شوند: $\frac{a+b}{a} = 1 + \frac{b}{a}$. عدد صفر معکوس ندارد.</div>
+          </div>
+        </div>
+
+        <div class="ped-box ped-box--sampad">
+          <h4><i data-lucide="sparkles" aria-hidden="true"></i> نکته تیزهوشانی (سطح سمپاد)</h4>
+          <p><strong>۱. علت بی‌معکوس بودن صفر:</strong> اگر صفر معکوسی مثل $x$ داشت باید $0 \times x = 1$ می‌شد که در ریاضی ناممکن است. <strong>۲. قرینه و معکوس هم‌زمان:</strong> قرینهٔ معکوس $\frac{a}{b}$ برابر $-\frac{b}{a}$ است. <strong>۳. کسرهای مرکب:</strong> همیشه از داخلی‌ترین یا پایین‌ترین کسر به سمت بیرون ساده کنید.</p>
+        </div>
+      </div>
+
+      <div class="example-stepper" id="stepper-l4">
+        <div class="example-stepper-head">
+          <h4>مثال‌های حل گام‌به‌گام درس چهارم</h4>
+          <span class="tag-pill tag-pill--gold">توسط دانش‌آموز پیش ببرید</span>
+        </div>
+        <div class="example-stepper-body">
+          <div class="example-tabs">
+            <button type="button" class="btn btn-tab-active" id="ex-tab-l4-0" onclick="selectExample('l4', 0)">مثال ۱: تقسیم اعداد مخلوط منفی</button>
+            <button type="button" class="btn btn-secondary" id="ex-tab-l4-1" onclick="selectExample('l4', 1)">مثال ۲: کسر مرکب چندطبقه (سمپادی)</button>
+          </div>
+          <div class="example-problem-box" id="ex-problem-l4"></div>
+          <div class="steps-list" id="ex-steps-l4"></div>
+          <div class="controls-row">
+            <button type="button" class="btn btn-primary" id="ex-next-l4" onclick="nextExampleStep('l4')">مرحله بعد</button>
+            <button type="button" class="btn btn-secondary" id="ex-all-l4" onclick="showAllExampleSteps('l4')">نمایش کل مراحل</button>
+            <button type="button" class="btn btn-secondary" id="ex-reset-l4" onclick="resetExample('l4')">از ابتدا</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Math Lab 4: Reciprocal Machine & Compound Fraction Ladder -->
+      <div class="math-lab">
+        <div class="math-lab-head">
+          <h4><i data-lucide="cpu" aria-hidden="true"></i> آزمایشگاه ریاضی ۴: ماشین معکوس/قرینه و کارگاه کسر مرکب</h4>
+          <span class="tag-pill tag-pill--gold">عدد صفر را هم امتحان کنید!</span>
+        </div>
+        <div class="math-lab-body">
+          <div class="lesson-split" style="margin-bottom: 0;">
+            <div>
+              <p><strong>بخش الف) آزمایشگاه قرینه و معکوس:</strong> یک کسر دلخواه وارد کنید (برای آزمودن عدد صفر، صورت را <bdi dir="ltr">0</bdi> بگذارید):</p>
+              <div class="lab-inputs-grid">
+                <div class="field-group">
+                  <label for="lab4-num">صورت (a)</label>
+                  <input class="field-input" type="number" id="lab4-num" value="-3" min="-20" max="20" oninput="updateLab4()">
+                </div>
+                <div class="field-group">
+                  <label for="lab4-den">مخرج (b ≠ 0)</label>
+                  <input class="field-input" type="number" id="lab4-den" value="5" min="-20" max="20" oninput="updateLab4()">
+                </div>
+              </div>
+              <div class="lab-viz-box" id="lab4-recip-out"></div>
+            </div>
+
+            <div>
+              <p><strong>بخش ب) حل‌گر لایه‌ای کسر مرکب سمپادی:</strong> مدل کسر نردبانی را انتخاب کرده و لایه به لایه از پایین به بالا ساده شدنش را ببینید:</p>
+              <div class="lab-inputs-grid">
+                <div class="field-group" style="flex: 1;">
+                  <label for="lab4-ladder-preset">الگوی کسر مرکب</label>
+                  <select class="field-select" id="lab4-ladder-preset" onchange="resetLadderLab()">
+                    <option value="0">الگوی ۱: 1 + 1/(1 + 1/2)</option>
+                    <option value="1">الگوی ۲: (1 - 1/2) / (1 + 1/(1 - 1/2))</option>
+                    <option value="2">الگوی ۳: 2 - 1/(1 - 1/(2 + 1/3))</option>
+                  </select>
+                </div>
+                <button type="button" class="btn btn-primary" onclick="nextLadderStep()">ساده‌سازی لایه بعدی</button>
+                <button type="button" class="btn btn-secondary" onclick="resetLadderLab()">بازنشانی</button>
+              </div>
+              <div class="lab-viz-box" id="lab4-ladder-out"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="quiz-box" id="quiz-l4">
+        <div class="quiz-head">
+          <h4>آزمونک تعاملی درس چهارم (۵ سوال امتحانی و پرتکرار)</h4>
+          <span class="quiz-score-pill" id="quiz-score-l4">امتیاز: ۰ از ۵</span>
+        </div>
+        <div class="quiz-body" id="quiz-body-l4"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- FINAL EXAM: 10-QUESTION BLOOM TAXONOMY ASSESSMENT         -->
+    <!-- ========================================================= -->
+    <section id="bloom-exam" aria-labelledby="bloom-title">
+      <div class="section-band-head">
+        <div>
+          <span class="section-band-kicker">ارزشیابی جامع فصل اول بر اساس ۶ سطح شناختی هرم بلوم</span>
+          <h2 id="bloom-title">آزمون جامع پایانی فصل (۱۰ سوال تستی طبق هرم بلوم)</h2>
+        </div>
+        <span class="section-band-tag">یادآوری تا آفرینش و تیزهوشان</span>
+      </div>
+
+      <div class="charter-card">
+        <div class="charter-card-header">
+          <h3 class="charter-card-title">راهنمای آزمون و تحلیل کارنامه بلوم</h3>
+          <span class="designer-badge" style="padding: var(--space-xs) var(--space-sm);">طراح: شهلا مصطفایی | <bdi dir="ltr">@RiaziAfzar</bdi></span>
+        </div>
+        <p>این آزمون دارای ۱۰ پرسش طبقه‌بندی‌شده در تمام شش سطح <strong>هرم بلوم</strong> (دانش، درک و فهم، کاربرد، تحلیل، ارزشیابی و آفرینش) است. بلافاصله پس از انتخاب هر گزینه، بازخورد تشریحی نمایش داده می‌شود و در پایین آزمون، پروفایل عملکرد شناختی شما در سطوح بلوم به‌صورت زنده به‌روزرسانی می‌گردد.</p>
+      </div>
+
+      <div class="quiz-box" id="quiz-bloom">
+        <div class="quiz-head">
+          <h4>آزمون جامع ۱۰ سوالی فصل اول — هرم بلوم</h4>
+          <span class="quiz-score-pill" id="quiz-score-bloom">امتیاز کل: ۰ از ۱۰</span>
+        </div>
+        <div class="quiz-body" id="quiz-body-bloom"></div>
+      </div>
+
+      <!-- Bloom Report Card -->
+      <div class="bloom-report" id="bloom-report-panel" aria-live="polite"></div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div>
+        <strong>درسنامه تعاملی فصل اول ریاضی هشتم (عددهای صحیح و گویا)</strong>
+        <div>مبتنی بر کتاب درسی ریاضی هشتم و کتاب تکمیلی سمپاد — ارزشیابی طبق هرم بلوم</div>
+      </div>
+      <div>
+        <div>طراح محتوا و سناریوی آموزشی: <strong>شهلا مصطفایی</strong></div>
+        <div>کانال آموزشی ایتا: <strong><bdi dir="ltr">@RiaziAfzar</bdi></strong></div>
+      </div>
+    </div>
+  </footer>
+
+  <api-shim></api-shim>
+
+  <script>
+    // =========================================================================
+    // 1. DATA DEFINITIONS (Backtick template literals for safe string escaping)
+    // =========================================================================
+
+    const MINDMAP_DATA = {
+      center: {
+        badge: `دید کلی فصل اول`,
+        title: `فصل اول: عددهای صحیح و گویا`,
+        summary: `این فصل پایه تمام محاسبات جبری در پایه هشتم و نهم است. ابتدا با قواعد علامت و اولویت عملیات در اعداد صحیح مسلط می‌شوید و سپس مجموعه بزرگ‌تر اعداد گویا، نمایش محور، خاصیت چگالی، چهار عمل اصلی و کسرهای مرکب سمپادی را می‌آموزید.`,
+        points: [
+          `ترتیب یادگیری: صحیح (ℤ) ← معرفی گویا (ℚ) ← جمع و تفریق ← ضرب، تقسیم و کسر مرکب`,
+          `۴ آزمایشگاه تعاملی و ۳۰ سوال تمرینی و هرم بلوم در این درسنامه گنجانده شده است.`
+        ],
+        target: `#lesson-1`,
+        cta: `شروع از درس اول`
+      },
+      l1: {
+        badge: `درس اول`,
+        title: `یادآوری عددهای صحیح (ℤ)`,
+        summary: `مرور دو قانون طلایی: مختصر کردن علامت‌های متوالی و رعایت دقیق ترتیب اولویت عملیات (پرانتز ← توان و جذر ← ضرب و تقسیم از چپ به راست ← جمع و تفریق).`,
+        points: [
+          `-(-a) = +a و +(-a) = -a`,
+          `ضرب هم‌علامت = (+) و ناهم‌علامت = (−)`,
+          `خطای رایج: انجام ضرب قبل از تقسیمِ سمت چپ`
+        ],
+        target: `#lesson-1`,
+        cta: `رفتن به درس اول`
+      },
+      l2: {
+        badge: `درس دوم`,
+        title: `معرفی عددهای گویا (ℚ)`,
+        summary: `هر عددی که به شکل کسر a/b با صورت و مخرج صحیح و مخرج غیرصفر (b ≠ 0) نوشته شود، گویاست. بین هر دو عدد گویا بی‌شمار عدد گویای دیگر قرار دارد.`,
+        points: [
+          `علامت منفی می‌تواند پشت کسر، در صورت یا در مخرج باشد.`,
+          `مخرج صفر تعریف‌نشده است و عدد گویا نیست.`,
+          `واسطه سمپادی: بین a/b و c/d مثبت، کسر (a+c)/(b+d) قرار دارد.`
+        ],
+        target: `#lesson-2`,
+        cta: `رفتن به درس دوم`
+      },
+      l3: {
+        badge: `درس سوم`,
+        title: `جمع و تفریق عددهای گویا`,
+        summary: `تفریق را به جمع با قرینه تبدیل کرده و برای کسرهای با مخرج متفاوت از ک.م.م مخرج‌ها کمک می‌گیریم. علامت منفی عدد مخلوط به هر دو جزء آن تعلق دارد.`,
+        points: [
+          `مخرج‌ها هرگز با هم جمع نمی‌شوند!`,
+          `-2(1/2) = -2 + (-1/2) = -5/2`,
+          `قبل از مخرج مشترک، کسرهای قابل ساده شدن را ساده کنید.`
+        ],
+        target: `#lesson-3`,
+        cta: `رفتن به درس سوم`
+      },
+      l4: {
+        badge: `درس چهارم`,
+        title: `ضرب، تقسیم، معکوس و کسر مرکب`,
+        summary: `در ضرب ابتدا علامت تعیین و سپس ساده‌سازی انجام می‌شود. تقسیم برابر ضرب کسر اول در معکوس کسر دوم است.`,
+        points: [
+          `معکوس علامت را تغییر نمی‌دهد؛ فقط جای صورت و مخرج عوض می‌شود.`,
+          `حاصل‌ضرب هر عدد غیرصفر در معکوسش برابر ۱ است.`,
+          `صفر معکوس ندارد و کسر مرکب از پایین‌ترین لایه ساده می‌شود.`
+        ],
+        target: `#lesson-4`,
+        cta: `رفتن به درس چهارم`
+      },
+      traps: {
+        badge: `تله‌های امتحانی`,
+        title: `۴ بدفهمی رایج دانش‌آموزان`,
+        summary: `بیشترین کاهش نمره در امتحانات نوبت اول از همین ۴ اشتباه تکراری ناشی می‌شود. مراقب آن‌ها باشید:`,
+        points: [
+          `۱) تغییر علامت در معکوس کردن عدد منفی (قرینه و معکوس را قاطی نکنید).`,
+          `۲) جمع زدن مخرج‌ها به جای گرفتن ک.م.م.`,
+          `۳) خط زدن مستقیم در صورتِ دارای جمع مثل (a+b)/a.`,
+          `۴) صفر دانستن معکوس عدد صفر (صفر اصلاً معکوس ندارد!).`
+        ],
+        target: `#lesson-4`,
+        cta: `بررسی بدفهمی‌ها`
+      },
+      sampad: {
+        badge: `تیزهوشان و سمپاد`,
+        title: `نکات تکمیلی سطح سمپاد`,
+        summary: `تکنیک‌های کلیدی برای حل سریع تست‌های تیزهوشان و سوالات تحلیلی کتاب تکمیلی سمپاد:`,
+        points: [
+          `برهان نبود معکوس صفر: معادله 0 × x = 1 بی‌جواب است.`,
+          `روش سریع واسطه گویا: جمع صورت‌ها بر جمع مخرج‌ها (برای کسرهای مثبت).`,
+          `قرینه معکوس کسر a/b برابر -b/a است.`,
+          `جمع تلسکوپی و کسرهای چندطبقه از داخلی‌ترین لایه به بیرون.`
+        ],
+        target: `#bloom-exam`,
+        cta: `آزمون هرم بلوم`
+      }
+    };
+
+    const EXAMPLES_DATA = {
+      l1: [
+        {
+          problem: `حاصل عبارت روبه‌رو را با رعایت ترتیب اولویت عملیات بیابید: $$-16 \\div 2 \\times 3 - 4 = ?$$`,
+          steps: [
+            `چون تقسیم و ضرب هم‌اولویت هستند، باید دقیقاً از <strong>چپ به راست</strong> عمل کنیم (نه این‌که اول $2 \\times 3$ را بزنیم).`,
+            `گام اول (تقسیم سمت چپ): $$-16 \\div 2 = -8 \\implies -8 \\times 3 - 4$$`,
+            `گام دوم (انجام ضرب): $$-8 \\times 3 = -24 \\implies -24 - 4$$`,
+            `گام نهایی (جمع دو عدد هم‌علامت منفی): $$-24 - 4 = -28$$`
+          ]
+        },
+        {
+          problem: `حاصل عبارت زیر را به دست آورید (تیزهوشانی): $$-2 \\times [5 - (-3)^2] + (-12) \\div (-4) = ?$$`,
+          steps: [
+            `ابتدا به سراغ توان داخل کروشه می‌رویم: $$(-3)^2 = (-3)\\times(-3) = +9$$ پس داریم: $-2 \\times [5 - 9] + (-12) \\div (-4)$`,
+            `محاسبه داخل کروشه: $$5 - 9 = -4$$ عبارت می‌شود: $-2 \\times (-4) + (-12) \\div (-4)$`,
+            `انجام ضرب و تقسیم از چپ به راست: $$-2 \\times (-4) = +8 \\quad , \\quad (-12) \\div (-4) = +3$$`,
+            `جمع نهایی دو حاصل: $$+8 + 3 = +11$$`
+          ]
+        }
+      ],
+      l2: [
+        {
+          problem: `سه عدد گویا بین دو کسر $-\\frac{1}{3}$ و $-\\frac{1}{2}$ پیدا کنید (روش امتحانی مخرج مشترک).`,
+          steps: [
+            `ابتدا دو کسر را با ک.م.م مخرج‌ها هم‌مخرج می‌کنیم (ک.م.م برابر ۶): $$-\\frac{1}{3} = -\\frac{2}{6} \\quad , \\quad -\\frac{1}{2} = -\\frac{3}{6}$$`,
+            `بین صورت‌های $-2$ و $-3$ عدد صحیحی نیست. صورت و مخرج هر دو را در $4$ ضرب می‌کنیم: $$-\\frac{8}{24} \\quad \\text{و} \\quad -\\frac{12}{24}$$`,
+            `اکنون بین $-8$ و $-12$ سه عدد صحیح داریم و سه کسر گویای میانی به دست می‌آیند: $$-\\frac{9}{24} \\; , \\; -\\frac{10}{24} \\; , \\; -\\frac{11}{24}$$`
+          ]
+        },
+        {
+          problem: `با روش سریع سمپادی (جمع صورت‌ها و جمع مخرج‌ها)، دو کسر بین $\\frac{2}{5}$ و $\\frac{3}{7}$ بیابید.`,
+          steps: [
+            `بررسی می‌کنیم که هر دو کسر مثبت‌اند: $\\frac{2}{5} = \\frac{14}{35}$ و $\\frac{3}{7} = \\frac{15}{35}$ پس $\\frac{2}{5} < \\frac{3}{7}$.`,
+            `واسطه اول با جمع صورت و مخرج: $$\\frac{2+3}{5+7} = \\frac{5}{12}$$ که دقیقاً بین دو کسر قرار دارد.`,
+            `برای یافتن کسر دوم، همین روش را بین $\\frac{2}{5}$ و $\\frac{5}{12}$ تکرار می‌کنیم: $$\\frac{2+5}{5+12} = \\frac{7}{17}$$ پس: $\\frac{2}{5} < \\frac{7}{17} < \\frac{5}{12} < \\frac{3}{7}$.`
+          ]
+        }
+      ],
+      l3: [
+        {
+          problem: `حاصل عبارت روبه‌رو را محاسبه کنید: $$-\\frac{4}{15} + \\frac{4}{5} - \\frac{3}{8} = ?$$`,
+          steps: [
+            `کوچک‌ترین مضرب مشترک (ک.م.م) بین مخرج‌های $15$، $5$ و $8$ برابر با $120$ است.`,
+            `تبدیل هر سه کسر به مخرج $120$: $$-\\frac{4 \\times 8}{120} + \\frac{4 \\times 24}{120} - \\frac{3 \\times 15}{120} = -\\frac{32}{120} + \\frac{96}{120} - \\frac{45}{120}$$`,
+            `مخرج مشترک را نگه داشته و صورت‌ها را جمع و تفریق می‌کنیم: $$\\frac{-32 + 96 - 45}{120}$$`,
+            `محاسبه نهایی صورت: $$-32 + 96 = 64 \\implies 64 - 45 = 19 \\implies \\frac{19}{120}$$`
+          ]
+        },
+        {
+          problem: `حاصل جمع عددهای مخلوط روبه‌رو را بیابید: $$-3\\frac{1}{4} + 1\\frac{5}{6} = ?$$`,
+          steps: [
+            `تبدیل به کسر نادرست (توجه: منفی متعلق به کل $-3\\frac{1}{4}$ است): $$-3\\frac{1}{4} = -\\frac{13}{4} \\quad , \\quad +1\\frac{5}{6} = +\\frac{11}{6}$$`,
+            `ک.م.م مخرج‌های $4$ و $6$ برابر با $12$ است.`,
+            `هم‌مخرج‌سازی: $$-\\frac{39}{12} + \\frac{22}{12}$$`,
+            `جمع صورت‌ها و تبدیل به عدد مخلوط: $$\\frac{-39 + 22}{12} = -\\frac{17}{12} = -1\\frac{5}{12}$$`
+          ]
+        }
+      ],
+      l4: [
+        {
+          problem: `حاصل تقسیم ترکیبی دو عدد مخلوط منفی را به دست آورید: $$\\left(-2\\frac{1}{4}\\right) \\div \\left(-1\\frac{1}{8}\\right) = ?$$`,
+          steps: [
+            `ابتدا هر دو عدد مخلوط را به کسر نادرست تبدیل می‌کنیم: $$-2\\frac{1}{4} = -\\frac{9}{4} \\quad , \\quad -1\\frac{1}{8} = -\\frac{9}{8}$$`,
+            `علامت حاصل‌تقسیم را تعیین می‌کنیم (منفی در منفی = مثبت) و تقسیم را به ضرب در معکوس تبدیل می‌کنیم: $$+\\left(\\frac{9}{4} \\times \\frac{8}{9}\\right)$$`,
+            `پیش از ضرب کردن، $9$ صورت با $9$ مخرج و $8$ صورت با $4$ مخرج ساده می‌شوند: $$+\\left(\\frac{1}{1} \\times \\frac{2}{1}\\right)$$`,
+            `حاصل نهایی برابر است با: $$+2$$`
+          ]
+        },
+        {
+          problem: `حاصل کسر مرکب سمپادی روبه‌رو را بیابید: $$\\frac{1 - \\frac{1}{2}}{1 + \\frac{1}{1 - \\frac{1}{2}}} = ?$$`,
+          steps: [
+            `ابتدا صورت کسر اصلی را ساده می‌کنیم: $$1 - \\frac{1}{2} = \\frac{1}{2}$$`,
+            `سپس به سراغ پایین‌ترین لایه مخرج می‌رویم: $$1 - \\frac{1}{2} = \\frac{1}{2}$$`,
+            `معکوس کردن این مقدار در مخرجِ میانی: $$\\frac{1}{\\frac{1}{2}} = 2$$`,
+            `محاسبه کل مخرج اصلی: $$1 + 2 = 3$$`,
+            `تقسیم صورت اصلی بر مخرج اصلی: $$\\frac{\\frac{1}{2}}{3} = \\frac{1}{2} \\times \\frac{1}{3} = \\frac{1}{6}$$`
+          ]
+        }
+      ]
+    };
+
+    const QUIZZES_DATA = {
+      l1: [
+        {
+          tag: `پرتکرار امتحانی`,
+          q: `حاصل عبارت $-24 \\div 4 \\times (-2) + 5$ برابر با کدام گزینه است؟`,
+          opts: [`$-2$`, `$+8$`, `$+17$`, `$+3$`],
+          ans: 2,
+          fb: `تقسیم و ضرب هم‌اولویت‌اند و از چپ به راست اجرا می‌شوند: ابتدا $-24 \\div 4 = -6$، سپس $-6 \\times (-2) = +12$ و در پایان $12 + 5 = +17$.`
+        },
+        {
+          tag: `مختصر کردن علامت`,
+          q: `حاصل عبارت $-(-7) + (-12) - (+5)$ کدام است؟`,
+          opts: [`$-10$`, `$+10$`, `$-24$`, `$0$`],
+          ans: 0,
+          fb: `با مختصر کردن علامت‌ها داریم: $+7 - 12 - 5$. حاصل برابر $7 - 17 = -10$ است.`
+        },
+        {
+          tag: `تله توان منفی`,
+          q: `کدام یک از عبارت‌های زیر مقدار <strong>بزرگ‌تری</strong> دارد؟`,
+          opts: [`$-4^2$`, `$(-4)^2$`, `$-(-4) \\times (-4)$`, `$(-2)^3 \\times 2$`],
+          ans: 1,
+          fb: `$(-4)^2 = +16$ است، در حالی که $-4^2 = -16$، گزینه سوم $-16$ و گزینه چهارم $(-8)\\times 2 = -16$ است.`
+        },
+        {
+          tag: `پرانتز تو در تو`,
+          q: `حاصل عبارت $-3 \\times [4 - 2 \\times (-3)] \\div (-5)$ کدام است؟`,
+          opts: [`$-6$`, `$+6$`, `$+1.2$`, `$-12$`],
+          ans: 1,
+          fb: `داخل کروشه ابتدا ضرب: $2 \\times (-3) = -6$ و سپس $4 - (-6) = 10$. حال از چپ به راست: $-3 \\times 10 = -30$ و $-30 \\div (-5) = +6$.`
+        },
+        {
+          tag: `تیزهوشان سمپاد`,
+          q: `اگر حاصل‌ضرب ۵ عدد صحیح غیرصفر، عددی <strong>منفی</strong> باشد، حداکثر چند عدد مثبت می‌تواند بین این ۵ عدد وجود داشته باشد؟`,
+          opts: [`۲ عدد`, `۳ عدد`, `۴ عدد`, `۵ عدد`],
+          ans: 2,
+          fb: `برای منفی شدن حاصل‌ضرب، باید تعداد عامل‌های منفی فرد باشد (۱، ۳ یا ۵ عدد منفی). کمترین تعداد منفی برابر ۱ عدد است؛ پس حداکثر ۴ عدد مثبت می‌تواند وجود داشته باشد.`
+        }
+      ],
+      l2: [
+        {
+          tag: `تعریف عدد گویا`,
+          q: `کدام یک از گزینه‌های زیر عدد گویا <strong>نیست</strong>؟`,
+          opts: [`$-0.75$`, `$\\frac{0}{-4}$`, `$\\frac{7}{3-3}$`, `$-3\\frac{1}{2}$`],
+          ans: 2,
+          fb: `در گزینه سوم مخرج برابر $3 - 3 = 0$ است. تقسیم بر صفر تعریف‌نشده است و عدد گویا محسوب نمی‌شود.`
+        },
+        {
+          tag: `قرینه و علامت`,
+          q: `قرینهٔ عدد $-\\frac{-3}{5}$ برابر با کدام گزینه است؟`,
+          opts: [`$+\\frac{3}{5}$`, `$-\\frac{3}{5}$`, `$+\\frac{5}{3}$`, `$-\\frac{5}{3}$`],
+          ans: 1,
+          fb: `ابتدا خود عدد را ساده می‌کنیم: $-\\frac{-3}{5} = +\\frac{3}{5}$. اکنون قرینهٔ $+\\frac{3}{5}$ برابر با $-\\frac{3}{5}$ می‌شود.`
+        },
+        {
+          tag: `محور اعداد`,
+          q: `عدد گویای $-2\\frac{3}{4}$ روی محور اعداد بین کدام دو عدد صحیح متوالی قرار می‌گیرد؟`,
+          opts: [`بین $-1$ و $-2$`, `بین $-2$ و $-3$`, `بین $-3$ و $-4$`, `بین $+2$ و $+3$`],
+          ans: 1,
+          fb: `اعداد منفی از مبدأ صفر به سمت چپ می‌روند؛ بنابراین $-2\\frac{3}{4}$ از $-2$ کوچک‌تر و از $-3$ بزرگ‌تر است.`
+        },
+        {
+          tag: `کسرهای مساوی`,
+          q: `کدام کسر با $-\\frac{4}{7}$ <strong>برابر نیست</strong>؟`,
+          opts: [`$\\frac{-4}{7}$`, `$\\frac{4}{-7}$`, `$\\frac{-8}{14}$`, `$\\frac{-4}{-7}$`],
+          ans: 3,
+          fb: `در کسر $\\frac{-4}{-7}$ منفی صورت و مخرج با هم ساده شده و حاصل $+\\frac{4}{7}$ (مثبت) می‌شود.`
+        },
+        {
+          tag: `تیزهوشان سمپاد`,
+          q: `با استفاده از خاصیت واسطه سمپادی (جمع صورت‌ها و جمع مخرج‌ها)، کدام کسر بین $\\frac{3}{8}$ و $\\frac{5}{11}$ قرار می‌گیرد؟`,
+          opts: [`$\\frac{8}{19}$`, `$\\frac{2}{3}$`, `$\\frac{15}{88}$`, `$\\frac{8}{11}$`],
+          ans: 0,
+          fb: `جمع صورت‌ها $3+5=8$ و جمع مخرج‌ها $8+11=19$ است؛ پس کسر $\\frac{8}{19}$ دقیقاً بین $\\frac{3}{8}$ و $\\frac{5}{11}$ قرار دارد.`
+        }
+      ],
+      l3: [
+        {
+          tag: `جمع و تفریق پایه`,
+          q: `حاصل عبارت $-\\frac{2}{3} + \\frac{3}{4}$ کدام است؟`,
+          opts: [`$\\frac{1}{7}$`, `$\\frac{1}{12}$`, `$-\\frac{1}{12}$`, `$\\frac{5}{12}$`],
+          ans: 1,
+          fb: `ک.م.م مخرج‌های ۳ و ۴ برابر ۱۲ است: $-\\frac{8}{12} + \\frac{9}{12} = +\\frac{1}{12}$.`
+        },
+        {
+          tag: `اعداد مخلوط`,
+          q: `حاصل عبارت $-2\\frac{1}{3} - \\left(-1\\frac{1}{2}\\right)$ برابر است با:`,
+          opts: [`$-\\frac{5}{6}$`, `$-3\\frac{5}{6}$`, `$+\\frac{5}{6}$`, `$-\\frac{1}{6}$`],
+          ans: 0,
+          fb: `ابتدا علامت منفی پشت پرانتز مثبت می‌شود: $-\\frac{7}{3} + \\frac{3}{2} = -\\frac{14}{6} + \\frac{9}{6} = -\\frac{5}{6}$.`
+        },
+        {
+          tag: `بدفهمی رایج`,
+          q: `کدام یک از تساوی‌های زیر <strong>نادرست</strong> است؟`,
+          opts: [`$-4\\frac{1}{5} = -4 - \\frac{1}{5}$`, `$-4\\frac{1}{5} = -\\frac{21}{5}$`, `$-4\\frac{1}{5} = -4 + \\frac{1}{5}$`, `$-\\frac{21}{5} = -4.2$`],
+          ans: 2,
+          fb: `علامت منفی پشت عدد مخلوط به هر دو جزء آن تعلق دارد؛ بنابراین $-4\\frac{1}{5}$ برابر $-4 - \\frac{1}{5}$ است نه $-4 + \\frac{1}{5}$.`
+        },
+        {
+          tag: `اعشاری و کسری`,
+          q: `حاصل عبارت $0.75 - \\frac{5}{6} + \\frac{1}{4}$ کدام است؟`,
+          opts: [`$\\frac{1}{6}$`, `$\\frac{5}{6}$`, `$1\\frac{1}{6}$`, `$-\\frac{1}{6}$`],
+          ans: 0,
+          fb: `$0.75$ برابر $\\frac{3}{4}$ است. ابتدا کسرهای هم‌مخرج را جمع می‌کنیم: $\\frac{3}{4} + \\frac{1}{4} = 1$. سپس $1 - \\frac{5}{6} = \\frac{1}{6}$.`
+        },
+        {
+          tag: `تیزهوشان سمپاد`,
+          q: `حاصل جمع تلسکوپی $\\frac{1}{1\\times 2} + \\frac{1}{2\\times 3} + \\frac{1}{3\\times 4} + \\frac{1}{4\\times 5}$ کدام است؟`,
+          opts: [`$\\frac{4}{5}$`, `$\\frac{3}{5}$`, `$\\frac{9}{10}$`, `$1$`],
+          ans: 0,
+          fb: `هر جمله را به صورت تفریق بنویسید: $(1 - \\frac{1}{2}) + (\\frac{1}{2} - \\frac{1}{3}) + (\\frac{1}{3} - \\frac{1}{4}) + (\\frac{1}{4} - \\frac{1}{5}) = 1 - \\frac{1}{5} = \\frac{4}{5}$.`
+        }
+      ],
+      l4: [
+        {
+          tag: `معکوس عدد مخلوط`,
+          q: `معکوس عدد مخلوط $-1\\frac{2}{5}$ کدام گزینه است؟`,
+          opts: [`$+\\frac{5}{7}$`, `$-\\frac{5}{7}$`, `$-1\\frac{5}{2}$`, `$+1\\frac{5}{2}$`],
+          ans: 1,
+          fb: `ابتدا به کسر نادرست تبدیل می‌کنیم: $-\\frac{7}{5}$. در معکوس کردن علامت ثابت می‌ماند، پس معکوس برابر $-\\frac{5}{7}$ است.`
+        },
+        {
+          tag: `قرینه و معکوس`,
+          q: `قرینهٔ معکوس عدد $\\frac{3}{4}$ برابر با کدام گزینه است؟`,
+          opts: [`$\\frac{4}{3}$`, `$-\\frac{3}{4}$`, `$-\\frac{4}{3}$`, `$\\frac{3}{4}$`],
+          ans: 2,
+          fb: `معکوس $\\frac{3}{4}$ می‌شود $\\frac{4}{3}$ و قرینهٔ آن برابر $-\\frac{4}{3}$ است.`
+        },
+        {
+          tag: `تقسیم کسرهای منفی`,
+          q: `حاصل عبارت $\\left(-\\frac{5}{6}\\right) \\div \\left(\\frac{10}{-9}\\right)$ کدام است؟`,
+          opts: [`$-\\frac{3}{4}$`, `$+\\frac{3}{4}$`, `$+\\frac{25}{27}$`, `$-\\frac{25}{27}$`],
+          ans: 1,
+          fb: `منفی تقسیم بر منفی مثبت می‌شود: $+\\left(\\frac{5}{6} \\times \\frac{9}{10}\\right)$. با ساده کردن ۵ با ۱۰ و ۹ با ۶، حاصل $+\\frac{3}{4}$ به دست می‌آید.`
+        },
+        {
+          tag: `بدفهمی ساده‌سازی`,
+          q: `اگر $a \\neq 0$ باشد، کدام عبارت همواره با $\\frac{a+b}{a}$ برابر است؟`,
+          opts: [`$b$`, `$1 + b$`, `$1 + \\frac{b}{a}$`, `$\\frac{b}{a}$`],
+          ans: 2,
+          fb: `در جمع نمی‌توان $a$ را یک‌طرفه خط زد؛ باید کسر را تفکیک کرد: $\\frac{a}{a} + \\frac{b}{a} = 1 + \\frac{b}{a}$.`
+        },
+        {
+          tag: `کسر مرکب سمپادی`,
+          q: `حاصل کسر مرکب $1 + \\frac{1}{1 + \\frac{1}{2}}$ برابر با کدام گزینه است؟`,
+          opts: [`$\\frac{5}{3}$`, `$\\frac{3}{2}$`, `$\\frac{4}{3}$`, `$\\frac{7}{3}$`],
+          ans: 0,
+          fb: `مخرج کسر کوچک برابر $1 + \\frac{1}{2} = \\frac{3}{2}$ است. معکوس آن می‌شود $\\frac{2}{3}$ و در پایان $1 + \\frac{2}{3} = \\frac{5}{3}$.`
+        }
+      ],
+      bloom: [
+        {
+          bloomIndex: 0,
+          bloomLabel: `سطح ۱ بلوم: دانش و یادآوری`,
+          q: `کدام یک از گزینه‌های زیر تعریف دقیق و صوری یک عدد گویا است؟`,
+          opts: [
+            `هر کسری که صورت و مخرج آن عدد طبیعی باشند`,
+            `هر عددی که به صورت $\\frac{a}{b}$ نوشته شود به طوری که $a,b \\in \\mathbb{Z}$ و $b \\neq 0$`,
+            `هر عددی که بتوان آن را بدون علامت منفی نوشت`,
+            `تمام کسرهایی که مخرج آن‌ها می‌تواند صفر هم باشد`
+          ],
+          ans: 1,
+          fb: `طبق تعریف صوری مجموعه $\\mathbb{Q}$، صورت و مخرج باید هر دو صحیح باشند و مخرج حتماً مخالف صفر باشد ($b \\neq 0$).`
+        },
+        {
+          bloomIndex: 0,
+          bloomLabel: `سطح ۱ بلوم: دانش و یادآوری`,
+          q: `درباره معکوس عددهای $0$ و $-1$ کدام گزینه صحیح است؟`,
+          opts: [
+            `معکوس صفر برابر $0$ و معکوس $-1$ برابر $+1$ است`,
+            `هر دو عدد معکوس ندارند`,
+            `عدد $0$ معکوس ندارد و معکوس $-1$ برابر خودش یعنی $-1$ است`,
+            `معکوس $0$ برابر $1$ و معکوس $-1$ برابر $-1$ است`
+          ],
+          ans: 2,
+          fb: `عدد صفر به دلیل ناممکن بودن $0 \\times x = 1$ معکوس ندارد و $(-1) \\times (-1) = +1$ است، پس معکوس $-1$ خودش است.`
+        },
+        {
+          bloomIndex: 1,
+          bloomLabel: `سطح ۲ بلوم: درک و فهم`,
+          q: `روی محور اعداد، جایگاه دقیق عدد گویای $-3\\frac{2}{5}$ کجاست و به کدام عدد صحیح نزدیک‌تر است؟`,
+          opts: [
+            `بین $-2$ و $-3$ و نزدیک‌تر به $-2$`,
+            `بین $-3$ و $-4$ و نزدیک‌تر به $-3$`,
+            `بین $-3$ و $-4$ و نزدیک‌تر به $-4$`,
+            `بین $+3$ و $+4$ و نزدیک‌تر به $+3$`
+          ],
+          ans: 1,
+          fb: `چون عدد منفی و برابر $-3.4$ است، بین $-3$ و $-4$ قرار دارد و فاصله‌اش تا $-3$ ($0.4$ واحد) کمتر از فاصله‌اش تا $-4$ ($0.6$ واحد) است.`
+        },
+        {
+          bloomIndex: 1,
+          bloomLabel: `سطح ۲ بلوم: درک و فهم`,
+          q: `در جمع دو کسر با مخرج نامساوی مثل $\\frac{1}{2} + \\frac{1}{3}$، چرا نوشتن $\\frac{1+1}{2+3} = \\frac{2}{5}$ نادرست است؟`,
+          opts: [
+            `زیرا ابتدا باید صورت‌ها را در هم ضرب کنیم`,
+            `زیرا واحدها به قطعات نامساوی تقسیم شده‌اند و بدون یکسان کردن اندازه قطعات (مخرج مشترک) قابل جمع نیستند`,
+            `زیرا $\\frac{2}{5}$ از $\\frac{1}{2}$ بزرگ‌تر است`,
+            `زیرا فقط در کسرهای منفی می‌توان مخرج‌ها را جمع زد`
+          ],
+          ans: 1,
+          fb: `یک دوم (نیم واحد) و یک سوم قطعات هم‌اندازه نیستند. جالب است بدانید $\\frac{2}{5}$ در واقع عددی بین $\\frac{1}{3}$ و $\\frac{1}{2}$ است نه مجموع آن‌ها!`
+        },
+        {
+          bloomIndex: 2,
+          bloomLabel: `سطح ۳ بلوم: کاربرد`,
+          q: `حاصل عبارت $-18 \\div 3 \\times (-2) - (-4)^2$ برابر با کدام گزینه است؟`,
+          opts: [`$-4$`, `$+28$`, `$-28$`, `$+4$`],
+          ans: 0,
+          fb: `ابتدا چپ به راست: $-18 \\div 3 = -6$ و $-6 \\times (-2) = +12$. سپس $(-4)^2 = +16$. در نتیجه $12 - 16 = -4$.`
+        },
+        {
+          bloomIndex: 2,
+          bloomLabel: `سطح ۳ بلوم: کاربرد`,
+          q: `حاصل عبارت $\\left(-1\\frac{1}{3}\\right) + \\frac{5}{6} - \\left(-\\frac{1}{2}\\right)$ کدام است؟`,
+          opts: [`$-1$`, `$+\\frac{1}{3}$`, `$0$`, `$-\\frac{2}{3}$`],
+          ans: 2,
+          fb: `تبدیل و مخرج مشترک ۶: $-\\frac{4}{3} + \\frac{5}{6} + \\frac{1}{2} = \\frac{-8 + 5 + 3}{6} = \\frac{0}{6} = 0$.`
+        },
+        {
+          bloomIndex: 3,
+          bloomLabel: `سطح ۴ بلوم: تحلیل`,
+          q: `دانش‌آموزی کسر $\\frac{2x + 6}{2}$ را به صورت $x + 6$ ساده کرده است. ریشه خطای او و پاسخ درست کدام است؟`,
+          opts: [
+            `عدد ۲ را فقط با جمله اول صورت ساده کرده در حالی که باید از ۲ فاکتور بگیرد؛ پاسخ درست $x + 3$ است`,
+            `متغیر $x$ را نباید باقی می‌گذاشت؛ پاسخ درست $3$ است`,
+            `باید مخرج را در صورت ضرب می‌کرد؛ پاسخ درست $4x + 12$ است`,
+            `ساده‌سازی دانش‌آموز کاملاً درست است`
+          ],
+          ans: 0,
+          fb: `خط زدن فقط بین عوامل ضربی مجاز است: $\\frac{2(x + 3)}{2} = x + 3$.`
+        },
+        {
+          bloomIndex: 3,
+          bloomLabel: `سطح ۴ بلوم: تحلیل`,
+          q: `اگر $a$ عددی گویا و $-1 < a < 0$ باشد، ترتیب <strong>بزرگ به کوچک</strong> اعداد $a$، $-a$ و $\\frac{1}{a}$ کدام است؟`,
+          opts: [
+            `$a > -a > \\frac{1}{a}$`,
+            `$-a > a > \\frac{1}{a}$`,
+            `$\\frac{1}{a} > a > -a$`,
+            `$-a > \\frac{1}{a} > a$`
+          ],
+          ans: 1,
+          fb: `یک مثال عددی می‌گیریم: $a = -\\frac{1}{2}$. آن‌گاه $-a = +\\frac{1}{2}$ (مثبت و بزرگ‌ترین) و $\\frac{1}{a} = -2$ (منفی‌ترین و کوچک‌ترین). پس $-a > a > \\frac{1}{a}$.`
+        },
+        {
+          bloomIndex: 4,
+          bloomLabel: `سطح ۵ بلوم: ارزشیابی`,
+          q: `دانش‌آموزی ادعا می‌کند: «بین $\\frac{4}{9}$ و $\\frac{5}{9}$ هیچ کسری با مخرج $11$ وجود ندارد.» این ادعا را چگونه قضاوت می‌کنید؟`,
+          opts: [
+            `درست است چون مخرج ۱۱ به ۹ بخش‌پذیر نیست`,
+            `درست است چون بین دو کسر متوالی با مخرج ۹ کسری وجود ندارد`,
+            `نادرست است؛ زیرا $\\frac{5}{11}$ دقیقاً بین $\\frac{4}{9}$ و $\\frac{5}{9}$ قرار دارد`,
+            `نادرست است؛ زیرا $\\frac{4}{11}$ بین آن دو قرار دارد`
+          ],
+          ans: 2,
+          fb: `با مخرج مشترک ۹۹: $\\frac{4}{9} = \\frac{44}{99}$ و $\\frac{5}{9} = \\frac{55}{99}$. اکنون کسر $\\frac{5}{11} = \\frac{45}{99}$ دقیقاً بین $\\frac{44}{99}$ و $\\frac{55}{99}$ است!`
+        },
+        {
+          bloomIndex: 5,
+          bloomLabel: `سطح ۶ بلوم: آفرینش و تیزهوشانی`,
+          q: `حاصل کسر مرکب روبه‌رو کدام است؟ $$2 - \\frac{1}{1 - \\frac{1}{2 + \\frac{1}{3}}}$$`,
+          opts: [`$\\frac{1}{4}$`, `$\\frac{3}{4}$`, `$\\frac{7}{4}$`, `$-\\frac{1}{4}$`],
+          ans: 0,
+          fb: `از پایین به بالا: $2 + \\frac{1}{3} = \\frac{7}{3}$ ← معکوسش $\\frac{3}{7}$ ← $1 - \\frac{3}{7} = \\frac{4}{7}$ ← معکوسش $\\frac{7}{4}$ ← و در پایان $2 - \\frac{7}{4} = \\frac{1}{4}$.`
+        }
+      ]
+    };
+
+    const BLOOM_LEVELS = [
+      { idx: 0, name: `۱. دانش و یادآوری`, advice: `تعاریف پایه را در درس ۲ و ۴ مرور کنید.` },
+      { idx: 1, name: `۲. درک و فهم`, advice: `محور اعداد و آزمایشگاه جمع بصری (درس ۲ و ۳) را تمرین کنید.` },
+      { idx: 2, name: `۳. کاربرد`, advice: `مثال‌های گام‌به‌گام اولویت عملیات و ک.م.م (درس ۱ و ۳) را دوباره حل کنید.` },
+      { idx: 3, name: `۴. تحلیل`, advice: `بخش بدفهمی‌ها و مقایسه اعداد بین -۱ و ۰ را مرور کنید.` },
+      { idx: 4, name: `۵. ارزشیابی`, advice: `آزمایشگاه چگالی کسرها در درس ۲ را با کسرهای مختلف بیازمایید.` },
+      { idx: 5, name: `۶. آفرینش (سمپادی)`, advice: `شبیه‌ساز کسر مرکب در درس ۴ را گام به گام تمرین کنید.` }
+    ];
+
+    const LADDER_PRESETS = [
+      {
+        title: `1 + \\frac{1}{1 + \\frac{1}{2}}`,
+        steps: [
+          { desc: `گام ۱: محاسبه پایین‌ترین جمع در مخرج: $1 + \\frac{1}{2} = \\frac{3}{2}$`, expr: `1 + \\frac{1}{\\frac{3}{2}}` },
+          { desc: `گام ۲: معکوس کردن کسر مخرج: $\\frac{1}{\\frac{3}{2}} = \\frac{2}{3}$`, expr: `1 + \\frac{2}{3}` },
+          { desc: `گام ۳: جمع نهایی: $1 + \\frac{2}{3} = \\frac{5}{3}$`, expr: `\\frac{5}{3}` }
+        ]
+      },
+      {
+        title: `\\frac{1 - \\frac{1}{2}}{1 + \\frac{1}{1 - \\frac{1}{2}}}`,
+        steps: [
+          { desc: `گام ۱: محاسبه صورت اصلی و مخرج کوچک پایین: $1 - \\frac{1}{2} = \\frac{1}{2}$`, expr: `\\frac{\\frac{1}{2}}{1 + \\frac{1}{\\frac{1}{2}}}` },
+          { desc: `گام ۲: معکوس شدن کسر میانی: $\\frac{1}{\\frac{1}{2}} = 2$`, expr: `\\frac{\\frac{1}{2}}{1 + 2}` },
+          { desc: `گام ۳: جمع مخرج و تقسیم نهایی: $\\frac{\\frac{1}{2}}{3} = \\frac{1}{6}$`, expr: `\\frac{1}{6}` }
+        ]
+      },
+      {
+        title: `2 - \\frac{1}{1 - \\frac{1}{2 + \\frac{1}{3}}}`,
+        steps: [
+          { desc: `گام ۱: پایین‌ترین لایه: $2 + \\frac{1}{3} = \\frac{7}{3}$`, expr: `2 - \\frac{1}{1 - \\frac{1}{\\frac{7}{3}}}` },
+          { desc: `گام ۲: معکوس کردن $\\frac{7}{3}$ و تفریق از $1$: $1 - \\frac{3}{7} = \\frac{4}{7}$`, expr: `2 - \\frac{1}{\\frac{4}{7}}` },
+          { desc: `گام ۳: معکوس کردن $\\frac{4}{7}$ و تفریق نهایی: $2 - \\frac{7}{4} = \\frac{1}{4}$`, expr: `\\frac{1}{4}` }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE (Synced with window.notebookAppApi)
+    // =========================================================================
+    let appState = {
+      activeMindNode: `center`,
+      examples: {
+        l1: { idx: 0, shown: 1 },
+        l2: { idx: 0, shown: 1 },
+        l3: { idx: 0, shown: 1 },
+        l4: { idx: 0, shown: 1 }
+      },
+      quizzes: {
+        l1: {},
+        l2: {},
+        l3: {},
+        l4: {},
+        bloom: {}
+      },
+      ladderStep: 0
+    };
+
+    let lab2Mids = [];
+
+    // =========================================================================
+    // 3. MATH RENDERING & HELPERS
+    // =========================================================================
+    function renderMath(el) {
+      if (!el || typeof window.renderMathInElement !== 'function') return;
+      window.renderMathInElement(el, {
+        delimiters: [
+          { left: `$$`, right: `$$`, display: true },
+          { left: `$`, right: `$`, display: false }
+        ],
+        throwOnError: false
+      });
+    }
+
+    function gcd(a, b) {
+      a = Math.abs(a);
+      b = Math.abs(b);
+      while (b !== 0) {
+        const t = b;
+        b = a % b;
+        a = t;
+      }
+      return a || 1;
+    }
+
+    function lcm(a, b) {
+      return Math.abs(a * b) / gcd(a, b);
+    }
+
+    function simplifyFrac(n, d) {
+      if (d === 0) return { n: n, d: 0 };
+      if (d < 0) { n = -n; d = -d; }
+      const g = gcd(n, d);
+      return { n: n / g, d: d / g };
+    }
+
+    function formatFracTex(n, d) {
+      if (d === 1) return `${n}`;
+      if (n < 0) return `-\\frac{${Math.abs(n)}}{${d}}`;
+      return `\\frac{${n}}{${d}}`;
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          // Ignore transient host persistence errors
+        }
+      }
+    }
+
+    // =========================================================================
+    // 4. MIND MAP INTERACTION
+    // =========================================================================
+    function selectMindNode(key) {
+      appState.activeMindNode = key;
+      const allNodes = document.querySelectorAll('.mm-node');
+      allNodes.forEach(node => node.classList.remove('mm-node--active'));
+      const activeEl = document.getElementById(`mm-node-${key}`);
+      if (activeEl) activeEl.classList.add('mm-node--active');
+
+      const data = MINDMAP_DATA[key] || MINDMAP_DATA.center;
+      const detail = document.getElementById('mindmap-detail');
+      if (!detail) return;
+
+      const listHtml = data.points.map(p => `<li>${p}</li>`).join('');
+      detail.innerHTML = `
+        <span class="tag-pill tag-pill--gold" style="margin-bottom: var(--space-sm);">${data.badge}</span>
+        <h3 style="margin: 0 0 var(--space-sm) 0; color: var(--primary); font-family: var(--font-headline);">${data.title}</h3>
+        <p style="margin: 0 0 var(--space-sm) 0;">${data.summary}</p>
+        <ul style="margin: 0 0 var(--space-md) 0; padding-right: 1.25rem;">${listHtml}</ul>
+        <a href="${data.target}" class="btn btn-primary" style="text-decoration: none;">${data.cta}</a>
+      `;
+      renderMath(detail);
+      persistState();
+    }
+
+    // =========================================================================
+    // 5. STEP-BY-STEP EXAMPLES
+    // =========================================================================
+    function renderExample(lessonKey) {
+      const state = appState.examples[lessonKey];
+      const exList = EXAMPLES_DATA[lessonKey];
+      if (!state || !exList) return;
+      const ex = exList[state.idx];
+
+      // Update tabs
+      exList.forEach((_, idx) => {
+        const tabBtn = document.getElementById(`ex-tab-${lessonKey}-${idx}`);
+        if (!tabBtn) return;
+        tabBtn.className = idx === state.idx ? `btn btn-tab-active` : `btn btn-secondary`;
+      });
+
+      const probEl = document.getElementById(`ex-problem-${lessonKey}`);
+      const stepsEl = document.getElementById(`ex-steps-${lessonKey}`);
+      const nextBtn = document.getElementById(`ex-next-${lessonKey}`);
+      if (!probEl || !stepsEl || !nextBtn) return;
+
+      probEl.innerHTML = ex.problem;
+      const count = Math.min(state.shown, ex.steps.length);
+      let html = ``;
+      for (let i = 0; i < count; i++) {
+        const isFinal = i === ex.steps.length - 1;
+        html += `
+          <div class="step-item ${isFinal ? 'step-item--final' : ''}">
+            <span class="step-num-badge">${i + 1}</span>
+            <div>${ex.steps[i]}</div>
+          </div>
+        `;
+      }
+      stepsEl.innerHTML = html;
+
+      if (count >= ex.steps.length) {
+        nextBtn.disabled = true;
+        nextBtn.textContent = `حل کامل شد`;
+      } else {
+        nextBtn.disabled = false;
+        nextBtn.textContent = `مرحله بعد (${count} از ${ex.steps.length})`;
+      }
+
+      renderMath(probEl);
+      renderMath(stepsEl);
+    }
+
+    function selectExample(lessonKey, idx) {
+      appState.examples[lessonKey] = { idx: idx, shown: 1 };
+      renderExample(lessonKey);
+      persistState();
+    }
+
+    function nextExampleStep(lessonKey) {
+      const state = appState.examples[lessonKey];
+      const maxSteps = EXAMPLES_DATA[lessonKey][state.idx].steps.length;
+      if (state.shown < maxSteps) {
+        state.shown += 1;
+        renderExample(lessonKey);
+        persistState();
+      }
+    }
+
+    function showAllExampleSteps(lessonKey) {
+      const state = appState.examples[lessonKey];
+      state.shown = EXAMPLES_DATA[lessonKey][state.idx].steps.length;
+      renderExample(lessonKey);
+      persistState();
+    }
+
+    function resetExample(lessonKey) {
+      appState.examples[lessonKey].shown = 1;
+      renderExample(lessonKey);
+      persistState();
+    }
+
+    // =========================================================================
+    // 6. MATH LAB 1: ORDER OF OPERATIONS SIMULATOR
+    // =========================================================================
+    function updateLab1() {
+      const aEl = document.getElementById('lab1-a');
+      const bEl = document.getElementById('lab1-b');
+      const cEl = document.getElementById('lab1-c');
+      const dEl = document.getElementById('lab1-d');
+      const outEl = document.getElementById('lab1-output');
+      if (!aEl || !bEl || !cEl || !dEl || !outEl) return;
+
+      const a = parseInt(aEl.value, 10);
+      const b = parseInt(bEl.value, 10);
+      const c = parseInt(cEl.value, 10);
+      const d = parseInt(dEl.value, 10);
+
+      const dSq = d * d;
+      const divRes = a / b;
+      const mulRes = divRes * c;
+      const finalRes = mulRes - dSq;
+
+      const dStr = d < 0 ? `(${d})` : `${d}`;
+      const bStr = b < 0 ? `(${b})` : `${b}`;
+      const cStr = c < 0 ? `(${c})` : `${c}`;
+
+      outEl.innerHTML = `
+        <div style="margin-bottom: var(--space-sm);"><strong>عبارت ساخته شده:</strong> $$${a} \\div ${bStr} \\times ${cStr} - (-${dStr})^2$$</div>
+        <div class="steps-list" style="margin-bottom: 0;">
+          <div class="step-item">
+            <span class="step-num-badge">۱</span>
+            <div><strong>اولویت توان:</strong> $$(-${dStr})^2 = +${dSq}$$ (توجه: اگر پرانتز نبود و به شکل $-${dStr}^2$ نوشته می‌شد، حاصل $-${dSq}$ می‌شد!)</div>
+          </div>
+          <div class="step-item">
+            <span class="step-num-badge">۲</span>
+            <div><strong>اولویت تقسیم و ضرب (چپ به راست):</strong> $$${a} \\div ${bStr} = ${divRes}$$ و سپس $$${divRes} \\times ${cStr} = ${mulRes}$$</div>
+          </div>
+          <div class="step-item step-item--final">
+            <span class="step-num-badge">۳</span>
+            <div><strong>تفریق نهایی:</strong> $$${mulRes} - ${dSq} = ${finalRes}$$</div>
+          </div>
+        </div>
+      `;
+      renderMath(outEl);
+    }
+
+    // =========================================================================
+    // 7. MATH LAB 2: RATIONAL NUMBER LINE & DENSITY EXPLORER
+    // =========================================================================
+    function updateLab2(clearMids) {
+      if (clearMids) lab2Mids = [];
+      const p1El = document.getElementById('lab2-p1');
+      const q1El = document.getElementById('lab2-q1');
+      const p2El = document.getElementById('lab2-p2');
+      const q2El = document.getElementById('lab2-q2');
+      const svg = document.getElementById('lab2-svg');
+      const info = document.getElementById('lab2-info');
+      if (!p1El || !q1El || !p2El || !q2El || !svg || !info) return;
+
+      const p1 = parseInt(p1El.value, 10) || 0;
+      const q1 = Math.max(1, parseInt(q1El.value, 10) || 1);
+      const p2 = parseInt(p2El.value, 10) || 0;
+      const q2 = Math.max(1, parseInt(q2El.value, 10) || 1);
+
+      const v1 = p1 / q1;
+      const v2 = p2 / q2;
+
+      const allVals = [v1, v2, ...lab2Mids.map(m => m.n / m.d)];
+      let minV = Math.min(...allVals);
+      let maxV = Math.max(...allVals);
+      if (Math.abs(maxV - minV) < 0.001) {
+        minV -= 0.5;
+        maxV += 0.5;
+      } else {
+        const pad = (maxV - minV) * 0.22;
+        minV -= pad;
+        maxV += pad;
+      }
+
+      const leftX = 55;
+      const rightX = 645;
+      const axisY = 92;
+      const toX = (val) => leftX + ((val - minV) / (maxV - minV)) * (rightX - leftX);
+
+      let svgContent = `
+        <line x1="30" y1="${axisY}" x2="670" y2="${axisY}" stroke="var(--primary)" stroke-width="2.5" />
+        <polygon points="670,${axisY} 660,${axisY - 5} 660,${axisY + 5}" fill="var(--primary)" />
+        <polygon points="30,${axisY} 40,${axisY - 5} 40,${axisY + 5}" fill="var(--primary)" />
+      `;
+
+      // Integer ticks inside window
+      const intStart = Math.ceil(minV);
+      const intEnd = Math.floor(maxV);
+      for (let k = intStart; k <= intEnd; k++) {
+        const kx = toX(k);
+        svgContent += `
+          <line x1="${kx}" y1="${axisY - 10}" x2="${kx}" y2="${axisY + 10}" stroke="var(--on-surface-variant)" stroke-width="1.5" />
+          <text x="${kx}" y="${axisY + 28}" text-anchor="middle" fill="var(--on-surface-variant)" font-size="12" font-family="var(--font-mono)">${k}</text>
+        `;
+      }
+
+      // Midpoints generated by student
+      lab2Mids.forEach((m, idx) => {
+        const mx = toX(m.n / m.d);
+        const yOff = (idx % 2 === 0) ? -28 : -50;
+        svgContent += `
+          <line x1="${mx}" y1="${axisY}" x2="${mx}" y2="${axisY + yOff + 8}" stroke="var(--secondary)" stroke-width="1.5" stroke-dasharray="3,2" />
+          <circle cx="${mx}" cy="${axisY}" r="5.5" fill="var(--secondary)" stroke="var(--surface-container-low)" stroke-width="1.5" />
+          <text x="${mx}" y="${axisY + yOff}" text-anchor="middle" fill="var(--secondary)" font-size="12" font-weight="700" font-family="var(--font-mono)">${m.n}/${m.d}</text>
+        `;
+      });
+
+      // Primary points
+      const x1 = toX(v1);
+      const x2 = toX(v2);
+      svgContent += `
+        <circle cx="${x1}" cy="${axisY}" r="7" fill="var(--primary)" stroke="var(--accent-gold)" stroke-width="2" />
+        <text x="${x1}" y="${axisY + 46}" text-anchor="middle" fill="var(--primary)" font-size="13" font-weight="700" font-family="var(--font-mono)">${p1}/${q1}</text>
+        <circle cx="${x2}" cy="${axisY}" r="7" fill="var(--tertiary)" stroke="var(--accent-gold)" stroke-width="2" />
+        <text x="${x2}" y="${axisY + 46}" text-anchor="middle" fill="var(--tertiary)" font-size="13" font-weight="700" font-family="var(--font-mono)">${p2}/${q2}</text>
+      `;
+
+      svg.innerHTML = svgContent;
+
+      if (Math.abs(v1 - v2) < 1e-9) {
+        info.innerHTML = `<span class="tag-pill tag-pill--error">دو کسر وارد شده با هم برابرند! دو کسر متمایز انتخاب کنید تا کسرهای میانی ساخته شوند.</span>`;
+      } else {
+        const listText = lab2Mids.length > 0
+          ? `کسرهای میانی تولید شده تا این لحظه (${lab2Mids.length}): ` + lab2Mids.map(m => `$${formatFracTex(m.n, m.d)}$`).join(` ، `)
+          : `برای دیدن خاصیت چگالی، دکمه «میانگین دو عدد» یا «واسطه سمپادی» را بزنید.`;
+        info.innerHTML = `<div>${listText}</div>`;
+        renderMath(info);
+      }
+    }
+
+    function insertMidMean() {
+      const p1 = parseInt(document.getElementById('lab2-p1').value, 10) || 0;
+      const q1 = Math.max(1, parseInt(document.getElementById('lab2-q1').value, 10) || 1);
+      const p2 = parseInt(document.getElementById('lab2-p2').value, 10) || 0;
+      const q2 = Math.max(1, parseInt(document.getElementById('lab2-q2').value, 10) || 1);
+      if (p1 * q2 === p2 * q1) { updateLab2(false); return; }
+
+      // Always pick left endpoint and right bound (latest mid or second endpoint)
+      const left = (p1 / q1 < p2 / q2) ? { n: p1, d: q1 } : { n: p2, d: q2 };
+      const right = lab2Mids.length > 0
+        ? lab2Mids[lab2Mids.length - 1]
+        : ((p1 / q1 < p2 / q2) ? { n: p2, d: q2 } : { n: p1, d: q1 });
+
+      const mid = simplifyFrac(left.n * right.d + right.n * left.d, 2 * left.d * right.d);
+      if (lab2Mids.length < 6) lab2Mids.push(mid);
+      updateLab2(false);
+    }
+
+    function insertMidMediant() {
+      const p1 = parseInt(document.getElementById('lab2-p1').value, 10) || 0;
+      const q1 = Math.max(1, parseInt(document.getElementById('lab2-q1').value, 10) || 1);
+      const p2 = parseInt(document.getElementById('lab2-p2').value, 10) || 0;
+      const q2 = Math.max(1, parseInt(document.getElementById('lab2-q2').value, 10) || 1);
+      if (p1 * q2 === p2 * q1) { updateLab2(false); return; }
+
+      const left = (p1 / q1 < p2 / q2) ? { n: p1, d: q1 } : { n: p2, d: q2 };
+      const right = lab2Mids.length > 0
+        ? lab2Mids[lab2Mids.length - 1]
+        : ((p1 / q1 < p2 / q2) ? { n: p2, d: q2 } : { n: p1, d: q1 });
+
+      const mid = simplifyFrac(left.n + right.n, left.d + right.d);
+      if (lab2Mids.length < 6) lab2Mids.push(mid);
+      updateLab2(false);
+    }
+
+    // =========================================================================
+    // 8. MATH LAB 3: LCM & VISUAL FRACTION BARS
+    // =========================================================================
+    function updateLab3() {
+      const a = parseInt(document.getElementById('lab3-a').value, 10) || 0;
+      const b = Math.max(1, parseInt(document.getElementById('lab3-b').value, 10) || 1);
+      const op = document.getElementById('lab3-op').value;
+      const c = parseInt(document.getElementById('lab3-c').value, 10) || 0;
+      const d = Math.max(1, parseInt(document.getElementById('lab3-d').value, 10) || 1);
+      const mathEl = document.getElementById('lab3-math');
+      const svg = document.getElementById('lab3-svg');
+      if (!mathEl || !svg) return;
+
+      const commonDen = lcm(b, d);
+      const mul1 = commonDen / b;
+      const mul2 = commonDen / d;
+      const num1 = a * mul1;
+      const num2 = c * mul2;
+      const resNum = op === '+' ? (num1 + num2) : (num1 - num2);
+      const simp = simplifyFrac(resNum, commonDen);
+
+      const cTex = c < 0 ? `\\left(${formatFracTex(c, d)}\\right)` : formatFracTex(c, d);
+      mathEl.innerHTML = `
+        <div><strong>ک.م.م مخرج‌های ${b} و ${d}:</strong> ${commonDen}</div>
+        <div>$$${formatFracTex(a, b)} ${op} ${cTex} = ${formatFracTex(num1, commonDen)} ${op} ${num2 < 0 ? `\\left(${formatFracTex(num2, commonDen)}\\right)` : formatFracTex(num2, commonDen)} = \\frac{${resNum}}{${commonDen}} = ${formatFracTex(simp.n, simp.d)}$$</div>
+      `;
+      renderMath(mathEl);
+
+      // Draw visual fraction bars for |a|/b and |c|/d mapped to commonDen
+      const barW = 460;
+      const startX = 40;
+      function drawBar(y, den, filledAbs, isNeg, labelTxt) {
+        const clamped = Math.min(Math.abs(filledAbs), den);
+        const segW = barW / den;
+        let out = `<text x="640" y="${y + 22}" text-anchor="end" fill="var(--primary)" font-size="13" font-weight="700">${labelTxt}</text>`;
+        for (let i = 0; i < den; i++) {
+          const fill = i < clamped ? (isNeg ? `var(--error)` : `var(--secondary)`) : `var(--surface-container-low)`;
+          out += `<rect x="${startX + i * segW}" y="${y}" width="${segW}" height="32" fill="${fill}" fill-opacity="${i < clamped ? '0.82' : '1'}" stroke="var(--primary)" stroke-width="1" />`;
+        }
+        return out;
+      }
+
+      svg.innerHTML = `
+        ${drawBar(18, b, a, a < 0, `کسر اول (${a}/${b})`)}
+        ${drawBar(72, d, c, c < 0, `کسر دوم (${c}/${d})`)}
+        ${drawBar(128, commonDen, simp.n * (commonDen / simp.d), resNum < 0, `هم‌مخرج با ک.م.م (${resNum}/${commonDen})`)}
+      `;
+    }
+
+    // =========================================================================
+    // 9. MATH LAB 4: RECIPROCAL MACHINE & COMPOUND LADDER
+    // =========================================================================
+    function updateLab4() {
+      const nEl = document.getElementById('lab4-num');
+      const dEl = document.getElementById('lab4-den');
+      const out = document.getElementById('lab4-recip-out');
+      if (!nEl || !dEl || !out) return;
+
+      const n = parseInt(nEl.value, 10) || 0;
+      const d = parseInt(dEl.value, 10) || 0;
+
+      if (d === 0) {
+        out.innerHTML = `<div class="trap-wrong"><strong>خطای تعریف:</strong> مخرج نمی‌تواند صفر باشد! عبارت $\\frac{${n}}{0}$ تعریف‌نشده است.</div>`;
+        renderMath(out);
+        return;
+      }
+
+      const simp = simplifyFrac(n, d);
+      const opp = simplifyFrac(-simp.n, simp.d);
+
+      if (simp.n === 0) {
+        out.innerHTML = `
+          <div><strong>عدد ورودی:</strong> $0$</div>
+          <div><strong>قرینه:</strong> $0$</div>
+          <div class="trap-wrong" style="margin-top: var(--space-xs);"><strong>معکوس عدد صفر: تعریف‌نشده!</strong><br>اگر صفر معکوس داشت ($x$)، باید $0 \\times x = 1$ می‌شد که در ریاضیات محال است.</div>
+        `;
+        renderMath(out);
+        return;
+      }
+
+      const recip = simplifyFrac(simp.d, simp.n);
+      const oppRecip = simplifyFrac(-recip.n, recip.d);
+
+      out.innerHTML = `
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: var(--space-sm);">
+          <div class="quiz-q-card"><strong>ساده‌شده:</strong><br>$$${formatFracTex(simp.n, simp.d)}$$</div>
+          <div class="quiz-q-card"><strong>قرینه:</strong><br>$$${formatFracTex(opp.n, opp.d)}$$</div>
+          <div class="quiz-q-card"><strong>معکوس (هم‌علامت):</strong><br>$$${formatFracTex(recip.n, recip.d)}$$</div>
+          <div class="quiz-q-card"><strong>قرینهٔ معکوس:</strong><br>$$${formatFracTex(oppRecip.n, oppRecip.d)}$$</div>
+        </div>
+        <div class="trap-right" style="margin-top: var(--space-sm);"><strong>راستی‌آزمایی:</strong> $${formatFracTex(simp.n, simp.d)} \\times ${formatFracTex(recip.n, recip.d)} = +1$</div>
+      `;
+      renderMath(out);
+    }
+
+    function renderLadderLab() {
+      const sel = document.getElementById('lab4-ladder-preset');
+      const out = document.getElementById('lab4-ladder-out');
+      if (!sel || !out) return;
+      const preset = LADDER_PRESETS[parseInt(sel.value, 10)] || LADDER_PRESETS[0];
+
+      let html = `<div><strong>صورت کسر مرکب:</strong> $$${preset.title}$$</div>`;
+      if (appState.ladderStep === 0) {
+        html += `<p style="margin: var(--space-xs) 0 0 0; color: var(--on-surface-variant);">برای ساده‌سازی از پایین‌ترین لایه، دکمه «ساده‌سازی لایه بعدی» را بزنید.</p>`;
+      } else {
+        const shown = Math.min(appState.ladderStep, preset.steps.length);
+        html += `<div class="steps-list" style="margin-top: var(--space-sm); margin-bottom: 0;">`;
+        for (let i = 0; i < shown; i++) {
+          const isFinal = i === preset.steps.length - 1;
+          html += `
+            <div class="step-item ${isFinal ? 'step-item--final' : ''}">
+              <span class="step-num-badge">${i + 1}</span>
+              <div>
+                <div>${preset.steps[i].desc}</div>
+                <div>$$${preset.steps[i].expr}$$</div>
+              </div>
+            </div>
+          `;
+        }
+        html += `</div>`;
+      }
+      out.innerHTML = html;
+      renderMath(out);
+    }
+
+    function nextLadderStep() {
+      const sel = document.getElementById('lab4-ladder-preset');
+      const preset = LADDER_PRESETS[parseInt(sel.value, 10)] || LADDER_PRESETS[0];
+      if (appState.ladderStep < preset.steps.length) {
+        appState.ladderStep += 1;
+        renderLadderLab();
+        persistState();
+      }
+    }
+
+    function resetLadderLab() {
+      appState.ladderStep = 0;
+      renderLadderLab();
+      persistState();
+    }
+
+    // =========================================================================
+    // 10. QUIZZES & BLOOM TAXONOMY REPORT
+    // =========================================================================
+    const PERSIAN_LETTERS = [`الف`, `ب`, `ج`, `د`];
+
+    function renderQuiz(quizKey) {
+      const questions = QUIZZES_DATA[quizKey];
+      const bodyEl = document.getElementById(`quiz-body-${quizKey}`);
+      const scoreEl = document.getElementById(`quiz-score-${quizKey}`);
+      if (!questions || !bodyEl || !scoreEl) return;
+
+      const userAnswers = appState.quizzes[quizKey] || {};
+      let correctCount = 0;
+      let html = ``;
+
+      questions.forEach((item, qIdx) => {
+        const chosen = userAnswers[qIdx];
+        const hasAnswered = typeof chosen === 'number';
+        const isCorrect = hasAnswered && chosen === item.ans;
+        if (isCorrect) correctCount += 1;
+
+        const badgeText = item.bloomLabel || item.tag;
+        html += `
+          <div class="quiz-q-card">
+            <div class="quiz-q-header">
+              <span style="font-weight: 700; color: var(--primary);">پرسش ${qIdx + 1}</span>
+              <span class="tag-pill ${item.bloomLabel ? 'tag-pill--gold' : ''}">${badgeText}</span>
+            </div>
+            <p class="quiz-q-text">${item.q}</p>
+            <div class="quiz-options">
+              ${item.opts.map((opt, oIdx) => {
+                let cls = `quiz-opt-btn`;
+                if (hasAnswered) {
+                  if (oIdx === item.ans) cls += ` opt-correct`;
+                  else if (oIdx === chosen) cls += ` opt-wrong`;
+                }
+                return `
+                  <button type="button" class="${cls}" onclick="answerQuiz('${quizKey}', ${qIdx}, ${oIdx})">
+                    <span class="quiz-opt-label">${PERSIAN_LETTERS[oIdx]}</span>
+                    <span>${opt}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            ${hasAnswered ? `
+              <div class="quiz-feedback ${isCorrect ? 'quiz-feedback--ok' : 'quiz-feedback--err'}">
+                <strong>${isCorrect ? 'آفرین! پاسخ کاملاً درست است.' : 'نیاز به دقت بیشتر:'}</strong> ${item.fb}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      });
+
+      bodyEl.innerHTML = html;
+      scoreEl.textContent = quizKey === `bloom`
+        ? `امتیاز کل: ${correctCount} از ${questions.length}`
+        : `امتیاز: ${correctCount} از ${questions.length}`;
+
+      renderMath(bodyEl);
+      if (quizKey === `bloom`) renderBloomReport();
+      updateGlobalProgress();
+    }
+
+    function answerQuiz(quizKey, qIdx, optIdx) {
+      if (!appState.quizzes[quizKey]) appState.quizzes[quizKey] = {};
+      appState.quizzes[quizKey][qIdx] = optIdx;
+      renderQuiz(quizKey);
+      persistState();
+    }
+
+    function renderBloomReport() {
+      const panel = document.getElementById('bloom-report-panel');
+      if (!panel) return;
+
+      const bloomQs = QUIZZES_DATA.bloom;
+      const ansMap = appState.quizzes.bloom || {};
+      const answeredTotal = Object.keys(ansMap).length;
+      let totalCorrect = 0;
+
+      const levelStats = BLOOM_LEVELS.map(lvl => ({ ...lvl, total: 0, right: 0, answered: 0 }));
+      bloomQs.forEach((q, idx) => {
+        const st = levelStats[q.bloomIndex];
+        st.total += 1;
+        if (typeof ansMap[idx] === 'number') {
+          st.answered += 1;
+          if (ansMap[idx] === q.ans) {
+            st.right += 1;
+            totalCorrect += 1;
+          }
+        }
+      });
+
+      if (answeredTotal === 0) {
+        panel.innerHTML = `
+          <h3 style="margin: 0 0 var(--space-xs) 0; color: var(--primary); font-family: var(--font-headline);">پروفایل شناختی هرم بلوم</h3>
+          <p style="margin: 0; color: var(--on-surface-variant);">هنوز به پرسش‌های آزمون جامع پاسخ نداده‌اید. با انتخاب نخستین گزینه در آزمون بالا، نمودار تسلط شما در هر ۶ سطح هرم بلوم فعال می‌شود.</p>
+        `;
+        return;
+      }
+
+      const weakLevels = levelStats.filter(s => s.answered > 0 && s.right < s.total);
+      const barsHtml = levelStats.map(st => {
+        const pct = st.total > 0 ? Math.round((st.right / st.total) * 100) : 0;
+        const fillCls = pct >= 80 ? `bloom-fill--high` : (pct >= 40 ? `bloom-fill--mid` : `bloom-fill--low`);
+        return `
+          <div class="bloom-level-row">
+            <div class="bloom-level-meta">
+              <span>${st.name}</span>
+              <span>${st.right} از ${st.total} (${pct}٪)</span>
+            </div>
+            <div class="bloom-track">
+              <div class="bloom-fill ${fillCls}" style="width: ${pct}%;"></div>
+            </div>
+            <div style="font-size: 0.82rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">${st.right === st.total ? 'تسلط کامل در این سطح شناختی' : st.advice}</div>
+          </div>
+        `;
+      }).join('');
+
+      panel.innerHTML = `
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+          <h3 style="margin: 0; color: var(--primary); font-family: var(--font-headline);">کارنامه تحلیلی هرم بلوم</h3>
+          <span class="tag-pill tag-pill--gold">پاسخ داده شده: ${answeredTotal} از ۱۰ | درست: ${totalCorrect} از ۱۰</span>
+        </div>
+        <div class="bloom-bars-grid">${barsHtml}</div>
+        <div class="ped-box ped-box--sampad" style="margin-top: var(--space-sm);">
+          <h4>توصیه آموزشی بر اساس عملکرد بلوم</h4>
+          <p>${
+            answeredTotal < 10
+              ? `تا کنون به ${answeredTotal} سوال پاسخ داده‌اید. برای دریافت جمع‌بندی کامل، به تمام ۱۰ سوال پاسخ دهید.`
+              : (weakLevels.length === 0
+                  ? `فوق‌العاده! شما در هر ۶ سطح هرم بلوم (از دانش پایه تا آفرینش سمپادی) امتیاز کامل کسب کردید.`
+                  : `نقاط نیازمند مرور شما: ${weakLevels.map(w => w.name).join(' ، ')}. پیشنهاد می‌شود بخش‌های مربوطه و آزمایشگاه‌های ریاضی را مجدداً مرور کنید.`)
+          }</p>
+        </div>
+      `;
+    }
+
+    function updateGlobalProgress() {
+      const el = document.getElementById('global-progress-text');
+      if (!el) return;
+      let totalAnswered = 0;
+      [`l1`, `l2`, `l3`, `l4`, `bloom`].forEach(k => {
+        totalAnswered += Object.keys(appState.quizzes[k] || {}).length;
+      });
+      el.textContent = `پیشرفت شما: ${totalAnswered} از ۳۰ پرسش`;
+    }
+
+    // Inline two-step reset (no confirm() dialog!)
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `برای پاک کردن کلیک کنید`;
+        btn.classList.add('btn-gold');
+        setTimeout(() => {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = `بازنشانی پیشرفت`;
+            btn.classList.remove('btn-gold');
+          }
+        }, 4000);
+        return;
+      }
+
+      btn.dataset.armed = 'false';
+      btn.textContent = `بازنشانی پیشرفت`;
+      btn.classList.remove('btn-gold');
+
+      appState = {
+        activeMindNode: `center`,
+        examples: {
+          l1: { idx: 0, shown: 1 },
+          l2: { idx: 0, shown: 1 },
+          l3: { idx: 0, shown: 1 },
+          l4: { idx: 0, shown: 1 }
+        },
+        quizzes: { l1: {}, l2: {}, l3: {}, l4: {}, bloom: {} },
+        ladderStep: 0
+      };
+      renderAll();
+      persistState();
+    }
+
+    // =========================================================================
+    // 11. INITIALIZATION & HYDRATION
+    // =========================================================================
+    function renderAll() {
+      selectMindNode(appState.activeMindNode || `center`);
+      [`l1`, `l2`, `l3`, `l4`].forEach(k => {
+        renderExample(k);
+        renderQuiz(k);
+      });
+      renderQuiz(`bloom`);
+      updateLab1();
+      updateLab2(false);
+      updateLab3();
+      updateLab4();
+      renderLadderLab();
+      updateGlobalProgress();
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.activeMindNode) appState.activeMindNode = saved.activeMindNode;
+            if (saved.examples) appState.examples = { ...appState.examples, ...saved.examples };
+            if (saved.quizzes) appState.quizzes = { ...appState.quizzes, ...saved.quizzes };
+            if (typeof saved.ladderStep === 'number') appState.ladderStep = saved.ladderStep;
+          }
+        }
+      } catch (e) {
+        // Fallback to clean initial state
+      }
+
+      renderAll();
+      renderMath(document.body);
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initApp();
+    });
+  </script>
+</body>
+</html>
