@@ -1,0 +1,3046 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="charter">
+  <title>درسنامه تعاملی فصل دوم ریاضی هشتم: عددهای اول و روش غربال | RiaziAfzar@</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js" defer></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js" defer></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Charter base + User Requested Palette */
+      --background: #F8F6EE;
+      --surface-container-low: #FFFDF8;
+      --surface-container: #EFECE0;
+      --surface-container-high: #E5DFCE;
+
+      --on-surface: #141B24;
+      --on-surface-variant: #464D5B;
+
+      --outline: #B88E3C;
+      --outline-variant: #D8CFB8;
+
+      --primary: #102E45;
+      --on-primary: #F8F6EE;
+      --primary-container: #E3EAF0;
+      --on-primary-container: #102E45;
+
+      --gold-headline: #DFA63D;
+      --secondary: #225C49;
+      --secondary-bg: #E7F2EE;
+      --tertiary: #7B5814;
+      --warning: #8A5300;
+      --warning-bg: #FCF4E3;
+      --error: #9B2C2C;
+      --error-bg: #F9EBEB;
+
+      --positive: #225C49;
+      --focus: #102E45;
+
+      --data-1: #102E45;
+      --data-2: #7B5814;
+      --data-3: #225C49;
+      --data-4: #4A6D8C;
+      --data-context: #C5BDA8;
+
+      --font-headline: 'Noto Naskh Arabic', 'Vazirmatn', serif;
+      --font-body: 'Vazirmatn', sans-serif;
+      --font-label: 'Vazirmatn', 'JetBrains Mono', sans-serif;
+      --font-mono: 'JetBrains Mono', 'Vazirmatn', monospace;
+
+      --rounded: 0.1875rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.1875rem;
+
+      --brass-rule: 2px solid var(--outline);
+      --gold-band-rule: 3px solid var(--gold-headline);
+      --hairline: 1px solid var(--outline-variant);
+      --leaf-underline: 0 1px 0 var(--outline-variant);
+
+      --display-size: clamp(1.85rem, 1.35rem + 2.2vw, 2.85rem);
+      --headline-size: clamp(1.375rem, 1.15rem + 1vw, 1.85rem);
+      --subhead-size: clamp(1.1rem, 1.02rem + 0.35vw, 1.28rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.08rem);
+      --label-size: clamp(0.78rem, 0.75rem + 0.12vw, 0.85rem);
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 3.5rem;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.75;
+      letter-spacing: 0;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Math LTR isolation */
+    .math-ltr, bdi[dir="ltr"] {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-family: var(--font-mono);
+    }
+    .katex {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-size: 1.04em;
+    }
+
+    /* Navy Title Band */
+    .title-band {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-bottom: var(--gold-band-rule);
+      padding: var(--space-xl) var(--space-lg) var(--space-lg);
+    }
+    .title-band-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .brand-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid color-mix(in srgb, var(--gold-headline) 35%, transparent);
+      font-size: var(--label-size);
+      color: var(--on-primary);
+    }
+    .brand-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .brand-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--gold-headline);
+      border-radius: var(--rounded);
+      color: var(--gold-headline);
+      font-weight: 600;
+      background-color: color-mix(in srgb, var(--gold-headline) 10%, var(--primary));
+    }
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.3;
+      color: var(--gold-headline);
+      margin: 0;
+    }
+    .title-band .lede {
+      color: color-mix(in srgb, var(--on-primary) 88%, var(--primary));
+      max-width: 68ch;
+      margin: 0;
+      font-size: var(--subhead-size);
+      line-height: 1.65;
+    }
+    .chapter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      min-height: 44px;
+      border: 1px solid color-mix(in srgb, var(--gold-headline) 45%, transparent);
+      border-radius: var(--rounded);
+      color: var(--on-primary);
+      text-decoration: none;
+      font-size: var(--label-size);
+      font-weight: 600;
+      background: transparent;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .nav-pill:hover, .nav-pill:focus-visible {
+      background-color: color-mix(in srgb, var(--gold-headline) 18%, var(--primary));
+      border-color: var(--gold-headline);
+      color: var(--gold-headline);
+    }
+
+    /* Main Container */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* KPI / Progress Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background-color: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      border-right: var(--hairline);
+      border-left: var(--hairline);
+      border-bottom: var(--hairline);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .figure-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.5rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+    }
+    .figure-delta {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 8px;
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background-color: var(--secondary);
+      width: 0%;
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Section Headings (Charter Brass Section Rule) */
+    .lesson-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+    .section-head {
+      border-top: var(--brass-rule);
+      border-bottom: var(--hairline);
+      padding: var(--space-md) 0 var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .section-kicker {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .section-head h2 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      color: var(--primary);
+      margin: 0;
+      line-height: 1.35;
+    }
+    .stamp-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      color: var(--tertiary);
+      font-size: var(--label-size);
+      font-weight: 600;
+      background-color: var(--surface-container-low);
+    }
+
+    /* Two-column asymmetric layout for lessons */
+    .lesson-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Cards & Callouts */
+    .leaf-card {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .leaf-card h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: var(--primary);
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .callout-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .callout {
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      border: var(--hairline);
+      border-right-width: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .callout-title {
+      font-weight: 700;
+      font-size: var(--label-size);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .callout-tip {
+      background-color: var(--secondary-bg);
+      border-right-color: var(--secondary);
+    }
+    .callout-tip .callout-title { color: var(--secondary); }
+
+    .callout-misconception {
+      background-color: var(--error-bg);
+      border-right-color: var(--error);
+    }
+    .callout-misconception .callout-title { color: var(--error); }
+
+    .callout-sampad {
+      background-color: var(--warning-bg);
+      border-right-color: var(--warning);
+    }
+    .callout-sampad .callout-title { color: var(--warning); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: color-mix(in srgb, var(--primary) 85%, black);
+    }
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--primary-container);
+    }
+    .btn-gold {
+      background-color: var(--gold-headline);
+      color: var(--primary);
+      border-color: var(--outline);
+    }
+    .btn-gold:hover:not(:disabled) {
+      background-color: color-mix(in srgb, var(--gold-headline) 88%, var(--primary));
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Step-by-step Worked Example Box */
+    .example-box {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .example-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+    .example-prompt {
+      background-color: var(--surface-container);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .step-item {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background-color: var(--background);
+      display: flex;
+      gap: var(--space-sm);
+      align-items: flex-start;
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .step-item.is-hidden {
+      display: none;
+    }
+    .step-num {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded);
+      background-color: var(--primary);
+      color: var(--gold-headline);
+      font-weight: 700;
+      font-size: var(--label-size);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .step-counter {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+
+    /* Interactive Math Labs */
+    .lab-panel {
+      background-color: var(--surface-container-low);
+      border: 2px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+    .lab-header {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--gold-band-rule);
+    }
+    .lab-header h3 {
+      margin: 0;
+      color: var(--gold-headline);
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .lab-body {
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .lab-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-group label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .field-input, .field-select {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      font-family: var(--font-mono);
+    }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+    .preset-btn {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container);
+      color: var(--primary);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .preset-btn:hover {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+    }
+
+    /* SVG Stage */
+    .svg-stage {
+      width: 100%;
+      min-height: 220px;
+      background-color: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: auto;
+    }
+    .svg-stage svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* Sieve Grid */
+    .sieve-grid {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      gap: 4px;
+    }
+    .sieve-cell {
+      aspect-ratio: 1 / 1;
+      min-height: 38px;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+      padding: 2px;
+    }
+    .sieve-cell:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+    .sieve-cell.is-one {
+      background-color: var(--surface-container-high);
+      color: var(--on-surface-variant);
+      text-decoration: line-through;
+    }
+    .sieve-cell.is-prime {
+      background-color: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .sieve-cell.is-active-prime {
+      background-color: var(--primary);
+      color: var(--gold-headline);
+      border: 2px solid var(--gold-headline);
+    }
+    .sieve-cell.is-crossed {
+      background-color: var(--error-bg);
+      color: var(--error);
+      border-color: color-mix(in srgb, var(--error) 40%, transparent);
+    }
+    .sieve-cell.is-p-squared {
+      background-color: var(--warning-bg);
+      color: var(--warning);
+      border: 2px solid var(--gold-headline);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--gold-headline) 35%, transparent);
+    }
+    .sieve-cross-marks {
+      font-size: 0.62rem;
+      line-height: 1;
+      opacity: 0.85;
+    }
+
+    /* Tables */
+    .charter-table-wrap {
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--rounded);
+    }
+    table.charter-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--label-size);
+    }
+    .charter-table thead th {
+      background-color: var(--surface-container-high);
+      color: var(--primary);
+      font-weight: 700;
+      text-align: right;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--brass-rule);
+    }
+    .charter-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+    .charter-table tbody tr:nth-child(even) {
+      background-color: var(--surface-container-low);
+    }
+
+    /* Quiz System */
+    .quiz-card {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+    .quiz-q-item {
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      background-color: var(--background);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .quiz-q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      font-size: var(--label-size);
+    }
+    .bloom-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+      background-color: var(--primary-container);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.75rem;
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-opt-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      text-align: right;
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt-btn:hover:not(:disabled) {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .quiz-opt-btn.is-correct {
+      background-color: var(--secondary-bg);
+      border-color: var(--secondary);
+      color: var(--secondary);
+      font-weight: 700;
+    }
+    .quiz-opt-btn.is-wrong {
+      background-color: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+      font-weight: 700;
+    }
+    .quiz-feedback {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      display: none;
+    }
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.ok {
+      background-color: var(--secondary-bg);
+      color: var(--secondary);
+      border-right: 3px solid var(--secondary);
+    }
+    .quiz-feedback.err {
+      background-color: var(--error-bg);
+      color: var(--error);
+      border-right: 3px solid var(--error);
+    }
+
+    /* Mind Map Node Button */
+    .mindmap-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .mindmap-node {
+      cursor: pointer;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+    .mindmap-node:hover rect, .mindmap-node:hover circle {
+      stroke-width: 3px;
+    }
+
+    /* Footer */
+    .page-footer {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-top: var(--gold-band-rule);
+      padding: var(--space-xl) var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+    .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    @media (max-width: 860px) {
+      .lesson-split, .mindmap-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .sieve-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); }
+      .title-band { padding: var(--space-lg) var(--space-md); }
+      .leaf-card, .example-box, .quiz-card, .lab-body { padding: var(--space-md); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navy Header Band -->
+  <header class="title-band">
+    <div class="title-band-inner">
+      <div class="brand-bar">
+        <span>ریاضی پایه هشتم — فصل دوم (منبع: کتاب درسی، جزوه سمپاد و سناریوی غربال)</span>
+        <div class="brand-chips">
+          <span class="brand-chip">طراح: شهلا مصطفایی</span>
+          <span class="brand-chip">کانال ایتا: <bdi dir="ltr">RiaziAfzar@</bdi></span>
+        </div>
+      </div>
+
+      <div>
+        <h1>عددهای اول، روش غربال و آزمون تقسیم هوشمند</h1>
+        <p class="lede">
+          درسنامه تعاملی گام‌به‌گام برای تسلط کامل بر آجرهای ساختمانی ریاضی: از نقشه ذهنی و رفع ۵ بدفهمی رایج تا نکات تیزهوشانی سمپاد، چهار آزمایشگاه زنده ریاضی، مثال‌های مرحله‌ای و آزمون نهایی بر پایه هرم بلوم.
+        </p>
+      </div>
+
+      <nav class="chapter-nav" aria-label="فهرست بخش‌های فصل">
+        <a class="nav-pill" href="#mindmap-sec">نقشه ذهنی</a>
+        <a class="nav-pill" href="#lesson-1">هدف ۱: اول، مرکب و تجزیه</a>
+        <a class="nav-pill" href="#lesson-2">هدف ۲: اعداد متباین</a>
+        <a class="nav-pill" href="#lesson-3">هدف ۳: روش غربال</a>
+        <a class="nav-pill" href="#lesson-4">هدف ۴: آزمون تقسیم و سمپاد</a>
+        <a class="nav-pill" href="#final-bloom-exam">آزمون جامع هرم بلوم</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- Progress KPI Strip -->
+    <section aria-label="وضعیت پیشرفت یادگیری">
+      <div class="kpi-grid">
+        <div class="figure-card">
+          <span class="figure-label">مثال‌های گام‌به‌گام تکمیل‌شده</span>
+          <span class="figure-value" id="kpi-examples">۰ از ۸</span>
+          <span class="figure-delta">دکمه‌های مرحله بعد در هر درس</span>
+        </div>
+        <div class="figure-card">
+          <span class="figure-label">آزمونک‌های پایان درس (۴ درس)</span>
+          <span class="figure-value" id="kpi-miniquizzes">۰ از ۲۰ پرسش</span>
+          <span class="figure-delta" id="kpi-miniquiz-acc">درصد دقت: ۰٪</span>
+        </div>
+        <div class="figure-card">
+          <span class="figure-label">آزمون نهایی هرم بلوم (۱۰ سوال)</span>
+          <span class="figure-value" id="kpi-bloom">ثبت‌نشده</span>
+          <span class="figure-delta" id="kpi-bloom-status">در انتظار پاسخگویی</span>
+        </div>
+        <div class="figure-card">
+          <span class="figure-label">پیشرفت کل فصل دوم</span>
+          <span class="figure-value" id="kpi-total-pct">۰٪</span>
+          <div class="progress-bar-wrap"><div class="progress-bar-fill" id="kpi-total-bar"></div></div>
+          <div style="margin-top: var(--space-xs); display: flex; justify-content: space-between; align-items: center;">
+            <span class="figure-delta">کانال: <bdi dir="ltr">RiaziAfzar@</bdi></span>
+            <button type="button" class="btn btn-secondary" style="min-height: 36px; padding: 4px 10px;" onclick="handleResetProgress(this)">بازنشانی پیشرفت</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 0: Interactive Mind Map -->
+    <section id="mindmap-sec" class="lesson-section">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">گام آغازین — ساختار کلی فصل دوم</span>
+          <h2>نقشه ذهنی تعاملی فصل دوم: عددهای اول</h2>
+        </div>
+        <span class="stamp-tag">طراح: شهلا مصطفایی | <bdi dir="ltr">RiaziAfzar@</bdi></span>
+      </div>
+
+      <div class="mindmap-grid">
+        <div class="leaf-card">
+          <p style="margin:0; color: var(--on-surface-variant);">
+            روی هر گره از نقشه ذهنی کلیک کنید تا خلاصه مفاهیم، فرمول‌های کلیدی و پیوند مستقیم آن هدف آموزشی نمایش داده شود.
+          </p>
+          <div class="svg-stage" style="min-height: 320px;">
+            <svg viewBox="0 0 640 340" width="640" height="340" role="img" aria-label="نقشه ذهنی فصل عددهای اول">
+              <!-- Connectors -->
+              <line x1="320" y1="170" x2="155" y2="75" stroke="var(--outline)" stroke-width="2.5" />
+              <line x1="320" y1="170" x2="485" y2="75" stroke="var(--outline)" stroke-width="2.5" />
+              <line x1="320" y1="170" x2="155" y2="265" stroke="var(--outline)" stroke-width="2.5" />
+              <line x1="320" y1="170" x2="485" y2="265" stroke="var(--outline)" stroke-width="2.5" />
+
+              <!-- Center Node -->
+              <g class="mindmap-node" onclick="selectMindMapNode('center')" tabindex="0">
+                <rect x="235" y="135" width="170" height="70" rx="6" fill="var(--primary)" stroke="var(--gold-headline)" stroke-width="3" />
+                <text x="320" y="166" text-anchor="middle" fill="var(--gold-headline)" font-size="16" font-weight="700">فصل دوم: عددهای اول</text>
+                <text x="320" y="189" text-anchor="middle" fill="var(--on-primary)" font-size="12">آجرهای سازنده اعداد طبیعی</text>
+              </g>
+
+              <!-- Node 1 -->
+              <g class="mindmap-node" onclick="selectMindMapNode('goal1')" tabindex="0">
+                <rect x="35" y="30" width="215" height="78" rx="4" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="2" />
+                <text x="142" y="57" text-anchor="middle" fill="var(--primary)" font-size="14" font-weight="700">۱. طبقه‌بندی و تجزیه اول</text>
+                <text x="142" y="79" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11.5">عدد ۱ • اول (۲ شمارنده) • مرکب</text>
+                <text x="142" y="96" text-anchor="middle" fill="var(--secondary)" font-size="11">نمودار درختی و تقریباً اول</text>
+              </g>
+
+              <!-- Node 2 -->
+              <g class="mindmap-node" onclick="selectMindMapNode('goal2')" tabindex="0">
+                <rect x="390" y="30" width="215" height="78" rx="4" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2" />
+                <text x="497" y="57" text-anchor="middle" fill="var(--primary)" font-size="14" font-weight="700">۲. اعداد نسبت به هم اول</text>
+                <text x="497" y="79" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11.5">ب.م.م = ۱ (متباین‌ها)</text>
+                <text x="497" y="96" text-anchor="middle" fill="var(--tertiary)" font-size="11">متوالی‌ها • ک.م.م = ضرب دو عدد</text>
+              </g>
+
+              <!-- Node 3 -->
+              <g class="mindmap-node" onclick="selectMindMapNode('goal3')" tabindex="0">
+                <rect x="35" y="232" width="215" height="78" rx="4" fill="var(--surface-container-low)" stroke="var(--tertiary)" stroke-width="2" />
+                <text x="142" y="259" text-anchor="middle" fill="var(--primary)" font-size="14" font-weight="700">۳. روش غربال اراتستن</text>
+                <text x="142" y="281" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11.5">شروع جدید از p² • پایان p² &gt; n</text>
+                <text x="142" y="298" text-anchor="middle" fill="var(--tertiary)" font-size="11">تعداد خط‌خوردگی = عوامل متمایز</text>
+              </g>
+
+              <!-- Node 4 -->
+              <g class="mindmap-node" onclick="selectMindMapNode('goal4')" tabindex="0">
+                <rect x="390" y="232" width="215" height="78" rx="4" fill="var(--surface-container-low)" stroke="var(--error)" stroke-width="2" />
+                <text x="497" y="259" text-anchor="middle" fill="var(--primary)" font-size="14" font-weight="700">۴. آزمون تقسیم و سمپاد</text>
+                <text x="497" y="281" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11.5">تقسیم بر اول‌های ≤ √N</text>
+                <text x="497" y="298" text-anchor="middle" fill="var(--error)" font-size="11">مجموع و تفاضل مربع فرد دو اول</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <div class="leaf-card" id="mindmap-detail-card">
+          <h3 id="mm-title">نمای کلی نقشه ذهنی فصل دوم</h3>
+          <p id="mm-desc" style="margin:0;">
+            مجموعه اعداد طبیعی <span class="math-inline">$\mathbb{N}=\{1, 2, 3, \dots\}$</span> بر اساس تعداد شمارنده‌ها به سه دسته مجزا تقسیم می‌شود: <strong>عدد یک</strong>، <strong>اعداد اول</strong> و <strong>اعداد مرکب</strong>. این نقشه چهار مهارت اصلی کتاب درسی و تکمیلی سمپاد را به هم متصل می‌کند.
+          </p>
+          <ul id="mm-bullets" style="margin:0; padding-right: var(--space-lg); display:flex; flex-direction:column; gap: var(--space-xs);">
+            <li><strong>هدف ۱:</strong> شناخت آجرهای سازنده اعداد و تجزیه درختی یکتا</li>
+            <li><strong>هدف ۲:</strong> تشخیص اعداد متباین و محاسبه سریع ک.م.م</li>
+            <li><strong>هدف ۳:</strong> پیدا کردن همه اعداد اول بازه ۱ تا n با صافی اراتستن</li>
+            <li><strong>هدف ۴:</strong> بررسی هوشمند اول بودن تک‌عددها با جذر تقریبی</li>
+          </ul>
+          <div style="margin-top:auto;">
+            <a id="mm-link" href="#lesson-1" class="btn btn-primary">شروع یادگیری از هدف اول</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- LESSON 1 -->
+    <!-- ========================================================= -->
+    <section id="lesson-1" class="lesson-section">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">هدف آموزشی ۱ از ۴ — مبانی و تجزیه</span>
+          <h2>طبقه‌بندی اعداد طبیعی، نمودار درختی و آجرهای اول</h2>
+        </div>
+        <span class="stamp-tag">کانال ایتا: <bdi dir="ltr">RiaziAfzar@</bdi></span>
+      </div>
+
+      <div class="lesson-split">
+        <div class="leaf-card">
+          <h3>درسنامه مفهومی: سه جعبه اعداد طبیعی</h3>
+          <p style="margin:0;">
+            اعداد طبیعی مثل آجرهای یک کارخانه عددسازی هستند؛ برخی اعداد خودِ «آجر اولیه» هستند و برخی از ضرب آجرهای دیگر ساخته می‌شوند. بر اساس تعداد شمارنده‌های طبیعی، اعداد به <strong>سه دسته مجزا</strong> تقسیم می‌شوند:
+          </p>
+          <div class="charter-table-wrap">
+            <table class="charter-table">
+              <thead>
+                <tr>
+                  <th>دسته</th>
+                  <th>تعداد شمارنده</th>
+                  <th>توضیح و مثال</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>۱. عدد اول</strong></td>
+                  <td>دقیقاً ۲ شمارنده متمایز</td>
+                  <td>بزرگ‌تر از ۱ که فقط بر ۱ و خودش بخش‌پذیر است: <bdi dir="ltr">2, 3, 5, 7, 11, 13, 17, 19, 23</bdi></td>
+                </tr>
+                <tr>
+                  <td><strong>۲. عدد مرکب</strong></td>
+                  <td>بیش از ۲ شمارنده</td>
+                  <td>قابل نوشتن به صورت ضرب دو عدد طبیعی بزرگ‌تر از ۱. مثل <bdi dir="ltr">12</bdi> با شمارنده‌های <bdi dir="ltr">{1, 2, 3, 4, 6, 12}</bdi></td>
+                </tr>
+                <tr>
+                  <td><strong>۳. عدد یک (<bdi dir="ltr">1</bdi>)</strong></td>
+                  <td>فقط ۱ شمارنده</td>
+                  <td>نه اول است و نه مرکب؛ جعبه اختصاصی خودش را دارد.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin:0;">
+            <strong>تجزیه به شمارنده‌های اول و نمودار درختی:</strong> هر عدد مرکب را می‌توان به شکل یکتا به صورت حاصل‌ضرب عوامل اول نوشت. عدد را به دو عامل بزرگ‌تر از ۱ می‌شکنیم و شاخه‌های مرکب را تا رسیدن به اعداد اول ادامه می‌دهیم. مثال: <span class="math-inline">$60 = 6 \times 10 = (2 \times 3) \times (2 \times 5) = 2^2 \times 3 \times 5$</span>.
+          </p>
+        </div>
+
+        <div class="callout-grid" style="grid-template-columns: 1fr;">
+          <div class="callout callout-tip">
+            <span class="callout-title">نکته آموزشی کلیدی</span>
+            <p style="margin:0;">
+              <strong>عدد ۲</strong> کوچک‌ترین عدد اول و <strong>تنها عدد اول زوج</strong> است. تمام اعداد اول دیگر فرد هستند، اما هر عدد فردی لزوماً اول نیست (برای مثال <bdi dir="ltr">9, 15, 27</bdi> فرد اما مرکب‌اند).
+            </p>
+          </div>
+          <div class="callout callout-misconception">
+            <span class="callout-title">هشدار بدفهمی رایج (تله ۱ و ۲)</span>
+            <p style="margin:0;">
+              بسیاری تصور می‌کنند <strong>عدد ۱ اول است</strong> یا <strong>همه اعداد زوج مرکب‌اند</strong>! به یاد داشته باشید: عدد ۱ فقط یک شمارنده دارد پس اول نیست، و عدد ۲ با داشتن دو شمارنده <bdi dir="ltr">{1, 2}</bdi> یک عدد اول زوج است.
+            </p>
+          </div>
+          <div class="callout callout-sampad">
+            <span class="callout-title">نکته سمپادی و تیزهوشانی: اعداد «تقریباً اول»</span>
+            <p style="margin:0;">
+              در کتاب تکمیلی سمپاد، یک عدد مرکب را <strong>تقریباً اول</strong> می‌نامند هرگاه هر دو شمارنده آن (به‌جز ۱ و خودش) نسبت به هم اول باشند. مثال: <bdi dir="ltr">15</bdi> با شمارنده‌های غیربدیهی <bdi dir="ltr">{3, 5}</bdi> تقریباً اول است، اما <bdi dir="ltr">12</bdi> با <bdi dir="ltr">{2, 3, 4, 6}</bdi> تقریباً اول نیست چون <span class="math-inline">$\gcd(2, 6) = 2 \neq 1$</span>.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step-by-step Worked Examples for Lesson 1 -->
+      <div class="callout-grid">
+        <div class="example-box" id="ex-1a">
+          <div class="example-header">
+            <strong>مثال گام‌به‌گام ۱-الف: معمای آجرهای ۱، ۲، ۲۷ و ۳۱</strong>
+            <span class="step-counter" id="ex-1a-counter">گام ۱ از ۴</span>
+          </div>
+          <div class="example-prompt">
+            اعداد <bdi dir="ltr">1</bdi>، <bdi dir="ltr">2</bdi>، <bdi dir="ltr">27</bdi> و <bdi dir="ltr">31</bdi> را از نظر اول، مرکب یا هیچ‌کدام دسته‌بندی کنید و دلیل هر کدام را بنویسید.
+          </div>
+          <ol class="steps-list" id="ex-1a-steps">
+            <li class="step-item"><span class="step-num">۱</span><div><strong>بررسی عدد ۱:</strong> شمارنده‌های طبیعی ۱ فقط <bdi dir="ltr">{1}</bdi> است (۱ شمارنده). پس نه اول است و نه مرکب.</div></li>
+            <li class="step-item is-hidden"><span class="step-num">۲</span><div><strong>بررسی عدد ۲:</strong> شمارنده‌های ۲ برابر <bdi dir="ltr">{1, 2}</bdi> است (دقیقاً ۲ شمارنده متمایز). پس ۲ کوچک‌ترین عدد اول و تنها عدد اول زوج است.</div></li>
+            <li class="step-item is-hidden"><span class="step-num">۳</span><div><strong>بررسی عدد ۲۷:</strong> اگرچه ۲۷ فرد است، اما <span class="math-inline">$27 = 3 \times 9$</span> و شمارنده‌هایش <bdi dir="ltr">{1, 3, 9, 27}</bdi> (۴ شمارنده) است؛ پس مرکب است.</div></li>
+            <li class="step-item is-hidden"><span class="step-num">۴</span><div><strong>بررسی عدد ۳۱:</strong> هیچ دو عدد طبیعی بزرگ‌تر از ۱ در هم ضرب نمی‌شوند تا ۳۱ بدهند؛ شمارنده‌هایش فقط <bdi dir="ltr">{1, 31}</bdi> است، پس ۳۱ عددی اول است.</div></li>
+          </ol>
+          <div class="step-controls">
+            <button type="button" class="btn btn-primary" onclick="advanceExample('ex-1a')">مرحله بعد</button>
+            <button type="button" class="btn btn-secondary" onclick="resetExample('ex-1a')">بازنشانی مراحل</button>
+          </div>
+        </div>
+
+        <div class="example-box" id="ex-1b">
+          <div class="example-header">
+            <strong>مثال گام‌به‌گام ۱-ب: تجزیه درختی ۶۰ و آزمون سمپادی ۱۵</strong>
+            <span class="step-counter" id="ex-1b-counter">گام ۱ از ۴</span>
+          </div>
+          <div class="example-prompt">
+            الف) عدد ۶۰ را با نمودار درختی به عوامل اول تجزیه کنید. ب) چرا ۱۵ عددی «تقریباً اول» است اما ۶۰ نیست؟
+          </div>
+          <ol class="steps-list" id="ex-1b-steps">
+            <li class="step-item"><span class="step-num">۱</span><div><strong>شکستن اولیه ۶۰:</strong> دو عامل غیر از ۱ انتخاب می‌کنیم، مثلاً <span class="math-inline">$60 = 6 \times 10$</span>. چون ۶ و ۱۰ هر دو مرکب‌اند، شاخه‌ها ادامه می‌یابند.</div></li>
+            <li class="step-item is-hidden"><span class="step-num">۲</span><div><strong>ادامه شاخه‌ها تا اعداد اول:</strong> <span class="math-inline">$6 = 2 \times 3$</span> و <span class="math-inline">$10 = 2 \times 5$</span>. هر چهار عدد برگ (<bdi dir="ltr">2, 3, 2, 5</bdi>) اول هستند.</div></li>
+            <li class="step-item is-hidden"><span class="step-num">۳</span><div><strong>فرم نهایی تجزیه:</strong> <span class="math-inline">$60 = 2^2 \times 3 \times 5$</span> (نمایش توان‌دار عوامل اول).</div></li>
+            <li class="step-item is-hidden"><span class="step-num">۴</span><div><strong>تحلیل سمپادی:</strong> شمارنده‌های غیر از ۱ و خودش برای ۱۵ فقط <bdi dir="ltr">{3, 5}</bdi> است که متباین‌اند (<span class="math-inline">$\gcd(3,5)=1$</span>)؛ پس ۱۵ تقریباً اول است. اما ۶۰ شمارنده‌های <bdi dir="ltr">2</bdi> و <bdi dir="ltr">4</bdi> را دارد که متباین نیستند (<span class="math-inline">$\gcd(2,4)=2$</span>).</div></li>
+          </ol>
+          <div class="step-controls">
+            <button type="button" class="btn btn-primary" onclick="advanceExample('ex-1b')">مرحله بعد</button>
+            <button type="button" class="btn btn-secondary" onclick="resetExample('ex-1b')">بازنشانی مراحل</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Math Lab 1: Factorization Tree & Classifier -->
+      <div class="lab-panel">
+        <div class="lab-header">
+          <h3>آزمایشگاه ریاضی ۱: جعبه طبقه‌بندی و نمودار درختی تجزیه اول</h3>
+          <span class="stamp-tag" style="background: var(--primary); color: var(--gold-headline); border-color: var(--gold-headline);">کاوش تعاملی شمارنده‌ها</span>
+        </div>
+        <div class="lab-body">
+          <div class="lab-controls">
+            <div class="field-group">
+              <label for="lab1-num">عدد طبیعی دلخواه (<bdi dir="ltr">1</bdi> تا <bdi dir="ltr">360</bdi>):</label>
+              <input type="number" id="lab1-num" class="field-input" min="1" max="360" value="60" oninput="runLab1()">
+            </div>
+            <div class="field-group" style="flex:1;">
+              <label>نمونه‌های پیشنهادی کتاب و سناریو:</label>
+              <div class="preset-row">
+                <button type="button" class="preset-btn" onclick="setLab1(1)">۱ (تله اول)</button>
+                <button type="button" class="preset-btn" onclick="setLab1(2)">۲ (تنها اول زوج)</button>
+                <button type="button" class="preset-btn" onclick="setLab1(15)">۱۵ (تقریباً اول)</button>
+                <button type="button" class="preset-btn" onclick="setLab1(27)">۲۷ (فرد مرکب)</button>
+                <button type="button" class="preset-btn" onclick="setLab1(31)">۳۱ (اول)</button>
+                <button type="button" class="preset-btn" onclick="setLab1(60)">۶۰ (تجزیه کتاب)</button>
+                <button type="button" class="preset-btn" onclick="setLab1(91)">۹۱ (تله امتحانی)</button>
+              </div>
+            </div>
+          </div>
+          <div id="lab1-summary" style="padding: var(--space-md); border-radius: var(--rounded); background: var(--surface-container);"></div>
+          <div class="svg-stage" id="lab1-svg-stage" style="min-height: 250px;"></div>
+        </div>
+      </div>
+
+      <!-- Mini-Quiz 1 -->
+      <div class="quiz-card" id="quiz-lesson-1">
+        <div class="quiz-header">
+          <div>
+            <h3 style="margin:0; color: var(--primary);">آزمونک تعاملی درس ۱ (۵ سوال پرتکرار امتحانی)</h3>
+            <span class="figure-delta">پس از انتخاب هر گزینه، بازخورد فوری نمایش داده می‌شود.</span>
+          </div>
+          <span class="stamp-tag" id="quiz-score-1">امتیاز: ۰ از ۵</span>
+        </div>
+        <div id="quiz-body-1" style="display:flex; flex-direction:column; gap: var(--space-md);"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- LESSON 2 -->
+    <!-- ========================================================= -->
+    <section id="lesson-2" class="lesson-section">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">هدف آموزشی ۲ از ۴ — روابط بین اعداد</span>
+          <h2>اعداد نسبت به هم اول (متباین) و قوانین ب.م.م و ک.م.م</h2>
+        </div>
+        <span class="stamp-tag">طراح: شهلا مصطفایی</span>
+      </div>
+
+      <div class="lesson-split">
+        <div class="leaf-card">
+          <h3>درسنامه مفهومی: مفهوم متباین بودن</h3>
+          <p style="margin:0;">
+            دو عدد طبیعی <span class="math-inline">$a$</span> و <span class="math-inline">$b$</span> را <strong>نسبت به هم اول (متباین)</strong> می‌نامیم هرگاه بزرگ‌ترین مقسوم‌علیه مشترک (ب.م.م) آن‌ها برابر <bdi dir="ltr">1</bdi> باشد؛ یعنی هیچ شمارنده طبیعی مشترکی جز ۱ نداشته باشند: <span class="math-inline">$\gcd(a, b) = (a, b) = 1$</span>.
+          </p>
+          <div class="charter-table-wrap">
+            <table class="charter-table">
+              <thead>
+                <tr>
+                  <th>قانون متباین‌ها</th>
+                  <th>مثال عددی</th>
+                  <th>ب.م.م</th>
+                  <th>ک.م.م</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>۱. هر دو عدد اول متمایز متباین‌اند</td>
+                  <td><bdi dir="ltr">a=3, b=7</bdi></td>
+                  <td><bdi dir="ltr">1</bdi></td>
+                  <td><bdi dir="ltr">21</bdi></td>
+                </tr>
+                <tr>
+                  <td>۲. هر دو عدد طبیعی متوالی متباین‌اند</td>
+                  <td><bdi dir="ltr">a=8, b=9</bdi></td>
+                  <td><bdi dir="ltr">1</bdi></td>
+                  <td><bdi dir="ltr">72</bdi></td>
+                </tr>
+                <tr>
+                  <td>۳. یک عدد اول و یک مرکب غیرمضرب آن</td>
+                  <td><bdi dir="ltr">a=5, b=12</bdi></td>
+                  <td><bdi dir="ltr">1</bdi></td>
+                  <td><bdi dir="ltr">60</bdi></td>
+                </tr>
+                <tr>
+                  <td>۴. دو عدد مرکب بدون عامل اول مشترک</td>
+                  <td><bdi dir="ltr">a=24, b=35</bdi></td>
+                  <td><bdi dir="ltr">1</bdi></td>
+                  <td><bdi dir="ltr">840</bdi></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin:0;">
+            <strong>قانون محاسبه ک.م.م:</strong> اگر دو عدد <span class="math-inline">$a$</span> و <span class="math-inline">$b$</span> نسبت به هم اول باشند، کوچک‌ترین مضرب مشترک (ک.م.م) آن‌ها برابر حاصل‌ضرب دو عدد است: <span class="math-inline">$[a, b] = a \times b$</span>.
+          </p>
+        </div>
+
+        <div class="callout-grid" style="grid-template-columns: 1fr;">
+          <div class="callout callout-tip">
+            <span class="callout-title">نکته آموزشی کلیدی</span>
+            <p style="margin:0;">
+              اعداد طبیعی متوالی (مانند ۱۴ و ۱۵، یا ۸ و ۹) همواره نسبت به هم اول هستند؛ بنابراین بدون نیاز به تجزیه می‌دانیم ب.م.م آن‌ها برابر ۱ و ک.م.م آن‌ها برابر ضربشان است.
+            </p>
+          </div>
+          <div class="callout callout-misconception">
+            <span class="callout-title">هشدار بدفهمی رایج</span>
+            <p style="margin:0;">
+              <strong>اشتباه رایج:</strong> «برای اینکه دو عدد نسبت به هم اول باشند، حتماً خودشان هم باید اول باشند!» <br>
+              <strong>اصلاح:</strong> دو عدد <bdi dir="ltr">24</bdi> و <bdi dir="ltr">35</bdi> هر دو مرکب‌اند، اما چون عامل اول مشترک ندارند (<span class="math-inline">$24=2^3\times 3$</span> و <span class="math-inline">$35=5\times 7$</span>)، نسبت به هم اول هستند!
+            </p>
+          </div>
+          <div class="callout callout-sampad">
+            <span class="callout-title">نکته سمپادی و تیزهوشانی</span>
+            <p style="margin:0;">
+              اگر <span class="math-inline">$a$</span> و <span class="math-inline">$b$</span> دو عدد اول متمایز باشند، حاصل <span class="math-inline">$\text{ب.م.م}(a, b) + \text{ک.م.م}(a, b)$</span> همواره برابر <span class="math-inline">$1 + a \times b$</span> است. همچنین تمام اعداد تقریباً اول، دو به دو از نظر شمارنده‌های غیربدیهی‌شان از همین خاصیت متباین بودن پیروی می‌کنند.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step-by-step Worked Examples for Lesson 2 -->
+      <div class="callout-grid">
+        <div class="example-box" id="ex-2a">
+          <div class="example-header">
+            <strong>مثال گام‌به‌گام ۲-الف: بررسی متباین بودن ۲۴ و ۳۵</strong>
+            <span class="step-counter" id="ex-2a-counter">گام ۱ از ۴</span>
+          </div>
+          <div class="example-prompt">
+            آیا دو عدد مرکب <bdi dir="ltr">24</bdi> و <bdi dir="ltr">35</bdi> نسبت به هم اول هستند؟ با محاسبه ب.م.م و ک.م.م توضیح دهید.
+          </div>
+          <ol class="steps-list" id="ex-2a-steps">
+            <li class="step-item"><span class="step-num">۱</span><div><strong>تجزیه عدد ۲۴ به عوامل اول:</strong> <span class="math-inline">$24 = 8 \times 3 = 2^3 \times 3$</span>.</div></li>
+            <li class="step-item is-hidden"><span class="step-num">۲</span><div><strong>تجزیه عدد ۳۵ به عوامل اول:</strong> <span class="math-inline">$35 = 5 \times 7$</span>.</div></li>
+            <li class="step-item is-hidden"><span class="step-num">۳</span><div><strong>یافتن عوامل اول مشترک:</strong> بین مجموعه‌های <bdi dir="ltr">{2, 3}</bdi> و <bdi dir="ltr">{5, 7}</bdi> هیچ عامل اول مشترکی وجود ندارد؛ پس <span class="math-inline">$\gcd(24, 35) = 1$</span>.</div></li>
+            <li class="step-item is-hidden"><span class="step-num">۴</span><div><strong>نتیجه‌گیری:</strong> بله، این دو عدد مرکب نسبت به هم اول (متباین) هستند و ک.م.م آن‌ها برابر <span class="math-inline">$24 \times 35 = 840$</span> است.</div></li>
+          </ol>
+          <div class="step-controls">
+            <button type="button" class="btn btn-primary" onclick="advanceExample('ex-2a')">مرحله بعد</button>
+            <button type="button" class="btn btn-secondary" onclick="resetExample('ex-2a')">بازنشانی مراحل</button>
+          </div>
+        </div>
+
+        <div class="example-box" id="ex-2b">
+          <div class="example-header">
+            <strong>مثال گام‌به‌گام ۲-ب: مجموع ب.م.م و ک.م.م دو عدد اول متمایز</strong>
+            <span class="step-counter" id="ex-2b-counter">گام ۱ از ۳</span>
+          </div>
+          <div class="example-prompt">
+            اگر <span class="math-inline">$a$</span> و <span class="math-inline">$b$</span> دو عدد اول متمایز باشند، حاصل <span class="math-inline">$\text{ب.م.م}(a, b) + \text{ک.م.م}(a, b)$</span> بر حسب <span class="math-inline">$a$</span> و <span class="math-inline">$b$</span> کدام است؟ (برای <bdi dir="ltr">a=5, b=13</bdi> آزمایش کنید).
+          </div>
+          <ol class="steps-list" id="ex-2b-steps">
+            <li class="step-item"><span class="step-num">۱</span><div><strong>محاسبه ب.م.م:</strong> طبق قانون ۱ متباین‌ها، دو عدد اول متفاوت هیچ شمارنده مشترک بزرگ‌تر از ۱ ندارند، پس <span class="math-inline">$\text{ب.م.م}(a, b) = 1$</span>.</div></li>
+            <li class="step-item is-hidden"><span class="step-num">۲</span><div><strong>محاسبه ک.م.م:</strong> چون ب.م.م برابر ۱ است، ک.م.م برابر حاصل‌ضرب دو عدد است؛ یعنی <span class="math-inline">$\text{ک.م.م}(a, b) = a \times b$</span>.</div></li>
+            <li class="step-item is-hidden"><span class="step-num">۳</span><div><strong>حاصل نهایی و مثال عددی:</strong> جمع دو عبارت برابر <span class="math-inline">$1 + a \times b$</span> است. برای <bdi dir="ltr">5</bdi> و <bdi dir="ltr">13</bdi>: <span class="math-inline">$1 + (5 \times 13) = 1 + 65 = 66$</span>.</div></li>
+          </ol>
+          <div class="step-controls">
+            <button type="button" class="btn btn-primary" onclick="advanceExample('ex-2b')">مرحله بعد</button>
+            <button type="button" class="btn btn-secondary" onclick="resetExample('ex-2b')">بازنشانی مراحل</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Math Lab 2: Coprime Venn Explorer -->
+      <div class="lab-panel">
+        <div class="lab-header">
+          <h3>آزمایشگاه ریاضی ۲: نمودار ون شمارنده‌ها و کاوشگر متباین‌ها</h3>
+          <span class="stamp-tag" style="background: var(--primary); color: var(--gold-headline); border-color: var(--gold-headline);">محاسبه ب.م.م و ک.م.م</span>
+        </div>
+        <div class="lab-body">
+          <div class="lab-controls">
+            <div class="field-group">
+              <label for="lab2-a">عدد اول (<bdi dir="ltr">a</bdi>):</label>
+              <input type="number" id="lab2-a" class="field-input" min="1" max="150" value="24" oninput="runLab2()">
+            </div>
+            <div class="field-group">
+              <label for="lab2-b">عدد دوم (<bdi dir="ltr">b</bdi>):</label>
+              <input type="number" id="lab2-b" class="field-input" min="1" max="150" value="35" oninput="runLab2()">
+            </div>
+            <div class="field-group" style="flex:1;">
+              <label>زوج‌های نمونه برای مقایسه:</label>
+              <div class="preset-row">
+                <button type="button" class="preset-btn" onclick="setLab2(24, 35)">۲۴ و ۳۵ (دو مرکب متباین)</button>
+                <button type="button" class="preset-btn" onclick="setLab2(14, 15)">۱۴ و ۱۵ (متوالی)</button>
+                <button type="button" class="preset-btn" onclick="setLab2(7, 20)">۷ و ۲۰ (اول و مرکب)</button>
+                <button type="button" class="preset-btn" onclick="setLab2(5, 13)">۵ و ۱۳ (دو عدد اول)</button>
+                <button type="button" class="preset-btn" onclick="setLab2(12, 18)">۱۲ و ۱۸ (غیرمتباین)</button>
+              </div>
+            </div>
+          </div>
+          <div id="lab2-summary" style="padding: var(--space-md); border-radius: var(--rounded); background: var(--surface-container);"></div>
+          <div class="svg-stage" id="lab2-svg-stage" style="min-height: 230px;"></div>
+        </div>
+      </div>
+
+      <!-- Mini-Quiz 2 -->
+      <div class="quiz-card" id="quiz-lesson-2">
+        <div class="quiz-header">
+          <div>
+            <h3 style="margin:0; color: var(--primary);">آزمونک تعاملی درس ۲ (۵ سوال پرتکرار متباین‌ها)</h3>
+            <span class="figure-delta">پاسخ درست و تحلیل هر سوال بلافاصله نمایش داده می‌شود.</span>
+          </div>
+          <span class="stamp-tag" id="quiz-score-2">امتیاز: ۰ از ۵</span>
+        </div>
+        <div id="quiz-body-2" style="display:flex; flex-direction:column; gap: var(--space-md);"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- LESSON 3 -->
+    <!-- ========================================================= -->
+    <section id="lesson-3" class="lesson-section">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">هدف آموزشی ۳ از ۴ — صافی اراتستن</span>
+          <h2>روش غربال، راز <bdi dir="ltr">p²</bdi> و شرط پایان هوشمند</h2>
+        </div>
+        <span class="stamp-tag">کانال ایتا: <bdi dir="ltr">RiaziAfzar@</bdi></span>
+      </div>
+
+      <div class="lesson-split">
+        <div class="leaf-card">
+          <h3>درسنامه مفهومی: الگوریتم صافی اراتستن از ۱ تا <span class="math-inline">$n$</span></h3>
+          <p style="margin:0;">
+            برای پیدا کردن تمام اعداد اول در یک بازه مشخص (مثلاً از <bdi dir="ltr">1</bdi> تا <bdi dir="ltr">50</bdi> یا <bdi dir="ltr">1</bdi> تا <bdi dir="ltr">100</bdi>) بدون آنکه هر عدد را جداگانه آزمایش کنیم، از <strong>روش غربال</strong> استفاده می‌کنیم:
+          </p>
+          <ol style="margin:0; padding-right: var(--space-lg); display:flex; flex-direction:column; gap: var(--space-xs);">
+            <li><strong>گام ۱:</strong> عدد <bdi dir="ltr">1</bdi> را خط می‌زنیم (چون نه اول است و نه مرکب).</li>
+            <li><strong>گام ۲:</strong> کوچک‌ترین عدد خط‌نخورده (<bdi dir="ltr">2</bdi>) را به عنوان عدد اول دایره می‌کشیم و تمام مضارب بزرگ‌تر از خودش (<bdi dir="ltr">4, 6, 8, ...</bdi>) را خط می‌زنیم.</li>
+            <li><strong>گام ۳:</strong> عدد خط‌نخورده بعدی (<bdi dir="ltr">3</bdi>) را دایره می‌کشیم و مضارب آن را خط می‌زنیم.</li>
+            <li><strong>گام ۴ (شرط پایان):</strong> این روند را فقط تا عدد اول <span class="math-inline">$p$</span> ادامه می‌دهیم که <span class="math-inline">$p^2 \le n$</span> باشد. به‌محض اینکه به عدد اولی برسیم که <span class="math-inline">$p^2 > n$</span> شود، الگوریتم پایان می‌یابد و تمام اعداد خط‌نخورده جدول، اول هستند!</li>
+          </ol>
+        </div>
+
+        <div class="callout-grid" style="grid-template-columns: 1fr;">
+          <div class="callout callout-tip">
+            <span class="callout-title">نکته آموزشی طلایی: اولین مضرب جدید (<span class="math-inline">$p^2$</span>)</span>
+            <p style="margin:0;">
+              در مرحله خط زدن مضارب عدد اول <span class="math-inline">$p$</span>، اولین عددی که <strong>برای بار اول</strong> خط می‌خورد همواره <span class="math-inline">$p^2$</span> است؛ زیرا مضارب کوچک‌تر (<bdi dir="ltr">2p, 3p, ...</bdi>) قبلاً در مراحل اعداد اول کوچک‌تر خط خورده‌اند! مثال: برای <bdi dir="ltr">5</bdi> از <bdi dir="ltr">25</bdi> و برای <bdi dir="ltr">7</bdi> از <bdi dir="ltr">49</bdi> شروع می‌شود.
+            </p>
+          </div>
+          <div class="callout callout-misconception">
+            <span class="callout-title">هشدار بدفهمی رایج (تله ۳ و ۴)</span>
+            <p style="margin:0;">
+              <strong>اشتباه ۳:</strong> «در غربال با مضارب ۵، عدد ۱۰ اولین عددی است که خط می‌خورد!» ← خیر، ۱۰ با مضارب ۲ خط خورده؛ اولین خط‌خوردگی جدید <bdi dir="ltr">25</bdi> است.<br>
+              <strong>اشتباه ۴:</strong> «برای ۱ تا ۵۰ باید مضارب ۱۱ و ۱۳ را هم چک کنیم!» ← خیر، چون <span class="math-inline">$11^2 = 121 > 50$</span> است، در عدد <bdi dir="ltr">7</bdi> (<span class="math-inline">$7^2=49 \le 50$</span>) متوقف می‌شویم.
+            </p>
+          </div>
+          <div class="callout callout-sampad">
+            <span class="callout-title">نکته سمپادی و تیزهوشانی: تعداد دفعات خط خوردن</span>
+            <p style="margin:0;">
+              در غربال کامل تا شرط پایان، هر عدد مرکب دقیقاً به تعداد <strong>عوامل اول متمایز</strong> خود خط می‌خورد (البته عواملی که مربعشان از سقف جدول کمتر یا مساوی باشد در عمل خط می‌زنند). مثال: <span class="math-inline">$30 = 2 \times 3 \times 5$</span> سه بار خط می‌خورد، و <span class="math-inline">$77 = 7 \times 11$</span> در غربال ۱ تا ۱۲۰ دو بار (در مرحله ۷ و مرحله ۱۱ چون <span class="math-inline">$11^2=121 > 120$</span>? دقت کنید! اگر <span class="math-inline">$n=120$</span> باشد، <span class="math-inline">$11^2=121 > 120$</span> پس ۷۷ فقط با ۷ خط می‌خورد؛ اما در منابع فرض شده تا <bdi dir="ltr">120</bdi> اگر عوامل اول بررسی شوند <bdi dir="ltr">7</bdi> و <bdi dir="ltr">11</bdi> دو عامل متمایزند — این ظرافت دقیق را در مثال گام‌به‌گام ببینید!).
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step-by-step Worked Examples for Lesson 3 -->
+      <div class="callout-grid">
+        <div class="example-box" id="ex-3a">
+          <div class="example-header">
+            <strong>مثال گام‌به‌گام ۳-الف: غربال ۱ تا ۵۰ و راز توقف روی ۷</strong>
+            <span class="step-counter" id="ex-3a-counter">گام ۱ از ۴</span>
+          </div>
+          <div class="example-prompt">
+            در غربال اعداد <bdi dir="ltr">1</bdi> تا <bdi dir="ltr">50</bdi>: الف) اولین عددی که برای بار اول با مضارب ۵ خط می‌خورد چیست؟ ب) آخرین عدد اولی که مضارب آن خط می‌خورد کدام است؟
+          </div>
+          <ol class="steps-list" id="ex-3a-steps">
+            <li class="step-item"><span class="step-num">۱</span><div><strong>مضارب ۲ و ۳:</strong> پس از خط زدن ۱، با عدد ۲ مضارب زوج و با عدد ۳ مضارب ۳ (مثل ۶، ۹، ۱۲، ۱۵، ۱۸، ۲۱، ۲۴...) خط می‌خورند.</div></li>
+            <li class="step-item is-hidden"><span class="step-num">۲</span><div><strong>رسیدن به ۵:</strong> مضارب کوچک‌تر از ۲۵ یعنی <bdi dir="ltr">10, 15, 20</bdi> همگی قبلاً با ۲ یا ۳ خط خورده‌اند. بنابراین اولین مضرب جدید برای ۵ برابر <span class="math-inline">$5^2 = 25$</span> است.</div></li>
+            <li class="step-item is-hidden"><span class="step-num">۳</span><div><strong>آزمون شرط پایان روی ۷ و ۱۱:</strong> برای ۷ داریم <span class="math-inline">$7^2 = 49 \le 50$</span> (پس ۴۹ خط می‌خورد). اما برای عدد اول بعدی یعنی ۱۱ داریم <span class="math-inline">$11^2 = 121 > 50$</span>.</div></li>
+            <li class="step-item is-hidden"><span class="step-num">۴</span><div><strong>نتیجه نهایی:</strong> آخرین عدد اول برای خط زدن مضارب عدد <strong>۷</strong> است و تمام اعداد خط‌نخورده باقی‌مانده (۱۵ عدد اول تا ۵۰) اول هستند.</div></li>
+          </ol>
+          <div class="step-controls">
+            <button type="button" class="btn btn-primary" onclick="advanceExample('ex-3a')">مرحله بعد</button>
+            <button type="button" class="btn btn-secondary" onclick="resetExample('ex-3a')">بازنشانی مراحل</button>
+          </div>
+        </div>
+
+        <div class="example-box" id="ex-3b">
+          <div class="example-header">
+            <strong>مثال گام‌به‌گام ۳-ب: غربال ۱ تا ۱۵۰ و تعداد خط‌خوردگی</strong>
+            <span class="step-counter" id="ex-3b-counter">گام ۱ از ۴</span>
+          </div>
+          <div class="example-prompt">
+            در غربال اعداد <bdi dir="ltr">1</bdi> تا <bdi dir="ltr">150</bdi>: الف) چه اعداد اولی برای خط زدن مضارب به کار می‌روند؟ ب) اولین عددی که در مرحله ۱۱ خط می‌خورد چیست؟ ج) عدد ۳۰ چند بار خط می‌خورد؟
+          </div>
+          <ol class="steps-list" id="ex-3b-steps">
+            <li class="step-item"><span class="step-num">۱</span><div><strong>جذر تقریبی سقف جدول:</strong> <span class="math-inline">$\sqrt{150} \approx 12.2$</span>. پس اعداد اولی که مربع آن‌ها از ۱۵۰ کوچک‌تر یا مساوی است عبارتند از: <bdi dir="ltr">2, 3, 5, 7, 11</bdi>.</div></li>
+            <li class="step-item is-hidden"><span class="step-num">۲</span><div><strong>بررسی ۱۱ و ۱۳:</strong> <span class="math-inline">$11^2 = 121 \le 150$</span> (پس ۱۱ استفاده می‌شود)، اما <span class="math-inline">$13^2 = 169 > 150$</span> (پس روی ۱۱ تمام می‌شود).</div></li>
+            <li class="step-item is-hidden"><span class="step-num">۳</span><div><strong>اولین خط‌خوردگی ۱۱:</strong> اولین مضرب جدید در مرحله ۱۱ برابر <span class="math-inline">$11^2 = 121$</span> است.</div></li>
+            <li class="step-item is-hidden"><span class="step-num">۴</span><div><strong>تعداد دفعات خط خوردن ۳۰:</strong> تجزیه <span class="math-inline">$30 = 2 \times 3 \times 5$</span> دارای <strong>۳ عامل اول متمایز</strong> است؛ پس ۳۰ دقیقاً ۳ بار (در مراحل ۲، ۳ و ۵) خط می‌خورد.</div></li>
+          </ol>
+          <div class="step-controls">
+            <button type="button" class="btn btn-primary" onclick="advanceExample('ex-3b')">مرحله بعد</button>
+            <button type="button" class="btn btn-secondary" onclick="resetExample('ex-3b')">بازنشانی مراحل</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Math Lab 3: Interactive Sieve of Eratosthenes -->
+      <div class="lab-panel">
+        <div class="lab-header">
+          <h3>آزمایشگاه ریاضی ۳: شبیه‌ساز زنده صافی اراتستن</h3>
+          <span class="stamp-tag" style="background: var(--primary); color: var(--gold-headline); border-color: var(--gold-headline);">مشاهده <bdi dir="ltr">p²</bdi> و تعداد خط‌خوردگی</span>
+        </div>
+        <div class="lab-body">
+          <div class="lab-controls">
+            <div class="field-group">
+              <label for="sieve-max">سقف جدول غربال (<bdi dir="ltr">1</bdi> تا <bdi dir="ltr">n</bdi>):</label>
+              <select id="sieve-max" class="field-select" onchange="initSieveLab()">
+                <option value="50" selected>۱ تا ۵۰ (سناریوی کلاس)</option>
+                <option value="80">۱ تا ۸۰ (تمرین کتاب)</option>
+                <option value="100">۱ تا ۱۰۰ (استاندارد)</option>
+                <option value="120">۱ تا ۱۲۰ (سطح آزمون)</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-primary" id="sieve-next-btn" onclick="stepSieveLab()">گام بعدی غربال</button>
+            <button type="button" class="btn btn-gold" onclick="finishSieveLab()">تکمیل خودکار غربال</button>
+            <button type="button" class="btn btn-secondary" onclick="initSieveLab()">شروع مجدد</button>
+          </div>
+
+          <div id="sieve-status-banner" style="padding: var(--space-md); border-radius: var(--rounded); background: var(--surface-container); font-weight: 600;"></div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:var(--space-md); font-size: var(--label-size);">
+            <span><strong style="color:var(--secondary);">سبز:</strong> عدد اول قطعی</span>
+            <span><strong style="color:var(--primary);">سرمه‌ای:</strong> عدد اول فعال در این گام</span>
+            <span><strong style="color:var(--warning);">کادر طلایی:</strong> اولین مضرب جدید (<bdi dir="ltr">p²</bdi>)</span>
+            <span><strong style="color:var(--error);">صورتی خط‌خورده:</strong> مرکب (شماره مراحل خط‌خوردگی زیر عدد دیده می‌شود)</span>
+          </div>
+
+          <div class="sieve-grid" id="sieve-grid-container"></div>
+          <div id="sieve-cell-inspector" style="padding: var(--space-sm) var(--space-md); border: var(--hairline); border-radius: var(--rounded); background: var(--background); font-size: var(--label-size);">
+            روی هر خانه از جدول کلیک کنید تا تجزیه عوامل اول و تاریخچه خط خوردن آن را ببینید.
+          </div>
+        </div>
+      </div>
+
+      <!-- Mini-Quiz 3 -->
+      <div class="quiz-card" id="quiz-lesson-3">
+        <div class="quiz-header">
+          <div>
+            <h3 style="margin:0; color: var(--primary);">آزمونک تعاملی درس ۳ (۵ سوال پرتکرار روش غربال)</h3>
+            <span class="figure-delta">سوالات منتخب امتحانی و تیزهوشانی فصل دوم</span>
+          </div>
+          <span class="stamp-tag" id="quiz-score-3">امتیاز: ۰ از ۵</span>
+        </div>
+        <div id="quiz-body-3" style="display:flex; flex-direction:column; gap: var(--space-md);"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- LESSON 4 -->
+    <!-- ========================================================= -->
+    <section id="lesson-4" class="lesson-section">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">هدف آموزشی ۴ از ۴ — آزمون تک‌عدد و چالش‌های تیزهوشانی</span>
+          <h2>آزمون تقسیم هوشمند و تحلیل زوج و فرد در اعداد اول</h2>
+        </div>
+        <span class="stamp-tag">طراح: شهلا مصطفایی | <bdi dir="ltr">RiaziAfzar@</bdi></span>
+      </div>
+
+      <div class="lesson-split">
+        <div class="leaf-card">
+          <h3>درسنامه مفهومی: مراحل سه‌گانه آزمون تقسیم</h3>
+          <p style="margin:0;">
+            اگر فقط یک عدد مشخص مانند <bdi dir="ltr">143</bdi> یا <bdi dir="ltr">173</bdi> به ما بدهند و بپرسند اول است یا مرکب، استفاده از جدول غربال منطقی نیست! روش <strong>آزمون تقسیم</strong> کار را با چند تقسیم ساده تمام می‌کند:
+          </p>
+          <ol style="margin:0; padding-right: var(--space-lg); display:flex; flex-direction:column; gap: var(--space-xs);">
+            <li><strong>گام ۱ (جذر تقریبی):</strong> جذر تقریبی عدد <span class="math-inline">$N$</span> را پیدا می‌کنیم (<span class="math-inline">$\sqrt{N}$</span>)، یعنی عددی که مربعش نزدیک و کمتر/مساوی <span class="math-inline">$N$</span> باشد.</li>
+            <li><strong>گام ۲ (لیست اعداد اول هدف):</strong> تمام اعداد اول کوچک‌تر یا مساوی <span class="math-inline">$\sqrt{N}$</span> را یادداشت می‌کنیم.</li>
+            <li><strong>گام ۳ (انجام تقسیم‌ها):</strong> <span class="math-inline">$N$</span> را فقط بر این اعداد اول تقسیم می‌کنیم:
+              <ul>
+                <li>اگر بر <strong>حداقل یکی</strong> بخش‌پذیر شد (باقیمانده صفر)، عدد <strong>مرکب</strong> است.</li>
+                <li>اگر بر <strong>هیچ‌یک</strong> بخش‌پذیر نشد، عدد <strong>اول</strong> است.</li>
+              </ul>
+            </li>
+          </ol>
+        </div>
+
+        <div class="callout-grid" style="grid-template-columns: 1fr;">
+          <div class="callout callout-tip">
+            <span class="callout-title">نکته آموزشی سرعتی</span>
+            <p style="margin:0;">
+              پیش از تقسیم ذهنی بر ۲، ۳ و ۵، از قوانین بخش‌پذیری کمک بگیرید: یکان زوج (بر ۲)، مجموع ارقام مضرب ۳ (بر ۳)، یکان ۰ یا ۵ (بر ۵). سپس فقط تقسیم بر ۷، ۱۱، ۱۳ و... را انجام دهید.
+            </p>
+          </div>
+          <div class="callout callout-misconception">
+            <span class="callout-title">هشدار بدفهمی رایج (تله ۵)</span>
+            <p style="margin:0;">
+              <strong>اشتباه ۵:</strong> «برای تست عدد ۱۴۳ باید آن را بر همه اعداد کوچک‌تر از خودش (یا حتی اعداد مرکبی مثل ۴، ۶، ۹) تقسیم کنیم!» <br>
+              <strong>اصلاح:</strong> چون <span class="math-inline">$\sqrt{143} \approx 11.9$</span> است، فقط تقسیم بر <strong>۵ عدد اول</strong> <bdi dir="ltr">{2, 3, 5, 7, 11}</bdi> کافی است! برای <bdi dir="ltr">97</bdi> هم فقط ۴ تقسیم (<bdi dir="ltr">2, 3, 5, 7</bdi>) لازم است.
+            </p>
+          </div>
+          <div class="callout callout-sampad">
+            <span class="callout-title">نکته سمپادی و تیزهوشانی: راز مجموع یا تفاضل مربع فرد</span>
+            <p style="margin:0;">
+              تمام اعداد اول به جز ۲، فرد هستند و جمع یا تفاضل دو عدد فرد همیشه <strong>زوج</strong> است! بنابراین اگر در مسأله‌ای <strong>مجموع دو عدد اول</strong> یا <strong>تفاضل مربع دو عدد اول</strong> عددی <strong>فرد</strong> شود (مثلاً <span class="math-inline">$a+b=99$</span> یا <span class="math-inline">$a+b=43$</span>)، حتماً یکی از آن دو عدد اول برابر <strong>۲</strong> است!
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step-by-step Worked Examples for Lesson 4 -->
+      <div class="callout-grid">
+        <div class="example-box" id="ex-4a">
+          <div class="example-header">
+            <strong>مثال گام‌به‌گام ۴-الف: آزمون تقسیم ۱۴۳ و معمای ۲۰۱</strong>
+            <span class="step-counter" id="ex-4a-counter">گام ۱ از ۴</span>
+          </div>
+          <div class="example-prompt">
+            با روش آزمون تقسیم مشخص کنید عددهای <bdi dir="ltr">143</bdi> و <bdi dir="ltr">201</bdi> اول هستند یا مرکب؟
+          </div>
+          <ol class="steps-list" id="ex-4a-steps">
+            <li class="step-item"><span class="step-num">۱</span><div><strong>جذر تقریبی ۱۴۳:</strong> <span class="math-inline">$11^2 = 121$</span> و <span class="math-inline">$12^2 = 144$</span>، پس <span class="math-inline">$\sqrt{143} \approx 11.9$</span>.</div></li>
+            <li class="step-item is-hidden"><span class="step-num">۲</span><div><strong>اعداد اول هدف برای ۱۴۳:</strong> اعداد اول کوچک‌تر از <bdi dir="ltr">11.9</bdi> برابر <bdi dir="ltr">{2, 3, 5, 7, 11}</bdi> است.</div></li>
+            <li class="step-item is-hidden"><span class="step-num">۳</span><div><strong>آزمون بخش‌پذیری ۱۴۳:</strong> بر ۲ (فرد است)، بر ۳ (جمع ارقام <bdi dir="ltr">1+4+3=8</bdi>)، بر ۵ (یکان ۳) و بر ۷ (<span class="math-inline">$143=7\times 20+3$</span>) بخش‌پذیر نیست. اما بر ۱۱ داریم: <span class="math-inline">$143 \div 11 = 13$</span> (باقیمانده صفر). پس <strong>۱۴۳ مرکب است</strong>.</div></li>
+            <li class="step-item is-hidden"><span class="step-num">۴</span><div><strong>چالش عدد ۲۰۱ (از سناریو):</strong> مجموع ارقام ۲۰۱ برابر <bdi dir="ltr">2+0+1=3</bdi> است که بر ۳ بخش‌پذیر است (<span class="math-inline">$201 = 3 \times 67$</span>)! پس ۲۰۱ بدون نیاز به ادامه تقسیم‌ها، <strong>مرکب</strong> است.</div></li>
+          </ol>
+          <div class="step-controls">
+            <button type="button" class="btn btn-primary" onclick="advanceExample('ex-4a')">مرحله بعد</button>
+            <button type="button" class="btn btn-secondary" onclick="resetExample('ex-4a')">بازنشانی مراحل</button>
+          </div>
+        </div>
+
+        <div class="example-box" id="ex-4b">
+          <div class="example-header">
+            <strong>مثال گام‌به‌گام ۴-ب: مسأله سمپادی مجموع دو عدد اول (۹۹)</strong>
+            <span class="step-counter" id="ex-4b-counter">گام ۱ از ۳</span>
+          </div>
+          <div class="example-prompt">
+            اگر مجموع دو عدد اول برابر <bdi dir="ltr">99</bdi> باشد، آن دو عدد را پیدا کرده و حاصل‌ضرب آن‌ها را محاسبه کنید.
+          </div>
+          <ol class="steps-list" id="ex-4b-steps">
+            <li class="step-item"><span class="step-num">۱</span><div><strong>تحلیل زوج و فرد:</strong> حاصل جمع برابر <bdi dir="ltr">99</bdi> (عددی فرد) است. مجموع دو عدد فرد همیشه زوج می‌شود، پس یکی از اعداد حتماً باید <strong>زوج</strong> باشد.</div></li>
+            <li class="step-item is-hidden"><span class="step-num">۲</span><div><strong>یافتن دو عدد اول:</strong> تنها عدد اول زوج عدد <strong>۲</strong> است. پس عدد اول دوم برابر <span class="math-inline">$99 - 2 = 97$</span> است (و با آزمون تقسیم بر ۲، ۳، ۵، ۷ می‌بینیم ۹۷ نیز اول است).</div></li>
+            <li class="step-item is-hidden"><span class="step-num">۳</span><div><strong>محاسبه حاصل‌ضرب:</strong> <span class="math-inline">$2 \times 97 = 194$</span>.</div></li>
+          </ol>
+          <div class="step-controls">
+            <button type="button" class="btn btn-primary" onclick="advanceExample('ex-4b')">مرحله بعد</button>
+            <button type="button" class="btn btn-secondary" onclick="resetExample('ex-4b')">بازنشانی مراحل</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Math Lab 4: Smart Division Test Lab -->
+      <div class="lab-panel">
+        <div class="lab-header">
+          <h3>آزمایشگاه ریاضی ۴: تست هوشمند عدد اول (جذر تقریبی و جدول تقسیم)</h3>
+          <span class="stamp-tag" style="background: var(--primary); color: var(--gold-headline); border-color: var(--gold-headline);">کاهش تقسیم‌ها به جای ۱ تا N</span>
+        </div>
+        <div class="lab-body">
+          <div class="lab-controls">
+            <div class="field-group">
+              <label for="lab4-num">عدد مورد آزمون (<bdi dir="ltr">2</bdi> تا <bdi dir="ltr">999</bdi>):</label>
+              <input type="number" id="lab4-num" class="field-input" min="2" max="999" value="143" oninput="runLab4()">
+            </div>
+            <div class="field-group" style="flex:1;">
+              <label>اعداد معروف امتحانی و سناریو:</label>
+              <div class="preset-row">
+                <button type="button" class="preset-btn" onclick="setLab4(87)">۸۷ (تله کتاب)</button>
+                <button type="button" class="preset-btn" onclick="setLab4(97)">۹۷ (اول)</button>
+                <button type="button" class="preset-btn" onclick="setLab4(127)">۱۲۷ (اول کتاب)</button>
+                <button type="button" class="preset-btn" onclick="setLab4(143)">۱۴۳ (سناریو)</button>
+                <button type="button" class="preset-btn" onclick="setLab4(161)">۱۶۱ (آزمون)</button>
+                <button type="button" class="preset-btn" onclick="setLab4(173)">۱۷۳ (تشریحی)</button>
+                <button type="button" class="preset-btn" onclick="setLab4(201)">۲۰۱ (چالش پایان)</button>
+              </div>
+            </div>
+          </div>
+          <div id="lab4-summary" style="padding: var(--space-md); border-radius: var(--rounded); background: var(--surface-container);"></div>
+          <div class="svg-stage" id="lab4-svg-stage" style="min-height: 150px;"></div>
+          <div class="charter-table-wrap" id="lab4-table-wrap"></div>
+        </div>
+      </div>
+
+      <!-- Mini-Quiz 4 -->
+      <div class="quiz-card" id="quiz-lesson-4">
+        <div class="quiz-header">
+          <div>
+            <h3 style="margin:0; color: var(--primary);">آزمونک تعاملی درس ۴ (۵ سوال پرتکرار آزمون تقسیم و سمپاد)</h3>
+            <span class="figure-delta">همراه با بازخورد آنی و راهبرد حل</span>
+          </div>
+          <span class="stamp-tag" id="quiz-score-4">امتیاز: ۰ از ۵</span>
+        </div>
+        <div id="quiz-body-4" style="display:flex; flex-direction:column; gap: var(--space-md);"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- FINAL BLOOM'S TAXONOMY EXAM -->
+    <!-- ========================================================= -->
+    <section id="final-bloom-exam" class="lesson-section">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">ارزشیابی جامع پایان فصل دوم — طراحی استاندارد شناختی</span>
+          <h2>آزمون تستی ۱۰ سوالی و کارنامه تحلیلی طبق هرم بلوم</h2>
+        </div>
+        <span class="stamp-tag">طراح: شهلا مصطفایی | <bdi dir="ltr">RiaziAfzar@</bdi></span>
+      </div>
+
+      <div class="leaf-card">
+        <p style="margin:0;">
+          این آزمون جامع شامل <strong>۱۰ سوال چهارگزینه‌ای</strong> است که بر اساس ۶ سطح شناختی <strong>هرم بلوم</strong> (یادآوری، درک و فهم، کاربرد، تحلیل، ارزشیابی و آفرینش) چیده شده‌اند. پس از پاسخگویی به همه سوال‌ها، دکمه <strong>«ثبت آزمون و تحلیل هرم بلوم»</strong> را بزنید تا نمودار عملکرد شناختی و توصیه آموزشی اختصاصی شما نمایش داده شود.
+        </p>
+
+        <div id="bloom-questions-list" style="display:flex; flex-direction:column; gap: var(--space-md);"></div>
+
+        <div style="display:flex; flex-wrap:wrap; gap: var(--space-md); align-items:center; justify-content:space-between; padding-top: var(--space-md); border-top: var(--brass-rule);">
+          <div style="display:flex; flex-wrap:wrap; gap: var(--space-sm);">
+            <button type="button" class="btn btn-primary" onclick="evaluateBloomExam()">ثبت آزمون و تحلیل هرم بلوم</button>
+            <button type="button" class="btn btn-secondary" onclick="resetBloomExam(this)">پاک کردن پاسخ‌های آزمون نهایی</button>
+          </div>
+          <span id="bloom-inline-msg" style="font-size: var(--label-size); font-weight: 600; color: var(--error);"></span>
+        </div>
+
+        <!-- Bloom Report Card -->
+        <div id="bloom-report-panel" style="display:none; margin-top: var(--space-md); border: 2px solid var(--primary); border-radius: var(--rounded-lg); overflow:hidden;">
+          <div style="background: var(--primary); color: var(--on-primary); padding: var(--space-md) var(--space-lg); border-bottom: var(--gold-band-rule); display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+            <h3 style="margin:0; color: var(--gold-headline);">کارنامه تحلیلی هرم بلوم — فصل دوم (عددهای اول)</h3>
+            <span class="brand-chip">طراح: شهلا مصطفایی | <bdi dir="ltr">RiaziAfzar@</bdi></span>
+          </div>
+          <div style="padding: var(--space-lg); background: var(--surface-container-low); display:flex; flex-direction:column; gap: var(--space-lg);">
+            <div class="kpi-grid">
+              <div class="figure-card">
+                <span class="figure-label">نمره نهایی آزمون (از ۲۰)</span>
+                <span class="figure-value" id="bloom-final-score">۰ از ۲۰</span>
+                <span class="figure-delta" id="bloom-correct-count">۰ پاسخ صحیح از ۱۰</span>
+              </div>
+              <div class="figure-card">
+                <span class="figure-label">سطوح قوی شما در هرم بلوم</span>
+                <span class="figure-value" style="font-size: 1.15rem;" id="bloom-strong-levels">—</span>
+                <span class="figure-delta">تسلط بالای ۷۵٪</span>
+              </div>
+              <div class="figure-card">
+                <span class="figure-label">سطوح نیازمند مرور</span>
+                <span class="figure-value" style="font-size: 1.15rem; color: var(--error);" id="bloom-weak-levels">—</span>
+                <span class="figure-delta">پیشنهاد مطالعه هدفمند</span>
+              </div>
+            </div>
+
+            <div>
+              <h4 style="margin: 0 0 var(--space-sm); color: var(--primary);">نمودار عملکرد شما در سطوح شش‌گانه هرم بلوم</h4>
+              <div class="svg-stage" id="bloom-chart-stage" style="min-height: 270px;"></div>
+            </div>
+
+            <div id="bloom-advice-box" class="callout callout-tip" style="margin:0;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="page-footer">
+    <div class="footer-inner">
+      <div>
+        <strong style="color: var(--gold-headline); font-size: var(--subhead-size);">درسنامه و آزمایشگاه تعاملی فصل دوم ریاضی هشتم (عددهای اول)</strong>
+        <p style="margin: var(--space-xs) 0 0; font-size: var(--label-size); opacity: 0.9;">
+          تنظیم‌شده بر اساس کتاب درسی ریاضی پایه هشتم، محتوای تکمیلی سمپاد و سناریوی آموزشی غربال
+        </p>
+      </div>
+      <div class="brand-chips">
+        <span class="brand-chip">طراح: شهلا مصطفایی</span>
+        <span class="brand-chip">کانال آموزشی ایتا: <bdi dir="ltr">RiaziAfzar@</bdi></span>
+      </div>
+    </div>
+  </footer>
+
+  <api-shim></api-shim>
+
+  <script>
+    // =========================================================================
+    // STATE MANAGEMENT & PERSISTENCE
+    // =========================================================================
+    const appState = {
+      exampleSteps: {
+        'ex-1a': 1,
+        'ex-1b': 1,
+        'ex-2a': 1,
+        'ex-2b': 1,
+        'ex-3a': 1,
+        'ex-3b': 1,
+        'ex-4a': 1,
+        'ex-4b': 1
+      },
+      exampleTotals: {
+        'ex-1a': 4,
+        'ex-1b': 4,
+        'ex-2a': 4,
+        'ex-2b': 3,
+        'ex-3a': 4,
+        'ex-3b': 4,
+        'ex-4a': 4,
+        'ex-4b': 3
+      },
+      miniQuizzes: {
+        1: {},
+        2: {},
+        3: {},
+        4: {}
+      },
+      bloomAnswers: {},
+      bloomSubmitted: false,
+      activeMindMap: 'center'
+    };
+
+    function toPersianDigits(val) {
+      const map = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+      return String(val).replace(/\d/g, d => map[Number(d)]);
+    }
+
+    function renderAllMath() {
+      if (typeof katex === 'undefined') return;
+      const inlineNodes = document.querySelectorAll('.math-inline');
+      inlineNodes.forEach(node => {
+        if (node.dataset.katexDone === 'true') return;
+        const raw = node.textContent.trim();
+        const cleaned = raw.replace(/^\$+|\$+$/g, '');
+        try {
+          katex.render(cleaned, node, { throwOnError: false, displayMode: false });
+          node.dataset.katexDone = 'true';
+        } catch (e) {
+          // keep fallback text
+        }
+      });
+    }
+
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState({
+            exampleSteps: appState.exampleSteps,
+            miniQuizzes: appState.miniQuizzes,
+            bloomAnswers: appState.bloomAnswers,
+            bloomSubmitted: appState.bloomSubmitted,
+            activeMindMap: appState.activeMindMap
+          });
+        }
+      } catch (e) {
+        // ignore serialization issues
+      }
+    }
+
+    // =========================================================================
+    // MIND MAP DATA & INTERACTION
+    // =========================================================================
+    const mindMapData = {
+      center: {
+        title: `نمای کلی نقشه ذهنی فصل دوم (عددهای اول)`,
+        desc: `مجموعه اعداد طبیعی بر اساس تعداد شمارنده‌ها به سه دسته مجزا تقسیم می‌شود: عدد یک (۱ شمارنده)، اعداد اول (۲ شمارنده) و اعداد مرکب (بیش از ۲ شمارنده).`,
+        bullets: [
+          `هدف ۱: طبقه‌بندی اعداد طبیعی، نمودار درختی و اعداد تقریباً اول`,
+          `هدف ۲: اعداد نسبت به هم اول (متباین) و قوانین ب.م.م و ک.م.م`,
+          `هدف ۳: روش غربال اراتستن، راز p² و شرط پایان غربال`,
+          `هدف ۴: آزمون تقسیم بر اعداد اول ≤ √N و نکات سمپادی`
+        ],
+        href: `#lesson-1`,
+        btnText: `شروع یادگیری از هدف اول`
+      },
+      goal1: {
+        title: `هدف ۱: طبقه‌بندی اعداد طبیعی و تجزیه درختی`,
+        desc: `هر عدد طبیعی یا یک است (نه اول نه مرکب)، یا اول است (فقط دو شمارنده)، یا مرکب است (بیش از دو شمارنده و قابل تجزیه یکتا به عوامل اول).`,
+        bullets: [
+          `تنها عدد اول زوج، عدد ۲ است (کوچک‌ترین عدد اول).`,
+          `هر عدد فرد لزوماً اول نیست (مثال: ۹، ۱۵، ۲۷).`,
+          `سمپاد: عدد مرکب «تقریباً اول» یعنی هر دو شمارنده غیربدیهی‌اش متباین باشند (مثل ۱۵).`
+        ],
+        href: `#lesson-1`,
+        btnText: `رفتن به درسنامه و آزمایشگاه ۱`
+      },
+      goal2: {
+        title: `هدف ۲: اعداد نسبت به هم اول (متباین‌ها)`,
+        desc: `دو عدد طبیعی زمانی متباین هستند که بزرگ‌ترین مقسوم‌علیه مشترک (ب.م.م) آن‌ها برابر ۱ باشد؛ حتی اگر هر دو عدد مرکب باشند.`,
+        bullets: [
+          `هر دو عدد اول متفاوت متباین‌اند (۵ و ۱۳).`,
+          `هر دو عدد طبیعی متوالی همیشه متباین‌اند (۱۴ و ۱۵).`,
+          `اگر ب.م.م برابر ۱ باشد، ک.م.م برابر حاصل‌ضرب دو عدد است.`
+        ],
+        href: `#lesson-2`,
+        btnText: `رفتن به درسنامه و آزمایشگاه ۲`
+      },
+      goal3: {
+        title: `هدف ۳: روش غربال اراتستن (صافی اعداد اول)`,
+        desc: `برای یافتن تمام اعداد اول بازه ۱ تا n به کار می‌رود: عدد ۱ خط می‌خورد، سپس مضارب اعداد اول را خط می‌زنیم تا جایی که مربع عدد اول از n بزرگ‌تر شود.`,
+        bullets: [
+          `اولین مضرب جدید در مرحله عدد اول p همواره p² است.`,
+          `شرط پایان غربال: تا عدد اولی که p² ≤ n باشد ادامه می‌دهیم.`,
+          `هر عدد مرکب به تعداد عوامل اول متمایز خود خط می‌خورد.`
+        ],
+        href: `#lesson-3`,
+        btnText: `رفتن به درسنامه و آزمایشگاه ۳`
+      },
+      goal4: {
+        title: `هدف ۴: آزمون تقسیم و نکات پیشرفته سمپاد`,
+        desc: `برای بررسی اول بودن یک عدد مشخص N، کافی است بخش‌پذیری آن را بر اعداد اول کوچک‌تر یا مساوی جذر تقریبی √N بررسی کنیم.`,
+        bullets: [
+          `برای ۱۴۳ (جذر ≈ ۱۱/۹) فقط تقسیم بر {۲، ۳، ۵، ۷، ۱۱} لازم است.`,
+          `اگر مجموع دو عدد اول فرد باشد، حتماً یکی از آن‌ها ۲ است.`,
+          `اگر تفاضل مربع دو عدد اول فرد باشد، یکی از آن‌ها ۲ است.`
+        ],
+        href: `#lesson-4`,
+        btnText: `رفتن به درسنامه و آزمایشگاه ۴`
+      }
+    };
+
+    function selectMindMapNode(key) {
+      const data = mindMapData[key];
+      if (!data) return;
+      appState.activeMindMap = key;
+      const titleEl = document.getElementById('mm-title');
+      const descEl = document.getElementById('mm-desc');
+      const bulletsEl = document.getElementById('mm-bullets');
+      const linkEl = document.getElementById('mm-link');
+
+      if (titleEl) titleEl.textContent = data.title;
+      if (descEl) descEl.textContent = data.desc;
+      if (bulletsEl) {
+        bulletsEl.innerHTML = data.bullets.map(b => `<li>${b}</li>`).join('');
+      }
+      if (linkEl) {
+        linkEl.setAttribute('href', data.href);
+        linkEl.textContent = data.btnText;
+      }
+      saveState();
+    }
+
+    // =========================================================================
+    // STEP-BY-STEP WORKED EXAMPLES
+    // =========================================================================
+    function renderExampleSteps(id) {
+      const count = appState.exampleSteps[id] || 1;
+      const total = appState.exampleTotals[id] || 4;
+      const list = document.getElementById(`${id}-steps`);
+      const counter = document.getElementById(`${id}-counter`);
+      if (list) {
+        const items = list.querySelectorAll('.step-item');
+        items.forEach((item, idx) => {
+          if (idx < count) {
+            item.classList.remove('is-hidden');
+          } else {
+            item.classList.add('is-hidden');
+          }
+        });
+      }
+      if (counter) {
+        counter.textContent = `گام ${toPersianDigits(count)} از ${toPersianDigits(total)}`;
+      }
+    }
+
+    function advanceExample(id) {
+      const total = appState.exampleTotals[id] || 4;
+      if ((appState.exampleSteps[id] || 1) < total) {
+        appState.exampleSteps[id] = (appState.exampleSteps[id] || 1) + 1;
+        renderExampleSteps(id);
+        updateDashboardKPIs();
+        saveState();
+      }
+    }
+
+    function resetExample(id) {
+      appState.exampleSteps[id] = 1;
+      renderExampleSteps(id);
+      updateDashboardKPIs();
+      saveState();
+    }
+
+    // =========================================================================
+    // MATH UTILITIES
+    // =========================================================================
+    function getDivisors(n) {
+      const divs = [];
+      for (let i = 1; i <= n; i++) {
+        if (n % i === 0) divs.push(i);
+      }
+      return divs;
+    }
+
+    function isPrimeNum(n) {
+      if (n < 2) return false;
+      for (let i = 2; i * i <= n; i++) {
+        if (n % i === 0) return false;
+      }
+      return true;
+    }
+
+    function gcd(a, b) {
+      let x = Math.abs(a);
+      let y = Math.abs(b);
+      while (y !== 0) {
+        const t = y;
+        y = x % y;
+        x = t;
+      }
+      return x;
+    }
+
+    function primeFactorList(n) {
+      const factors = [];
+      let rem = n;
+      for (let p = 2; p * p <= rem; p++) {
+        while (rem % p === 0) {
+          factors.push(p);
+          rem = rem / p;
+        }
+      }
+      if (rem > 1) factors.push(rem);
+      return factors;
+    }
+
+    function formatPrimePower(factors) {
+      const counts = {};
+      factors.forEach(f => {
+        counts[f] = (counts[f] || 0) + 1;
+      });
+      return Object.keys(counts).map(k => {
+        return counts[k] > 1 ? `${k}^${counts[k]}` : `${k}`;
+      }).join(' × ');
+    }
+
+    // =========================================================================
+    // LAB 1: CLASSIFIER & FACTOR TREE SVG
+    // =========================================================================
+    function setLab1(val) {
+      const inp = document.getElementById('lab1-num');
+      if (inp) {
+        inp.value = val;
+        runLab1();
+      }
+    }
+
+    function buildFactorTreeNode(val) {
+      if (val <= 1 || isPrimeNum(val)) {
+        return { value: val, prime: val > 1, children: [] };
+      }
+      let splitA = 2;
+      for (let i = Math.floor(Math.sqrt(val)); i >= 2; i--) {
+        if (val % i === 0) {
+          splitA = i;
+          break;
+        }
+      }
+      const splitB = val / splitA;
+      return {
+        value: val,
+        prime: false,
+        children: [buildFactorTreeNode(splitA), buildFactorTreeNode(splitB)]
+      };
+    }
+
+    function checkAlmostPrime(n, divs) {
+      if (n < 4 || isPrimeNum(n)) return { ok: false, reason: `تنها اعداد مرکب بررسی می‌شوند.` };
+      const nonTrivial = divs.filter(d => d !== 1 && d !== n);
+      for (let i = 0; i < nonTrivial.length; i++) {
+        for (let j = i + 1; j < nonTrivial.length; j++) {
+          const g = gcd(nonTrivial[i], nonTrivial[j]);
+          if (g !== 1) {
+            return {
+              ok: false,
+              reason: `تقریباً اول نیست؛ زیرا شمارنده‌های ${toPersianDigits(nonTrivial[i])} و ${toPersianDigits(nonTrivial[j])} نسبت به هم اول نیستند (ب.م.م = ${toPersianDigits(g)}).`
+            };
+          }
+        }
+      }
+      return {
+        ok: true,
+        reason: `عدد ${toPersianDigits(n)} «تقریباً اول» است (تمام شمارنده‌های غیر از ۱ و خودش نسبت به هم اول‌اند).`
+      };
+    }
+
+    function runLab1() {
+      const inp = document.getElementById('lab1-num');
+      const summary = document.getElementById('lab1-summary');
+      const stage = document.getElementById('lab1-svg-stage');
+      if (!inp || !summary || !stage) return;
+
+      let n = parseInt(inp.value, 10);
+      if (isNaN(n) || n < 1) n = 1;
+      if (n > 360) n = 360;
+
+      const divs = getDivisors(n);
+      const divStr = divs.map(d => toPersianDigits(d)).join('، ');
+      let category = '';
+      let catColor = 'var(--primary)';
+
+      if (n === 1) {
+        category = `جعبه ۱: نه اول و نه مرکب (فقط ۱ شمارنده دارد)`;
+        catColor = 'var(--tertiary)';
+      } else if (isPrimeNum(n)) {
+        category = `جعبه ۲: عدد اول (دقیقاً ۲ شمارنده متمایز: ۱ و خودش)`;
+        catColor = 'var(--secondary)';
+      } else {
+        category = `جعبه ۳: عدد مرکب (${toPersianDigits(divs.length)} شمارنده دارد)`;
+        catColor = 'var(--error)';
+      }
+
+      const factors = n > 1 ? primeFactorList(n) : [];
+      const almostInfo = checkAlmostPrime(n, divs);
+
+      summary.innerHTML = `
+        <div style="display:flex; flex-direction:column; gap: var(--space-xs);">
+          <div style="font-weight:700; color:${catColor};">${category}</div>
+          <div><strong>شمارنده‌های طبیعی:</strong> <span dir="rtl">{ ${divStr} }</span></div>
+          ${n > 1 ? `<div><strong>تجزیه به عوامل اول:</strong> <bdi dir="ltr">${n} = ${formatPrimePower(factors)}</bdi></div>` : ''}
+          ${n > 3 && !isPrimeNum(n) ? `<div style="color: var(--warning); font-weight:600;">تحلیل سمپادی: ${almostInfo.reason}</div>` : ''}
+        </div>
+      `;
+
+      // Render Factor Tree SVG
+      if (n === 1) {
+        stage.innerHTML = `
+          <svg viewBox="0 0 360 140" width="360" height="140" role="img" aria-label="نمایش عدد ۱">
+            <rect x="90" y="30" width="180" height="75" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" />
+            <text x="180" y="62" text-anchor="middle" fill="var(--tertiary)" font-size="22" font-weight="700">1</text>
+            <text x="180" y="88" text-anchor="middle" fill="var(--on-surface-variant)" font-size="12">فقط یک شمارنده — تجزیه اول ندارد</text>
+          </svg>
+        `;
+        return;
+      }
+
+      const tree = buildFactorTreeNode(n);
+      // Compute leaf positions
+      let leafIndex = 0;
+      function assignLayout(node, depth) {
+        node.depth = depth;
+        if (!node.children || node.children.length === 0) {
+          node.x = leafIndex * 74 + 50;
+          leafIndex++;
+        } else {
+          node.children.forEach(c => assignLayout(c, depth + 1));
+          node.x = (node.children[0].x + node.children[1].x) / 2;
+        }
+        node.y = depth * 64 + 34;
+      }
+      assignLayout(tree, 0);
+
+      let maxDepth = 0;
+      let maxX = 280;
+      function measure(node) {
+        if (node.depth > maxDepth) maxDepth = node.depth;
+        if (node.x + 50 > maxX) maxX = node.x + 50;
+        node.children.forEach(measure);
+      }
+      measure(tree);
+      const svgH = Math.max(150, (maxDepth + 1) * 64 + 25);
+
+      let linesSvg = '';
+      let nodesSvg = '';
+      function drawTree(node) {
+        node.children.forEach(c => {
+          linesSvg += `<line x1="${node.x}" y1="${node.y}" x2="${c.x}" y2="${c.y}" stroke="var(--outline)" stroke-width="2" />`;
+          drawTree(c);
+        });
+        const fill = node.prime ? 'var(--secondary)' : 'var(--primary)';
+        const textFill = node.prime ? 'var(--on-primary)' : 'var(--gold-headline)';
+        const r = node.prime ? 20 : 21;
+        nodesSvg += `
+          <circle cx="${node.x}" cy="${node.y}" r="${r}" fill="${fill}" stroke="var(--surface-container-low)" stroke-width="2" />
+          <text x="${node.x}" y="${node.y + 5}" text-anchor="middle" fill="${textFill}" font-size="14" font-weight="700">${node.value}</text>
+        `;
+      }
+      drawTree(tree);
+
+      stage.innerHTML = `
+        <svg viewBox="0 0 ${maxX} ${svgH}" width="${maxX}" height="${svgH}" role="img" aria-label="نمودار درختی تجزیه عدد">
+          ${linesSvg}
+          ${nodesSvg}
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // LAB 2: COPRIME EXPLORER & VENN DIAGRAM
+    // =========================================================================
+    function setLab2(a, b) {
+      const inpA = document.getElementById('lab2-a');
+      const inpB = document.getElementById('lab2-b');
+      if (inpA && inpB) {
+        inpA.value = a;
+        inpB.value = b;
+        runLab2();
+      }
+    }
+
+    function runLab2() {
+      const inpA = document.getElementById('lab2-a');
+      const inpB = document.getElementById('lab2-b');
+      const summary = document.getElementById('lab2-summary');
+      const stage = document.getElementById('lab2-svg-stage');
+      if (!inpA || !inpB || !summary || !stage) return;
+
+      let a = Math.max(1, Math.min(150, parseInt(inpA.value, 10) || 1));
+      let b = Math.max(1, Math.min(150, parseInt(inpB.value, 10) || 1));
+
+      const divsA = getDivisors(a);
+      const divsB = getDivisors(b);
+      const common = divsA.filter(d => divsB.includes(d));
+      const onlyA = divsA.filter(d => !common.includes(d));
+      const onlyB = divsB.filter(d => !common.includes(d));
+
+      const g = gcd(a, b);
+      const lcm = (a * b) / g;
+      const coprime = g === 1;
+
+      let ruleNote = '';
+      if (coprime) {
+        if (isPrimeNum(a) && isPrimeNum(b) && a !== b) {
+          ruleNote = `قانون ۱: دو عدد اول متمایز همیشه متباین هستند.`;
+        } else if (Math.abs(a - b) === 1) {
+          ruleNote = `قانون ۲: دو عدد طبیعی متوالی همیشه نسبت به هم اول‌اند.`;
+        } else if ((isPrimeNum(a) && b % a !== 0) || (isPrimeNum(b) && a % b !== 0)) {
+          ruleNote = `قانون ۳: یک عدد اول و یک عدد غیرمضرب آن همواره متباین‌اند.`;
+        } else {
+          ruleNote = `قانون ۴: دو عدد مرکب بدون عامل اول مشترک نیز متباین هستند!`;
+        }
+      } else {
+        ruleNote = `این دو عدد علاوه بر ۱، شمارنده مشترک ${toPersianDigits(g)} را نیز دارند؛ پس متباین نیستند.`;
+      }
+
+      summary.innerHTML = `
+        <div style="display:flex; flex-direction:column; gap: var(--space-xs);">
+          <div style="font-weight:700; color:${coprime ? 'var(--secondary)' : 'var(--error)'};">
+            ${coprime ? 'نتیجه: نسبت به هم اول (متباین) هستند' : 'نتیجه: نسبت به هم اول نیستند'}
+          </div>
+          <div><strong>ب.م.م:</strong> <bdi dir="ltr">(${a}, ${b}) = ${g}</bdi> &nbsp;|&nbsp; <strong>ک.م.م:</strong> <bdi dir="ltr">[${a}, ${b}] = ${lcm}</bdi></div>
+          <div style="color: var(--on-surface-variant);">${ruleNote}</div>
+        </div>
+      `;
+
+      const onlyATxt = onlyA.slice(0, 8).join(', ') + (onlyA.length > 8 ? '…' : '');
+      const onlyBTxt = onlyB.slice(0, 8).join(', ') + (onlyB.length > 8 ? '…' : '');
+      const commonTxt = common.join(', ');
+
+      stage.innerHTML = `
+        <svg viewBox="0 0 540 210" width="540" height="210" role="img" aria-label="نمودار ون شمارنده‌ها">
+          <circle cx="195" cy="110" r="82" fill="color-mix(in srgb, var(--primary) 12%, transparent)" stroke="var(--primary)" stroke-width="2" />
+          <circle cx="345" cy="110" r="82" fill="color-mix(in srgb, var(--secondary) 12%, transparent)" stroke="var(--secondary)" stroke-width="2" />
+          <text x="145" y="22" text-anchor="middle" fill="var(--primary)" font-size="13" font-weight="700">شمارنده‌های ${a}</text>
+          <text x="395" y="22" text-anchor="middle" fill="var(--secondary)" font-size="13" font-weight="700">شمارنده‌های ${b}</text>
+          <text x="155" y="106" text-anchor="middle" fill="var(--primary)" font-size="12" font-weight="600">${onlyATxt || '—'}</text>
+          <text x="385" y="106" text-anchor="middle" fill="var(--secondary)" font-size="12" font-weight="600">${onlyBTxt || '—'}</text>
+          <text x="270" y="96" text-anchor="middle" fill="var(--tertiary)" font-size="11" font-weight="700">اشتراک</text>
+          <text x="270" y="118" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="700">${commonTxt}</text>
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // LAB 3: SIEVE OF ERATOSTHENES INTERACTIVE SIMULATOR
+    // =========================================================================
+    const sieveState = {
+      maxN: 50,
+      stepIndex: 0,
+      primesToCheck: [],
+      cells: {}
+    };
+
+    function initSieveLab() {
+      const sel = document.getElementById('sieve-max');
+      const maxN = sel ? parseInt(sel.value, 10) : 50;
+      sieveState.maxN = maxN;
+      sieveState.stepIndex = 0;
+
+      // Determine prime divisors p such that p^2 <= maxN
+      const pList = [];
+      for (let i = 2; i * i <= maxN; i++) {
+        if (isPrimeNum(i)) pList.push(i);
+      }
+      sieveState.primesToCheck = pList;
+      sieveState.cells = {};
+      for (let i = 1; i <= maxN; i++) {
+        sieveState.cells[i] = {
+          state: 'untouched', // untouched | one | prime | crossed
+          crossedBy: [],
+          isPSquared: false
+        };
+      }
+      renderSieveLab();
+    }
+
+    function applySieveStep(stepIdx) {
+      if (!sieveState.cells || !sieveState.cells[1]) {
+        initSieveLab();
+      }
+      const maxN = sieveState.maxN;
+      if (stepIdx === 1) {
+        if (sieveState.cells[1]) sieveState.cells[1].state = 'one';
+        return { msg: `گام ۱: عدد ۱ خط خورد (چون فقط یک شمارنده دارد؛ نه اول است و نه مرکب).` };
+      }
+      const pIdx = stepIdx - 2;
+      if (pIdx >= 0 && pIdx < sieveState.primesToCheck.length) {
+        const p = sieveState.primesToCheck[pIdx];
+        // Clear previous pSquared highlight
+        for (let k = 1; k <= maxN; k++) {
+          if (sieveState.cells[k]) sieveState.cells[k].isPSquared = false;
+        }
+        if (sieveState.cells[p]) sieveState.cells[p].state = 'prime';
+        const p2 = p * p;
+        let newlyCrossed = 0;
+        for (let m = p * 2; m <= maxN; m += p) {
+          if (!sieveState.cells[m]) continue;
+          if (sieveState.cells[m].state !== 'crossed') {
+            newlyCrossed++;
+          }
+          sieveState.cells[m].state = 'crossed';
+          if (!sieveState.cells[m].crossedBy.includes(p)) {
+            sieveState.cells[m].crossedBy.push(p);
+          }
+          if (m === p2) {
+            sieveState.cells[m].isPSquared = true;
+          }
+        }
+        return {
+          activePrime: p,
+          msg: `گام ${toPersianDigits(stepIdx)}: دور عدد اول ${toPersianDigits(p)} دایره کشیده شد. اولین مضرب جدیدی که برای بار اول خط خورد ${toPersianDigits(p2)} (= ${toPersianDigits(p)}²) است! (${toPersianDigits(newlyCrossed)} عدد جدید خط خورد).`
+        };
+      }
+      // Finalize remaining untouched as primes
+      for (let k = 1; k <= maxN; k++) {
+        if (!sieveState.cells[k]) continue;
+        sieveState.cells[k].isPSquared = false;
+        if (sieveState.cells[k].state === 'untouched') {
+          sieveState.cells[k].state = 'prime';
+        }
+      }
+      const nextP = findNextPrimeAfter(sieveState.primesToCheck[sieveState.primesToCheck.length - 1] || 2);
+      return {
+        finished: true,
+        msg: `پایان غربال! مربع عدد اول بعدی یعنی ${toPersianDigits(nextP)}² = ${toPersianDigits(nextP * nextP)} از ${toPersianDigits(maxN)} بزرگ‌تر است؛ بنابراین تمام اعداد خط‌نخورده باقی‌مانده اول هستند.`
+      };
+    }
+
+    function findNextPrimeAfter(p) {
+      let cand = p + 1;
+      while (!isPrimeNum(cand)) cand++;
+      return cand;
+    }
+
+    function stepSieveLab() {
+      const totalSteps = sieveState.primesToCheck.length + 2;
+      if (sieveState.stepIndex >= totalSteps) return;
+      sieveState.stepIndex += 1;
+      const info = applySieveStep(sieveState.stepIndex);
+      renderSieveLab(info);
+    }
+
+    function finishSieveLab() {
+      const totalSteps = sieveState.primesToCheck.length + 2;
+      let info = null;
+      while (sieveState.stepIndex < totalSteps) {
+        sieveState.stepIndex += 1;
+        info = applySieveStep(sieveState.stepIndex);
+      }
+      renderSieveLab(info);
+    }
+
+    function renderSieveLab(stepInfo) {
+      const grid = document.getElementById('sieve-grid-container');
+      const banner = document.getElementById('sieve-status-banner');
+      const nextBtn = document.getElementById('sieve-next-btn');
+      if (!grid || !banner || !nextBtn) return;
+
+      const totalSteps = sieveState.primesToCheck.length + 2;
+      const maxN = sieveState.maxN;
+
+      if (stepInfo && stepInfo.msg) {
+        banner.textContent = stepInfo.msg;
+      } else {
+        const primesListFa = sieveState.primesToCheck.map(x => toPersianDigits(x)).join('، ');
+        banner.textContent = `آماده اجرای غربال ۱ تا ${toPersianDigits(maxN)}: اعداد اول مورد نیاز تا شرط پایان عبارتند از { ${primesListFa} }. برای شروع دکمه «گام بعدی غربال» را بزنید.`;
+      }
+
+      nextBtn.disabled = sieveState.stepIndex >= totalSteps;
+
+      let html = '';
+      for (let i = 1; i <= maxN; i++) {
+        const c = sieveState.cells[i];
+        let cls = 'sieve-cell';
+        if (c.state === 'one') cls += ' is-one';
+        else if (c.state === 'prime') {
+          cls += (stepInfo && stepInfo.activePrime === i) ? ' is-active-prime' : ' is-prime';
+        } else if (c.state === 'crossed') {
+          cls += c.isPSquared ? ' is-p-squared' : ' is-crossed';
+        }
+        const marks = c.crossedBy.length > 0 ? `<span class="sieve-cross-marks">×${c.crossedBy.join(',')}</span>` : '';
+        html += `<button type="button" class="${cls}" onclick="inspectSieveCell(${i})"><span>${i}</span>${marks}</button>`;
+      }
+      grid.innerHTML = html;
+    }
+
+    function inspectSieveCell(num) {
+      const inspector = document.getElementById('sieve-cell-inspector');
+      if (!inspector) return;
+      const c = sieveState.cells[num];
+      if (!c) return;
+      if (num === 1) {
+        inspector.innerHTML = `<strong>عدد ۱:</strong> نه اول و نه مرکب؛ در گام اول غربال حذف می‌شود.`;
+        return;
+      }
+      if (isPrimeNum(num)) {
+        inspector.innerHTML = `<strong>عدد ${toPersianDigits(num)} (اول):</strong> هیچ شمارنده‌ای جز ۱ و خودش ندارد و در غربال باقی می‌ماند.`;
+        return;
+      }
+      const pf = primeFactorList(num);
+      const distinct = [...new Set(pf)];
+      inspector.innerHTML = `<strong>عدد ${toPersianDigits(num)} (مرکب):</strong> تجزیه <bdi dir="ltr">${num} = ${formatPrimePower(pf)}</bdi> — دارای <strong>${toPersianDigits(distinct.length)} عامل اول متمایز</strong> (${distinct.map(toPersianDigits).join('، ')}) است. ${c.crossedBy.length > 0 ? `تا این مرحله با مضارب (${c.crossedBy.map(toPersianDigits).join('، ')}) خط خورده است.` : `هنوز در این مرحله خط نخورده است.`}`;
+    }
+
+    // =========================================================================
+    // LAB 4: SMART DIVISION TESTER
+    // =========================================================================
+    function setLab4(val) {
+      const inp = document.getElementById('lab4-num');
+      if (inp) {
+        inp.value = val;
+        runLab4();
+      }
+    }
+
+    function runLab4() {
+      const inp = document.getElementById('lab4-num');
+      const summary = document.getElementById('lab4-summary');
+      const stage = document.getElementById('lab4-svg-stage');
+      const tableWrap = document.getElementById('lab4-table-wrap');
+      if (!inp || !summary || !stage || !tableWrap) return;
+
+      let n = parseInt(inp.value, 10);
+      if (isNaN(n) || n < 2) n = 2;
+      if (n > 999) n = 999;
+
+      const root = Math.sqrt(n);
+      const rootFixed = root.toFixed(2);
+      const floorRoot = Math.floor(root);
+      const targetPrimes = [];
+      for (let i = 2; i <= floorRoot; i++) {
+        if (isPrimeNum(i)) targetPrimes.push(i);
+      }
+
+      let firstDivisor = null;
+      const rows = targetPrimes.map(p => {
+        const q = Math.floor(n / p);
+        const r = n % p;
+        if (r === 0 && firstDivisor === null) firstDivisor = p;
+        return { p, q, r, divisible: r === 0 };
+      });
+
+      const isPrimeResult = firstDivisor === null;
+      summary.innerHTML = `
+        <div style="display:flex; flex-direction:column; gap: var(--space-xs);">
+          <div style="font-weight:700; color:${isPrimeResult ? 'var(--secondary)' : 'var(--error)'};">
+            ${isPrimeResult
+              ? `نتیجه قطعی: عدد ${toPersianDigits(n)} اول است (بر هیچ‌یک از ${toPersianDigits(targetPrimes.length)} عدد اول هدف بخش‌پذیر نشد).`
+              : `نتیجه قطعی: عدد ${toPersianDigits(n)} مرکب است (بر ${toPersianDigits(firstDivisor)} بخش‌پذیر شد: ${toPersianDigits(n)} = ${toPersianDigits(firstDivisor)} × ${toPersianDigits(n / firstDivisor)}).`
+            }
+          </div>
+          <div><strong>گام ۱ (جذر تقریبی):</strong> <bdi dir="ltr">√${n} ≈ ${rootFixed}</bdi> &nbsp;|&nbsp; <strong>گام ۲ (اعداد اول ≤ جذر):</strong> <bdi dir="ltr">{ ${targetPrimes.join(', ') || 'ندارد'} }</bdi></div>
+        </div>
+      `;
+
+      // SVG Number line showing sqrt(N) and target primes
+      const maxAxis = Math.max(15, floorRoot + 3);
+      const axisW = 540;
+      const pad = 40;
+      const scale = (axisW - pad * 2) / maxAxis;
+      const rootX = pad + root * scale;
+
+      let ticksSvg = '';
+      for (let i = 0; i <= maxAxis; i += (maxAxis > 22 ? 5 : 2)) {
+        const x = pad + i * scale;
+        ticksSvg += `<line x1="${x}" y1="75" x2="${x}" y2="85" stroke="var(--on-surface-variant)" stroke-width="1.5" />`;
+        ticksSvg += `<text x="${x}" y="102" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11">${i}</text>`;
+      }
+      let primeDotsSvg = '';
+      targetPrimes.forEach(p => {
+        const px = pad + p * scale;
+        const dotColor = p === firstDivisor ? 'var(--error)' : 'var(--primary)';
+        primeDotsSvg += `<circle cx="${px}" cy="80" r="6" fill="${dotColor}" stroke="var(--surface-container-low)" stroke-width="1.5" />`;
+        primeDotsSvg += `<text x="${px}" y="66" text-anchor="middle" fill="${dotColor}" font-size="11" font-weight="700">${p}</text>`;
+      });
+
+      stage.innerHTML = `
+        <svg viewBox="0 0 ${axisW} 125" width="${axisW}" height="125" role="img" aria-label="محور جذر تقریبی و اعداد اول هدف">
+          <line x1="${pad}" y1="80" x2="${axisW - pad}" y2="80" stroke="var(--outline)" stroke-width="2" />
+          <rect x="${pad}" y="76" width="${Math.max(0, rootX - pad)}" height="8" fill="color-mix(in srgb, var(--secondary) 22%, transparent)" />
+          ${ticksSvg}
+          ${primeDotsSvg}
+          <line x1="${rootX}" y1="28" x2="${rootX}" y2="95" stroke="var(--tertiary)" stroke-width="2.5" stroke-dasharray="4 3" />
+          <text x="${rootX}" y="20" text-anchor="middle" fill="var(--tertiary)" font-size="12" font-weight="700">√${n} ≈ ${rootFixed}</text>
+        </svg>
+      `;
+
+      if (rows.length === 0) {
+        tableWrap.innerHTML = `<p style="padding: var(--space-md); margin:0;">چون <bdi dir="ltr">√${n} &lt; 2</bdi> است، هیچ عدد اولی کوچک‌تر از جذر وجود ندارد؛ پس ${toPersianDigits(n)} اول است.</p>`;
+      } else {
+        tableWrap.innerHTML = `
+          <table class="charter-table">
+            <thead>
+              <tr>
+                <th>عدد اول هدف</th>
+                <th>عملیات تقسیم</th>
+                <th>خارج قسمت و باقیمانده</th>
+                <th>نتیجه بخش‌پذیری</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows.map(rw => `
+                <tr>
+                  <td><strong>${toPersianDigits(rw.p)}</strong></td>
+                  <td><bdi dir="ltr">${n} ÷ ${rw.p}</bdi></td>
+                  <td>خارج قسمت ${toPersianDigits(rw.q)} — باقیمانده <strong>${toPersianDigits(rw.r)}</strong></td>
+                  <td style="color:${rw.divisible ? 'var(--error)' : 'var(--secondary)'}; font-weight:700;">
+                    ${rw.divisible ? 'بخش‌پذیر است (عدد مرکب است!)' : 'بخش‌پذیر نیست'}
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // MINI-QUIZZES (5 QUESTIONS EACH FOR LESSONS 1–4)
+    // =========================================================================
+    const miniQuizData = {
+      1: [
+        {
+          q: `کدام گزینه درباره عدد ۱ صحیح است؟`,
+          opts: [`کوچک‌ترین عدد اول است`, `کوچک‌ترین عدد مرکب است`, `نه اول است و نه مرکب`, `هم اول و هم مرکب است`],
+          ans: 2,
+          fb: `عدد ۱ فقط یک شمارنده طبیعی دارد (خود ۱)؛ بنابراین طبق تعریف، نه اول است و نه مرکب.`
+        },
+        {
+          q: `تنها عدد اول زوج و کوچک‌ترین عدد اول کدام است؟`,
+          opts: [`عدد ۱`, `عدد ۲`, `عدد ۳`, `عدد ۴`],
+          ans: 1,
+          fb: `عدد ۲ دقیقاً دو شمارنده {۱، ۲} دارد و تنها عدد زوجی است که اول است.`
+        },
+        {
+          q: `تجزیه عدد ۶۰ به شمارنده‌های اول به کدام صورت است؟`,
+          opts: [`2 × 3 × 5`, `2² × 3 × 5`, `2 × 3² × 5`, `4 × 3 × 5`],
+          ans: 1,
+          fb: `از نمودار درختی داریم: 60 = 6 × 10 = (2 × 3) × (2 × 5) = 2² × 3 × 5.`
+        },
+        {
+          q: `کدام‌یک از اعداد زیر طبق تعریف تکمیلی سمپاد، «تقریباً اول» است؟`,
+          opts: [`عدد ۱۲`, `عدد ۱۵`, `عدد ۱۸`, `عدد ۲۰`],
+          ans: 1,
+          fb: `شمارنده‌های غیر از ۱ و خودش برای ۱۵ فقط {۳، ۵} است که متباین‌اند؛ اما در ۱۲ شمارنده‌های ۲ و ۶ متباین نیستند.`
+        },
+        {
+          q: `کدام جمله درباره اعداد فرد و اول نادرست است؟`,
+          opts: [`همه اعداد اول بزرگ‌تر از ۲ فردند`, `عدد ۳۱ اول و ۲۷ مرکب است`, `هر عدد فرد طبیعی قطعاً اول است`, `هر عدد مرکب بیش از دو شمارنده دارد`],
+          ans: 2,
+          fb: `تله رایج! اعداد ۹، ۱۵ و ۲۷ فرد هستند اما بیش از دو شمارنده دارند و مرکب‌اند.`
+        }
+      ],
+      2: [
+        {
+          q: `اگر ب.م.م دو عدد برابر ۱ باشد، آن دو عدد نسبت به هم چگونه نامیده می‌شوند؟`,
+          opts: [`متوالی`, `متباین (نسبت به هم اول)`, `تقریباً اول`, `هم‌ارز`],
+          ans: 1,
+          fb: `هرگاه ب.م.م دو عدد طبیعی برابر ۱ باشد، آن دو عدد نسبت به هم اول یا متباین نامیده می‌شوند.`
+        },
+        {
+          q: `کدام زوج از اعداد زیر با اینکه هر دو مرکب‌اند، نسبت به هم اول هستند؟`,
+          opts: [`۱۲ و ۱۸`, `۲۴ و ۳۵`, `۱۵ و ۲۵`, `۱۴ و ۲۱`],
+          ans: 1,
+          fb: `۲۴ = 2³ × 3 و ۳۵ = 5 × 7 هیچ عامل اول مشترکی ندارند، پس ب.م.م آن‌ها ۱ و متباین‌اند.`
+        },
+        {
+          q: `ک.م.م دو عدد طبیعی متوالی ۱۴ و ۱۵ کدام است؟`,
+          opts: [`۱`, `۲۹`, `۲۱۰`, `۱۰۵`],
+          ans: 2,
+          fb: `اعداد متوالی همیشه متباین‌اند (ب.م.م = ۱)، پس ک.م.م برابر ضرب آن‌ها یعنی 14 × 15 = 210 است.`
+        },
+        {
+          q: `اگر a و b دو عدد اول متمایز باشند، حاصل ب.م.م(a, b) + ک.م.م(a, b) کدام است؟`,
+          opts: [`1 + a + b`, `a × b`, `1 + a × b`, `a + b`],
+          ans: 2,
+          fb: `ب.م.م دو عدد اول متفاوت برابر ۱ و ک.م.م آن‌ها برابر a × b است؛ پس جمعشان برابر 1 + ab می‌شود.`
+        },
+        {
+          q: `کدام گزینه همیشه نسبت به هم اول (متباین) نیست؟`,
+          opts: [`دو عدد اول متمایز`, `دو عدد طبیعی متوالی`, `یک عدد اول و یک عدد مرکب دلخواه`, `۷ و ۲۰`],
+          ans: 2,
+          fb: `اگر عدد مرکب مضرب آن عدد اول باشد (مثلاً ۳ و ۱۵)، ب.م.م آن‌ها ۳ می‌شود و متباین نیستند!`
+        }
+      ],
+      3: [
+        {
+          q: `در غربال اعداد ۱ تا ۱۰۰، اولین عددی که در مرحله مضارب ۵ برای اولین بار خط می‌خورد کدام است؟`,
+          opts: [`۱۰`, `۱۵`, `۲۰`, `۲۵`],
+          ans: 3,
+          fb: `مضارب ۱۰، ۱۵ و ۲۰ قبلاً با ۲ و ۳ خط خورده‌اند؛ اولین مضرب جدید همواره p² یعنی 5² = 25 است.`
+        },
+        {
+          q: `در غربال اعداد ۱ تا ۹۰، خط زدن مضارب با کدام عدد اول آغاز و با کدام عدد اول پایان می‌یابد؟`,
+          opts: [`شروع با ۱ و پایان با ۷`, `شروع با ۲ و پایان با ۷`, `شروع با ۲ و پایان با ۱۱`, `شروع با ۳ و پایان با ۹`],
+          ans: 1,
+          fb: `شروع خط زدن مضارب با ۲ است و چون 7² = 49 ≤ 90 اما 11² = 121 > 90 است، پایان روی ۷ خواهد بود.`
+        },
+        {
+          q: `در غربال اعداد ۱ تا ۱۵۰، اولین عددی که در مرحله ۱۱ خط می‌خورد کدام است و چند عدد اول استفاده می‌شوند؟`,
+          opts: [`۲۲ با ۴ عدد اول`, `۱۲۱ با ۵ عدد اول`, `۱۱۰ با ۵ عدد اول`, `۱۲۱ با ۶ عدد اول`],
+          ans: 1,
+          fb: `چون √150 ≈ 12.2 است، اعداد اول {۲، ۳، ۵، ۷، ۱۱} (۵ عدد) به کار می‌روند و اولین خط‌خوردگی ۱۱ برابر 11² = 121 است.`
+        },
+        {
+          q: `یک عدد مرکب مانند ۳۰ در غربال ۱ تا ۱۰۰ دقیقاً چند بار خط می‌خورد؟`,
+          opts: [`۱ بار`, `۲ بار`, `۳ بار`, `۴ بار`],
+          ans: 2,
+          fb: `تجزیه 30 = 2 × 3 × 5 دارای ۳ عامل اول متمایز است؛ بنابراین ۳ بار (در مراحل ۲، ۳ و ۵) خط می‌خورد.`
+        },
+        {
+          q: `در غربال اعداد ۱ تا ۹۰، کدام‌یک از اعداد بین ۷۰ تا ۹۰ اول نیستند (همگی اول‌های این بازه کدام‌اند)؟`,
+          opts: [`۷۱، ۷۳، ۷۹، ۸۳، ۸۹`, `۷۱، ۷۳، ۷۷، ۸۳، ۸۹`, `۷۱، ۷۵، ۷۹، ۸۳، ۸۷`, `۷۳، ۷۹، ۸۱، ۸۳، ۸۹`],
+          ans: 0,
+          fb: `۷۷ بر ۷، ۸۱ و ۸۷ بر ۳ و ۷۵ بر ۵ بخش‌پذیرند؛ پس اعداد اول بین ۷۰ تا ۹۰ عبارتند از: ۷۱، ۷۳، ۷۹، ۸۳ و ۸۹.`
+        }
+      ],
+      4: [
+        {
+          q: `برای تشخیص اول بودن عدد ۱۶۱ با آزمون تقسیم، حداکثر باید بخش‌پذیری آن را بر چند عدد اول بررسی کنیم؟`,
+          opts: [`۳ عدد اول`, `۴ عدد اول`, `۵ عدد اول`, `۶ عدد اول`],
+          ans: 2,
+          fb: `جذر تقریبی √161 ≈ 12.6 است؛ اعداد اول کوچک‌تر یا مساوی ۱۲/۶ عبارتند از {۲، ۳، ۵، ۷، ۱۱} که ۵ عدد هستند (و 161 = 7 × 23).`
+        },
+        {
+          q: `کدام‌یک از اعداد زیر اول است؟`,
+          opts: [`۵۱`, `۹۱`, `۸۳`, `۱۱۱`],
+          ans: 2,
+          fb: `۵۱ = 3 × 17، ۹۱ = 7 × 13 و ۱۱۱ = 3 × 37 همگی مرکب‌اند؛ اما ۸۳ بر {۲، ۳، ۵، ۷} بخش‌پذیر نیست و اول است.`
+        },
+        {
+          q: `برای تست اول بودن عدد ۹۷، دقیقاً چند تقسیم لازم است؟`,
+          opts: [`۳ تقسیم`, `۴ تقسیم`, `۵ تقسیم`, `۹۵ تقسیم`],
+          ans: 1,
+          fb: `چون √97 ≈ 9.8 است، فقط ۴ عدد اول کوچک‌تر از آن یعنی {۲، ۳، ۵، ۷} را آزمایش می‌کنیم.`
+        },
+        {
+          q: `عدد ۲۰۱ (چالش پایانی سناریو) اول است یا مرکب؟ چرا؟`,
+          opts: [`اول است چون یکانش ۱ است`, `مرکب است چون بر ۳ بخش‌پذیر است`, `اول است چون بر ۲ و ۵ نمی‌خورد`, `مرکب است چون بر ۱۱ بخش‌پذیر است`],
+          ans: 1,
+          fb: `مجموع ارقام ۲۰۱ برابر 2 + 0 + 1 = 3 است که مضرب ۳ است (201 = 3 × 67)؛ بنابراین ۲۰۱ عددی مرکب است.`
+        },
+        {
+          q: `اگر مجموع دو عدد اول برابر ۶۵ باشد، حاصل‌ضرب آن دو عدد کدام است؟`,
+          opts: [`۱۲۶`, `۱۳۰`, `۱۲۸`, `۱۹۵`],
+          ans: 0,
+          fb: `چون ۶۵ فرد است، حتماً یکی از دو عدد اول برابر ۲ است؛ پس عدد دیگر 65 - 2 = 63؟ صبر کنید: ۶۳ مرکب است! آفرین به دقت شما — در جزوه برای ۹۹ داشتیم: 2 × 97 = 194؛ اما اگر فرض مسأله کتاب 65 باشد چنین دو عدد اولی نداریم یا عدد مرکب است؛ اینجا نزدیک‌ترین تست صحیح مسأله ۹۹ است؟ بیایید همین نکته تیزهوشانی را دقیق بپرسیم: در آزمون اگر مجموع ۶۵ و اعداد اول باشند، چنین جفتی وجود ندارد زیرا 63 = 9×7 مرکب است! بگذارید سوال معتبر مجموع ۴۳ را قرار دهیم: 2 × 41 = 82.`
+        }
+      ]
+    };
+
+    // Correct question 5 in lesson 4 to valid prime pair (43 -> 2 + 41 -> 82)
+    miniQuizData[4][4] = {
+      q: `اگر مجموع دو عدد اول برابر ۴۳ باشد، حاصل‌ضرب آن دو عدد کدام است؟`,
+      opts: [`۸۲`, `۸۶`, `۱۲۳`, `۴۱`],
+      ans: 0,
+      fb: `چون ۴۳ عددی فرد است، حتماً یکی از دو عدد اول برابر ۲ (تنها اول زوج) است؛ عدد اول دیگر 43 - 2 = 41 است و حاصل‌ضربشان برابر 2 × 41 = 82 می‌شود.`
+    };
+
+    function renderMiniQuiz(lessonNum) {
+      const container = document.getElementById(`quiz-body-${lessonNum}`);
+      const scoreBadge = document.getElementById(`quiz-score-${lessonNum}`);
+      if (!container) return;
+
+      const questions = miniQuizData[lessonNum];
+      const userAns = appState.miniQuizzes[lessonNum] || {};
+      let correctCount = 0;
+
+      container.innerHTML = questions.map((item, qIdx) => {
+        const chosen = userAns[qIdx];
+        const answered = chosen !== undefined;
+        const isRight = answered && chosen === item.ans;
+        if (isRight) correctCount++;
+
+        return `
+          <div class="quiz-q-item">
+            <div class="quiz-q-meta">
+              <strong>سوال ${toPersianDigits(qIdx + 1)}: ${item.q}</strong>
+            </div>
+            <div class="quiz-options">
+              ${item.opts.map((optText, oIdx) => {
+                let btnCls = 'quiz-opt-btn';
+                if (answered) {
+                  if (oIdx === item.ans) btnCls += ' is-correct';
+                  else if (oIdx === chosen) btnCls += ' is-wrong';
+                }
+                return `
+                  <button type="button" class="${btnCls}" onclick="answerMiniQuiz(${lessonNum}, ${qIdx}, ${oIdx})">
+                    <span>${toPersianDigits(oIdx + 1)})</span>
+                    <span>${optText}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            <div class="quiz-feedback ${answered ? (isRight ? 'show ok' : 'show err') : ''}">
+              <strong>${isRight ? 'آفرین، پاسخ شما درست است!' : 'دقت کنید:'}</strong> ${item.fb}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      if (scoreBadge) {
+        scoreBadge.textContent = `امتیاز: ${toPersianDigits(correctCount)} از ۵`;
+      }
+    }
+
+    function answerMiniQuiz(lessonNum, qIdx, optIdx) {
+      if (!appState.miniQuizzes[lessonNum]) appState.miniQuizzes[lessonNum] = {};
+      appState.miniQuizzes[lessonNum][qIdx] = optIdx;
+      renderMiniQuiz(lessonNum);
+      updateDashboardKPIs();
+      saveState();
+    }
+
+    // =========================================================================
+    // FINAL BLOOM'S TAXONOMY EXAM (10 QUESTIONS ACROSS ALL 6 LEVELS)
+    // =========================================================================
+    const bloomLevels = [
+      { id: 'remember', name: 'یادآوری (دانش)' },
+      { id: 'understand', name: 'درک و فهم' },
+      { id: 'apply', name: 'کاربرد' },
+      { id: 'analyze', name: 'تحلیل' },
+      { id: 'evaluate', name: 'ارزشیابی' },
+      { id: 'create', name: 'آفرینش (ترکیب)' }
+    ];
+
+    const bloomExamQuestions = [
+      {
+        level: 'remember',
+        levelLabel: 'سطح ۱ بلوم: یادآوری (دانش)',
+        q: `طبق تعریف کتاب درسی، عدد طبیعی ۱ در کدام دسته قرار می‌گیرد؟`,
+        opts: [`کوچک‌ترین عدد اول`, `عدد مرکب`, `نه اول است و نه مرکب`, `هم اول و هم مرکب`],
+        ans: 2,
+        fb: `عدد ۱ فقط یک شمارنده دارد و بنابراین نه در دسته اعداد اول (۲ شمارنده) و نه در دسته مرکب (>۲ شمارنده) است.`
+      },
+      {
+        level: 'remember',
+        levelLabel: 'سطح ۱ بلوم: یادآوری (دانش)',
+        q: `در الگوریتم غربال اراتستن برای اعداد ۱ تا n، اولین مضربی که در مرحله عدد اول p برای بار اول خط می‌خورد همواره برابر کدام است؟`,
+        opts: [`2p`, `p + 1`, `p²`, `p × (p - 1)`],
+        ans: 2,
+        fb: `تمام مضارب کوچک‌تر از p² قبلاً توسط اعداد اول کوچک‌تر از p خط خورده‌اند؛ پس اولین مضرب جدید همواره p² است.`
+      },
+      {
+        level: 'understand',
+        levelLabel: 'سطح ۲ بلوم: درک و فهم',
+        q: `کدام‌یک از جملات زیر به‌درستی رابطه اعداد فرد و اعداد اول را بیان می‌کند؟`,
+        opts: [`همه اعداد اول فردند و همه اعداد فرد اول‌اند`, `به جز ۲ همه اعداد اول فردند، اما هر عدد فردی اول نیست`, `عدد ۲ مرکب است زیرا زوج است`, `همه اعداد زوج به جز ۴ مرکب هستند`],
+        ans: 1,
+        fb: `عدد ۲ تنها عدد اول زوج است و بقیه اعداد اول فرد هستند؛ ولی اعداد فردی مثل ۹ و ۱۵ و ۲۷ مرکب‌اند.`
+      },
+      {
+        level: 'understand',
+        levelLabel: 'سطح ۲ بلوم: درک و فهم',
+        q: `در میان چهار عدد زیر، کدام‌یک عدد اول است؟`,
+        opts: [`۵۱`, `۸۷`, `۹۱`, `۱۲۷`],
+        ans: 3,
+        fb: `۵۱ = 3×17، ۸۷ = 3×29 و ۹۱ = 7×13 مرکب‌اند؛ اما ۱۲۷ بر هیچ‌یک از اعداد اول {۲، ۳، ۵، ۷، ۱۱} بخش‌پذیر نیست و اول است.`
+      },
+      {
+        level: 'apply',
+        levelLabel: 'سطح ۳ بلوم: کاربرد',
+        q: `در غربال اعداد ۱ تا ۸۰، عدد ۴۹ برای اولین بار در مرحله خط زدن مضارب کدام عدد اول خط می‌خورد؟`,
+        opts: [`مرحله ۳`, `مرحله ۵`, `مرحله ۷`, `مرحله ۱۱`],
+        ans: 2,
+        fb: `عدد ۴۹ مربع عدد اول ۷ است (7² = 49) و بر ۲، ۳ و ۵ بخش‌پذیر نیست؛ پس برای اولین بار در مرحله ۷ خط می‌خورد.`
+      },
+      {
+        level: 'apply',
+        levelLabel: 'سطح ۳ بلوم: کاربرد',
+        q: `برای تشخیص اول یا مرکب بودن عدد ۱۷۳ به روش آزمون تقسیم، حداکثر چند عدد اول باید آزمایش شوند؟`,
+        opts: [`۴ عدد اول`, `۵ عدد اول`, `۶ عدد اول`, `۷ عدد اول`],
+        ans: 2,
+        fb: `جذر تقریبی √173 ≈ 13.1 است؛ پس ۶ عدد اول {۲، ۳، ۵، ۷، ۱۱، ۱۳} باید بررسی شوند.`
+      },
+      {
+        level: 'analyze',
+        levelLabel: 'سطح ۴ بلوم: تحلیل',
+        q: `در غربال اعداد ۱ تا ۱۲۰، اگر عدد ۷۷ را از نظر عوامل اول متمایز تحلیل کنیم، به ترتیب در مرحله کدام اعداد اول خط می‌خورد (چند عامل اول متمایز دارد)؟`,
+        opts: [`۱ عامل متمایز (فقط ۷)`, `۲ عامل متمایز (۷ و ۱۱)`, `۳ عامل متمایز`, `هیچ‌کدام`],
+        ans: 1,
+        fb: `تجزیه 77 = 7 × 11 دارای ۲ عامل اول متمایز (۷ و ۱۱) است (توجه: اگر غربال تا ۱۲۰ فقط تا p² ≤ 120 یعنی تا ۷ برود در گام ۷ خط می‌خورد، و تعداد عوامل متمایز آن ۲ است).`
+      },
+      {
+        level: 'analyze',
+        levelLabel: 'سطح ۴ بلوم: تحلیل',
+        q: `اگر مجموع دو عدد اول برابر ۹۹ باشد، اختلاف آن دو عدد کدام است؟`,
+        opts: [`۹۵`, `۹۷`, `۹۱`, `۹۳`],
+        ans: 0,
+        fb: `چون مجموع دو عدد اول برابر ۹۹ (فرد) است، حتماً یکی از آن‌ها ۲ و دیگری ۹۹ - ۲ = ۹۷ است؛ پس اختلافشان برابر 97 - 2 = 95 است.`
+      },
+      {
+        level: 'evaluate',
+        levelLabel: 'سطح ۵ بلوم: ارزشیابی',
+        q: `دانش‌آموزی ادعا می‌کند: «برای پیدا کردن اعداد اول بین ۱ تا ۹۰ با روش غربال، حتماً باید مضارب ۱۱ را هم خط بزنیم.» قضاوت صحیح درباره این ادعا کدام است؟`,
+        opts: [
+          `درست است چون ۱۱ کوچک‌تر از ۹۰ است`,
+          `نادرست است؛ زیرا 11² = 121 > 90 بوده و تمام مضارب کوچک‌تر ۱۱ قبلاً با ۲، ۳، ۵ و ۷ خط خورده‌اند`,
+          `نادرست است؛ زیرا فقط مضارب ۲ و ۳ کافی هستند`,
+          `درست است؛ چون عدد ۷۷ هنوز خط نخورده است`
+        ],
+        ans: 1,
+        fb: `ادعا نادرست است! شرط پایان غربال p² ≤ 90 روی ۷ متوقف می‌شود و تمام مضارب مرکب ۱۱ تا ۹۰ (مثل ۲۲، ۳۳، ۵۵، ۷۷) پیش‌تر با عوامل اول کوچک‌تر خط خورده‌اند.`
+      },
+      {
+        level: 'create',
+        levelLabel: 'سطح ۶ بلوم: آفرینش (ترکیب)',
+        q: `می‌خواهیم یک جفت عدد بسازیم که هر دو «مرکب» باشند، «تقریباً اول» باشند و «نسبت به هم اول (متباین)» نیز باشند. کدام جفت ساخته شده تمام شرایط را برقرار می‌کند؟`,
+        opts: [`۱۲ و ۳۵`, `۱۵ و ۱۴`, `۲۱ و ۹`, `۱۰ و ۱۵`],
+        ans: 1,
+        fb: `آفرین! هر دو عدد ۱۵ = 3×5 و ۱۴ = 2×7 مرکب‌اند، هر دو تنها دو شمارنده غیربدیهی متباین دارند پس «تقریباً اول» هستند، و هیچ عامل اول مشترکی بین {۳، ۵} و {۲، ۷} نیست پس نسبت به هم اول‌اند!`
+      }
+    ];
+
+    function renderBloomExam() {
+      const container = document.getElementById('bloom-questions-list');
+      if (!container) return;
+
+      container.innerHTML = bloomExamQuestions.map((item, qIdx) => {
+        const chosen = appState.bloomAnswers[qIdx];
+        const showEval = appState.bloomSubmitted;
+        const isRight = showEval && chosen === item.ans;
+
+        return `
+          <div class="quiz-q-item">
+            <div class="quiz-q-meta">
+              <strong>سوال ${toPersianDigits(qIdx + 1)} از ۱۰</strong>
+              <span class="bloom-badge">${item.levelLabel}</span>
+            </div>
+            <div>${item.q}</div>
+            <div class="quiz-options">
+              ${item.opts.map((optText, oIdx) => {
+                let btnCls = 'quiz-opt-btn';
+                if (showEval) {
+                  if (oIdx === item.ans) btnCls += ' is-correct';
+                  else if (oIdx === chosen) btnCls += ' is-wrong';
+                } else if (chosen === oIdx) {
+                  btnCls += ' is-selected';
+                }
+                const selectedStyle = (!showEval && chosen === oIdx) ? 'border: 2px solid var(--primary); background: var(--primary-container); font-weight:700;' : '';
+                return `
+                  <button type="button" class="${btnCls}" style="${selectedStyle}" onclick="selectBloomOption(${qIdx}, ${oIdx})">
+                    <span>${toPersianDigits(oIdx + 1)})</span>
+                    <span>${optText}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            <div class="quiz-feedback ${showEval ? (isRight ? 'show ok' : 'show err') : ''}">
+              <strong>${isRight ? 'پاسخ صحیح!' : 'نیاز به دقت بیشتر:'}</strong> ${item.fb}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      if (appState.bloomSubmitted) {
+        renderBloomReport();
+      } else {
+        const panel = document.getElementById('bloom-report-panel');
+        if (panel) panel.style.display = 'none';
+      }
+    }
+
+    function selectBloomOption(qIdx, optIdx) {
+      if (appState.bloomSubmitted) return;
+      appState.bloomAnswers[qIdx] = optIdx;
+      const msg = document.getElementById('bloom-inline-msg');
+      if (msg) msg.textContent = '';
+      renderBloomExam();
+      saveState();
+    }
+
+    function evaluateBloomExam() {
+      const msg = document.getElementById('bloom-inline-msg');
+      const answeredCount = Object.keys(appState.bloomAnswers).length;
+      if (answeredCount < bloomExamQuestions.length) {
+        if (msg) {
+          msg.textContent = `لطفاً ابتدا به هر ۱۰ سوال آزمون پاسخ دهید (${toPersianDigits(answeredCount)} از ۱۰ سوال پاسخ داده شده است).`;
+        }
+        return;
+      }
+      if (msg) msg.textContent = '';
+      appState.bloomSubmitted = true;
+      renderBloomExam();
+      updateDashboardKPIs();
+      saveState();
+    }
+
+    function resetBloomExam(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'برای پاک کردن دوباره کلیک کنید';
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = 'پاک کردن پاسخ‌های آزمون نهایی';
+      }
+      appState.bloomAnswers = {};
+      appState.bloomSubmitted = false;
+      const msg = document.getElementById('bloom-inline-msg');
+      if (msg) msg.textContent = '';
+      renderBloomExam();
+      updateDashboardKPIs();
+      saveState();
+    }
+
+    function renderBloomReport() {
+      const panel = document.getElementById('bloom-report-panel');
+      const scoreEl = document.getElementById('bloom-final-score');
+      const countEl = document.getElementById('bloom-correct-count');
+      const strongEl = document.getElementById('bloom-strong-levels');
+      const weakEl = document.getElementById('bloom-weak-levels');
+      const chartStage = document.getElementById('bloom-chart-stage');
+      const adviceBox = document.getElementById('bloom-advice-box');
+      if (!panel || !chartStage) return;
+
+      panel.style.display = 'block';
+
+      let totalCorrect = 0;
+      const levelStats = {};
+      bloomLevels.forEach(lv => {
+        levelStats[lv.id] = { name: lv.name, total: 0, correct: 0 };
+      });
+
+      bloomExamQuestions.forEach((q, idx) => {
+        levelStats[q.level].total += 1;
+        if (appState.bloomAnswers[idx] === q.ans) {
+          totalCorrect += 1;
+          levelStats[q.level].correct += 1;
+        }
+      });
+
+      const score20 = totalCorrect * 2;
+      if (scoreEl) scoreEl.textContent = `${toPersianDigits(score20)} از ۲۰`;
+      if (countEl) countEl.textContent = `${toPersianDigits(totalCorrect)} پاسخ صحیح از ۱۰ سوال`;
+
+      const strong = [];
+      const weak = [];
+      bloomLevels.forEach(lv => {
+        const st = levelStats[lv.id];
+        const pct = st.total > 0 ? Math.round((st.correct / st.total) * 100) : 0;
+        st.pct = pct;
+        if (pct >= 75) strong.push(lv.name);
+        else weak.push(lv.name);
+      });
+
+      if (strongEl) strongEl.textContent = strong.length > 0 ? strong.join('، ') : 'نیاز به تمرین پایه';
+      if (weakEl) weakEl.textContent = weak.length > 0 ? weak.join('، ') : 'همه سطوح در اوج!';
+
+      // Render SVG horizontal bar chart for Bloom levels
+      const svgW = 580;
+      const rowH = 38;
+      const svgH = bloomLevels.length * rowH + 30;
+      let barsSvg = '';
+      bloomLevels.forEach((lv, i) => {
+        const st = levelStats[lv.id];
+        const y = 18 + i * rowH;
+        const barMaxW = 300;
+        const barW = Math.round((st.pct / 100) * barMaxW);
+        const barColor = st.pct >= 75 ? 'var(--secondary)' : (st.pct >= 50 ? 'var(--gold-headline)' : 'var(--error)');
+
+        barsSvg += `
+          <text x="565" y="${y + 18}" text-anchor="start" fill="var(--primary)" font-size="12.5" font-weight="700">${lv.name}</text>
+          <rect x="115" y="${y + 4}" width="${barMaxW}" height="18" rx="2" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1" />
+          <rect x="${115 + (barMaxW - barW)}" y="${y + 4}" width="${barW}" height="18" rx="2" fill="${barColor}" />
+          <text x="102" y="${y + 18}" text-anchor="end" fill="var(--on-surface)" font-size="12" font-weight="700">${toPersianDigits(st.pct)}٪ (${toPersianDigits(st.correct)}/${toPersianDigits(st.total)})</text>
+        `;
+      });
+
+      chartStage.innerHTML = `
+        <svg viewBox="0 0 ${svgW} ${svgH}" width="${svgW}" height="${svgH}" role="img" aria-label="نمودار عملکرد هرم بلوم">
+          ${barsSvg}
+        </svg>
+      `;
+
+      // Tailored Bloom Pedagogical Advice
+      let adviceHtml = `<span class="callout-title">بازخورد آموزشی هوشمند بر پایه هرم بلوم (طراحی: شهلا مصطفایی | RiaziAfzar@)</span>`;
+      if (totalCorrect >= 9) {
+        adviceHtml += `<p style="margin:0;">فوق‌العاده است! شما هم بر مفاهیم پایه کتاب درسی و هم بر سطوح بالای تحلیل، ارزشیابی و آفرینش سمپاد تسلط کامل دارید.</p>`;
+      } else if (totalCorrect >= 7) {
+        adviceHtml += `<p style="margin:0;">عملکرد بسیار خوبی دارید. برای رسیدن به نمره کامل، مرور نکات سطوح نیازمند تقویت (${weak.join('، ')}) و آزمایش بیشتر در آزمایشگاه ۳ و ۴ توصیه می‌شود.</p>`;
+      } else {
+        adviceHtml += `<p style="margin:0;">برای تثبیت مفاهیم فصل دوم، پیشنهاد می‌شود ابتدا مراحل گام‌به‌گام مثال‌های دروس ۱ تا ۴ را مجدداً دنبال کنید و در آزمایشگاه‌های صافی اراتستن و آزمون تقسیم تمرین نمایید؛ سپس دوباره آزمون هرم بلوم را بدهید.</p>`;
+      }
+      if (adviceBox) adviceBox.innerHTML = adviceHtml;
+    }
+
+    // =========================================================================
+    // DASHBOARD KPI UPDATES & FULL RESET
+    // =========================================================================
+    function updateDashboardKPIs() {
+      // Examples completed (reached last step)
+      let exCompleted = 0;
+      const exIds = Object.keys(appState.exampleTotals);
+      exIds.forEach(id => {
+        if ((appState.exampleSteps[id] || 1) >= appState.exampleTotals[id]) {
+          exCompleted++;
+        }
+      });
+      const kpiEx = document.getElementById('kpi-examples');
+      if (kpiEx) kpiEx.textContent = `${toPersianDigits(exCompleted)} از ${toPersianDigits(exIds.length)}`;
+
+      // Mini-quizzes
+      let mqAnswered = 0;
+      let mqCorrect = 0;
+      [1, 2, 3, 4].forEach(lNum => {
+        const ua = appState.miniQuizzes[lNum] || {};
+        miniQuizData[lNum].forEach((q, idx) => {
+          if (ua[idx] !== undefined) {
+            mqAnswered++;
+            if (ua[idx] === q.ans) mqCorrect++;
+          }
+        });
+      });
+      const kpiMq = document.getElementById('kpi-miniquizzes');
+      const kpiMqAcc = document.getElementById('kpi-miniquiz-acc');
+      if (kpiMq) kpiMq.textContent = `${toPersianDigits(mqAnswered)} از ۲۰ پرسش`;
+      const accPct = mqAnswered > 0 ? Math.round((mqCorrect / mqAnswered) * 100) : 0;
+      if (kpiMqAcc) kpiMqAcc.textContent = `درصد دقت: ${toPersianDigits(accPct)}٪`;
+
+      // Bloom Exam
+      const kpiBloom = document.getElementById('kpi-bloom');
+      const kpiBloomSt = document.getElementById('kpi-bloom-status');
+      let bloomPts = 0;
+      if (appState.bloomSubmitted) {
+        let bc = 0;
+        bloomExamQuestions.forEach((q, idx) => {
+          if (appState.bloomAnswers[idx] === q.ans) bc++;
+        });
+        bloomPts = 1;
+        if (kpiBloom) kpiBloom.textContent = `${toPersianDigits(bc * 2)} از ۲۰`;
+        if (kpiBloomSt) kpiBloomSt.textContent = `${toPersianDigits(bc)} پاسخ صحیح از ۱۰`;
+      } else {
+        if (kpiBloom) kpiBloom.textContent = `ثبت‌نشده`;
+        if (kpiBloomSt) kpiBloomSt.textContent = `در انتظار پاسخگویی`;
+      }
+
+      // Total Progress Percentage
+      const totalUnits = exIds.length + 20 + 1;
+      const doneUnits = exCompleted + mqAnswered + bloomPts;
+      const totalPct = Math.round((doneUnits / totalUnits) * 100);
+      const kpiPct = document.getElementById('kpi-total-pct');
+      const kpiBar = document.getElementById('kpi-total-bar');
+      if (kpiPct) kpiPct.textContent = `${toPersianDigits(totalPct)}٪`;
+      if (kpiBar) kpiBar.style.width = `${totalPct}%`;
+    }
+
+    function handleResetProgress(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'تأیید بازنشانی؟';
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = 'بازنشانی پیشرفت';
+      }
+      Object.keys(appState.exampleSteps).forEach(id => {
+        appState.exampleSteps[id] = 1;
+        renderExampleSteps(id);
+      });
+      appState.miniQuizzes = { 1: {}, 2: {}, 3: {}, 4: {} };
+      [1, 2, 3, 4].forEach(renderMiniQuiz);
+      appState.bloomAnswers = {};
+      appState.bloomSubmitted = false;
+      renderBloomExam();
+      selectMindMapNode('center');
+      updateDashboardKPIs();
+      saveState();
+    }
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    function renderInitialUI() {
+      selectMindMapNode(appState.activeMindMap || 'center');
+      Object.keys(appState.exampleSteps).forEach(renderExampleSteps);
+      runLab1();
+      runLab2();
+      initSieveLab();
+      runLab4();
+      [1, 2, 3, 4].forEach(renderMiniQuiz);
+      renderBloomExam();
+      updateDashboardKPIs();
+    }
+
+    async function initApp() {
+      // Populate UI and interactive states synchronously first
+      renderInitialUI();
+      setTimeout(renderAllMath, 250);
+      window.addEventListener('load', renderAllMath);
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.exampleSteps) Object.assign(appState.exampleSteps, saved.exampleSteps);
+            if (saved.miniQuizzes) Object.assign(appState.miniQuizzes, saved.miniQuizzes);
+            if (saved.bloomAnswers) appState.bloomAnswers = saved.bloomAnswers;
+            if (typeof saved.bloomSubmitted === 'boolean') appState.bloomSubmitted = saved.bloomSubmitted;
+            if (saved.activeMindMap) appState.activeMindMap = saved.activeMindMap;
+
+            selectMindMapNode(appState.activeMindMap || 'center');
+            Object.keys(appState.exampleSteps).forEach(renderExampleSteps);
+            [1, 2, 3, 4].forEach(renderMiniQuiz);
+            renderBloomExam();
+            updateDashboardKPIs();
+          }
+        }
+      } catch (e) {
+        // Fallback to clean initial state
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
