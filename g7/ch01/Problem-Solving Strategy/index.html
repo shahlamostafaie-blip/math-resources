@@ -1,0 +1,3086 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="charter">
+  <title>درسنامه تعاملی فصل اول ریاضی هفتم — راهبردهای حل مسئله | شهلا مصطفایی</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+  <script defer src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Palette: Cream canvas, Deep Navy header/frames, Mustard Gold main titles */
+      --background: #F8F6EE;
+      --surface-container-low: #FFFDF8;
+      --surface-container: #EFEAD9;
+      --surface-container-high: #E5DEC8;
+
+      --on-surface: #15222E;
+      --on-surface-variant: #465362;
+
+      --outline: #DFA63D;
+      --outline-variant: #DFCFA8;
+
+      --primary: #102E45;
+      --on-primary: #F8F6EE;
+      --primary-container: #E3EAEF;
+      --on-primary-container: #102E45;
+
+      --secondary: #225E4C;
+      --on-secondary: #F8F6EE;
+      --secondary-container: #E3F1EC;
+
+      --tertiary: #8A6118;
+      --tertiary-container: #FBF1DA;
+
+      --error: #9B2C2C;
+      --on-error: #FFFDF8;
+      --error-container: #FCEAEA;
+
+      --positive: #225E4C;
+      --warning: #9C6214;
+      --focus: #DFA63D;
+
+      --data-1: #102E45;
+      --data-2: #8A6118;
+      --data-3: #225E4C;
+      --data-4: #4A7294;
+      --data-context: #C5BEA9;
+
+      --gold-tint: rgba(223, 166, 61, 0.08);
+      --gold-tint-strong: rgba(223, 166, 61, 0.1);
+      --gold-border-soft: rgba(223, 166, 61, 0.45);
+      --white-tint: rgba(255, 253, 248, 0.06);
+      --error-border: #E3B5B5;
+      --primary-border: #B4C5D4;
+      --primary-hover: #194261;
+      --gold-hover: #E7B95D;
+
+      /* Fonts */
+      --font-headline: 'Vazirmatn', sans-serif;
+      --font-body: 'Vazirmatn', sans-serif;
+      --font-label: 'Vazirmatn', 'IBM Plex Mono', sans-serif;
+      --font-mono: 'IBM Plex Mono', 'Vazirmatn', monospace;
+
+      /* Type scale */
+      --display-size: clamp(1.85rem, 1.35rem + 2.1vw, 2.75rem);
+      --headline-size: clamp(1.35rem, 1.15rem + 0.9vw, 1.75rem);
+      --subhead-size: clamp(1.1rem, 1rem + 0.4vw, 1.3rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.08rem);
+      --label-size: 0.8125rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Radii & Rules */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --brass-rule: 3px solid var(--outline);
+      --navy-border: 2px solid var(--primary);
+      --hairline: 1px solid var(--outline-variant);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.7;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+
+    /* Math & BiDi */
+    .math-ltr, .katex-display {
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    .katex {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-size: 1.04em;
+    }
+    .num-tabular {
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+
+    /* Top Title Band (Charter Navy + Mustard Gold) */
+    .title-band {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-bottom: 4px solid var(--outline);
+      padding: var(--space-xl) var(--space-lg) var(--space-lg);
+    }
+    .title-band-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      gap: var(--space-md);
+    }
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .kicker-tag {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--outline);
+      border: 1px solid var(--outline);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background-color: var(--gold-tint);
+    }
+    .author-badge {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: var(--label-size);
+      color: var(--on-primary);
+      border: 1px solid var(--gold-border-soft);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      background-color: var(--white-tint);
+    }
+    .author-badge strong {
+      color: var(--outline);
+      font-weight: 700;
+    }
+    .title-band h1 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.3;
+      color: var(--outline);
+    }
+    .title-band .lede {
+      margin: 0;
+      max-width: 72ch;
+      color: var(--on-primary);
+      opacity: 0.92;
+      font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+    }
+
+    /* Progress & Quick Nav Strip */
+    .control-bar {
+      background-color: var(--surface-container);
+      border-bottom: 2px solid var(--primary);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .control-bar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      gap: var(--space-md);
+    }
+    .progress-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .stat-tile {
+      background-color: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      border-right: 1px solid var(--outline-variant);
+      border-left: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .stat-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+    .stat-value {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .toc-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      min-height: 40px;
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--primary);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background-color: var(--primary);
+      color: var(--outline);
+    }
+    .toc-link.done {
+      border-color: var(--secondary);
+      background-color: var(--secondary-container);
+      color: var(--secondary);
+    }
+
+    /* Main Container */
+    .page-grid {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg);
+      display: grid;
+      gap: var(--space-2xl);
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Section Frame with Navy Header + Gold Title */
+    .module-card {
+      background-color: var(--surface-container-low);
+      border: var(--navy-border);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+    .module-header {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-bottom: 3px solid var(--outline);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .module-title-wrap {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .module-eyebrow {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-primary);
+      opacity: 0.86;
+    }
+    .module-header h2 {
+      margin: 0;
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.3;
+      color: var(--outline);
+    }
+    .module-meta {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .meta-pill {
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      color: var(--outline);
+      background-color: var(--gold-tint-strong);
+    }
+    .module-body {
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    /* Mind Map Section */
+    .mindmap-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .mindmap-canvas-wrap {
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .mindmap-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .mm-node {
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out);
+    }
+    .mm-node:hover rect, .mm-node:focus-visible rect {
+      stroke: var(--outline);
+      stroke-width: 3px;
+    }
+    .mm-node.active rect {
+      fill: var(--primary);
+      stroke: var(--outline);
+      stroke-width: 3px;
+    }
+    .mm-node.active text {
+      fill: var(--outline);
+    }
+    .mindmap-detail {
+      background-color: var(--background);
+      border: 1px solid var(--primary);
+      border-top: 4px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .mindmap-detail h3 {
+      margin: 0;
+      color: var(--primary);
+      font-size: var(--subhead-size);
+      font-weight: 800;
+    }
+
+    /* Pedagogical Sub-blocks */
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .ped-box {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--background);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .ped-box.lesson-box {
+      border-right: 4px solid var(--primary);
+    }
+    .ped-box.tip-box {
+      background-color: var(--tertiary-container);
+      border-color: var(--outline);
+      border-right: 4px solid var(--tertiary);
+    }
+    .ped-box.misconception-box {
+      background-color: var(--error-container);
+      border-color: var(--error-border);
+      border-right: 4px solid var(--error);
+    }
+    .ped-box.sampad-box {
+      background-color: var(--primary-container);
+      border-color: var(--primary-border);
+      border-right: 4px solid var(--primary);
+    }
+    .ped-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      color: var(--primary);
+    }
+    .ped-box.tip-box .ped-title { color: var(--tertiary); }
+    .ped-box.misconception-box .ped-title { color: var(--error); }
+
+    /* Step-by-Step Worked Example */
+    .example-panel {
+      border: 2px solid var(--primary);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      overflow: hidden;
+    }
+    .example-head {
+      background-color: var(--surface-container);
+      border-bottom: 2px solid var(--primary);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .example-head h3 {
+      margin: 0;
+      font-size: var(--subhead-size);
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .example-body {
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .problem-statement {
+      background-color: var(--background);
+      border-right: 4px solid var(--outline);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 500;
+    }
+    .steps-track {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .step-item {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--background);
+      display: grid;
+      gap: var(--space-xs);
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+    .step-item.current {
+      border-color: var(--primary);
+      border-right: 4px solid var(--outline);
+      background-color: var(--surface-container-low);
+    }
+    .step-badge {
+      font-size: var(--label-size);
+      font-weight: 800;
+      color: var(--tertiary);
+    }
+    .step-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      border: 2px solid var(--primary);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--outline);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--primary-hover);
+    }
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--primary);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--primary-container);
+    }
+    .btn-gold {
+      background-color: var(--outline);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-gold:hover:not(:disabled) {
+      background-color: var(--gold-hover);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Interactive Math Lab */
+    .lab-panel {
+      border: 2px solid var(--primary);
+      border-radius: var(--rounded);
+      background-color: var(--background);
+      overflow: hidden;
+    }
+    .lab-head {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 2px solid var(--outline);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .lab-head h3 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--outline);
+    }
+    .lab-body {
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .lab-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .control-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .control-group label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .control-group input[type="number"],
+    .control-group select {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .control-group input[type="range"] {
+      min-height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .lab-svg-box {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      min-height: 210px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Data Tables */
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums lining-nums;
+      background-color: var(--surface-container-low);
+    }
+    table.data-table th {
+      background-color: var(--surface-container-high);
+      color: var(--primary);
+      font-weight: 800;
+      text-align: right;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 2px solid var(--primary);
+      font-size: var(--label-size);
+    }
+    table.data-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    table.data-table tr.highlight-row {
+      background-color: var(--secondary-container);
+      font-weight: 700;
+      color: var(--secondary);
+    }
+    table.data-table tr.eliminated-row {
+      background-color: var(--error-container);
+      color: var(--error);
+      text-decoration: line-through;
+      opacity: 0.72;
+    }
+
+    /* Quizzes (5-Q Lesson Quiz & 10-Q Bloom Exam) */
+    .quiz-panel {
+      border: 2px solid var(--primary);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      overflow: hidden;
+    }
+    .quiz-head {
+      background-color: var(--surface-container);
+      border-bottom: 2px solid var(--primary);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .quiz-head h3 {
+      margin: 0;
+      color: var(--primary);
+      font-size: var(--subhead-size);
+      font-weight: 800;
+    }
+    .quiz-list {
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .q-card {
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      background-color: var(--background);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .q-tag {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+      border: 1px solid var(--outline);
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+      background-color: var(--tertiary-container);
+    }
+    .q-bloom {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-primary);
+      background-color: var(--primary);
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .q-text {
+      margin: 0;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .opt-btn {
+      text-align: right;
+      justify-content: flex-start;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .opt-btn:hover {
+      background-color: var(--primary-container);
+    }
+    .opt-btn.selected-correct {
+      background-color: var(--secondary-container);
+      border-color: var(--secondary);
+      border-width: 2px;
+      color: var(--secondary);
+      font-weight: 700;
+    }
+    .opt-btn.selected-wrong {
+      background-color: var(--error-container);
+      border-color: var(--error);
+      border-width: 2px;
+      color: var(--error);
+      font-weight: 700;
+    }
+    .opt-btn.reveal-correct {
+      background-color: var(--secondary-container);
+      border-color: var(--secondary);
+    }
+    .q-feedback {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      display: none;
+    }
+    .q-feedback.show { display: block; }
+    .q-feedback.ok {
+      background-color: var(--secondary-container);
+      border-right: 4px solid var(--secondary);
+      color: var(--on-surface);
+    }
+    .q-feedback.bad {
+      background-color: var(--error-container);
+      border-right: 4px solid var(--error);
+      color: var(--on-surface);
+    }
+
+    /* Bloom Report Card */
+    .bloom-report {
+      border: 2px solid var(--primary);
+      border-top: 4px solid var(--outline);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .bloom-bars {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .bloom-bar-row {
+      display: grid;
+      grid-template-columns: 150px minmax(0, 1fr) 70px;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .bloom-track {
+      height: 18px;
+      background-color: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .bloom-fill {
+      height: 100%;
+      background-color: var(--primary);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-top: 4px solid var(--outline);
+      padding: var(--space-xl) var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+    .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .footer-brand strong {
+      color: var(--outline);
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 860px) {
+      .mindmap-layout { grid-template-columns: 1fr; }
+      .two-col-grid { grid-template-columns: 1fr; }
+      .options-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); }
+      .module-body { padding: var(--space-md); }
+      .bloom-bar-row { grid-template-columns: 1fr; gap: var(--space-xs); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Opening Navy Title Band -->
+  <header class="title-band">
+    <div class="title-band-inner">
+      <div class="kicker-row">
+        <span class="kicker-tag">ریاضی پایه هفتم • فصل اول • درسنامه تعاملی و آزمایشگاه حل مسئله</span>
+        <div class="author-badge">
+          <span>طراح: <strong>شهلا مصطفایی</strong></span>
+          <span>|</span>
+          <span>کانال ایتا: <strong class="math-ltr">@RiaziAfzar</strong></span>
+        </div>
+      </div>
+      <h1>راهبردهای حل مسئله؛ از تفکر نظام‌دار تا حل خلاقانه</h1>
+      <p class="lede">
+        آموزش کامل چارچوب چهارگانه حل مسئله و ۸ راهبرد کلیدی ریاضی هفتم، همراه با نقشه ذهنی تعاملی، اتاق تحلیل بدفهمی‌ها، نکات سمپادی و تیزهوشانی، مثال‌های گام‌به‌گام، آزمایشگاه‌های ریاضی، آزمونک‌های ۵ سوالی پس از هر درس و آزمون جامع هرم بلوم.
+      </p>
+    </div>
+  </header>
+
+  <!-- Progress & Quick Navigation -->
+  <section class="control-bar" aria-label="نوار پیشرفت و فهرست سریع درس‌ها">
+    <div class="control-bar-inner">
+      <div class="progress-strip">
+        <div class="stat-tile">
+          <span class="stat-label">آزمونک‌های پاسخ‌داده‌شده</span>
+          <span class="stat-value num-tabular" id="stat-lessons-done">۰ از ۹</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-label">مجموع پاسخ‌های صحیح آزمونک‌ها</span>
+          <span class="stat-value num-tabular" id="stat-quiz-score">۰ از ۴۵</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-label">نمره آزمون جامع بلوم</span>
+          <span class="stat-value num-tabular" id="stat-bloom-score">ثبت نشده</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-label">مدیریت وضعیت مطالعه</span>
+          <button type="button" class="btn btn-secondary" id="reset-progress-btn" onclick="handleResetProgress(this)">بازنشانی پیشرفت</button>
+        </div>
+      </div>
+      <nav class="toc-nav" id="toc-nav" aria-label="پرش سریع به بخش‌های فصل"></nav>
+    </div>
+  </section>
+
+  <main class="page-grid">
+
+    <!-- Section 1: Interactive Mind Map -->
+    <section class="module-card" id="sec-mindmap">
+      <div class="module-header">
+        <div class="module-title-wrap">
+          <span class="module-eyebrow">نمای کلان فصل اول • ساختار تفکر ریاضی</span>
+          <h2>نقشه ذهنی تعاملی فصل اول (چارچوب چهارگانه و ۸ راهبرد)</h2>
+        </div>
+        <div class="module-meta">
+          <span class="meta-pill math-ltr">@RiaziAfzar</span>
+        </div>
+      </div>
+      <div class="module-body">
+        <div class="mindmap-layout">
+          <div class="mindmap-canvas-wrap">
+            <svg class="mindmap-svg" viewBox="0 0 760 470" role="img" aria-label="نقشه ذهنی تعاملی راهبردهای حل مسئله ریاضی هفتم">
+              <!-- Connections -->
+              <g stroke="var(--outline)" stroke-width="2.5" fill="none">
+                <!-- Center to Framework & Calc -->
+                <path d="M 380 86 L 380 120 L 585 120 L 585 152" />
+                <path d="M 380 86 L 380 120 L 175 120 L 175 152" />
+                <!-- Center to 8 strategies -->
+                <path d="M 380 86 L 380 245" />
+                <path d="M 380 245 L 105 245 L 105 280" />
+                <path d="M 380 245 L 288 245 L 288 280" />
+                <path d="M 380 245 L 472 245 L 472 280" />
+                <path d="M 380 245 L 655 245 L 655 280" />
+                <path d="M 105 332 L 105 375" />
+                <path d="M 288 332 L 288 375" />
+                <path d="M 472 332 L 472 375" />
+                <path d="M 655 332 L 655 375" />
+              </g>
+
+              <!-- Root Node -->
+              <g class="mm-node active" id="mm-root" tabindex="0" onclick="selectMindNode('root')" onkeydown="handleMindKey(event,'root')">
+                <rect x="235" y="22" width="290" height="64" rx="6" fill="var(--primary)" stroke="var(--outline)" stroke-width="3" />
+                <text x="380" y="50" text-anchor="middle" fill="var(--outline)" font-size="16" font-weight="800" font-family="Vazirmatn">فصل اول: راهبردهای حل مسئله</text>
+                <text x="380" y="72" text-anchor="middle" fill="var(--on-primary)" font-size="12" font-family="Vazirmatn">پرورش تفکر منطقی به جای حفظ فرمول</text>
+              </g>
+
+              <!-- Right Branch: 4-step framework -->
+              <g class="mm-node" id="mm-lesson0" tabindex="0" onclick="selectMindNode('lesson0')" onkeydown="handleMindKey(event,'lesson0')">
+                <rect x="455" y="152" width="260" height="58" rx="5" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2" />
+                <text x="585" y="177" text-anchor="middle" fill="var(--primary)" font-size="14" font-weight="700" font-family="Vazirmatn">مراحل چهارگانه پولیا</text>
+                <text x="585" y="198" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11.5" font-family="Vazirmatn">فهمیدن • انتخاب • حل • بازگشت به عقب</text>
+              </g>
+
+              <!-- Left Branch: Calculator -->
+              <g class="mm-node" id="mm-calc" tabindex="0" onclick="selectMindNode('calc')" onkeydown="handleMindKey(event,'calc')">
+                <rect x="45" y="152" width="260" height="58" rx="5" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2" />
+                <text x="175" y="177" text-anchor="middle" fill="var(--primary)" font-size="14" font-weight="700" font-family="Vazirmatn">ابزار کمکی: ماشین‌حساب</text>
+                <text x="175" y="198" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11.5" font-family="Vazirmatn">تمرکز کلاس بر راهبرد نه محاسبه طولانی</text>
+              </g>
+
+              <!-- Row 1 of Strategies -->
+              <g class="mm-node" id="mm-s1" tabindex="0" onclick="selectMindNode('s1')" onkeydown="handleMindKey(event,'s1')">
+                <rect x="572" y="280" width="166" height="52" rx="5" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2" />
+                <text x="655" y="303" text-anchor="middle" fill="var(--primary)" font-size="13.5" font-weight="700" font-family="Vazirmatn">۱. رسم شکل</text>
+                <text x="655" y="322" text-anchor="middle" fill="var(--tertiary)" font-size="11" font-family="Vazirmatn">نمودار ساده، نه نقاشی</text>
+              </g>
+
+              <g class="mm-node" id="mm-s2" tabindex="0" onclick="selectMindNode('s2')" onkeydown="handleMindKey(event,'s2')">
+                <rect x="389" y="280" width="166" height="52" rx="5" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2" />
+                <text x="472" y="303" text-anchor="middle" fill="var(--primary)" font-size="13.5" font-weight="700" font-family="Vazirmatn">۲. الگوسازی</text>
+                <text x="472" y="322" text-anchor="middle" fill="var(--tertiary)" font-size="11" font-family="Vazirmatn">تفکر نظام‌دار و جدول</text>
+              </g>
+
+              <g class="mm-node" id="mm-s3" tabindex="0" onclick="selectMindNode('s3')" onkeydown="handleMindKey(event,'s3')">
+                <rect x="205" y="280" width="166" height="52" rx="5" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2" />
+                <text x="288" y="303" text-anchor="middle" fill="var(--primary)" font-size="13.5" font-weight="700" font-family="Vazirmatn">۳. حذف حالت نامطلوب</text>
+                <text x="288" y="322" text-anchor="middle" fill="var(--tertiary)" font-size="11" font-family="Vazirmatn">غربال بر اساس شرط‌ها</text>
+              </g>
+
+              <g class="mm-node" id="mm-s4" tabindex="0" onclick="selectMindNode('s4')" onkeydown="handleMindKey(event,'s4')">
+                <rect x="22" y="280" width="166" height="52" rx="5" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2" />
+                <text x="105" y="303" text-anchor="middle" fill="var(--primary)" font-size="13.5" font-weight="700" font-family="Vazirmatn">۴. الگویابی</text>
+                <text x="105" y="322" text-anchor="middle" fill="var(--tertiary)" font-size="11" font-family="Vazirmatn">کشف قانون دنباله‌ها</text>
+              </g>
+
+              <!-- Row 2 of Strategies -->
+              <g class="mm-node" id="mm-s5" tabindex="0" onclick="selectMindNode('s5')" onkeydown="handleMindKey(event,'s5')">
+                <rect x="572" y="375" width="166" height="52" rx="5" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2" />
+                <text x="655" y="398" text-anchor="middle" fill="var(--primary)" font-size="13.5" font-weight="700" font-family="Vazirmatn">۵. حدس و آزمایش</text>
+                <text x="655" y="417" text-anchor="middle" fill="var(--tertiary)" font-size="11" font-family="Vazirmatn">اصلاح هوشمندانه حدس</text>
+              </g>
+
+              <g class="mm-node" id="mm-s6" tabindex="0" onclick="selectMindNode('s6')" onkeydown="handleMindKey(event,'s6')">
+                <rect x="389" y="375" width="166" height="52" rx="5" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2" />
+                <text x="472" y="398" text-anchor="middle" fill="var(--primary)" font-size="13.5" font-weight="700" font-family="Vazirmatn">۶. زیرمسئله</text>
+                <text x="472" y="417" text-anchor="middle" fill="var(--tertiary)" font-size="11" font-family="Vazirmatn">شکستن به مسائل کوچک‌تر</text>
+              </g>
+
+              <g class="mm-node" id="mm-s7" tabindex="0" onclick="selectMindNode('s7')" onkeydown="handleMindKey(event,'s7')">
+                <rect x="205" y="375" width="166" height="52" rx="5" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2" />
+                <text x="288" y="398" text-anchor="middle" fill="var(--primary)" font-size="13.5" font-weight="700" font-family="Vazirmatn">۷. حل مسئله ساده‌تر</text>
+                <text x="288" y="417" text-anchor="middle" fill="var(--tertiary)" font-size="11" font-family="Vazirmatn">اعداد کوچک و تعمیم الگو</text>
+              </g>
+
+              <g class="mm-node" id="mm-s8" tabindex="0" onclick="selectMindNode('s8')" onkeydown="handleMindKey(event,'s8')">
+                <rect x="22" y="375" width="166" height="52" rx="5" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2" />
+                <text x="105" y="398" text-anchor="middle" fill="var(--primary)" font-size="13.5" font-weight="700" font-family="Vazirmatn">۸. روش‌های نمادین</text>
+                <text x="105" y="417" text-anchor="middle" fill="var(--tertiary)" font-size="11" font-family="Vazirmatn">تبدیل کلام به معادله جبری</text>
+              </g>
+            </svg>
+          </div>
+
+          <aside class="mindmap-detail" id="mindmap-detail" aria-live="polite">
+            <!-- Populated by JS -->
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lessons Container (Populated by JS: Lesson 0 + 8 Strategies) -->
+    <div id="lessons-container" style="display: grid; gap: var(--space-2xl);"></div>
+
+    <!-- Final 10-Question Bloom's Taxonomy Exam -->
+    <section class="module-card" id="sec-bloom-exam">
+      <div class="module-header">
+        <div class="module-title-wrap">
+          <span class="module-eyebrow">ارزشیابی جامع پایان فصل • منطبق با ۶ سطح شناختی هرم بلوم</span>
+          <h2>آزمون تستی جامع ۱۰ سوالی فصل اول (با کارنامه تحلیلی بلوم)</h2>
+        </div>
+        <div class="module-meta">
+          <span class="meta-pill">طراح: شهلا مصطفایی</span>
+          <span class="meta-pill math-ltr">@RiaziAfzar</span>
+        </div>
+      </div>
+      <div class="module-body">
+        <div class="ped-box lesson-box">
+          <h3 class="ped-title">راهنمای آزمون هرم بلوم</h3>
+          <p style="margin:0;">
+            این آزمون شامل ۱۰ سوال استاندارد از سطوح <strong>دانش، درک و فهم، کاربرد، تحلیل، ارزشیابی و آفرینش</strong> است. با انتخاب هر گزینه، بازخورد آموزشی آن بلافاصله نمایش داده می‌شود و پس از پاسخ به سوالات می‌توانید تحلیل کامل سطح شناختی خود را در کارنامه بلوم مشاهده کنید.
+          </p>
+        </div>
+
+        <div class="quiz-list" id="bloom-questions-list" style="padding:0;"></div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:var(--space-md); align-items:center;">
+          <button type="button" class="btn btn-primary" onclick="renderBloomReport(true)">محاسبه و نمایش کارنامه هرم بلوم</button>
+          <span id="bloom-status-msg" style="font-size:var(--label-size); color:var(--on-surface-variant);"></span>
+        </div>
+
+        <div class="bloom-report" id="bloom-report-box" style="display:none;" aria-live="polite"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <strong>درسنامه تعاملی فصل اول ریاضی هفتم (راهبردهای حل مسئله)</strong><br>
+        <span>طراح و مولف: <strong>شهلا مصطفایی</strong> | کانال آموزشی ایتا: <strong class="math-ltr">@RiaziAfzar</strong></span>
+      </div>
+      <div style="font-size: var(--label-size); opacity: 0.9;">
+        منبع محتوا: چارچوب کتاب درسی ریاضی پایه هفتم و درسنامه جامع راهبردهای حل مسئله
+      </div>
+    </div>
+  </footer>
+
+  <api-shim></api-shim>
+
+  <script>
+    // =========================================================================
+    // 1. MIND MAP DATA
+    // =========================================================================
+    const MIND_NODES = {
+      root: {
+        title: `فصل اول ریاضی هفتم: راهبردهای حل مسئله`,
+        summary: `هدف این فصل، جایگزینی حفظ کردن فرمول‌های یکنواخت با یادگیری فرآیند منطقی حل مسئله و تسلط بر ۸ راهبرد کلیدی است. به یاد داشته باشید یک مسئله می‌تواند با بیش از یک راهبرد حل شود.`,
+        keyTip: `قبل از شروع محاسبه، با مراحل چهارگانه پولیا ذهن خود را سازمان‌دهی کنید.`,
+        targetId: `lesson-0`
+      },
+      lesson0: {
+        title: `مراحل چهارگانه حل مسئله (چارچوب پولیا)`,
+        summary: `چهار گام منطقی شامل: ۱) فهمیدن مسئله (تعیین معلوم‌ها، مجهول‌ها و شرط‌ها)، ۲) انتخاب راهبرد مناسب، ۳) حل کردن گام‌به‌گام (و تغییر راهبرد در صورت نیاز)، و ۴) بازگشت به عقب (سنجش منطقی بودن پاسخ).`,
+        keyTip: `پاسخ عددی بدون مرحله «بازگشت به عقب» ممکن است در دنیای واقعی غیرممکن باشد (مثلاً طول منفی!).`,
+        targetId: `lesson-0`
+      },
+      calc: {
+        title: `نقش ابزارهای کمکی و ماشین‌حساب`,
+        summary: `در فصل اول ریاضی هفتم، دانش‌آموزان مجاز به استفاده از ماشین‌حساب هستند تا تمرکز اصلی ذهن روی تحلیل، انتخاب راهبرد مناسب و تفکر منطقی باقی بماند، نه اتلاف وقت روی محاسبات طولانی.`,
+        keyTip: `ماشین‌حساب فقط محاسبه می‌کند؛ انتخاب عملیات و راهبرد بر عهده ذهن شماست.`,
+        targetId: `lesson-0`
+      },
+      s1: {
+        title: `۱. راهبرد رسم شکل`,
+        summary: `تبدیل داده‌های مسئله به نمودار، محور یا شکل‌های ساده هندسی (مستطیل، دایره، خط) برای ملموس کردن روابط و حل مسئله بدون محاسبات پیچیده.`,
+        keyTip: `مناسب برای مسائل حرکتی (جهش قورباغه)، کسری، ساعت و مساحت.`,
+        targetId: `lesson-1`
+      },
+      s2: {
+        title: `۲. راهبرد الگوسازی (تفکر نظام‌دار)`,
+        summary: `فهرست کردن تمام حالت‌های ممکن با نظم و ترتیب مشخص (صعودی یا نزولی) در قالب جدول یا لیست برای جلوگیری از تکرار یا جا افتادن حالت‌ها.`,
+        keyTip: `همیشه از کوچک‌ترین (یا بزرگ‌ترین) مقدار ممکن شروع کنید و منظم پیش بروید.`,
+        targetId: `lesson-2`
+      },
+      s3: {
+        title: `۳. راهبرد حذف حالت‌های نامطلوب`,
+        summary: `ابتدا با الگوسازی همه حالت‌های ممکن را می‌نویسیم، سپس با اعمال شرط‌های مسئله حالت‌های نادرست را کنار می‌گذاریم تا فقط پاسخ مطلوب بماند.`,
+        keyTip: `وقتی بیش از یک شرط روی اعداد یا سن افراد داریم، ترکیب الگوسازی و حذف بسیار سریع است.`,
+        targetId: `lesson-3`
+      },
+      s4: {
+        title: `۴. راهبرد الگویابی`,
+        summary: `کشف رابطه، نظم و قانون پنهان در دنباله‌های عددی یا شکل‌های هندسی جهت پیش‌بینی مراحل دور (مثل شکل دهم یا صدم) بدون شمارش تک‌تک آن‌ها.`,
+        keyTip: `به دنبال مقدار ثابت + مقدار تغییر ثابت در هر مرحله بگردید.`,
+        targetId: `lesson-4`
+      },
+      s5: {
+        title: `۵. راهبرد حدس و آزمایش`,
+        summary: `زدن یک حدس منطقی و منظم، بررسی نتیجه آن در شرایط مسئله و اصلاح هوشمندانه حدس بعدی بر اساس خروجی حدس قبلی تا رسیدن به جواب دقیق.`,
+        keyTip: `حدس اول را از وسط (نصف‌نصف) بزنید و جدول حدس‌ها را یادداشت کنید.`,
+        targetId: `lesson-5`
+      },
+      s6: {
+        title: `۶. راهبرد زیرمسئله`,
+        summary: `شکستن یک مسئله پیچیده و چندمرحله‌ای به چند مسئله ساده‌تر و متوالی؛ پاسخ هر زیرمسئله، داده ورودی برای حل زیرمسئله بعدی است.`,
+        keyTip: `به ترتیب از معلوم‌ها حرکت کنید تا به خواسته نهایی برسید.`,
+        targetId: `lesson-6`
+      },
+      s7: {
+        title: `۷. راهبرد حل مسئله ساده‌تر`,
+        summary: `برای مسائل با اعداد بزرگ یا مراحل زیاد، ابتدا همان مسئله را با اعداد کوچک (۲، ۳ و ۴) حل می‌کنیم، الگو را می‌یابیم و به مسئله اصلی تعمیم می‌دهیم.`,
+        keyTip: `در مسائل نقاط، دست دادن‌ها، و مجموع کسرهای متوالی فوق‌العاده کارآمد است.`,
+        targetId: `lesson-7`
+      },
+      s8: {
+        title: `۸. راهبرد روش‌های نمادین`,
+        summary: `ترجمه جملات کلامی مسئله به زبان ریاضی، نمادهای متغیر (مثل x) و معادلات جبری یا مدل‌های هندسی برای رسیدن دقیق به مجهول.`,
+        keyTip: `مجهول را با x نام‌گذاری کنید و هر کلمه فارسی را به عملگر ریاضی تبدیل نمایید.`,
+        targetId: `lesson-8`
+      }
+    };
+
+    // =========================================================================
+    // 2. LESSONS DATA (Lesson 0 + 8 Strategies)
+    // =========================================================================
+    const LESSONS = [
+      {
+        id: `lesson-0`,
+        numLabel: `درس پیش‌نیاز (چارچوب تفکر)`,
+        title: `مراحل چهارگانه حل مسئله و نقش ماشین‌حساب`,
+        shortTitle: `مراحل چهارگانه`,
+        lessonHtml: `
+          <p>پیش از انتخاب هر راهبرد یا شروع محاسبات، لازم است ذهن خود را در چهار گام منطقی سازمان‌دهی کنید:</p>
+          <ol style="margin:0; padding-right:1.25rem; display:grid; gap:0.35rem;">
+            <li><strong>مرحله اول — فهمیدن مسئله:</strong> خواندن دقیق متن، بیان مسئله به زبان خود، مشخص کردن داده‌ها (معلوم‌ها)، خواسته‌ها (مجهول‌ها) و شرط‌های خاص.</li>
+            <li><strong>مرحله دوم — انتخاب راهبرد مناسب:</strong> مرور ۸ راهبرد کلیدی و گزینش کارآمدترین ابزار برای ساختار مسئله.</li>
+            <li><strong>مرحله سوم — حل کردن مسئله:</strong> اجرای گام‌به‌گام راهبرد؛ اگر راهبرد به نتیجه نرسید، بازگشت به مرحله دوم (تغییر راهبرد) یا مرحله اول (بازبینی نکات فراموش‌شده).</li>
+            <li><strong>مرحله چهارم — بازگشت به عقب:</strong> تفسیر پاسخ عددی در متن واقعی مسئله، بررسی منطقی بودن آن و کنترل صحت محاسبات.</li>
+          </ol>
+        `,
+        tipHtml: `در فصل اول کتاب ریاضی هفتم، استفاده از <strong>ماشین‌حساب</strong> آزاد است. هدف پداگوژیک این است که دانش‌آموزان به جای درگیر شدن با ضرب و تقسیم‌های طولانی، تمام توان ذهنی خود را روی درک مسئله و انتخاب راهبرد درست متمرکز کنند.`,
+        misconceptionHtml: `<strong>بدفهمی شایع:</strong> رها کردن مسئله بلافاصله پس از به دست آوردن یک عدد، بدون اجرای مرحله «بازگشت به عقب».<br><strong>اصلاح مفهومی:</strong> همیشه عدد به دست آمده را در شرایط واقعی بررسی کنید؛ مثلاً طول، سن یا تعداد افراد نمی‌تواند منفی یا اعشاریِ غیرمنطقی باشد و همچنین نباید بیش از یک راهبرد را ناممکن بدانید.`,
+        sampadHtml: `<strong>نکته تیزهوشانی:</strong> در مسائل چندمجهولی یا المپیادی، اکثر مسائل بیش از یک مسیر حل دارند (اصل چندراهبردی بودن). پس از حل مسئله با یک راهبرد، در مرحله «بازگشت به عقب» بررسی کنید آیا راهبرد دیگری مثل «حل مسئله ساده‌تر» جواب شما را سریع‌تر تایید می‌کند یا خیر.`,
+        exampleProblem: `محیط یک مستطیل <bdi dir="ltr">$24\\text{ cm}$</bdi> و طول آن <bdi dir="ltr">$2\\text{ cm}$</bdi> از عرض آن بیشتر است. مساحت مستطیل چقدر است؟ (با اجرای هر ۴ مرحله حل کنید).`,
+        exampleSteps: [
+          { label: `مرحله ۱: فهمیدن مسئله`, text: `معلوم‌ها: محیط مستطیل <bdi dir="ltr">$24$</bdi> سانتی‌متر است و اختلاف طول و عرض برابر <bdi dir="ltr">$2$</bdi> سانتی‌متر است. خواسته (مجهول): مساحت مستطیل.` },
+          { label: `مرحله ۲: انتخاب راهبرد مناسب`, text: `ابتدا با زیرمسئله مجموع طول و عرض (نصف محیط) را می‌یابیم، سپس با رسم شکل یا حدس و آزمایش طول و عرض را پیدا می‌کنیم.` },
+          { label: `مرحله ۳: حل کردن مسئله`, text: `نصف محیط (جمع طول و عرض) برابر <bdi dir="ltr">$24 \\div 2 = 12$</bdi> است. دو عدد با جمع <bdi dir="ltr">$12$</bdi> و اختلاف <bdi dir="ltr">$2$</bdi> برابر <bdi dir="ltr">$7$</bdi> و <bdi dir="ltr">$5$</bdi> هستند. پس مساحت برابر <bdi dir="ltr">$7 \\times 5 = 35\\text{ cm}^2$</bdi> می‌شود.` },
+          { label: `مرحله ۴: بازگشت به عقب (کنترل نهایی)`, text: `بررسی در شرایط مسئله: محیط برابر <bdi dir="ltr">$2 \\times (7 + 5) = 24$</bdi> و اختلاف <bdi dir="ltr">$7 - 5 = 2$</bdi> است. هر دو شرط برقرارند و مساحت مثبت و منطقی است؛ پس پاسخ <bdi dir="ltr">$35\\text{ cm}^2$</bdi> کاملاً صحیح است.` }
+        ],
+        labId: `lab-0`,
+        quiz: [
+          {
+            tag: `سوال امتحانی پرتکرار`,
+            q: `تعیین داده‌ها (معلوم‌ها)، خواسته‌ها (مجهول‌ها) و خلاصه‌نویسی مسئله مربوط به کدام مرحله از حل مسئله است؟`,
+            opts: [`فهمیدن مسئله`, `انتخاب راهبرد مناسب`, `حل کردن مسئله`, `بازگشت به عقب`],
+            ans: 0,
+            fb: `در مرحله اول (فهمیدن مسئله)، متن را به زبان خود بیان کرده و معلوم‌ها، مجهول‌ها و شرط‌ها را مشخص می‌کنیم.`
+          },
+          {
+            tag: `مفهومی و استاندارد`,
+            q: `چرا در فعالیت‌ها و تمرین‌های فصل اول ریاضی هفتم، استفاده از ماشین‌حساب مجاز است؟`,
+            opts: [`برای جایگزینی کامل تفکر ریاضی`, `برای تمرکز ذهن روی انتخاب راهبرد و منطق حل مسئله`, `چون محاسبات این فصل بدون ماشین‌حساب غیرممکن است`, `برای حفظ کردن فرمول‌های بیشتر`],
+            ans: 1,
+            fb: `هدف فصل اول پرورش تحلیل و انتخاب راهبرد مناسب است؛ ماشین‌حساب کمک می‌کند وقت دانش‌آموز روی محاسبات طولانی هدر نرود.`
+          },
+          {
+            tag: `پرتکرار نوبت اول`,
+            q: `اگر هنگام اجرای راهبرد انتخاب‌شده متوجه شویم به پاسخ نمی‌رسیم، بهترین اقدام چیست؟`,
+            opts: [`رها کردن مسئله`, `حدس زدن یک عدد تصادفی`, `بازگشت به مرحله دوم برای تغییر راهبرد یا مرحله اول برای بررسی مجدد داده‌ها`, `تکرار دوباره همان محاسبه قبلی`],
+            ans: 2,
+            fb: `در مرحله سوم (حل کردن)، اگر راهبرد جواب نداد باید به مرحله دوم برگشته راهبرد دیگری برگزینیم یا در مرحله اول نکات مغفول را چک کنیم.`
+          },
+          {
+            tag: `سنجش بدفهمی`,
+            q: `دانش‌آموزی برای تعداد نفرات حاضر در یک اردو عدد <bdi dir="ltr">$12.5$</bdi> را به دست آورده و آن را به عنوان پاسخ نهایی می‌نویسد. او کدام مرحله را نادیده گرفته است؟`,
+            opts: [`فهمیدن مسئله`, `انتخاب راهبرد`, `حل کردن`, `بازگشت به عقب`],
+            ans: 3,
+            fb: `در مرحله «بازگشت به عقب» منطقی بودن پاسخ در دنیای واقعی بررسی می‌شود؛ تعداد نفرات نمی‌تواند اعشاری باشد.`
+          },
+          {
+            tag: `تیزهوشانی`,
+            q: `کدام گزاره درباره راهبردهای حل مسئله صحیح‌تر است؟`,
+            opts: [`هر مسئله فقط با یک راهبرد خاص حل می‌شود`, `برای یک مسئله ممکن است بیش از یک راهبرد یا ترکیبی از راهبردها کارآمد باشد`, `راهبردهای نمادین همیشه از رسم شکل بهترند`, `بدون دانستن فرمول جبری نمی‌توان هیچ مسئله‌ای را حل کرد`],
+            ans: 1,
+            fb: `اصرار بر تک‌راهبردی بودن خطای رایج است؛ بسیاری از مسائل را می‌توان با ۲ یا ۳ راهبرد متفاوت یا ترکیبی حل کرد.`
+          }
+        ]
+      },
+      {
+        id: `lesson-1`,
+        numLabel: `هدف ۱ • راهبرد اول`,
+        title: `راهبرد رسم شکل`,
+        shortTitle: `۱. رسم شکل`,
+        lessonHtml: `
+          <p>در راهبرد <strong>رسم شکل</strong>، داده‌ها و روابط کلامی مسئله را به یک تصویر، نمودار یا شکل ساده هندسی (مانند پاره‌خط، مستطیل، دایره یا محور عمودی) تبدیل می‌کنیم تا مسئله ملموس شود.</p>
+          <p>در بسیاری از مسائل حرکتی، کسری و هندسی، رسم یک شکل دقیق به تنهایی مسئله را بدون نیاز به معادلات پیچیده حل می‌کند.</p>
+        `,
+        tipHtml: `منظور از «رسم شکل»، نقاشی کشیدنِ پرجزئیات و زیبا نیست! کافی است فقط روابط ریاضی مسئله را با چند خط و مستطیل ساده نمایش دهید.`,
+        misconceptionHtml: `<strong>بدفهمی شایع:</strong> صرف وقت زیاد برای کشیدن نقاشی واقعی (مثل کشیدن جزئیات قورباغه یا دیواره سنگی چاه).<br><strong>اصلاح مفهومی:</strong> شکل ریاضی یک مدل انتزاعی است؛ یک محور عمودی مدرج از <bdi dir="ltr">$0$</bdi> تا <bdi dir="ltr">$9$</bdi> تمام اطلاعات لازم را سریع‌تر و دقیق‌تر منتقل می‌کند.`,
+        sampadHtml: `<strong>نکته سمپادی:</strong> در تمام مسائل «صعود و سقوط» (چاه، حلزون، میمون روی درخت)، پرش آخر دیگر سر خوردن ندارد! اگر ارتفاع کل <bdi dir="ltr">$H$</bdi>، مقدار بالا رفتن <bdi dir="ltr">$A$</bdi> و لیز خوردن <bdi dir="ltr">$B$</bdi> باشد (برای <bdi dir="ltr">$H > A$</bdi>)، ابتدا فاصله رسیدن به نقطه بحرانی <bdi dir="ltr">$H - A$</bdi> را با پیشرفت خالص <bdi dir="ltr">$A - B$</bdi> محاسبه و سپس <bdi dir="ltr">$1$</bdi> جهش نهایی را اضافه می‌کنیم.`,
+        exampleProblem: `قورباغه‌ای می‌خواهد از چاهی به عمق <bdi dir="ltr">$9$</bdi> متر بالا بیاید. او با هر جهش <bdi dir="ltr">$3$</bdi> متر بالا می‌رود و سپس <bdi dir="ltr">$2$</bdi> متر لیز می‌خورد و پایین می‌آید. او با چند جهش به بالای چاه می‌رسد؟`,
+        exampleSteps: [
+          { label: `گام ۱: رسم محور عمودی چاه`, text: `یک خط عمودی از <bdi dir="ltr">$0$</bdi> (کف چاه) تا <bdi dir="ltr">$9$</bdi> (لبه چاه) مدرج می‌کنیم.` },
+          { label: `گام ۲: بررسی جهش‌های اول و دوم`, text: `جهش اول: صعود تا <bdi dir="ltr">$3$</bdi> متر، سقوط تا <bdi dir="ltr">$1$</bdi> متر (پیشرفت واقعی: <bdi dir="ltr">$1$</bdi> متر). جهش دوم: صعود تا <bdi dir="ltr">$4$</bdi> متر، سقوط تا <bdi dir="ltr">$2$</bdi> متر.` },
+          { label: `گام ۳: رسیدن به آستانه خروج (جهش ششم)`, text: `با همین الگو در پایان جهش ششم، قورباغه از <bdi dir="ltr">$8$</bdi> متر به نقطه <bdi dir="ltr">$6$</bdi> متری می‌رسد.` },
+          { label: `گام ۴: جهش هفتم و بازگشت به عقب`, text: `در جهش هفتم از نقطه <bdi dir="ltr">$6$</bdi> متری، <bdi dir="ltr">$3$</bdi> متر بالا می‌جهد و به لبه <bdi dir="ltr">$9$</bdi> متری چاه می‌رسد؛ چون از چاه خارج شده دیگر لیز نمی‌خورد. پاسخ نهایی: <strong>۷ جهش</strong>.` }
+        ],
+        labId: `lab-1`,
+        quiz: [
+          {
+            tag: `پرتکرار امتحانی`,
+            q: `حلزونی در کف چاهی به عمق <bdi dir="ltr">$10$</bdi> متر است. هر روز <bdi dir="ltr">$4$</bdi> متر بالا می‌رود و شب <bdi dir="ltr">$2$</bdi> متر پایین می‌آید. روز چندم به لبه چاه می‌رسد؟`,
+            opts: [`روز سوم`, `روز چهارم`, `روز پنجم`, `روز ششم`],
+            ans: 1,
+            fb: `پایان روز ۱: ۲م، پایان روز ۲: ۴م، پایان روز ۳: ۶م. در روز چهارم از ۶ متر، ۴ متر بالا رفته و به لبه ۱۰ متری می‌رسد (پاسخ: روز چهارم).`
+          },
+          {
+            tag: `سوال کتاب درسی`,
+            q: `توپی از ارتفاع <bdi dir="ltr">$16$</bdi> متری رها می‌شود و پس از هر برخورد به زمین، نصف ارتفاع قبلی بالا می‌آید. تا لحظه سومین برخورد با زمین، توپ چند متر حرکت کرده است؟`,
+            opts: [`<bdi dir="ltr">$28$</bdi> متر`, `<bdi dir="ltr">$36$</bdi> متر`, `<bdi dir="ltr">$40$</bdi> متر`, `<bdi dir="ltr">$44$</bdi> متر`],
+            ans: 2,
+            fb: `با رسم مسیر توپ: سقوط اول (۱۶) + صعود (۸) و سقوط دوم (۸) + صعود (۴) و سقوط سوم (۴) = ۱۶ + ۱۶ + ۸ = ۴۰ متر.`
+          },
+          {
+            tag: `سنجش بدفهمی`,
+            q: `در حل یک مسئله با «رسم شکل»، کدام کار نشانه فهم نادرست از این راهبرد است؟`,
+            opts: [`کشیدن یک مستطیل برای نشان دادن کسر`, `زمان گذاشتن برای سایه‌زنی و نقاشی دقیق شخصیت‌های مسئله`, `استفاده از پاره‌خط برای مقایسه قد دو نفر`, `مدرج کردن محور برای حرکت در چاه`],
+            ans: 1,
+            fb: `رسم شکل ریاضی با نقاشی متفاوت است؛ هدف ساده‌سازی روابط با اشکال هندسی ساده است.`
+          },
+          {
+            tag: `پرتکرار نوبت اول`,
+            q: `باغچه‌ای به شکل مربع است که در هر ضلع آن (با احتساب گوشه‌ها) <bdi dir="ltr">$5$</bdi> درخت کاشته شده است. در مجموع چند درخت دور تا دور باغچه وجود دارد؟`,
+            opts: [`<bdi dir="ltr">$20$</bdi> درخت`, `<bdi dir="ltr">$16$</bdi> درخت`, `<bdi dir="ltr">$18$</bdi> درخت`, `<bdi dir="ltr">$12$</bdi> درخت`],
+            ans: 1,
+            fb: `با رسم یک مربع و نقطه‌گذاری در گوشه‌ها می‌بینیم ۴ درخت گوشه‌ها بین اضلاع مشترک‌اند: <bdi dir="ltr">$4 \\times 5 - 4 = 16$</bdi> درخت.`
+          },
+          {
+            tag: `تیزهوشانی`,
+            q: `برای بریدن یک چوب به <bdi dir="ltr">$8$</bdi> قطعه مساوی، به ازای هر برش <bdi dir="ltr">$3$</bdi> دقیقه زمان لازم است. کل کار چند دقیقه طول می‌کشد؟`,
+            opts: [`<bdi dir="ltr">$24$</bdi> دقیقه`, `<bdi dir="ltr">$21$</bdi> دقیقه`, `<bdi dir="ltr">$27$</bdi> دقیقه`, `<bdi dir="ltr">$18$</bdi> دقیقه`],
+            ans: 1,
+            fb: `با رسم یک خط و زدن برش‌ها می‌بینیم برای ایجاد ۸ قطعه، فقط ۷ برش لازم است: <bdi dir="ltr">$7 \\times 3 = 21$</bdi> دقیقه.`
+          }
+        ]
+      },
+      {
+        id: `lesson-2`,
+        numLabel: `هدف ۲ • راهبرد دوم`,
+        title: `راهبرد الگوسازی (تفکر نظام‌دار)`,
+        shortTitle: `۲. الگوسازی`,
+        lessonHtml: `
+          <p>در مسئله‌هایی که باید <strong>تمام حالت‌های ممکن</strong> نوشته یا شمارش شوند، برای جلوگیری از تکرار یا جاماندن حالت‌ها از راهبرد <strong>الگوسازی</strong> استفاده می‌کنیم.</p>
+          <p>این راهبرد به دلیل نظم و ترتیب دقیق در فهرست کردن گزینه‌ها، <strong>تفکر نظام‌دار</strong> نیز نامیده می‌شود و معمولاً در قالب یک جدول مرتب اجرا می‌گردد.</p>
+        `,
+        tipHtml: `کلید موفقیت در الگوسازی، انتخاب یک «متغیر مرجع» و حرکت منظم از کوچک‌ترین به بزرگ‌ترین (یا برعکس) است تا هیچ حالتی از قلم نیفتد.`,
+        misconceptionHtml: `<strong>بدفهمی شایع:</strong> آشفته‌نویسی و نوشتن پراکنده حالت‌ها از ذهن (مثلاً نوشتن <bdi dir="ltr">$3 \\times 8$</bdi>، سپس <bdi dir="ltr">$1 \\times 24$</bdi>، سپس <bdi dir="ltr">$6 \\times 4$</bdi>).<br><strong>اصلاح مفهومی:</strong> همیشه یک جدول بسازید و عدد اول را به ترتیب از <bdi dir="ltr">$1$</bdi> امتحان کنید و وقتی حالت‌ها شروع به تکراری شدن (معکوس شدن) کردند، متوقف شوید.`,
+        sampadHtml: `<strong>نکته سمپادی:</strong> اگر حاصل‌ضرب دو عدد طبیعی ثابت باشد، هر چه دو عدد به هم <strong>نزدیک‌تر</strong> باشند، حاصل‌جمع آن‌ها <strong>کمتر</strong> است (و اگر دو عدد مساوی شوند، کمترین جمع و در مستطیل کمترین محیط را داریم). برعکس، هر چه دورتر باشند، جمع بیشتر می‌شود.`,
+        exampleProblem: `دو عدد طبیعی پیدا کنید که حاصل‌ضرب آن‌ها <bdi dir="ltr">$24$</bdi> و حاصل‌جمع آن‌ها کمترین مقدار ممکن باشد.`,
+        exampleSteps: [
+          { label: `گام ۱: شروع نظام‌دار از عدد ۱`, text: `کوچک‌ترین عدد طبیعی <bdi dir="ltr">$1$</bdi> است: <bdi dir="ltr">$1 \\times 24 = 24$</bdi> که حاصل‌جمع آن‌ها <bdi dir="ltr">$1 + 24 = 25$</bdi> می‌شود.` },
+          { label: `گام ۲: بررسی مقسوم‌علیه‌های بعدی`, text: `برای <bdi dir="ltr">$2$</bdi>: <bdi dir="ltr">$2 \\times 12 = 24 \\implies 2 + 12 = 14$</bdi>. برای <bdi dir="ltr">$3$</bdi>: <bdi dir="ltr">$3 \\times 8 = 24 \\implies 3 + 8 = 11$</bdi>.` },
+          { label: `گام ۳: رسیدن به جفت <bdi dir="ltr">$4$</bdi> و <bdi dir="ltr">$6$</bdi>`, text: `برای <bdi dir="ltr">$4$</bdi>: <bdi dir="ltr">$4 \\times 6 = 24 \\implies 4 + 6 = 10$</bdi>. عدد <bdi dir="ltr">$5$</bdi> بر <bdi dir="ltr">$24$</bdi> بخش‌پذیر نیست و <bdi dir="ltr">$6 \\times 4$</bdi> تکراری است.` },
+          { label: `گام ۴: نتیجه‌گیری و بازگشت به عقب`, text: `در بین جمع‌های <bdi dir="ltr">$25, 14, 11, 10$</bdi>، کمترین حاصل‌جمع برابر <strong><bdi dir="ltr">$10$</bdi></strong> مربوط به اعداد <strong><bdi dir="ltr">$4$</bdi> و <bdi dir="ltr">$6$</bdi></strong> است.` }
+        ],
+        labId: `lab-2`,
+        quiz: [
+          {
+            tag: `تمرین منبع درسی`,
+            q: `مبلغ <bdi dir="ltr">$500$</bdi> تومان را به چند حالت می‌توان فقط با سکه‌های <bdi dir="ltr">$50$</bdi> و <bdi dir="ltr">$100$</bdi> تومانی پرداخت کرد؟`,
+            opts: [`<bdi dir="ltr">$4$</bdi> حالت`, `<bdi dir="ltr">$5$</bdi> حالت`, `<bdi dir="ltr">$6$</bdi> حالت`, `<bdi dir="ltr">$10$</bdi> حالت`],
+            ans: 2,
+            fb: `تعداد سکه ۱۰۰ تومانی می‌تواند ۵، ۴، ۳، ۲، ۱ یا ۰ باشد (و بقیه با ۵۰ تومانی پر می‌شود)؛ پس در مجموع ۶ حالت وجود دارد.`
+          },
+          {
+            tag: `پرتکرار امتحانی`,
+            q: `مساحت مستطیلی با اضلاع طبیعی برابر <bdi dir="ltr">$36\\text{ cm}^2$</bdi> است. کمترین محیط ممکن برای این مستطیل چقدر است؟`,
+            opts: [`<bdi dir="ltr">$24\\text{ cm}$</bdi>`, `<bdi dir="ltr">$26\\text{ cm}$</bdi>`, `<bdi dir="ltr">$30\\text{ cm}$</bdi>`, `<bdi dir="ltr">$74\\text{ cm}$</bdi>`],
+            ans: 0,
+            fb: `حالت‌های ضرب ۳۶ عبارت‌اند از: (۱،۳۶)، (۲،۱۸)، (۳،۱۲)، (۴،۹) و (۶،۶). نزدیک‌ترین اضلاع ۶ و ۶ هستند که کمترین محیط یعنی <bdi dir="ltr">$2 \\times (6+6) = 24$</bdi> را می‌دهد.`
+          },
+          {
+            tag: `مفهومی`,
+            q: `نام دیگر راهبرد الگوسازی چیست و هدف اصلی نظم در آن کدام است؟`,
+            opts: [`روش جبری؛ حل سریع معادله`, `تفکر نظام‌دار؛ جلوگیری از تکرار یا جا افتادن حالت‌ها`, `تقریب عددی؛ حذف اعشار`, `شبیه‌سازی؛ رسم نقاشی`],
+            ans: 1,
+            fb: `الگوسازی را «تفکر نظام‌دار» می‌نامند تا با ترتیب مشخص، همه حالت‌ها بدون تکرار و جاافتادگی نوشته شوند.`
+          },
+          {
+            tag: `پرتکرار نوبت اول`,
+            q: `با رقم‌های <bdi dir="ltr">$2, 5, 7$</bdi> چند عدد دورقمی بدون تکرار ارقام می‌توان نوشت؟`,
+            opts: [`<bdi dir="ltr">$3$</bdi>`, `<bdi dir="ltr">$6$</bdi>`, `<bdi dir="ltr">$9$</bdi>`, `<bdi dir="ltr">$4$</bdi>`],
+            ans: 1,
+            fb: `با الگوسازی منظم: با دهگان ۲ (<bdi dir="ltr">$25, 27$</bdi>)، با دهگان ۵ (<bdi dir="ltr">$52, 57$</bdi>)، با دهگان ۷ (<bdi dir="ltr">$72, 75$</bdi>)؛ جمعاً ۶ عدد.`
+          },
+          {
+            tag: `تیزهوشانی`,
+            q: `دو عدد طبیعی پیدا کنید که حاصل‌جمع آن‌ها <bdi dir="ltr">$16$</bdi> و حاصل‌ضرب آن‌ها بیشترین مقدار ممکن باشد.`,
+            opts: [`<bdi dir="ltr">$15$</bdi>`, `<bdi dir="ltr">$55$</bdi>`, `<bdi dir="ltr">$63$</bdi>`, `<bdi dir="ltr">$64$</bdi>`],
+            ans: 3,
+            fb: `با الگوسازی جفت‌اعداد با جمع ۱۶: ۱×۱۵=۱۵ تا ۸×۸=۶۴؛ هر چه دو عدد به هم نزدیک‌تر باشند، حاصل‌ضرب بیشتر است (بیشترین = ۶۴).`
+          }
+        ]
+      },
+      {
+        id: `lesson-3`,
+        numLabel: `هدف ۳ • راهبرد سوم`,
+        title: `راهبرد حذف حالت‌های نامطلوب`,
+        shortTitle: `۳. حذف حالت‌های نامطلوب`,
+        lessonHtml: `
+          <p>در بسیاری از مسائل، با چندین حالتِ ممکن روبه‌رو هستیم اما مسئله دارای شرط‌های محدودکننده‌ای است. در راهبرد <strong>حذف حالت‌های نامطلوب</strong>، دو گام برمی‌داریم:</p>
+          <p>۱) ابتدا با کمک الگوسازی، فهرستی منظم از تمام حالت‌های ممکن تهیه می‌کنیم. ۲) سپس بر اساس شرط‌های مسئله، حالت‌های ناسازگار را خط زده و حذف می‌کنیم تا پاسخ درست باقی بماند.</p>
+        `,
+        tipHtml: `بهترین شرط برای شروع الگوسازی، شرطی است که <strong>کمترین تعداد حالت</strong> را تولید می‌کند (معمولاً شرط حاصل‌ضرب، تعداد حالت‌های بسیار کمتری نسبت به شرط حاصل‌جمع دارد!).`,
+        misconceptionHtml: `<strong>بدفهمی شایع:</strong> شروع کردن لیست از شرط جمع (مثلاً نوشتن همه ۳ عددهایی که جمعشان ۱۴ است؛ که ده‌ها حالت دارد) به جای شرط ضرب.<br><strong>اصلاح مفهومی:</strong> همیشه شرط محدودکننده‌تر (ضرب ۷۰) را پایه جدول قرار دهید و شرط دوم (جمع ۱۴) را به عنوان ابزار حذف به کار ببرید.`,
+        sampadHtml: `<strong>نکته سمپادی:</strong> برای اطمینان از این‌که در تجزیه حاصل‌ضرب هیچ حالتی را فراموش نکرده‌اید، عدد را به عوامل اول تجزیه کنید (مثلاً <bdi dir="ltr">$70 = 2 \\times 5 \\times 7$</bdi>) و همچنین حالت تکراری بودن عدد <bdi dir="ltr">$1$</bdi> (مثل <bdi dir="ltr">$1 \\times 1 \\times 70$</bdi>) را فراموش نکنید، مگر اینکه مسئله شرط «متمایز بودن» داشته باشد.`,
+        exampleProblem: `مجموع سن سه نفر <bdi dir="ltr">$14$</bdi> سال و حاصل‌ضرب سن آن‌ها <bdi dir="ltr">$70$</bdi> است. سن بزرگ‌ترین نفر چقدر است؟`,
+        exampleSteps: [
+          { label: `گام ۱: الگوسازی بر اساس شرط ضرب (<bdi dir="ltr">$70$</bdi>)`, text: `تمام حالت‌های سه‌تایی اعداد طبیعی با ضرب <bdi dir="ltr">$70$</bdi> را منظم می‌نویسیم: <bdi dir="ltr">$(1,1,70)$</bdi>، <bdi dir="ltr">$(1,2,35)$</bdi>، <bdi dir="ltr">$(1,5,14)$</bdi>، <bdi dir="ltr">$(1,7,10)$</bdi> و <bdi dir="ltr">$(2,5,7)$</bdi>.` },
+          { label: `گام ۲: بررسی جمع و حذف حالت‌های نامطلوب`, text: `<bdi dir="ltr">$1+1+70=72$</bdi> (حذف) | <bdi dir="ltr">$1+2+35=38$</bdi> (حذف) | <bdi dir="ltr">$1+5+14=20$</bdi> (حذف) | <bdi dir="ltr">$1+7+10=18$</bdi> (حذف).` },
+          { label: `گام ۳: یافتن حالت مطلوب`, text: `حالت پنجم یعنی <bdi dir="ltr">$2 \\times 5 \\times 7 = 70$</bdi> دارای جمع <bdi dir="ltr">$2 + 5 + 7 = 14$</bdi> است و تمام شرط‌های مسئله را برآورده می‌کند.` },
+          { label: `گام ۴: پاسخ به خواسته دقیق مسئله`, text: `مسئله سن بزرگ‌ترین نفر را پرسیده است؛ بین سن‌های <bdi dir="ltr">$2, 5, 7$</bdi>، سن بزرگ‌ترین نفر برابر <strong><bdi dir="ltr">$7$</bdi> سال</strong> است.` }
+        ],
+        labId: `lab-3`,
+        quiz: [
+          {
+            tag: `سوال امتحانی پرتکرار`,
+            q: `در مسئله «سن سه نفر با حاصل‌ضرب <bdi dir="ltr">$36$</bdi> و مجموع <bdi dir="ltr">$13$</bdi>»، کدام گروه سنی پس از حذف حالت‌های نامطلوب باقی می‌ماند (با فرض اینکه دو نفر هم‌سن نباشند یا بزرگ‌ترین یکتا باشد)؟`,
+            opts: [`<bdi dir="ltr">$1, 6, 6$</bdi>`, `<bdi dir="ltr">$2, 2, 9$</bdi>`, `<bdi dir="ltr">$1, 4, 9$</bdi>`, `<bdi dir="ltr">$3, 3, 4$</bdi>`],
+            ans: 1,
+            fb: `بررسی جمع‌ها: ۱+۶+۶=۱۳ و ۲+۲+۹=۱۳؛ اما اگر بزرگ‌ترین یکتا باشد، در (۱،۶،۶) دو نفر بزرگ‌ترین‌اند پس حذف می‌شود و <bdi dir="ltr">$2, 2, 9$</bdi> با بزرگ‌ترین سن ۹ باقی می‌ماند.`
+          },
+          {
+            tag: `مفهومی`,
+            q: `راهبرد «حذف حالت‌های نامطلوب» به طور مستقیم به کدام راهبرد وابسته است؟`,
+            opts: [`رسم شکل`, `الگوسازی`, `روش‌های نمادین`, `زیرمسئله`],
+            ans: 1,
+            fb: `در این راهبرد ابتدا با الگوسازی تمام حالت‌های ممکن را فهرست می‌کنیم و سپس موارد ناسازگار را حذف می‌نماییم.`
+          },
+          {
+            tag: `پرتکرار نوبت اول`,
+            q: `عددی دو رقمی از <bdi dir="ltr">$30$</bdi> کوچک‌تر و مضرب <bdi dir="ltr">$5$</bdi> است. اگر مجموع ارقام آن <bdi dir="ltr">$7$</bdi> باشد، آن عدد کدام است؟`,
+            opts: [`<bdi dir="ltr">$15$</bdi>`, `<bdi dir="ltr">$20$</bdi>`, `<bdi dir="ltr">$25$</bdi>`, `<bdi dir="ltr">$35$</bdi>`],
+            ans: 2,
+            fb: `اعداد دورقمی مضرب ۵ کمتر از ۳۰: ۱۰، ۱۵، ۲۰، ۲۵. با شرط مجموع ارقام ۷ فقط <bdi dir="ltr">$25$</bdi> باقی می‌ماند.`
+          },
+          {
+            tag: `سوال امتحانی`,
+            q: `دو عدد اول تک‌رقمی پیدا کنید که حاصل‌ضرب آن‌ها <bdi dir="ltr">$15$</bdi> نباشد و مجموع آن‌ها برابر <bdi dir="ltr">$10$</bdi> شود.`,
+            opts: [`<bdi dir="ltr">$2$</bdi> و <bdi dir="ltr">$8$</bdi>`, `<bdi dir="ltr">$3$</bdi> و <bdi dir="ltr">$7$</bdi>`, `<bdi dir="ltr">$5$</bdi> و <bdi dir="ltr">$5$</bdi>`, `<bdi dir="ltr">$1$</bdi> و <bdi dir="ltr">$9$</bdi>`],
+            ans: 1,
+            fb: `اعداد اول تک‌رقمی: ۲، ۳، ۵، ۷. حالت‌های با جمع ۱۰: (۳،۷) و (۵،۵). اگر هر دو متمایز باشند، پاسخ <bdi dir="ltr">$3$</bdi> و <bdi dir="ltr">$7$</bdi> است (با حذف ۲ و ۸ که ۸ اول نیست).`
+          },
+          {
+            tag: `تیزهوشانی`,
+            q: `برای یافتن دو عدد طبیعی با ضرب <bdi dir="ltr">$120$</bdi> و اختلاف <bdi dir="ltr">$7$</bdi>، شروع الگوسازی از کدام شرط سریع‌تر است؟`,
+            opts: [`نوشتن همه اعدادی که اختلافشان ۷ است (بی‌نهایت حالت)`, `نوشتن مقسوم‌علیه‌های جفتی عدد ۱۲۰`, `حدس زدن اعداد تصادفی`, `رسم ۱۲۰ نقطه`],
+            ans: 1,
+            fb: `شرط ضرب ۱۲۰ تعداد محدودی جفت طبیعی دارد؛ کافی است حالت‌های <bdi dir="ltr">$8 \\times 15 = 120$</bdi> را بررسی کنیم که اختلافشان ۷ است.`
+          }
+        ]
+      },
+      {
+        id: `lesson-4`,
+        numLabel: `هدف ۴ • راهبرد چهارم`,
+        title: `راهبرد الگویابی`,
+        shortTitle: `۴. الگویابی`,
+        lessonHtml: `
+          <p>در راهبرد <strong>الگویابی</strong>، با بررسی چند مرحله اول یک دنباله عددی یا هندسی، رابطه و قانون پنهان بین <strong>شماره مرحله</strong> و <strong>مقدار هر مرحله</strong> را کشف می‌کنیم.</p>
+          <p>قدرت این راهبرد آن است که بدون نیاز به رسم یا شمارش ده‌ها مرحله متوالی، می‌توانیم مرحله دهم، صدم یا $n$ام را با سرعت محاسبه کنیم.</p>
+        `,
+        tipHtml: `در الگوهای خطی (که در هر مرحله مقدار ثابتی اضافه می‌شود)، رابطه کلی همیشه به شکل «(مقدار تغییر در هر مرحله × شماره شکل) + بخش ثابت اولیه» است.`,
+        misconceptionHtml: `<strong>بدفهمی شایع:</strong> تناسب بستنِ اشتباه! مثلاً اگر شکل ۱ دارای <bdi dir="ltr">$4$</bdi> چوب‌کبریت است، دانش‌آموز گمان می‌کند شکل دهم <bdi dir="ltr">$10 \\times 4 = 40$</bdi> چوب‌کبریت دارد!<br><strong>اصلاح مفهومی:</strong> همیشه دقت کنید یک چوب‌کبریت در ابتدا مشترک است و در هر مرحله فقط <bdi dir="ltr">$3$</bdi> چوب‌کبریت اضافه می‌شود؛ پس در شکل دهم می‌شود <bdi dir="ltr">$3 \\times 10 + 1 = 31$</bdi>.`,
+        sampadHtml: `<strong>نکته سمپادی:</strong> اگر اختلاف جمله‌های متوالی یک دنباله ثابت نباشد، اختلاف دوم (اختلافِ اختلاف‌ها) را بررسی کنید! مثلاً در دنباله اعداد مثلثی <bdi dir="ltr">$1, 3, 6, 10, \\dots$</bdi> که هر بار به ترتیب <bdi dir="ltr">$+2, +3, +4$</bdi> اضافه می‌شود، جمله <bdi dir="ltr">$n$</bdi>ام برابر <bdi dir="ltr">$\\frac{n(n+1)}{2}$</bdi> است.`,
+        exampleProblem: `شکل دهم در الگوی چوب‌کبریت مقابل با چند چوب‌کبریت ساخته می‌شود؟ شکل ۱: <bdi dir="ltr">$4$</bdi> چوب‌کبریت، شکل ۲: <bdi dir="ltr">$7$</bdi> چوب‌کبریت، شکل ۳: <bdi dir="ltr">$10$</bdi> چوب‌کبریت.`,
+        exampleSteps: [
+          { label: `گام ۱: یافتن اختلاف بین مراحل`, text: `از شکل ۱ به ۲ و از ۲ به ۳، در هر مرحله دقیقاً <bdi dir="ltr">$3$</bdi> چوب‌کبریت اضافه شده است (<bdi dir="ltr">$4, 7, 10, \\dots$</bdi>).` },
+          { label: `گام ۲: تجزیه به بخش متغیر و بخش ثابت`, text: `شکل ۱ = <bdi dir="ltr">$3(1) + 1 = 4$</bdi> | شکل ۲ = <bdi dir="ltr">$3(2) + 1 = 7$</bdi> | شکل ۳ = <bdi dir="ltr">$3(3) + 1 = 10$</bdi>.` },
+          { label: `گام ۳: نوشتن رابطه کلی الگو`, text: `تعداد چوب‌کبریت‌ها برابر است با: <bdi dir="ltr">$(3 \\times \\text{شماره شکل}) + 1$</bdi>.` },
+          { label: `گام ۴: محاسبه برای شکل دهم`, text: `به جای شماره شکل عدد <bdi dir="ltr">$10$</bdi> را قرار می‌دهیم: <bdi dir="ltr">$(3 \\times 10) + 1 = 31$</bdi> چوب‌کبریت.` }
+        ],
+        labId: `lab-4`,
+        quiz: [
+          {
+            tag: `سوال امتحانی پرتکرار`,
+            q: `در الگوی عددی <bdi dir="ltr">$5, 9, 13, 17, \\dots$</bdi> جمله بیستم کدام است؟`,
+            opts: [`<bdi dir="ltr">$77$</bdi>`, `<bdi dir="ltr">$81$</bdi>`, `<bdi dir="ltr">$85$</bdi>`, `<bdi dir="ltr">$76$</bdi>`],
+            ans: 1,
+            fb: `در هر مرحله ۴ واحد اضافه می‌شود و بخش ثابت برابر ۱ است (<bdi dir="ltr">$4n + 1$</bdi>). برای جمله بیستم: <bdi dir="ltr">$4(20) + 1 = 81$</bdi>.`
+          },
+          {
+            tag: `سنجش بدفهمی`,
+            q: `در الگوی <bdi dir="ltr">$3, 6, 9, 12, \\dots$</bdi> عبارت کلی برای جمله <bdi dir="ltr">$n$</bdi>ام کدام است؟`,
+            opts: [`<bdi dir="ltr">$n + 3$</bdi>`, `<bdi dir="ltr">$3n$</bdi>`, `<bdi dir="ltr">$3n + 1$</bdi>`, `<bdi dir="ltr">$n^3$</bdi>`],
+            ans: 1,
+            fb: `هر جمله دقیقاً ۳ برابر شماره خودش است؛ پس رابطه کلی برابر <bdi dir="ltr">$3n$</bdi> است.`
+          },
+          {
+            tag: `پرتکرار نوبت اول`,
+            q: `در یک الگوی مثلث‌های متصل با چوب‌کبریت، شکل ۱ دارای <bdi dir="ltr">$3$</bdi>، شکل ۲ دارای <bdi dir="ltr">$5$</bdi> و شکل ۳ دارای <bdi dir="ltr">$7$</bdi> چوب‌کبریت است. شکل ۱۵ام چند چوب‌کبریت دارد؟`,
+            opts: [`<bdi dir="ltr">$30$</bdi>`, `<bdi dir="ltr">$31$</bdi>`, `<bdi dir="ltr">$33$</bdi>`, `<bdi dir="ltr">$29$</bdi>`],
+            ans: 1,
+            fb: `الگو به صورت <bdi dir="ltr">$2n + 1$</bdi> است. برای <bdi dir="ltr">$n = 15$</bdi> داریم: <bdi dir="ltr">$2(15) + 1 = 31$</bdi>.`
+          },
+          {
+            tag: `اعداد مربعی`,
+            q: `در الگوی <bdi dir="ltr">$1, 4, 9, 16, 25, \\dots$</bdi> شکل نهم چند نقطه دارد؟`,
+            opts: [`<bdi dir="ltr">$36$</bdi>`, `<bdi dir="ltr">$64$</bdi>`, `<bdi dir="ltr">$81$</bdi>`, `<bdi dir="ltr">$100$</bdi>`],
+            ans: 2,
+            fb: `این دنباله مربع اعداد طبیعی (<bdi dir="ltr">$n \\times n$</bdi>) است؛ پس شکل نهم برابر <bdi dir="ltr">$9 \\times 9 = 81$</bdi> نقطه دارد.`
+          },
+          {
+            tag: `تیزهوشانی`,
+            q: `در الگوی <bdi dir="ltr">$2, 6, 12, 20, 30, \\dots$</bdi> جمله دهم کدام است؟`,
+            opts: [`<bdi dir="ltr">$90$</bdi>`, `<bdi dir="ltr">$100$</bdi>`, `<bdi dir="ltr">$110$</bdi>`, `<bdi dir="ltr">$132$</bdi>`],
+            ans: 2,
+            fb: `هر جمله برابر حاصل‌ضرب شماره شکل در عدد بعدی آن است (<bdi dir="ltr">$n(n+1)$</bdi>): شکل اول <bdi dir="ltr">$1\\times 2$</bdi>، دوم <bdi dir="ltr">$2\\times 3$</bdi> ... دهم <bdi dir="ltr">$10 \\times 11 = 110$</bdi>.`
+          }
+        ]
+      },
+      {
+        id: `lesson-5`,
+        numLabel: `هدف ۵ • راهبرد پنجم`,
+        title: `راهبرد حدس و آزمایش`,
+        shortTitle: `۵. حدس و آزمایش`,
+        lessonHtml: `
+          <p>وقتی مسئله‌ای راه‌حل مستقیم ندارد یا هنوز روش‌های جبری آن را نخوانده‌ایم، با راهبرد <strong>حدس و آزمایش</strong> یک حدس منطقی و منظم می‌زنیم، آن را در شرایط مسئله امتحان می‌کنیم و سپس بر اساس نتیجه حدس اول، حدس بعدی را <strong>اصلاح</strong> می‌کنیم.</p>
+          <p>برای اینکه حدس‌هایمان پراکنده نباشند، حتماً نتایج هر حدس را در یک جدول ثبت می‌کنیم.</p>
+        `,
+        tipHtml: `بهترین نقطه شروع در مسائل مجموع دو گروه، انتخاب حالت <strong>نصف‌نصف (میانه)</strong> است. این کار تعداد گام‌های رسیدن به جواب را به حداقل می‌رساند.`,
+        misconceptionHtml: `<strong>بدفهمی شایع:</strong> حدس‌های تصادفی و بی‌هدف (مثلاً حدس زدن ۱ دوچرخه، بعد ۱۶ دوچرخه، بعد ۴ دوچرخه بدون توجه به نتیجه قبلی).<br><strong>اصلاح مفهومی:</strong> اگر خروجی حدس اول بیشتر از عدد خواسته شده بود، باید سهم گروهی که وزن/چرخ بیشتری دارد را کم و سهم گروه دیگر را زیاد کنید.`,
+        sampadHtml: `<strong>نکته سمپادی (روش جایگزینی):</strong> در مسئله دوچرخه و سه‌چرخه، وقتی در حدس <bdi dir="ltr">$(10, 10)$</bdi> تعداد چرخ‌ها <bdi dir="ltr">$50$</bdi> می‌شود (یعنی <bdi dir="ltr">$5$</bdi> چرخ اضافه داریم)، می‌دانیم با تبدیل هر سه‌چرخه به یک دوچرخه، دقیقاً <bdi dir="ltr">$3 - 2 = 1$</bdi> چرخ کم می‌شود؛ پس بی‌درنگ نتیجه می‌گیریم باید <bdi dir="ltr">$5$</bdi> سه‌چرخه را به دوچرخه تبدیل کنیم (<bdi dir="ltr">$15$</bdi> دوچرخه و <bdi dir="ltr">$5$</bdi> سه‌چرخه)!`,
+        exampleProblem: `در یک پارکینگ در مجموع <bdi dir="ltr">$20$</bdi> دستگاه دوچرخه و سه‌چرخه وجود دارد. اگر تعداد کل چرخ‌های آن‌ها <bdi dir="ltr">$45$</bdi> عدد باشد، چند دوچرخه و چند سه‌چرخه در پارکینگ است؟`,
+        exampleSteps: [
+          { label: `حدس اول (شروع از نصف‌نصف)`, text: `<bdi dir="ltr">$10$</bdi> دوچرخه و <bdi dir="ltr">$10$</bdi> سه‌چرخه: <bdi dir="ltr">$(10 \\times 2) + (10 \\times 3) = 20 + 30 = 50$</bdi> چرخ. (زیاد است؛ باید سه‌چرخه‌ها را کم کنیم).` },
+          { label: `حدس دوم (اصلاح جهت کاهش چرخ‌ها)`, text: `<bdi dir="ltr">$12$</bdi> دوچرخه و <bdi dir="ltr">$8$</bdi> سه‌چرخه: <bdi dir="ltr">$(12 \\times 2) + (8 \\times 3) = 24 + 24 = 48$</bdi> چرخ. (هنوز ۳ چرخ زیاد است؛ دوچرخه‌ها را بیشتر می‌کنیم).` },
+          { label: `حدس سوم (رسیدن به مقدار دقیق)`, text: `<bdi dir="ltr">$15$</bdi> دوچرخه و <bdi dir="ltr">$5$</bdi> سه‌چرخه: <bdi dir="ltr">$(15 \\times 2) + (5 \\times 3) = 30 + 15 = 45$</bdi> چرخ. (کاملاً درست است!).` },
+          { label: `گام ۴: بازگشت به عقب و کنترل`, text: `مجموع وسایل: <bdi dir="ltr">$15 + 5 = 20$</bdi> و مجموع چرخ‌ها: <bdi dir="ltr">$45$</bdi>. پس <strong>۱۵ دوچرخه و ۵ سه‌چرخه</strong> در پارکینگ است.` }
+        ],
+        labId: `lab-5`,
+        quiz: [
+          {
+            tag: `سوال امتحانی پرتکرار`,
+            q: `در مزرعه‌ای مجموعاً <bdi dir="ltr">$12$</bdi> مرغ و گوسفند وجود دارد. اگر تعداد کل پاهای آن‌ها <bdi dir="ltr">$34$</bdi> عدد باشد، چند گوسفند در مزرعه است؟`,
+            opts: [`<bdi dir="ltr">$5$</bdi> گوسفند`, `<bdi dir="ltr">$7$</bdi> گوسفند`, `<bdi dir="ltr">$6$</bdi> گوسفند`, `<bdi dir="ltr">$4$</bdi> گوسفند`],
+            ans: 0,
+            fb: `حدس نصف‌نصف: ۶ مرغ و ۶ گوسفند -> ۱۲ + ۲۴ = ۳۶ پا (۲ تا زیاد). یک گوسفند کم و مرغ زیاد می‌کنیم: ۷ مرغ و ۵ گوسفند -> ۱۴ + ۲۰ = ۳۴ پا. پاسخ: ۵ گوسفند.`
+          },
+          {
+            tag: `پرتکرار نوبت اول`,
+            q: `مجموع دو عدد <bdi dir="ltr">$28$</bdi> و اختلاف آن‌ها <bdi dir="ltr">$6$</bdi> است. عدد کوچک‌تر کدام است؟`,
+            opts: [`<bdi dir="ltr">$11$</bdi>`, `<bdi dir="ltr">$17$</bdi>`, `<bdi dir="ltr">$12$</bdi>`, `<bdi dir="ltr">$10$</bdi>`],
+            ans: 0,
+            fb: `با حدس و آزمایش روی اعدادی که جمعشان ۲۸ است: ۱۷ و ۱۱ دارای اختلاف <bdi dir="ltr">$17 - 11 = 6$</bdi> هستند. عدد کوچک‌تر ۱۱ است.`
+          },
+          {
+            tag: `سنجش بدفهمی`,
+            q: `در راهبرد حدس و آزمایش، اگر حدس اول جواب بسیار بزرگ‌تری از هدف بدهد، در مسئله دوچرخه و سه‌چرخه چه اصلاحی لازم است؟`,
+            opts: [`تعداد کل وسایل را کم کنیم`, `تعداد دوچرخه‌ها را افزایش و سه‌چرخه‌ها را کاهش دهیم`, `تعداد سه‌چرخه‌ها را افزایش دهیم`, `مجدداً یک حدس تصادفی بزنیم`],
+            ans: 1,
+            fb: `چون سه‌چرخه چرخ بیشتری دارد، برای کم کردن مجموع چرخ‌ها باید تعداد دوچرخه‌ها را بیشتر و سه‌چرخه‌ها را کمتر کنیم.`
+          },
+          {
+            tag: `آزمون استاندارد`,
+            q: `در یک آزمون <bdi dir="ltr">$20$</bdi> سوالی، هر پاسخ صحیح <bdi dir="ltr">$5$</bdi> امتیاز مثبت و هر پاسخ غلط <bdi dir="ltr">$2$</bdi> امتیاز منفی دارد. اگر دانش‌آموزی به همه سوالات پاسخ داده و امتیاز <bdi dir="ltr">$65$</bdi> گرفته باشد، چند سوال را درست زده است؟`,
+            opts: [`<bdi dir="ltr">$13$</bdi>`, `<bdi dir="ltr">$14$</bdi>`, `<bdi dir="ltr">$15$</bdi>`, `<bdi dir="ltr">$16$</bdi>`],
+            ans: 2,
+            fb: `با حدس ۱۵ درست و ۵ غلط: <bdi dir="ltr">$15(5) - 5(2) = 75 - 10 = 65$</bdi>. پاسخ: ۱۵ سوال درست.`
+          },
+          {
+            tag: `تیزهوشانی`,
+            q: `سن پدر <bdi dir="ltr">$40$</bdi> سال و سن پسر <bdi dir="ltr">$10$</bdi> سال است. چند سال دیگر سن پدر دقیقاً <bdi dir="ltr">$3$</bdi> برابر سن پسر می‌شود؟`,
+            opts: [`<bdi dir="ltr">$5$</bdi> سال دیگر`, `<bdi dir="ltr">$6$</bdi> سال دیگر`, `<bdi dir="ltr">$10$</bdi> سال دیگر`, `<bdi dir="ltr">$4$</bdi> سال دیگر`],
+            ans: 0,
+            fb: `حدس ۵ سال دیگر: پدر ۴۵ و پسر ۱۵ ساله می‌شود (<bdi dir="ltr">$45 = 3 \\times 15$</bdi>). پاسخ: ۵ سال دیگر.`
+          }
+        ]
+      },
+      {
+        id: `lesson-6`,
+        numLabel: `هدف ۶ • راهبرد ششم`,
+        title: `راهبرد زیرمسئله`,
+        shortTitle: `۶. زیرمسئله`,
+        lessonHtml: `
+          <p>در برخورد با مسائل پیچیده و چندمرحله‌ای، به جای تلاش برای رسیدن یک‌باره به جواب نهایی، مسئله بزرگ را به چند <strong>مسئله کوچک‌تر و ساده‌تر (زیرمسئله)</strong> می‌شکنیم.</p>
+          <p>با حل گام‌به‌گام و متوالی هر زیرمسئله، پاسخ آن به عنوان داده جدید برای حل مرحله بعدی استفاده می‌شود تا به خواسته اصلی برسیم.</p>
+        `,
+        tipHtml: `برای یافتن زیرمسئله‌ها، از خود بپرسید: «برای اینکه جواب نهایی را حساب کنم، اول چه عدد میانی‌ای را باید بدانم؟»`,
+        misconceptionHtml: `<strong>بدفهمی شایع:</strong> قاطی کردن داده‌ها و اجرای یکباره تمام عملیات در ذهن که منجر به فراموش کردن یکی از ضریب‌ها (مثلاً فراموش کردن دو برابر کردن در پایان) می‌شود.<br><strong>اصلاح مفهومی:</strong> هر زیرمسئله را با یک عنوان مشخص بنویسید و کنار جواب آن واحد اندازه‌گیری (تومان، متر، کیلوگرم) را درج کنید.`,
+        sampadHtml: `<strong>نکته سمپادی:</strong> در مسائل خرید، سود و زیان یا مخلوط‌ها، همیشه زیرمسئله‌ها را به صورت زنجیره «داده‌ها ← مقدار میانی ۱ ← مقدار میانی ۲ ← هدف نهایی» طراحی کنید تا در مسائل ۶ یا ۷ مرحله‌ای نیز کوچک‌ترین خطایی رخ ندهد.`,
+        exampleProblem: `پس‌انداز هفتگی محمد <bdi dir="ltr">$30{,}000$</bdi> تومان است. او پس از <bdi dir="ltr">$5$</bdi> هفته پس‌انداز متوجه شد که این مقدار نصف قیمت کیفی است که قصد خرید آن را دارد. قیمت کیف چقدر است؟`,
+        exampleSteps: [
+          { label: `گام ۱: تشخیص مراحل مسئله`, text: `ابتدا باید کل پول جمع‌شده در ۵ هفته را بدانیم (زیرمسئله ۱) و سپس با استفاده از آن قیمت کل کیف را بیابیم (زیرمسئله ۲).` },
+          { label: `زیرمسئله ۱: مجموع پس‌انداز ۵ هفته`, text: `<bdi dir="ltr">$5 \\times 30{,}000 = 150{,}000$</bdi> تومان.` },
+          { label: `زیرمسئله ۲: قیمت کل کیف`, text: `چون <bdi dir="ltr">$150{,}000$</bdi> تومان نصف قیمت کیف است، قیمت کل برابر است با: <bdi dir="ltr">$2 \\times 150{,}000 = 300{,}000$</bdi> تومان.` },
+          { label: `گام ۴: بازگشت به عقب`, text: `نصف <bdi dir="ltr">$300{,}000$</bdi> تومان برابر <bdi dir="ltr">$150{,}000$</bdi> تومان است که با پس‌انداز ۵ هفته‌ای <bdi dir="ltr">$30{,}000$</bdi> تومانی سازگار است.` }
+        ],
+        labId: `lab-6`,
+        quiz: [
+          {
+            tag: `پرتکرار امتحانی`,
+            q: `فروشنده‌ای <bdi dir="ltr">$4$</bdi> جعبه خودکار ۱۲تایی را هر خودکار <bdi dir="ltr">$8{,}000$</bdi> تومان خرید و همه را دانه‌ای <bdi dir="ltr">$10{,}000$</bdi> تومان فروخت. سود کل او چقدر است؟`,
+            opts: [`<bdi dir="ltr">$48{,}000$</bdi> تومان`, `<bdi dir="ltr">$96{,}000$</bdi> تومان`, `<bdi dir="ltr">$80{,}000$</bdi> تومان`, `<bdi dir="ltr">$120{,}000$</bdi> تومان`],
+            ans: 1,
+            fb: `زیرمسئله ۱ (تعداد کل خودکارها): <bdi dir="ltr">$4 \\times 12 = 48$</bdi> | زیرمسئله ۲ (سود هر خودکار): <bdi dir="ltr">$10{,}000 - 8{,}000 = 2{,}000$</bdi> | سود کل: <bdi dir="ltr">$48 \\times 2{,}000 = 96{,}000$</bdi> تومان.`
+          },
+          {
+            tag: `مسئله خرید`,
+            q: `علی <bdi dir="ltr">$3$</bdi> دفتر به قیمت هر کدام <bdi dir="ltr">$25{,}000$</bdi> تومان و <bdi dir="ltr">$2$</bdi> مداد به قیمت هر کدام <bdi dir="ltr">$12{,}000$</bdi> تومان خرید. اگر یک اسکناس <bdi dir="ltr">$100{,}000$</bdi> تومانی بدهد، چقدر باقی‌مانده می‌گیرد؟`,
+            opts: [`<bdi dir="ltr">$1{,}000$</bdi> تومان`, `<bdi dir="ltr">$2{,}000$</bdi> تومان`, `<bdi dir="ltr">$9{,}000$</bdi> تومان`, `<bdi dir="ltr">$5{,}000$</bdi> تومان`],
+            ans: 0,
+            fb: `هزینه دفترها: <bdi dir="ltr">$75{,}000$</bdi>، هزینه مدادها: <bdi dir="ltr">$24{,}000$</bdi>. جمع کل: <bdi dir="ltr">$99{,}000$</bdi>. باقی‌مانده: <bdi dir="ltr">$100{,}000 - 99{,}000 = 1{,}000$</bdi> تومان.`
+          },
+          {
+            tag: `مسئله کتاب درسی`,
+            q: `کارگری روزی <bdi dir="ltr">$450{,}000$</bdi> تومان درآمد دارد و روزی <bdi dir="ltr">$150{,}000$</bdi> تومان خرج می‌کند. پس از چند روز می‌تواند دوچرخه‌ای به قیمت <bdi dir="ltr">$6{,}000{,}000$</bdi> تومان بخرد؟`,
+            opts: [`<bdi dir="ltr">$15$</bdi> روز`, `<bdi dir="ltr">$20$</bdi> روز`, `<bdi dir="ltr">$30$</bdi> روز`, `<bdi dir="ltr">$12$</bdi> روز`],
+            ans: 1,
+            fb: `زیرمسئله ۱ (پس‌انداز روزانه): <bdi dir="ltr">$450{,}000 - 150{,}000 = 300{,}000$</bdi>. زیرمسئله ۲: <bdi dir="ltr">$6{,}000{,}000 \\div 300{,}000 = 20$</bdi> روز.`
+          },
+          {
+            tag: `مفهومی`,
+            q: `هدف اصلی راهبرد «زیرمسئله» چیست؟`,
+            opts: [`پیدا کردن حالت‌های ممکن`, `تقسیم مسئله چندمرحله‌ای به چند سوال ساده‌تر و متوالی`, `کوچک کردن اعداد مسئله`, `جایگزین کردن عدد با متغیر`],
+            ans: 1,
+            fb: `زیرمسئله یک مسئله پیچیده و چندمرحله‌ای را به گام‌های ساده و پیاپی تبدیل می‌کند.`
+          },
+          {
+            tag: `تیزهوشانی`,
+            q: `در یک کلاس <bdi dir="ltr">$32$</bdi> نفری، <bdi dir="ltr">$18$</bdi> نفر عضو تیم فوتبال و <bdi dir="ltr">$16$</bdi> نفر عضو تیم والیبال هستند. اگر <bdi dir="ltr">$6$</bdi> نفر عضو هر دو تیم باشند، چند نفر در هیچ‌یک از این دو تیم نیستند؟`,
+            opts: [`<bdi dir="ltr">$2$</bdi> نفر`, `<bdi dir="ltr">$4$</bdi> نفر`, `<bdi dir="ltr">$6$</bdi> نفر`, `<bdi dir="ltr">$8$</bdi> نفر`],
+            ans: 1,
+            fb: `زیرمسئله ۱ (اعضای حداقل یکی از دو تیم): <bdi dir="ltr">$18 + 16 - 6 = 28$</bdi> نفر. زیرمسئله ۲ (خارج از دو تیم): <bdi dir="ltr">$32 - 28 = 4$</bdi> نفر.`
+          }
+        ]
+      },
+      {
+        id: `lesson-7`,
+        numLabel: `هدف ۷ • راهبرد هفتم`,
+        title: `راهبرد حل مسئله ساده‌تر`,
+        shortTitle: `۷. حل مسئله ساده‌تر`,
+        lessonHtml: `
+          <p>وقتی با مسئله‌ای مواجه می‌شویم که اعداد بسیار بزرگ یا مراحل زیادی دارد (مثل محاسبه برای ۱۰، ۱۰۰ یا ۱۰۰۰)، ابتدا همان مسئله را با <strong>اعداد ساده‌تر و کوچک‌تر</strong> (مثل ۲، ۳ و ۴) حل می‌کنیم.</p>
+          <p>با مشاهده پاسخ‌های اولیه، یک الگو کشف می‌کنیم و سپس آن الگو را به مسئله اصلی با اعداد بزرگ <strong>تعمیم</strong> می‌دهیم.</p>
+        `,
+        tipHtml: `در راهبرد حل مسئله ساده‌تر، معمولاً بلافاصله پس از ساده‌سازی از راهبرد <strong>الگویابی</strong> برای کشف فرمول کلی استفاده می‌کنیم!`,
+        misconceptionHtml: `<strong>بدفهمی شایع:</strong> تغییر دادن «ساختار مسئله» هنگام ساده‌سازی، یا انتخاب تنها یک عدد کوچک (مثل ۲) و نتیجه‌گیری شتاب‌زده از آن.<br><strong>اصلاح مفهومی:</strong> حداقل برای سه حالت کوچک متوالی (<bdi dir="ltr">$n = 2, 3, 4$</bdi>) مسئله را دقیق حل کنید تا الگوی رشد آن کاملاً مطمئن باشد.`,
+        sampadHtml: `<strong>نکته سمپادی:</strong> مسائلی مثل «تعداد پاره‌خط‌های بین <bdi dir="ltr">$n$</bdi> نقطه غیرهم‌خط»، «تعداد دست دادن‌های <bdi dir="ltr">$n$</bdi> نفر در یک جلسه» و «تعداد بازی‌های یک لیگ تک‌حذفی/دوره‌ای» همگی یک ساختار مشترک دارند و با فرمول طلایی <bdi dir="ltr">$\\frac{n(n-1)}{2}$</bdi> حل می‌شوند.`,
+        exampleProblem: `اگر <bdi dir="ltr">$10$</bdi> نقطه داشته باشیم که هیچ سه تای آن‌ها روی یک خط راست نباشند، با وصل کردن آن‌ها دو به دو، چند پاره‌خط به وجود می‌آید؟`,
+        exampleSteps: [
+          { label: `گام ۱: ساده‌سازی برای ۲ و ۳ نقطه`, text: `برای <bdi dir="ltr">$2$</bdi> نقطه: <bdi dir="ltr">$1$</bdi> پاره‌خط. برای <bdi dir="ltr">$3$</bdi> نقطه: <bdi dir="ltr">$1 + 2 = 3$</bdi> پاره‌خط.` },
+          { label: `گام ۲: بررسی برای ۴ نقطه`, text: `برای <bdi dir="ltr">$4$</bdi> نقطه: نقطه چهارم به ۳ نقطه قبلی وصل می‌شود؛ پس <bdi dir="ltr">$1 + 2 + 3 = 6$</bdi> پاره‌خط ساخته می‌شود.` },
+          { label: `گام ۳: کشف الگو برای n نقطه`, text: `برای <bdi dir="ltr">$n$</bdi> نقطه، تعداد پاره‌خط‌ها برابر مجموع اعداد <bdi dir="ltr">$1$</bdi> تا <bdi dir="ltr">$n - 1$</bdi> یا همان فرمول <bdi dir="ltr">$\\frac{n(n-1)}{2}$</bdi> است.` },
+          { label: `گام ۴: تعمیم به ۱۰ نقطه`, text: `<bdi dir="ltr">$1 + 2 + 3 + \\dots + 9 = \\frac{10 \\times 9}{2} = 45$</bdi> پاره‌خط.` }
+        ],
+        labId: `lab-7`,
+        quiz: [
+          {
+            tag: `سوال آزمونک منبع`,
+            q: `حاصل عبارت <bdi dir="ltr">$\\frac{1}{2} + \\frac{1}{4} + \\frac{1}{8} + \\frac{1}{16} + \\frac{1}{32} + \\frac{1}{64}$</bdi> با راهبرد حل مسئله ساده‌تر کدام است؟`,
+            opts: [`<bdi dir="ltr">$\\frac{62}{64}$</bdi>`, `<bdi dir="ltr">$\\frac{63}{64}$</bdi>`, `<bdi dir="ltr">$\\frac{65}{64}$</bdi>`, `<bdi dir="ltr">$1$</bdi>`],
+            ans: 1,
+            fb: `۱ جمله: <bdi dir="ltr">$\\frac{1}{2}$</bdi>، ۲ جمله: <bdi dir="ltr">$\\frac{3}{4}$</bdi>، ۳ جمله: <bdi dir="ltr">$\\frac{7}{8}$</bdi>. صورت همیشه ۱ واحد کمتر از مخرج آخر است؛ پس حاصل برابر <bdi dir="ltr">$\\frac{63}{64}$</bdi> است.`
+          },
+          {
+            tag: `پرتکرار امتحانی`,
+            q: `در یک جلسه <bdi dir="ltr">$8$</bdi> نفر حضور دارند و هر نفر با همه افراد دیگر دقیقاً یک بار دست می‌دهد. در مجموع چند دست دادن اتفاق می‌افتد؟`,
+            opts: [`<bdi dir="ltr">$56$</bdi>`, `<bdi dir="ltr">$28$</bdi>`, `<bdi dir="ltr">$64$</bdi>`, `<bdi dir="ltr">$21$</bdi>`],
+            ans: 1,
+            fb: `مانند وصل کردن ۸ نقطه غیرهم‌خط: <bdi dir="ltr">$1 + 2 + \\dots + 7 = \\frac{8 \\times 7}{2} = 28$</bdi> دست دادن.`
+          },
+          {
+            tag: `سوال کتاب درسی`,
+            q: `حاصل جمع اعداد طبیعی فرد از <bdi dir="ltr">$1$</bdi> تا <bdi dir="ltr">$19$</bdi> (<bdi dir="ltr">$1 + 3 + 5 + \\dots + 19$</bdi>) کدام است؟`,
+            opts: [`<bdi dir="ltr">$90$</bdi>`, `<bdi dir="ltr">$100$</bdi>`, `<bdi dir="ltr">$121$</bdi>`, `<bdi dir="ltr">$81$</bdi>`],
+            ans: 1,
+            fb: `با حل ساده‌تر: مجموع ۲ عدد فرد اول = <bdi dir="ltr">$1+3=4=2^2$</bdi>، ۳ عدد اول = <bdi dir="ltr">$9=3^2$</bdi>. از ۱ تا ۱۹ دقیقاً ۱۰ عدد فرد داریم؛ پس جمع = <bdi dir="ltr">$10^2 = 100$</bdi>.`
+          },
+          {
+            tag: `پرتکرار نوبت اول`,
+            q: `رقم یکان حاصل عدد <bdi dir="ltr">$2^{13}$</bdi> (یعنی <bdi dir="ltr">$13$</bdi> بار ضرب عدد <bdi dir="ltr">$2$</bdi> در خودش) چیست؟`,
+            opts: [`<bdi dir="ltr">$2$</bdi>`, `<bdi dir="ltr">$4$</bdi>`, `<bdi dir="ltr">$6$</bdi>`, `<bdi dir="ltr">$8$</bdi>`],
+            ans: 0,
+            fb: `یکان توان‌های ۲ به ترتیب تکرار می‌شود: <bdi dir="ltr">$2, 4, 8, 6, 2, 4, 8, 6, \\dots$</bdi> (دوره ۴تایی). باقیمانده تقسیم ۱۳ بر ۴ برابر ۱ است، پس یکان <bdi dir="ltr">$2$</bdi> می‌شود.`
+          },
+          {
+            tag: `تیزهوشانی`,
+            q: `با رسم چند قطر از یک رأس در یک ۱۰ضلعی محدب، این شکل به چند مثلث تقسیم می‌شود؟`,
+            opts: [`<bdi dir="ltr">$7$</bdi> مثلث`, `<bdi dir="ltr">$8$</bdi> مثلث`, `<bdi dir="ltr">$9$</bdi> مثلث`, `<bdi dir="ltr">$10$</bdi> مثلث`],
+            ans: 1,
+            fb: `با ساده‌سازی: ۴ضلعی ← ۲ مثلث، ۵ضلعی ← ۳ مثلث، ۶ضلعی ← ۴ مثلث. برای <bdi dir="ltr">$n$</bdi>ضلعی: <bdi dir="ltr">$n - 2$</bdi> مثلث؛ پس <bdi dir="ltr">$10 - 2 = 8$</bdi> مثلث.`
+          }
+        ]
+      },
+      {
+        id: `lesson-8`,
+        numLabel: `هدف ۸ • راهبرد هشتم`,
+        title: `راهبرد روش‌های نمادین`,
+        shortTitle: `۸. روش‌های نمادین`,
+        lessonHtml: `
+          <p>در راهبرد <strong>روش‌های نمادین</strong>، عبارت‌های کلامی مسئله را به زبان کوتاه و دقیق ریاضی یعنی <strong>نمادها، متغیرها (مثل <bdi dir="ltr">$x$</bdi>)، معادلات جبری یا مدل‌سازی هندسی</strong> تبدیل می‌کنیم.</p>
+          <p>این راهبرد پلی است میان تفکر حسابی دوره ابتدایی و جبر قدرتمند دوره متوسطه.</p>
+        `,
+        tipHtml: `برای تبدیل جمله فارسی به معادله: به جای عدد مجهول <bdi dir="ltr">$x$</bdi> بگذارید، «برابر شدن» را علامت <bdi dir="ltr">$=$</bdi>، «افزودن» را <bdi dir="ltr">$+$</bdi> و «کم کردن از آن» را <bdi dir="ltr">$-$</bdi> بنویسید.`,
+        misconceptionHtml: `<strong>بدفهمی شایع:</strong> جابه‌جا نوشتن ترتیب تفریق (مثلاً نوشتن <bdi dir="ltr">$5 - 3x$</bdi> به جای <bdi dir="ltr">$3x - 5$</bdi> برای عبارت «۵ واحد از ۳ برابر عددی کم کردیم»)!<br><strong>اصلاح مفهومی:</strong> همیشه عبارتی که «از آن» کم می‌شود سمت چپ تفریق (اول) قرار می‌گیرد.`,
+        sampadHtml: `<strong>نکته سمپادی:</strong> اگر دو عدد یا چند عدد «متوالی» باشند، با یک متغیر نمایش داده می‌شوند: اعداد صحیح متوالی (<bdi dir="ltr">$x, x+1, x+2$</bdi>) و اعداد زوج یا فرد متوالی (<bdi dir="ltr">$x, x+2, x+4$</bdi>). همچنین همیشه پاسخ کسری را بدون ترس از کسری بودن، در مرحله بازگشت به عقب امتحان کنید!`,
+        exampleProblem: `عددی را <bdi dir="ltr">$3$</bdi> برابر کردیم و <bdi dir="ltr">$5$</bdi> واحد از آن کم کردیم؛ حاصل برابر <bdi dir="ltr">$32$</bdi> شد. عدد مورد نظر چیست؟`,
+        exampleSteps: [
+          { label: `گام ۱: نام‌گذاری متغیر`, text: `عدد مجهول را با نماد <bdi dir="ltr">$x$</bdi> نشان می‌دهیم.` },
+          { label: `گام ۲: ترجمه کلام به معادله نمادین`, text: `سه برابر عدد می‌شود <bdi dir="ltr">$3x$</bdi> و ۵ واحد کمتر از آن می‌شود <bdi dir="ltr">$3x - 5$</bdi>. پس معادله برابر است با: <bdi dir="ltr">$3x - 5 = 32$</bdi>.` },
+          { label: `گام ۳: حل معادله به روش تعادلی`, text: `به دو طرف ۵ اضافه می‌کنیم: <bdi dir="ltr">$3x = 32 + 5 = 37$</bdi>. سپس دو طرف را بر ۳ تقسیم می‌کنیم: <bdi dir="ltr">$x = \\frac{37}{3}$</bdi>.` },
+          { label: `گام ۴: بازگشت به عقب (جایگذاری)`, text: `<bdi dir="ltr">$3 \\times \\frac{37}{3} - 5 = 37 - 5 = 32$</bdi>. پاسخ کسری <bdi dir="ltr">$\\frac{37}{3}$</bdi> کاملاً صحیح است!` }
+        ],
+        labId: `lab-8`,
+        quiz: [
+          {
+            tag: `سوال آزمونک منبع`,
+            q: `سه عدد صحیح زوج متوالی پیدا کنید که حاصل‌جمع آن‌ها <bdi dir="ltr">$42$</bdi> شود. کوچک‌ترین آن‌ها کدام است؟`,
+            opts: [`<bdi dir="ltr">$10$</bdi>`, `<bdi dir="ltr">$12$</bdi>`, `<bdi dir="ltr">$14$</bdi>`, `<bdi dir="ltr">$16$</bdi>`],
+            ans: 1,
+            fb: `<bdi dir="ltr">$x + (x+2) + (x+4) = 42 \\implies 3x + 6 = 42 \\implies 3x = 36 \\implies x = 12$</bdi>. پس اعداد ۱۲، ۱۴ و ۱۶ هستند و کوچک‌ترین آن‌ها ۱۲ است.`
+          },
+          {
+            tag: `پرتکرار امتحانی`,
+            q: `اگر نصف عددی را با <bdi dir="ltr">$7$</bdi> جمع کنیم، حاصل <bdi dir="ltr">$19$</bdi> می‌شود. آن عدد چیست؟`,
+            opts: [`<bdi dir="ltr">$12$</bdi>`, `<bdi dir="ltr">$24$</bdi>`, `<bdi dir="ltr">$26$</bdi>`, `<bdi dir="ltr">$6$</bdi>`],
+            ans: 1,
+            fb: `معادله: <bdi dir="ltr">$\\frac{x}{2} + 7 = 19 \\implies \\frac{x}{2} = 12 \\implies x = 24$</bdi>.`
+          },
+          {
+            tag: `سنجش بدفهمی`,
+            q: `کدام معادله بیانگر عبارت «اگر از <bdi dir="ltr">$4$</bdi> برابر عددی <bdi dir="ltr">$9$</bdi> واحد کم کنیم، برابر <bdi dir="ltr">$23$</bdi> می‌شود» است؟`,
+            opts: [`<bdi dir="ltr">$9 - 4x = 23$</bdi>`, `<bdi dir="ltr">$4(x - 9) = 23$</bdi>`, `<bdi dir="ltr">$4x - 9 = 23$</bdi>`, `<bdi dir="ltr">$4x + 9 = 23$</bdi>`],
+            ans: 2,
+            fb: `۴ برابر عدد یعنی <bdi dir="ltr">$4x$</bdi> و کم کردن ۹ از آن یعنی <bdi dir="ltr">$4x - 9 = 23$</bdi>.`
+          },
+          {
+            tag: `پرتکرار نوبت اول`,
+            q: `محیط یک مثلث متساوی‌الساقین <bdi dir="ltr">$25\\text{ cm}$</bdi> است. اگر طول هر ساق <bdi dir="ltr">$2\\text{ cm}$</bdi> از قاعده بزرگ‌تر باشد، طول قاعده چقدر است؟`,
+            opts: [`<bdi dir="ltr">$7\\text{ cm}$</bdi>`, `<bdi dir="ltr">$9\\text{ cm}$</bdi>`, `<bdi dir="ltr">$5\\text{ cm}$</bdi>`, `<bdi dir="ltr">$8\\text{ cm}$</bdi>`],
+            ans: 0,
+            fb: `قاعده = <bdi dir="ltr">$x$</bdi>، ساق = <bdi dir="ltr">$x+2$</bdi>. محیط: <bdi dir="ltr">$x + (x+2) + (x+2) = 25 \\implies 3x + 4 = 25 \\implies 3x = 21 \\implies x = 7$</bdi>.`
+          },
+          {
+            tag: `تیزهوشانی`,
+            q: `سه عدد متوالی طبیعی با جمع <bdi dir="ltr">$63$</bdi> داریم. حاصل‌ضرب کوچک‌ترین و بزرگ‌ترین عدد کدام است؟`,
+            opts: [`<bdi dir="ltr">$420$</bdi>`, `<bdi dir="ltr">$440$</bdi>`, `<bdi dir="ltr">$399$</bdi>`, `<bdi dir="ltr">$462$</bdi>`],
+            ans: 1,
+            fb: `<bdi dir="ltr">$x + (x+1) + (x+2) = 63 \\implies 3x + 3 = 63 \\implies x = 20$</bdi>. اعداد ۲۰، ۲۱ و ۲۲ هستند. ضرب کوچک‌ترین و بزرگ‌ترین: <bdi dir="ltr">$20 \\times 22 = 440$</bdi>.`
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 3. FINAL 10-QUESTION BLOOM'S TAXONOMY EXAM
+    // =========================================================================
+    const BLOOM_LEVELS = [
+      { key: `remember`, label: `۱. دانش (یادآوری)` },
+      { key: `understand`, label: `۲. درک و فهم` },
+      { key: `apply`, label: `۳. کاربرد` },
+      { key: `analyze`, label: `۴. تحلیل` },
+      { key: `evaluate`, label: `۵. ارزشیابی` },
+      { key: `create`, label: `۶. آفرینش (خلاقیت)` }
+    ];
+
+    const BLOOM_EXAM = [
+      {
+        bloomKey: `remember`,
+        bloomLabel: `سطح دانش`,
+        q: `ترتیب صحیح مراحل چهارگانه حل مسئله (چارچوب تفکر ریاضی) کدام است؟`,
+        opts: [
+          `انتخاب راهبرد ← فهمیدن مسئله ← حل کردن ← بازگشت به عقب`,
+          `فهمیدن مسئله ← انتخاب راهبرد ← حل کردن ← بازگشت به عقب`,
+          `فهمیدن مسئله ← حل کردن ← بازگشت به عقب ← انتخاب راهبرد`,
+          `رسم شکل ← الگوسازی ← محاسبه با ماشین‌حساب ← بررسی`
+        ],
+        ans: 1,
+        fb: `گام‌های منطقی حل مسئله به ترتیب عبارت‌اند از: ۱) فهمیدن مسئله، ۲) انتخاب راهبرد مناسب، ۳) حل کردن، ۴) بازگشت به عقب.`
+      },
+      {
+        bloomKey: `remember`,
+        bloomLabel: `سطح دانش`,
+        q: `استفاده از کدام ابزار در فعالیت‌ها و مسئله‌های فصل اول ریاضی هفتم برای تمرکز بر فرآیند تفکر مجاز شمرده شده است؟`,
+        opts: [`جدول ضرب کاغذی`, `ماشین‌حساب`, `نقاله مهندسی`, `کامپیوتر برنامه‌نویسی`],
+        ans: 1,
+        fb: `در فصل اول برای جلوگیری از اتلاف وقت روی محاسبات عددی طولانی، دانش‌آموزان مجاز به استفاده از ماشین‌حساب هستند.`
+      },
+      {
+        bloomKey: `understand`,
+        bloomLabel: `سطح درک و فهم`,
+        q: `منظور از «تفکر نظام‌دار» در راهبرد الگوسازی چیست؟`,
+        opts: [
+          `نوشتن همه حالت‌های به ذهن رسیده بدون ترتیب`,
+          `استفاده از معادله جبری به جای جدول`,
+          `فهرست کردن تمام حالت‌های ممکن با یک نظم صعودی یا نزولی تا حالتی جا نیفتد یا تکراری نشود`,
+          `حذف کردن همه جواب‌های زوج`
+        ],
+        ans: 2,
+        fb: `در تفکر نظام‌دار (الگوسازی) با ترتیب مشخصی همه حالت‌ها را می‌نویسیم تا هم پوششی کامل داشته باشیم و هم تکراری ننویسیم.`
+      },
+      {
+        bloomKey: `understand`,
+        bloomLabel: `سطح درک و فهم`,
+        q: `چرا در مسئله قورباغه داخل چاه ۹ متری (صعود ۳م، سقوط ۲م)، پاسخ ۹ جهش نیست بلکه ۷ جهش است؟`,
+        opts: [
+          `چون قورباغه در جهش‌های فرد سریع‌تر می‌پرد`,
+          `چون در جهش هفتم از ۶ متری به لبه ۹ متری می‌رسد و بعد از خروج دیگر لیز نمی‌خورد`,
+          `چون عمق چاه از وسط نصف می‌شود`,
+          `چون در جهش اول لیز نمی‌خورد`
+        ],
+        ans: 1,
+        fb: `به محض رسیدن به لبه چاه در اوج جهش هفتم (۶+۳=۹)، قورباغه از چاه بیرون آمده و مرحله سقوط دیگر اتفاق نمی‌افتد.`
+      },
+      {
+        bloomKey: `apply`,
+        bloomLabel: `سطح کاربرد`,
+        q: `اگر در الگوی چوب‌کبریتِ <bdi dir="ltr">$4, 7, 10, 13, \\dots$</bdi> پیش برویم، شکل بیستم با چند چوب‌کبریت ساخته می‌شود؟`,
+        opts: [`<bdi dir="ltr">$60$</bdi>`, `<bdi dir="ltr">$61$</bdi>`, `<bdi dir="ltr">$64$</bdi>`, `<bdi dir="ltr">$58$</bdi>`],
+        ans: 1,
+        fb: `رابطه الگو <bdi dir="ltr">$3n + 1$</bdi> است؛ پس برای شکل بیستم داریم: <bdi dir="ltr">$3(20) + 1 = 61$</bdi> چوب‌کبریت.`
+      },
+      {
+        bloomKey: `apply`,
+        bloomLabel: `سطح کاربرد`,
+        q: `سه عدد طبیعی فرد متوالی پیدا کنید که مجموع آن‌ها <bdi dir="ltr">$57$</bdi> باشد. بزرگ‌ترین آن‌ها کدام است؟`,
+        opts: [`<bdi dir="ltr">$17$</bdi>`, `<bdi dir="ltr">$19$</bdi>`, `<bdi dir="ltr">$21$</bdi>`, `<bdi dir="ltr">$23$</bdi>`],
+        ans: 2,
+        fb: `با روش نمادین: <bdi dir="ltr">$x + (x+2) + (x+4) = 57 \\implies 3x + 6 = 57 \\implies 3x = 51 \\implies x = 17$</bdi>. سه عدد ۱۷، ۱۹ و ۲۱ هستند؛ پس بزرگ‌ترین ۲۱ است.`
+      },
+      {
+        bloomKey: `analyze`,
+        bloomLabel: `سطح تحلیل`,
+        q: `مجموع سن سه خواهر <bdi dir="ltr">$16$</bdi> و حاصل‌ضرب سن آن‌ها <bdi dir="ltr">$36$</bdi> است. دانش‌آموزی با بررسی حالت‌ها فقط سه‌تایی‌های با ضرب <bdi dir="ltr">$36$</bdi> را نوشت و حالت <bdi dir="ltr">$(2, 2, 9)$</bdi> را به خاطر تکراری بودن عدد <bdi dir="ltr">$2$</bdi> حذف کرد و در نهایت جواب <bdi dir="ltr">$(1, 4, 9)$</bdi> را گزارش داد. خطای تحلیلی او کجاست؟`,
+        opts: [
+          `مجموع <bdi dir="ltr">$1+4+9=14$</bdi> است و برابر <bdi dir="ltr">$16$</bdi> نیست؛ همچنین برای <bdi dir="ltr">$16$</bdi> حالت مطلوب <bdi dir="ltr">$(1, 3, 12)$</bdi> را فراموش کرده است!`,
+          `ضرب ۳، ۱ و ۱۲ برابر ۳۶ نمی‌شود`,
+          `در سن خواهرها نمی‌تواند عدد ۱ باشد`,
+          `هیچ خطایی نکرده است`
+        ],
+        ans: 0,
+        fb: `با بررسی دقیق تجزیه ۳۶: <bdi dir="ltr">$1+3+12=16$</bdi> و <bdi dir="ltr">$1\\times 3\\times 12=36$</bdi> است. هم جمع حالت (۱،۴،۹) غلط بررسی شده و هم حالت (۱،۳،۱۲) در الگوسازی جا افتاده است.`
+      },
+      {
+        bloomKey: `analyze`,
+        bloomLabel: `سطح تحلیل`,
+        q: `برای یافتن تعداد کل مستطیل‌های داخل یک ردیف متشکل از <bdi dir="ltr">$12$</bdi> مربع کوچک در کنار هم، کدام ترکیب راهبردها سریع‌ترین تحلیل را ارائه می‌دهد؟`,
+        opts: [
+          `نقاشی کشیدن ۱۲ مربع و شمردن چشمی`,
+          `حل مسئله ساده‌تر (برای ۱، ۲ و ۳ مربع) + الگویابی (<bdi dir="ltr">$1 + 2 + \\dots + 12$</bdi>)`,
+          `حدس و آزمایش تصادفی`,
+          `حذف حالت‌های نامطلوب با ماشین‌حساب`
+        ],
+        ans: 1,
+        fb: `با حل مسئله ساده‌تر برای ۱ مربع (۱)، ۲ مربع (۱+۲=۳) و ۳ مربع (۱+۲+۳=۶)، الگوی مجموع اعداد <bdi dir="ltr">$1$</bdi> تا <bdi dir="ltr">$12$</bdi> کشف می‌شود (<bdi dir="ltr">$78$</bdi> مستطیل).`
+      },
+      {
+        bloomKey: `evaluate`,
+        bloomLabel: `سطح ارزشیابی`,
+        q: `یک دانش‌آموز برای حل مسئله «پارکینگ با <bdi dir="ltr">$100$</bdi> دوچرخه و سه‌چرخه و <bdi dir="ltr">$240$</bdi> چرخ»، حدس اول خود را <bdi dir="ltr">$10$</bdi> دوچرخه و <bdi dir="ltr">$90$</bdi> سه‌چرخه می‌زند و دیگری حدس اول را <bdi dir="ltr">$50$</bdi> دوچرخه و <bdi dir="ltr">$50$</bdi> سه‌چرخه انتخاب می‌کند. کدام شروع کارآمدتر است و چرا؟`,
+        opts: [
+          `شروع اولی بهتر است چون سه‌چرخه بیشتر دارد`,
+          `شروع دومی (نصف‌نصف: ۵۰ و ۵۰) کارآمدتر است چون بازه جستجو را از وسط می‌شکند و تعداد اصلاح‌ها را به حداقل می‌رساند`,
+          `هر دو دقیقاً به یک تعداد مرحله نیاز دارند`,
+          `این مسئله اصلاً با حدس و آزمایش قابل حل نیست`
+        ],
+        ans: 1,
+        fb: `شروع از نقطه میانی (۵۰، ۵۰) در راهبرد حدس و آزمایش همیشه بهترین نقطه تکیه برای رسیدن سریع به جواب است (<bdi dir="ltr">$250$</bdi> چرخ، فقط ۱۰ تا بیشتر، پس ۶۰ دوچرخه و ۴۰ سه‌چرخه!).`
+      },
+      {
+        bloomKey: `create`,
+        bloomLabel: `سطح آفرینش`,
+        q: `با الهام از راهبردهای این فصل، اگر مجموع کسرهای زیر تا <bdi dir="ltr">$n$</bdi> جمله ادامه یابد، فرمول کلی و خلاقانه آن بر حسب <bdi dir="ltr">$n$</bdi> کدام است؟<br><bdi dir="ltr">$\\frac{1}{1\\times 2} + \\frac{1}{2\\times 3} + \\frac{1}{3\\times 4} + \\dots + \\frac{1}{n(n+1)}$</bdi>`,
+        opts: [
+          `<bdi dir="ltr">$\\frac{n}{n+2}$</bdi>`,
+          `<bdi dir="ltr">$\\frac{n}{n+1}$</bdi>`,
+          `<bdi dir="ltr">$\\frac{n+1}{n}$</bdi>`,
+          `<bdi dir="ltr">$\\frac{1}{n+1}$</bdi>`
+        ],
+        ans: 1,
+        fb: `با حل مسئله ساده‌تر و الگویابی: ۱ جمله = <bdi dir="ltr">$\\frac{1}{2}$</bdi>، ۲ جمله = <bdi dir="ltr">$\\frac{1}{2}+\\frac{1}{6}=\\frac{2}{3}$</bdi>، ۳ جمله = <bdi dir="ltr">$\\frac{2}{3}+\\frac{1}{12}=\\frac{3}{4}$</bdi>. پس مجموع <bdi dir="ltr">$n$</bdi> جمله دقیقاً برابر <bdi dir="ltr">$\\frac{n}{n+1}$</bdi> است!`
+      }
+    ];
+
+    // =========================================================================
+    // 4. APPLICATION STATE
+    // =========================================================================
+    const appState = {
+      selectedMindNode: `root`,
+      exampleStepsShown: {}, // lessonId -> number of steps shown (1..N)
+      lessonQuizAnswers: {}, // `${lessonId}_${qIdx}` -> selected option idx
+      bloomAnswers: {},      // `qIdx` -> selected option idx
+      bloomSubmitted: false,
+      labs: {
+        polyaScenario: 0,
+        frogDepth: 9,
+        frogUp: 3,
+        frogDown: 2,
+        frogStep: 0,
+        modelMode: `prod24`,
+        elimCond: `all`,
+        patternType: `squares`,
+        patternN: 4,
+        parkBikes: 10,
+        parkHistory: [],
+        subWeekly: 30000,
+        subWeeks: 5,
+        subRatio: 2,
+        simplePoints: 5,
+        symEq: `eq1`,
+        symStage: 0
+      }
+    };
+
+    // Initialize default step = 1 for all examples
+    LESSONS.forEach(l => {
+      appState.exampleStepsShown[l.id] = 1;
+    });
+
+    function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        window.notebookAppApi.setAppState(appState).catch(() => {});
+      }
+    }
+
+    // =========================================================================
+    // 5. RENDERING HELPERS & KATEX
+    // =========================================================================
+    function toPersianDigits(val) {
+      const map = [`۰`, `۱`, `۲`, `۳`, `۴`, `۵`, `۶`, `۷`, `۸`, `۹`];
+      return String(val).replace(/\d/g, d => map[Number(d)]);
+    }
+
+    function formatMoney(num) {
+      return toPersianDigits(Number(num).toLocaleString(`en-US`));
+    }
+
+    function renderMathInNode(el) {
+      if (!el) return;
+      try {
+        if (typeof renderMathInElement === `function`) {
+          renderMathInElement(el, {
+            delimiters: [
+              { left: `$$`, right: `$$`, display: true },
+              { left: `$`, right: `$`, display: false }
+            ],
+            throwOnError: false
+          });
+        }
+      } catch (e) {
+        // Safe fallback if KaTeX hasn't finished loading
+      }
+    }
+
+    function renderIcons() {
+      try {
+        if (window.lucide && typeof window.lucide.createIcons === `function`) {
+          window.lucide.createIcons();
+        }
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 6. MIND MAP LOGIC
+    // =========================================================================
+    function selectMindNode(nodeKey) {
+      const data = MIND_NODES[nodeKey];
+      if (!data) return;
+      appState.selectedMindNode = nodeKey;
+
+      document.querySelectorAll(`.mm-node`).forEach(el => el.classList.remove(`active`));
+      const activeEl = document.getElementById(`mm-${nodeKey}`);
+      if (activeEl) activeEl.classList.add(`active`);
+
+      const detailEl = document.getElementById(`mindmap-detail`);
+      if (!detailEl) return;
+      detailEl.innerHTML = `
+        <span class="q-tag" style="justify-self:start;">جزئیات گره انتخاب‌شده</span>
+        <h3>${data.title}</h3>
+        <p style="margin:0;">${data.summary}</p>
+        <div class="ped-box tip-box" style="padding:var(--space-sm) var(--space-md);">
+          <strong style="color:var(--tertiary); font-size:var(--label-size);">کلید یادگیری:</strong>
+          <span>${data.keyTip}</span>
+        </div>
+        <a href="#${data.targetId}" class="btn btn-primary" style="text-decoration:none;">رفتن به بخش آموزشی مربوطه</a>
+      `;
+      renderMathInNode(detailEl);
+      saveState();
+    }
+
+    function handleMindKey(e, key) {
+      if (e.key === `Enter` || e.key === ` `) {
+        e.preventDefault();
+        selectMindNode(key);
+      }
+    }
+
+    // =========================================================================
+    // 7. BUILD LESSONS, EXAMPLES, LABS & 5-Q QUIZZES
+    // =========================================================================
+    function buildTOC() {
+      const toc = document.getElementById(`toc-nav`);
+      if (!toc) return;
+      let html = `<a href="#sec-mindmap" class="toc-link">نقشه ذهنی</a>`;
+      LESSONS.forEach(l => {
+        const done = isLessonQuizComplete(l.id);
+        html += `<a href="#${l.id}" class="toc-link ${done ? `done` : ``}" id="toc-${l.id}">${l.shortTitle}</a>`;
+      });
+      html += `<a href="#sec-bloom-exam" class="toc-link" style="background-color:var(--outline); color:var(--primary);">آزمون بلوم (۱۰ سوال)</a>`;
+      toc.innerHTML = html;
+    }
+
+    function isLessonQuizComplete(lessonId) {
+      const lesson = LESSONS.find(l => l.id === lessonId);
+      if (!lesson) return false;
+      return lesson.quiz.every((_, idx) => appState.lessonQuizAnswers[`${lessonId}_${idx}`] !== undefined);
+    }
+
+    function buildLessons() {
+      const container = document.getElementById(`lessons-container`);
+      if (!container) return;
+
+      container.innerHTML = LESSONS.map(lesson => `
+        <section class="module-card" id="${lesson.id}">
+          <div class="module-header">
+            <div class="module-title-wrap">
+              <span class="module-eyebrow">${lesson.numLabel}</span>
+              <h2>${lesson.title}</h2>
+            </div>
+            <div class="module-meta">
+              <span class="meta-pill">طراح: شهلا مصطفایی</span>
+              <span class="meta-pill math-ltr">@RiaziAfzar</span>
+            </div>
+          </div>
+
+          <div class="module-body">
+            <!-- 1. Lesson + Pedagogical Tip -->
+            <div class="two-col-grid">
+              <div class="ped-box lesson-box">
+                <h3 class="ped-title">درسنامه مفهومی</h3>
+                <div>${lesson.lessonHtml}</div>
+              </div>
+              <div class="ped-box tip-box">
+                <h3 class="ped-title">نکته آموزشی کلیدی</h3>
+                <p style="margin:0;">${lesson.tipHtml}</p>
+              </div>
+            </div>
+
+            <!-- 2. Misconception + Sampad / Gifted Tip -->
+            <div class="two-col-grid">
+              <div class="ped-box misconception-box">
+                <h3 class="ped-title">اتاق تحلیل بدفهمی و خطای شایع</h3>
+                <p style="margin:0;">${lesson.misconceptionHtml}</p>
+              </div>
+              <div class="ped-box sampad-box">
+                <h3 class="ped-title">نکته سمپادی و تیزهوشانی</h3>
+                <p style="margin:0;">${lesson.sampadHtml}</p>
+              </div>
+            </div>
+
+            <!-- 3. Step-by-Step Interactive Example -->
+            <div class="example-panel">
+              <div class="example-head">
+                <h3>مثال حل‌شده با پیشروی گام‌به‌گام</h3>
+                <span class="q-tag" id="step-counter-${lesson.id}"></span>
+              </div>
+              <div class="example-body">
+                <div class="problem-statement">
+                  <strong>صورت مسئله:</strong> ${lesson.exampleProblem}
+                </div>
+                <div class="steps-track" id="steps-track-${lesson.id}"></div>
+                <div class="step-controls">
+                  <button type="button" class="btn btn-primary" id="btn-next-${lesson.id}" onclick="advanceExampleStep('${lesson.id}', 1)">مرحله بعد</button>
+                  <button type="button" class="btn btn-secondary" id="btn-prev-${lesson.id}" onclick="advanceExampleStep('${lesson.id}', -1)">مرحله قبل</button>
+                  <button type="button" class="btn btn-secondary" onclick="showAllExampleSteps('${lesson.id}')">نمایش همه مراحل</button>
+                  <button type="button" class="btn btn-secondary" onclick="resetExampleSteps('${lesson.id}')">شروع مجدد مثال</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4. Interactive Math Lab -->
+            <div class="lab-panel" id="${lesson.labId}-panel"></div>
+
+            <!-- 5. 5-Question Interactive Quiz -->
+            <div class="quiz-panel">
+              <div class="quiz-head">
+                <h3>آزمونک ۵ سوالی ${lesson.shortTitle} (سوالات امتحانی و پرتکرار)</h3>
+                <span class="q-tag" id="quiz-score-badge-${lesson.id}">۰ از ۵ پاسخ درست</span>
+              </div>
+              <div class="quiz-list" id="quiz-list-${lesson.id}"></div>
+            </div>
+          </div>
+        </section>
+      `).join(``);
+
+      LESSONS.forEach(lesson => {
+        renderExampleSteps(lesson.id);
+        renderLessonQuiz(lesson.id);
+        renderMathLab(lesson.id);
+      });
+
+      renderMathInNode(container);
+    }
+
+    // =========================================================================
+    // 8. STEP-BY-STEP EXAMPLE INTERACTION
+    // =========================================================================
+    function renderExampleSteps(lessonId) {
+      const lesson = LESSONS.find(l => l.id === lessonId);
+      if (!lesson) return;
+
+      const total = lesson.exampleSteps.length;
+      let shown = appState.exampleStepsShown[lessonId] || 1;
+      if (shown < 1) shown = 1;
+      if (shown > total) shown = total;
+      appState.exampleStepsShown[lessonId] = shown;
+
+      const track = document.getElementById(`steps-track-${lessonId}`);
+      const counter = document.getElementById(`step-counter-${lessonId}`);
+      const btnNext = document.getElementById(`btn-next-${lessonId}`);
+      const btnPrev = document.getElementById(`btn-prev-${lessonId}`);
+
+      if (counter) {
+        counter.textContent = `مرحله ${toPersianDigits(shown)} از ${toPersianDigits(total)}`;
+      }
+      if (btnNext) btnNext.disabled = shown >= total;
+      if (btnPrev) btnPrev.disabled = shown <= 1;
+
+      if (track) {
+        let html = ``;
+        for (let i = 0; i < shown; i++) {
+          const st = lesson.exampleSteps[i];
+          const isCur = i === shown - 1;
+          html += `
+            <div class="step-item ${isCur ? `current` : ``}">
+              <span class="step-badge">${st.label}</span>
+              <div>${st.text}</div>
+            </div>
+          `;
+        }
+        track.innerHTML = html;
+        renderMathInNode(track);
+      }
+    }
+
+    function advanceExampleStep(lessonId, delta) {
+      const cur = appState.exampleStepsShown[lessonId] || 1;
+      appState.exampleStepsShown[lessonId] = cur + delta;
+      renderExampleSteps(lessonId);
+      saveState();
+    }
+
+    function showAllExampleSteps(lessonId) {
+      const lesson = LESSONS.find(l => l.id === lessonId);
+      if (!lesson) return;
+      appState.exampleStepsShown[lessonId] = lesson.exampleSteps.length;
+      renderExampleSteps(lessonId);
+      saveState();
+    }
+
+    function resetExampleSteps(lessonId) {
+      appState.exampleStepsShown[lessonId] = 1;
+      renderExampleSteps(lessonId);
+      saveState();
+    }
+
+    // =========================================================================
+    // 9. INTERACTIVE MATH LABS (9 PURPOSE-BUILT LABS)
+    // =========================================================================
+    function renderMathLab(lessonId) {
+      if (lessonId === `lesson-0`) renderLab0();
+      else if (lessonId === `lesson-1`) renderLab1();
+      else if (lessonId === `lesson-2`) renderLab2();
+      else if (lessonId === `lesson-3`) renderLab3();
+      else if (lessonId === `lesson-4`) renderLab4();
+      else if (lessonId === `lesson-5`) renderLab5();
+      else if (lessonId === `lesson-6`) renderLab6();
+      else if (lessonId === `lesson-7`) renderLab7();
+      else if (lessonId === `lesson-8`) renderLab8();
+    }
+
+    // Lab 0: Polya 4-Step Simulator & Season 1 Calculator
+    function renderLab0() {
+      const panel = document.getElementById(`lab-0-panel`);
+      if (!panel) return;
+      const scenarios = [
+        {
+          name: `تست منطقی بودن جواب (مسئله طول مستطیل)`,
+          given: `مساحت مستطیل ۳۶ مترمربع است؛ دانش‌آموزی عرض را ۳- متر به دست آورده است.`,
+          verdict: `رد در مرحله ۴ (بازگشت به عقب)! طول و عرض در هندسه نمی‌توانند منفی باشند.`,
+          valid: false
+        },
+        {
+          name: `تست تقسیم اتوبوس‌ها (مسئله اردو)`,
+          given: `۱۰۰ دانش‌آموز را می‌خواهیم با اتوبوس‌های ۳۰ نفره به اردو ببریم. ماشین‌حساب عدد ۳.۳۳ را نشان می‌دهد.`,
+          verdict: `تفسیر در مرحله ۴: نمی‌توانیم ۳.۳۳ اتوبوس بگیریم! باید ۴ اتوبوس کرایه کنیم تا هیچ دانش‌آموزی جا نماند.`,
+          valid: true
+        },
+        {
+          name: `انتخاب ابزار محاسبه (ضرب‌های طولانی)`,
+          given: `محاسبه پس‌انداز ۳۶۵ روزه به ازای روزی ۲۷٬۵۰۰ تومان.`,
+          verdict: `استفاده از ماشین‌حساب مجاز است: ۳۶۵ × ۲۷٬۵۰۰ = ۱۰٬۰۳۷٬۵۰۰ تومان؛ تمرکز ما روی زیرمسئله و منطق باقی ماند.`,
+          valid: true
+        }
+      ];
+      const sc = scenarios[appState.labs.polyaScenario] || scenarios[0];
+
+      panel.innerHTML = `
+        <div class="lab-head">
+          <h3>آزمایشگاه ریاضی: سنجه «بازگشت به عقب» و ماشین‌حساب فصل اول</h3>
+          <span class="meta-pill">کارگاه تفکر پولیا</span>
+        </div>
+        <div class="lab-body">
+          <div class="lab-controls">
+            <div class="control-group">
+              <label for="lab0-select">انتخاب سناریوی بررسی مرحله چهارم:</label>
+              <select id="lab0-select" onchange="setLab0Scenario(this.value)">
+                ${scenarios.map((s, i) => `<option value="${i}" ${i === appState.labs.polyaScenario ? `selected` : ``}>${s.name}</option>`).join(``)}
+              </select>
+            </div>
+          </div>
+          <div class="ped-box ${sc.valid ? `sampad-box` : `misconception-box`}">
+            <div><strong>موقعیت مسئله:</strong> ${sc.given}</div>
+            <div><strong>ارزیابی مرحله ۴ (بازگشت به عقب):</strong> ${sc.verdict}</div>
+          </div>
+        </div>
+      `;
+    }
+    function setLab0Scenario(val) {
+      appState.labs.polyaScenario = Number(val);
+      renderLab0();
+      saveState();
+    }
+
+    // Lab 1: Frog Jump Well Vertical SVG Simulator
+    function renderLab1() {
+      const panel = document.getElementById(`lab-1-panel`);
+      if (!panel) return;
+      const H = appState.labs.frogDepth;
+      const up = appState.labs.frogUp;
+      const down = appState.labs.frogDown;
+      let step = appState.labs.frogStep;
+
+      // Simulate jumps
+      const log = [];
+      let pos = 0;
+      let escaped = false;
+      for (let j = 1; j <= 30; j++) {
+        const peak = pos + up;
+        if (peak >= H) {
+          log.push({ jump: j, start: pos, peak: H, end: H, out: true });
+          escaped = true;
+          break;
+        } else {
+          const end = Math.max(0, peak - down);
+          log.push({ jump: j, start: pos, peak: peak, end: end, out: false });
+          pos = end;
+        }
+      }
+      if (step > log.length) step = log.length;
+      appState.labs.frogStep = step;
+
+      const cur = step === 0 ? { start: 0, peak: 0, end: 0, out: false } : log[step - 1];
+      const svgH = 260;
+      const topY = 25;
+      const botY = 235;
+      const scaleY = m => botY - (Math.min(H, Math.max(0, m)) / H) * (botY - topY);
+
+      let ticks = ``;
+      for (let m = 0; m <= H; m++) {
+        const y = scaleY(m);
+        ticks += `<line x1="115" y1="${y}" x2="128" y2="${y}" stroke="var(--primary)" stroke-width="1.5"/>`;
+        if (H <= 12 || m % 2 === 0 || m === H) {
+          ticks += `<text x="108" y="${y + 4}" text-anchor="end" font-size="11" fill="var(--primary)" font-family="Vazirmatn">${toPersianDigits(m)} م</text>`;
+        }
+      }
+
+      const frogY = scaleY(cur.end);
+      const peakY = scaleY(cur.peak);
+
+      panel.innerHTML = `
+        <div class="lab-head">
+          <h3>آزمایشگاه ریاضی: شبیه‌ساز رسم شکل قورباغه در چاه</h3>
+          <span class="meta-pill">جهش ${toPersianDigits(step)} از ${toPersianDigits(log.length)}</span>
+        </div>
+        <div class="lab-body">
+          <div class="lab-controls">
+            <div class="control-group">
+              <label for="frog-depth">عمق چاه (متر):</label>
+              <input type="number" id="frog-depth" min="5" max="15" value="${H}" onchange="updateFrogParams()">
+            </div>
+            <div class="control-group">
+              <label for="frog-up">صعود هر جهش (متر):</label>
+              <input type="number" id="frog-up" min="2" max="6" value="${up}" onchange="updateFrogParams()">
+            </div>
+            <div class="control-group">
+              <label for="frog-down">سقوط هر جهش (متر):</label>
+              <input type="number" id="frog-down" min="1" max="5" value="${down}" onchange="updateFrogParams()">
+            </div>
+            <button type="button" class="btn btn-primary" onclick="stepFrog(1)" ${step >= log.length ? `disabled` : ``}>جهش بعدی</button>
+            <button type="button" class="btn btn-secondary" onclick="stepFrog(-99)">شروع از کف چاه</button>
+          </div>
+          <div class="two-col-grid" style="align-items:center;">
+            <div class="lab-svg-box">
+              <svg width="260" height="${svgH}" viewBox="0 0 260 ${svgH}" role="img" aria-label="نمودار عمودی چاه و موقعیت قورباغه">
+                <!-- Well walls -->
+                <rect x="130" y="${topY}" width="80" height="${botY - topY}" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="2.5"/>
+                <line x1="80" y1="${topY}" x2="240" y2="${topY}" stroke="var(--secondary)" stroke-width="3" stroke-dasharray="5,3"/>
+                <text x="220" y="${topY - 7}" font-size="11" font-weight="700" fill="var(--secondary)" font-family="Vazirmatn">لبه چاه (${toPersianDigits(H)}م)</text>
+                ${ticks}
+                ${step > 0 ? `<line x1="170" y1="${scaleY(cur.start)}" x2="170" y2="${peakY}" stroke="var(--outline)" stroke-width="3" stroke-dasharray="4,2"/>` : ``}
+                ${step > 0 && !cur.out ? `<line x1="184" y1="${peakY}" x2="184" y2="${frogY}" stroke="var(--error)" stroke-width="2.5"/>` : ``}
+                <!-- Frog marker -->
+                <circle cx="170" cy="${frogY}" r="11" fill="${cur.out ? `var(--secondary)` : `var(--primary)`}" stroke="var(--outline)" stroke-width="2.5"/>
+                <text x="170" y="${frogY + 4}" text-anchor="middle" font-size="10" font-weight="700" fill="var(--surface-container-low)" font-family="Vazirmatn">${toPersianDigits(cur.end)}</text>
+              </svg>
+            </div>
+            <div class="ped-box lesson-box">
+              <h4 style="margin:0; color:var(--primary);">گزارش لحظه‌ای نمودار:</h4>
+              ${step === 0
+                ? `<p style="margin:0;">قورباغه در کف چاه (ارتفاع ۰ متری) آماده پرش است. دکمه <strong>«جهش بعدی»</strong> را بزنید.</p>`
+                : cur.out
+                  ? `<p style="margin:0; color:var(--secondary); font-weight:700;">در جهش ${toPersianDigits(step)}م از ارتفاع ${toPersianDigits(cur.start)} متری به لبه ${toPersianDigits(H)} متری رسید و دیگر لیز نمی‌خورد! کل جهش‌ها: ${toPersianDigits(log.length)}</p>`
+                  : `<p style="margin:0;">جهش ${toPersianDigits(step)}: از ${toPersianDigits(cur.start)}م تا اوج ${toPersianDigits(cur.peak)}م بالا رفت و به ${toPersianDigits(cur.end)}م لیز خورد.</p>`
+              }
+              <p style="margin:0; font-size:var(--label-size); color:var(--on-surface-variant);">
+                پیشرفت خالص در هر جهش میانی: ${toPersianDigits(Math.max(0, up - down))} متر | کل جهش‌های لازم برای خروج: ${escaped ? toPersianDigits(log.length) : `ناممکن (صعود باید بیشتر از سقوط باشد)`}
+              </p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    function updateFrogParams() {
+      const dEl = document.getElementById(`frog-depth`);
+      const uEl = document.getElementById(`frog-up`);
+      const dnEl = document.getElementById(`frog-down`);
+      if (!dEl || !uEl || !dnEl) return;
+      let d = Math.max(5, Math.min(15, Number(dEl.value) || 9));
+      let u = Math.max(2, Math.min(6, Number(uEl.value) || 3));
+      let dn = Math.max(1, Math.min(u - 1, Number(dnEl.value) || 2));
+      appState.labs.frogDepth = d;
+      appState.labs.frogUp = u;
+      appState.labs.frogDown = dn;
+      appState.labs.frogStep = 0;
+      renderLab1();
+      saveState();
+    }
+    function stepFrog(delta) {
+      if (delta < 0) appState.labs.frogStep = 0;
+      else appState.labs.frogStep += delta;
+      renderLab1();
+      saveState();
+    }
+
+    // Lab 2: Systematic Modeling Table Explorer
+    function renderLab2() {
+      const panel = document.getElementById(`lab-2-panel`);
+      if (!panel) return;
+      const mode = appState.labs.modelMode;
+      let rows = [];
+      let headers = [];
+      let conclusion = ``;
+
+      if (mode === `prod24` || mode === `prod36`) {
+        const target = mode === `prod24` ? 24 : 36;
+        headers = [`عدد اول`, `عدد دوم`, `حاصل‌ضرب`, `حاصل‌جمع`];
+        let minSum = Infinity;
+        for (let a = 1; a * a <= target; a++) {
+          if (target % a === 0) {
+            const b = target / a;
+            const s = a + b;
+            if (s < minSum) minSum = s;
+            rows.push({ cols: [a, b, target, s], sum: s });
+          }
+        }
+        rows = rows.map(r => ({ ...r, best: r.sum === minSum }));
+        conclusion = `با بررسی منظم و صعودی از عدد ۱، کمترین حاصل‌جمع برای ضرب ${toPersianDigits(target)} برابر ${toPersianDigits(minSum)} است.`;
+      } else {
+        headers = [`حالت`, `سکه ۱۰۰ تومانی`, `سکه ۵۰ تومانی`, `مبلغ کل (تومان)`];
+        for (let c100 = 5; c100 >= 0; c100--) {
+          const c50 = (500 - c100 * 100) / 50;
+          rows.push({ cols: [6 - c100, c100, c50, 500], best: true });
+        }
+        conclusion = `با شروع منظم از بیشترین سکه ۱۰۰ تومانی (۵ عدد) تا صفر، دقیقاً ۶ حالت مختلف و بدون تکرار به دست می‌آید.`;
+      }
+
+      panel.innerHTML = `
+        <div class="lab-head">
+          <h3>آزمایشگاه ریاضی: جدول سازنده تفکر نظام‌دار</h3>
+          <span class="meta-pill">${toPersianDigits(rows.length)} حالت منظم</span>
+        </div>
+        <div class="lab-body">
+          <div class="lab-controls">
+            <div class="control-group">
+              <label for="lab2-mode">انتخاب مسئله الگوسازی:</label>
+              <select id="lab2-mode" onchange="setLab2Mode(this.value)">
+                <option value="prod24" ${mode === `prod24` ? `selected` : ``}>دو عدد با حاصل‌ضرب ۲۴ (کمینه جمع)</option>
+                <option value="prod36" ${mode === `prod36` ? `selected` : ``}>دو عدد با حاصل‌ضرب ۳۶ (کمینه جمع)</option>
+                <option value="coins500" ${mode === `coins500` ? `selected` : ``}>پرداخت ۵۰۰ تومان با سکه‌های ۱۰۰ و ۵۰</option>
+              </select>
+            </div>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="data-table">
+              <thead>
+                <tr>${headers.map(h => `<th>${h}</th>`).join(``)}</tr>
+              </thead>
+              <tbody>
+                ${rows.map(r => `
+                  <tr class="${r.best && mode !== `coins500` ? `highlight-row` : ``}">
+                    ${r.cols.map(c => `<td>${toPersianDigits(c)}</td>`).join(``)}
+                  </tr>
+                `).join(``)}
+              </tbody>
+            </table>
+          </div>
+          <p style="margin:0; font-weight:600; color:var(--secondary);">${conclusion}</p>
+        </div>
+      `;
+    }
+    function setLab2Mode(val) {
+      appState.labs.modelMode = val;
+      renderLab2();
+      saveState();
+    }
+
+    // Lab 3: Eliminating Unwanted Cases (Age = product 70)
+    function renderLab3() {
+      const panel = document.getElementById(`lab-3-panel`);
+      if (!panel) return;
+      const cond = appState.labs.elimCond;
+      const triples = [
+        { a: 1, b: 1, c: 70, sum: 72 },
+        { a: 1, b: 2, c: 35, sum: 38 },
+        { a: 1, b: 5, c: 14, sum: 20 },
+        { a: 1, b: 7, c: 10, sum: 18 },
+        { a: 2, b: 5, c: 7, sum: 14 }
+      ];
+
+      panel.innerHTML = `
+        <div class="lab-head">
+          <h3>آزمایشگاه ریاضی: غربال و حذف حالت‌های نامطلوب (ضرب ۷۰)</h3>
+          <span class="meta-pill">فیلتر تعاملی شرط‌ها</span>
+        </div>
+        <div class="lab-body">
+          <div class="lab-controls">
+            <div class="control-group">
+              <label for="lab3-cond">اعمال شرط‌های مسئله:</label>
+              <select id="lab3-cond" onchange="setLab3Cond(this.value)">
+                <option value="all" ${cond === `all` ? `selected` : ``}>فقط شرط ضرب = ۷۰ (نمایش همه حالت‌ها)</option>
+                <option value="distinct" ${cond === `distinct` ? `selected` : ``}>حذف حالت‌های دارای سن تکراری</option>
+                <option value="sum14" ${cond === `sum14` ? `selected` : ``}>اعمال شرط اصلی: مجموع سن‌ها = ۱۴</option>
+              </select>
+            </div>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>حالت سه‌تایی</th>
+                  <th>حاصل‌ضرب</th>
+                  <th>مجموع سن‌ها</th>
+                  <th>وضعیت پس از غربال</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${triples.map(t => {
+                  let elim = false;
+                  let msg = `باقی‌مانده در فهرست`;
+                  if (cond === `distinct` && (t.a === t.b || t.b === t.c)) {
+                    elim = true; msg = `حذف (سن تکراری دارد)`;
+                  } else if (cond === `sum14`) {
+                    if (t.sum !== 14) { elim = true; msg = `حذف (جمع ${toPersianDigits(t.sum)} ≠ ۱۴)`; }
+                    else { msg = `مطلوب! بزرگ‌ترین نفر = ۷ سال`; }
+                  }
+                  const rowCls = elim ? `eliminated-row` : (cond === `sum14` && t.sum === 14 ? `highlight-row` : ``);
+                  return `
+                    <tr class="${rowCls}">
+                      <td class="math-ltr" style="text-align:right;">(${toPersianDigits(t.a)}, ${toPersianDigits(t.b)}, ${toPersianDigits(t.c)})</td>
+                      <td>${toPersianDigits(70)}</td>
+                      <td>${toPersianDigits(t.sum)}</td>
+                      <td>${msg}</td>
+                    </tr>
+                  `;
+                }).join(``)}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+    function setLab3Cond(val) {
+      appState.labs.elimCond = val;
+      renderLab3();
+      saveState();
+    }
+
+    // Lab 4: Matchstick Pattern SVG Builder
+    function renderLab4() {
+      const panel = document.getElementById(`lab-4-panel`);
+      if (!panel) return;
+      const pType = appState.labs.patternType;
+      const n = appState.labs.patternN;
+      const totalSticks = pType === `squares` ? 3 * n + 1 : 2 * n + 1;
+      const unit = 44;
+      const startX = 24;
+      const startY = 30;
+      const svgW = Math.max(300, startX * 2 + n * unit);
+      let sticksSvg = ``;
+
+      if (pType === `squares`) {
+        // First vertical stick (constant +1 in gold)
+        sticksSvg += `<line x1="${startX}" y1="${startY}" x2="${startX}" y2="${startY + unit}" stroke="var(--outline)" stroke-width="5" stroke-linecap="round"/>`;
+        for (let i = 0; i < n; i++) {
+          const x = startX + i * unit;
+          sticksSvg += `
+            <line x1="${x}" y1="${startY}" x2="${x + unit}" y2="${startY}" stroke="var(--primary)" stroke-width="4" stroke-linecap="round"/>
+            <line x1="${x}" y1="${startY + unit}" x2="${x + unit}" y2="${startY + unit}" stroke="var(--primary)" stroke-width="4" stroke-linecap="round"/>
+            <line x1="${x + unit}" y1="${startY}" x2="${x + unit}" y2="${startY + unit}" stroke="var(--primary)" stroke-width="4" stroke-linecap="round"/>
+          `;
+        }
+      } else {
+        // Triangles: first left slant in gold (+1), then 2 per triangle
+        const h = 42;
+        sticksSvg += `<line x1="${startX}" y1="${startY + h}" x2="${startX + unit / 2}" y2="${startY}" stroke="var(--outline)" stroke-width="5" stroke-linecap="round"/>`;
+        for (let i = 0; i < n; i++) {
+          const x = startX + i * unit;
+          sticksSvg += `
+            <line x1="${x}" y1="${startY + h}" x2="${x + unit}" y2="${startY + h}" stroke="var(--primary)" stroke-width="4" stroke-linecap="round"/>
+            <line x1="${x + unit / 2}" y1="${startY}" x2="${x + unit}" y2="${startY + h}" stroke="var(--primary)" stroke-width="4" stroke-linecap="round"/>
+          `;
+          if (i > 0) {
+            sticksSvg += `<line x1="${x}" y1="${startY + h}" x2="${x + unit / 2}" y2="${startY}" stroke="var(--secondary)" stroke-width="3" stroke-linecap="round"/>`;
+          }
+        }
+      }
+
+      panel.innerHTML = `
+        <div class="lab-head">
+          <h3>آزمایشگاه ریاضی: سازنده بصری الگوی چوب‌کبریت</h3>
+          <span class="meta-pill">شکل ${toPersianDigits(n)}ام = ${toPersianDigits(totalSticks)} چوب‌کبریت</span>
+        </div>
+        <div class="lab-body">
+          <div class="lab-controls">
+            <div class="control-group">
+              <label for="lab4-type">نوع الگو:</label>
+              <select id="lab4-type" onchange="setLab4Type(this.value)">
+                <option value="squares" ${pType === `squares` ? `selected` : ``}>مربع‌های متصل (3n + 1)</option>
+                <option value="triangles" ${pType === `triangles` ? `selected` : ``}>مثلث‌های متصل (2n + 1)</option>
+              </select>
+            </div>
+            <div class="control-group" style="min-width:220px;">
+              <label for="lab4-slider">شماره شکل (n = ${toPersianDigits(n)}):</label>
+              <input type="range" id="lab4-slider" min="1" max="10" value="${n}" oninput="setLab4N(this.value)">
+            </div>
+          </div>
+          <div class="lab-svg-box" style="overflow-x:auto; justify-content:flex-start;">
+            <svg width="${svgW}" height="105" viewBox="0 0 ${svgW} 105" role="img" aria-label="الگوی چوب‌کبریتی">
+              ${sticksSvg}
+            </svg>
+          </div>
+          <div class="ped-box tip-box">
+            <div>
+              <strong>تحلیل ساختار فرمول:</strong> چوب‌کبریت طلاییِ سمت چپ ثابت (<bdi dir="ltr">$+1$</bdi>) است و به ازای هر شکل جدید <bdi dir="ltr">$${pType === `squares` ? 3 : 2}$</bdi> چوب‌کبریت سرمه‌ای اضافه می‌شود:<br>
+              <span class="math-ltr">$${pType === `squares` ? `3(${n}) + 1` : `2(${n}) + 1`} = ${totalSticks}$</span>
+            </div>
+          </div>
+        </div>
+      `;
+      renderMathInNode(panel);
+    }
+    function setLab4Type(val) { appState.labs.patternType = val; renderLab4(); saveState(); }
+    function setLab4N(val) { appState.labs.patternN = Number(val); renderLab4(); saveState(); }
+
+    // Lab 5: Guess & Check Parking Lot (20 vehicles, 45 wheels)
+    function renderLab5() {
+      const panel = document.getElementById(`lab-5-panel`);
+      if (!panel) return;
+      const bikes = appState.labs.parkBikes;
+      const trikes = 20 - bikes;
+      const wheels = bikes * 2 + trikes * 3;
+      const diff = wheels - 45;
+      let statusText = ``;
+      let statusCls = `tip-box`;
+
+      if (diff === 0) {
+        statusText = `دقیقاً درست است! ۱۵ دوچرخه (۳۰ چرخ) + ۵ سه‌چرخه (۱۵ چرخ) = ۴۵ چرخ.`;
+        statusCls = `sampad-box`;
+      } else if (diff > 0) {
+        statusText = `تعداد چرخ‌ها (${toPersianDigits(wheels)}) برابر ${toPersianDigits(diff)} عدد زیاد است! باید تعداد دوچرخه‌ها را افزایش دهید.`;
+        statusCls = `misconception-box`;
+      } else {
+        statusText = `تعداد چرخ‌ها (${toPersianDigits(wheels)}) برابر ${toPersianDigits(-diff)} عدد کم است! باید تعداد دوچرخه‌ها را کاهش دهید (سه‌چرخه‌ها بیشتر شوند).`;
+        statusCls = `tip-box`;
+      }
+
+      // Draw icons in SVG representing 20 vehicles
+      let vehiclesSvg = ``;
+      for (let i = 0; i < 20; i++) {
+        const col = i % 10;
+        const row = Math.floor(i / 10);
+        const x = 18 + col * 42;
+        const y = 22 + row * 46;
+        const isBike = i < bikes;
+        vehiclesSvg += `
+          <g transform="translate(${x},${y})">
+            <rect x="0" y="0" width="34" height="34" rx="4" fill="${isBike ? `var(--primary)` : `var(--tertiary)`}"/>
+            <text x="17" y="16" text-anchor="middle" font-size="10" font-weight="700" fill="var(--surface-container-low)" font-family="Vazirmatn">${isBike ? `۲چرخ` : `۳چرخ`}</text>
+            <text x="17" y="29" text-anchor="middle" font-size="10" fill="var(--outline)" font-family="Vazirmatn">${isBike ? `۲` : `۳`}</text>
+          </g>
+        `;
+      }
+
+      panel.innerHTML = `
+        <div class="lab-head">
+          <h3>آزمایشگاه ریاضی: شبیه‌ساز حدس و آزمایش پارکینگ (۲۰ وسیله، ۴۵ چرخ)</h3>
+          <span class="meta-pill">چرخ‌های فعلی: ${toPersianDigits(wheels)}</span>
+        </div>
+        <div class="lab-body">
+          <div class="lab-controls">
+            <div class="control-group" style="min-width:250px;">
+              <label for="lab5-slider">حدس تعداد دوچرخه: ${toPersianDigits(bikes)} (پس سه‌چرخه: ${toPersianDigits(trikes)})</label>
+              <input type="range" id="lab5-slider" min="0" max="20" value="${bikes}" oninput="setLab5Bikes(this.value)">
+            </div>
+            <button type="button" class="btn btn-primary" onclick="recordParkGuess()">ثبت این حدس در جدول</button>
+            <button type="button" class="btn btn-secondary" onclick="clearParkHistory()">پاک کردن جدول</button>
+          </div>
+          <div class="lab-svg-box">
+            <svg width="450" height="118" viewBox="0 0 450 118" role="img" aria-label="نمایش ۲۰ وسیله نقلیه در پارکینگ">
+              ${vehiclesSvg}
+            </svg>
+          </div>
+          <div class="ped-box ${statusCls}">
+            <strong>تحلیل هوشمند حدس فعلی:</strong> ${statusText}
+          </div>
+          ${appState.labs.parkHistory.length > 0 ? `
+            <div style="overflow-x:auto;">
+              <table class="data-table">
+                <thead><tr><th>شماره حدس</th><th>دوچرخه</th><th>سه‌چرخه</th><th>محاسبه چرخ‌ها</th><th>نتیجه</th></tr></thead>
+                <tbody>
+                  ${appState.labs.parkHistory.map((h, idx) => `
+                    <tr class="${h.wheels === 45 ? `highlight-row` : ``}">
+                      <td>${toPersianDigits(idx + 1)}</td>
+                      <td>${toPersianDigits(h.bikes)}</td>
+                      <td>${toPersianDigits(h.trikes)}</td>
+                      <td>${toPersianDigits(h.wheels)}</td>
+                      <td>${h.wheels === 45 ? `درست است!` : (h.wheels > 45 ? `زیاد است` : `کم است`)}</td>
+                    </tr>
+                  `).join(``)}
+                </tbody>
+              </table>
+            </div>
+          ` : ``}
+        </div>
+      `;
+    }
+    function setLab5Bikes(val) { appState.labs.parkBikes = Number(val); renderLab5(); saveState(); }
+    function recordParkGuess() {
+      const b = appState.labs.parkBikes;
+      const t = 20 - b;
+      const w = b * 2 + t * 3;
+      appState.labs.parkHistory.push({ bikes: b, trikes: t, wheels: w });
+      renderLab5();
+      saveState();
+    }
+    function clearParkHistory() { appState.labs.parkHistory = []; renderLab5(); saveState(); }
+
+    // Lab 6: Sub-problem Tree Simulator
+    function renderLab6() {
+      const panel = document.getElementById(`lab-6-panel`);
+      if (!panel) return;
+      const w = appState.labs.subWeekly;
+      const weeks = appState.labs.subWeeks;
+      const ratio = appState.labs.subRatio;
+      const saved = w * weeks;
+      const bagPrice = saved * ratio;
+      const ratioLabel = ratio === 2 ? `نصف (۱/۲)` : (ratio === 3 ? `یک‌سوم (۱/۳)` : `یک‌چهارم (۱/۴)`);
+
+      panel.innerHTML = `
+        <div class="lab-head">
+          <h3>آزمایشگاه ریاضی: جریان محاسبه زیرمسئله‌ها (مسئله پس‌انداز)</h3>
+          <span class="meta-pill">قیمت کیف: ${formatMoney(bagPrice)} تومان</span>
+        </div>
+        <div class="lab-body">
+          <div class="lab-controls">
+            <div class="control-group">
+              <label for="lab6-weekly">پس‌انداز هفتگی (تومان):</label>
+              <input type="number" id="lab6-weekly" step="5000" min="5000" max="200000" value="${w}" onchange="updateLab6()">
+            </div>
+            <div class="control-group">
+              <label for="lab6-weeks">تعداد هفته‌ها:</label>
+              <input type="number" id="lab6-weeks" min="1" max="20" value="${weeks}" onchange="updateLab6()">
+            </div>
+            <div class="control-group">
+              <label for="lab6-ratio">نسبت پس‌انداز به قیمت کیف:</label>
+              <select id="lab6-ratio" onchange="updateLab6()">
+                <option value="2" ${ratio === 2 ? `selected` : ``}>نصف قیمت کیف (×۲)</option>
+                <option value="3" ${ratio === 3 ? `selected` : ``}>یک‌سوم قیمت کیف (×۳)</option>
+                <option value="4" ${ratio === 4 ? `selected` : ``}>یک‌چهارم قیمت کیف (×۴)</option>
+              </select>
+            </div>
+          </div>
+          <div class="two-col-grid">
+            <div class="ped-box lesson-box">
+              <h4 style="margin:0; color:var(--primary);">زیرمسئله اول: کل پس‌انداز</h4>
+              <p style="margin:0;">${toPersianDigits(weeks)} هفته × ${formatMoney(w)} تومان = <strong>${formatMoney(saved)} تومان</strong></p>
+            </div>
+            <div class="ped-box sampad-box">
+              <h4 style="margin:0; color:var(--primary);">زیرمسئله دوم: قیمت نهایی کیف</h4>
+              <p style="margin:0;">چون پس‌انداز برابر ${ratioLabel} قیمت است ← ${toPersianDigits(ratio)} × ${formatMoney(saved)} = <strong>${formatMoney(bagPrice)} تومان</strong></p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    function updateLab6() {
+      const wEl = document.getElementById(`lab6-weekly`);
+      const kEl = document.getElementById(`lab6-weeks`);
+      const rEl = document.getElementById(`lab6-ratio`);
+      if (!wEl || !kEl || !rEl) return;
+      appState.labs.subWeekly = Math.max(1000, Number(wEl.value) || 30000);
+      appState.labs.subWeeks = Math.max(1, Math.min(20, Number(kEl.value) || 5));
+      appState.labs.subRatio = Number(rEl.value) || 2;
+      renderLab6();
+      saveState();
+    }
+
+    // Lab 7: Simpler Problem — Circle Points & Segments SVG
+    function renderLab7() {
+      const panel = document.getElementById(`lab-7-panel`);
+      if (!panel) return;
+      const n = appState.labs.simplePoints;
+      const totalSegs = (n * (n - 1)) / 2;
+      const cx = 130, cy = 120, r = 90;
+      const pts = [];
+      for (let i = 0; i < n; i++) {
+        const ang = (2 * Math.PI * i) / n - Math.PI / 2;
+        pts.push({ x: cx + r * Math.cos(ang), y: cy + r * Math.sin(ang) });
+      }
+      let linesSvg = ``;
+      for (let i = 0; i < n; i++) {
+        for (let j = i + 1; j < n; j++) {
+          linesSvg += `<line x1="${pts[i].x.toFixed(1)}" y1="${pts[i].y.toFixed(1)}" x2="${pts[j].x.toFixed(1)}" y2="${pts[j].y.toFixed(1)}" stroke="var(--data-4)" stroke-width="1.6" opacity="0.8"/>`;
+        }
+      }
+      let dotsSvg = ``;
+      pts.forEach((p, idx) => {
+        dotsSvg += `
+          <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="8" fill="var(--primary)" stroke="var(--outline)" stroke-width="2"/>
+          <text x="${p.x.toFixed(1)}" y="${(p.y + 3.5).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="700" fill="var(--surface-container-low)" font-family="Vazirmatn">${toPersianDigits(idx + 1)}</text>
+        `;
+      });
+
+      const sumParts = [];
+      for (let k = 1; k < n; k++) sumParts.push(k);
+
+      panel.innerHTML = `
+        <div class="lab-head">
+          <h3>آزمایشگاه ریاضی: ساده‌سازی نقاط غیرهم‌خط و پاره‌خط‌ها</h3>
+          <span class="meta-pill">${toPersianDigits(n)} نقطه ← ${toPersianDigits(totalSegs)} پاره‌خط</span>
+        </div>
+        <div class="lab-body">
+          <div class="lab-controls">
+            <div class="control-group" style="min-width:240px;">
+              <label for="lab7-slider">تعداد نقاط روی دایره (n = ${toPersianDigits(n)}):</label>
+              <input type="range" id="lab7-slider" min="2" max="12" value="${n}" oninput="setLab7N(this.value)">
+            </div>
+          </div>
+          <div class="two-col-grid" style="align-items:center;">
+            <div class="lab-svg-box">
+              <svg width="260" height="240" viewBox="0 0 260 240" role="img" aria-label="اتصال دو به دو نقاط غیرهم‌خط">
+                <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="4,4"/>
+                ${linesSvg}
+                ${dotsSvg}
+              </svg>
+            </div>
+            <div class="ped-box lesson-box">
+              <h4 style="margin:0; color:var(--primary);">الگوی کشف‌شده از حالت ساده:</h4>
+              <p style="margin:0;">با هر نقطه جدید، <bdi dir="ltr">${toPersianDigits(n - 1)}</bdi> پاره‌خط جدید به قبلی‌ها اضافه می‌شود:</p>
+              <div class="math-ltr" style="font-weight:700; color:var(--primary);">$${sumParts.join(` + `)} = ${totalSegs}$</div>
+              <div class="math-ltr" style="color:var(--secondary); font-weight:700;">$\\frac{${n} \\times ${n - 1}}{2} = ${totalSegs}$</div>
+            </div>
+          </div>
+        </div>
+      `;
+      renderMathInNode(panel);
+    }
+    function setLab7N(val) { appState.labs.simplePoints = Number(val); renderLab7(); saveState(); }
+
+    // Lab 8: Symbolic Methods Balance Scale
+    function renderLab8() {
+      const panel = document.getElementById(`lab-8-panel`);
+      if (!panel) return;
+      const eqKey = appState.labs.symEq;
+      const stage = appState.labs.symStage;
+
+      const eqs = {
+        eq1: {
+          title: `معادله مثال: $3x - 5 = 32$`,
+          stages: [
+            { left: `3x - 5`, right: `32`, action: `افزودن ۵ به دو کفه ترازو (+۵)`, desc: `معادله اولیه تنظیم شده روی دو کفه ترازو` },
+            { left: `3x`, right: `37`, action: `تقسیم دو کفه بر ۳ (÷۳)`, desc: `بعد از افزودن ۵ به دو طرف، ۵- از بین رفت.` },
+            { left: `x`, right: `37/3`, action: null, desc: `پاسخ نهایی به دست آمد: مقدار هر x برابر ۳۷/۳ است.` }
+          ]
+        },
+        eq2: {
+          title: `معادله آزمونک (سه عدد زوج متوالی): $3x + 6 = 42$`,
+          stages: [
+            { left: `3x + 6`, right: `42`, action: `کم کردن ۶ از دو کفه ترازو (-۶)`, desc: `مجموع سه عدد زوج متوالی برابر ۴۲ در کفه ترازو` },
+            { left: `3x`, right: `36`, action: `تقسیم دو کفه بر ۳ (÷۳)`, desc: `پس از برداشتن ۶ واحد از هر دو کفه، ۳x برابر ۳۶ شد.` },
+            { left: `x`, right: `12`, action: null, desc: `کوچک‌ترین عدد زوج برابر ۱۲ است (پس اعداد: ۱۲، ۱۴، ۱۶).` }
+          ]
+        }
+      };
+
+      const curEq = eqs[eqKey];
+      const st = curEq.stages[stage] || curEq.stages[0];
+
+      panel.innerHTML = `
+        <div class="lab-head">
+          <h3>آزمایشگاه ریاضی: ترازوی تعادلی حل معادله نمادین</h3>
+          <span class="meta-pill">گام ${toPersianDigits(stage + 1)} از ۳</span>
+        </div>
+        <div class="lab-body">
+          <div class="lab-controls">
+            <div class="control-group">
+              <label for="lab8-eq">انتخاب معادله:</label>
+              <select id="lab8-eq" onchange="setLab8Eq(this.value)">
+                <option value="eq1" ${eqKey === `eq1` ? `selected` : ``}>۳x - ۵ = ۳۲ (مثال درس)</option>
+                <option value="eq2" ${eqKey === `eq2` ? `selected` : ``}>۳x + ۶ = ۴۲ (سه زوج متوالی)</option>
+              </select>
+            </div>
+            ${st.action ? `<button type="button" class="btn btn-primary" onclick="advanceLab8()">${st.action}</button>` : ``}
+            <button type="button" class="btn btn-secondary" onclick="resetLab8()">بازگشت به شروع معادله</button>
+          </div>
+          <div class="lab-svg-box">
+            <svg width="400" height="150" viewBox="0 0 400 150" role="img" aria-label="ترازوی تعادلی معادله جبری">
+              <!-- Base & Pillar -->
+              <polygon points="180,140 220,140 205,118 195,118" fill="var(--primary)"/>
+              <line x1="200" y1="35" x2="200" y2="120" stroke="var(--primary)" stroke-width="5"/>
+              <!-- Beam -->
+              <line x1="70" y1="40" x2="330" y2="40" stroke="var(--outline)" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="200" cy="40" r="6" fill="var(--primary)" stroke="var(--outline)" stroke-width="2"/>
+              <!-- Left Pan -->
+              <line x1="85" y1="40" x2="65" y2="85" stroke="var(--on-surface-variant)" stroke-width="1.5"/>
+              <line x1="85" y1="40" x2="105" y2="85" stroke="var(--on-surface-variant)" stroke-width="1.5"/>
+              <rect x="35" y="85" width="100" height="32" rx="4" fill="var(--primary)" stroke="var(--outline)" stroke-width="2"/>
+              <text x="85" y="106" text-anchor="middle" font-size="14" font-weight="700" fill="var(--outline)" font-family="IBM Plex Mono">${st.left}</text>
+              <!-- Right Pan -->
+              <line x1="315" y1="40" x2="295" y2="85" stroke="var(--on-surface-variant)" stroke-width="1.5"/>
+              <line x1="315" y1="40" x2="335" y2="85" stroke="var(--on-surface-variant)" stroke-width="1.5"/>
+              <rect x="265" y="85" width="100" height="32" rx="4" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2"/>
+              <text x="315" y="106" text-anchor="middle" font-size="14" font-weight="700" fill="var(--surface-container-low)" font-family="IBM Plex Mono">${st.right}</text>
+              <!-- Equal Sign -->
+              <text x="200" y="25" text-anchor="middle" font-size="16" font-weight="800" fill="var(--primary)" font-family="IBM Plex Mono">=</text>
+            </svg>
+          </div>
+          <p style="margin:0; font-weight:600; color:var(--primary);">${st.desc}</p>
+        </div>
+      `;
+      renderMathInNode(panel);
+    }
+    function setLab8Eq(val) { appState.labs.symEq = val; appState.labs.symStage = 0; renderLab8(); saveState(); }
+    function advanceLab8() { if (appState.labs.symStage < 2) { appState.labs.symStage++; renderLab8(); saveState(); } }
+    function resetLab8() { appState.labs.symStage = 0; renderLab8(); saveState(); }
+
+    // =========================================================================
+    // 10. 5-QUESTION LESSON QUIZZES
+    // =========================================================================
+    function renderLessonQuiz(lessonId) {
+      const lesson = LESSONS.find(l => l.id === lessonId);
+      const list = document.getElementById(`quiz-list-${lessonId}`);
+      if (!lesson || !list) return;
+
+      const labels = [`الف`, `ب`, `ج`, `د`];
+      let correctCount = 0;
+
+      list.innerHTML = lesson.quiz.map((qObj, qIdx) => {
+        const key = `${lessonId}_${qIdx}`;
+        const chosen = appState.lessonQuizAnswers[key];
+        const answered = chosen !== undefined;
+        const isCorrect = answered && chosen === qObj.ans;
+        if (isCorrect) correctCount++;
+
+        return `
+          <div class="q-card">
+            <div class="q-header">
+              <strong>سوال ${toPersianDigits(qIdx + 1)}</strong>
+              <span class="q-tag">${qObj.tag}</span>
+            </div>
+            <p class="q-text">${qObj.q}</p>
+            <div class="options-grid">
+              ${qObj.opts.map((opt, oIdx) => {
+                let cls = `opt-btn`;
+                if (answered) {
+                  if (oIdx === chosen && isCorrect) cls += ` selected-correct`;
+                  else if (oIdx === chosen && !isCorrect) cls += ` selected-wrong`;
+                  else if (oIdx === qObj.ans) cls += ` reveal-correct`;
+                }
+                return `
+                  <button type="button" class="${cls}" onclick="answerLessonQuestion('${lessonId}', ${qIdx}, ${oIdx})">
+                    <span style="font-weight:800;">${labels[oIdx]})</span>
+                    <span>${opt}</span>
+                  </button>
+                `;
+              }).join(``)}
+            </div>
+            <div class="q-feedback ${answered ? `show ${isCorrect ? `ok` : `bad`}` : ``}">
+              <strong>${isCorrect ? `آفرین! پاسخ صحیح است:` : `نیاز به دقت بیشتر:`}</strong> ${qObj.fb}
+            </div>
+          </div>
+        `;
+      }).join(``);
+
+      const badge = document.getElementById(`quiz-score-badge-${lessonId}`);
+      if (badge) badge.textContent = `${toPersianDigits(correctCount)} از ۵ پاسخ درست`;
+
+      const tocLink = document.getElementById(`toc-${lessonId}`);
+      if (tocLink) {
+        if (isLessonQuizComplete(lessonId)) tocLink.classList.add(`done`);
+        else tocLink.classList.remove(`done`);
+      }
+
+      renderMathInNode(list);
+      updateTopProgressStats();
+    }
+
+    function answerLessonQuestion(lessonId, qIdx, optIdx) {
+      appState.lessonQuizAnswers[`${lessonId}_${qIdx}`] = optIdx;
+      renderLessonQuiz(lessonId);
+      saveState();
+    }
+
+    // =========================================================================
+    // 11. FINAL 10-QUESTION BLOOM'S TAXONOMY EXAM & REPORT CARD
+    // =========================================================================
+    function renderBloomExam() {
+      const list = document.getElementById(`bloom-questions-list`);
+      if (!list) return;
+      const labels = [`الف`, `ب`, `ج`, `د`];
+
+      list.innerHTML = BLOOM_EXAM.map((qObj, qIdx) => {
+        const chosen = appState.bloomAnswers[qIdx];
+        const answered = chosen !== undefined;
+        const isCorrect = answered && chosen === qObj.ans;
+
+        return `
+          <div class="q-card">
+            <div class="q-header">
+              <strong>سوال جامع ${toPersianDigits(qIdx + 1)}</strong>
+              <span class="q-bloom">${qObj.bloomLabel}</span>
+            </div>
+            <p class="q-text">${qObj.q}</p>
+            <div class="options-grid">
+              ${qObj.opts.map((opt, oIdx) => {
+                let cls = `opt-btn`;
+                if (answered) {
+                  if (oIdx === chosen && isCorrect) cls += ` selected-correct`;
+                  else if (oIdx === chosen && !isCorrect) cls += ` selected-wrong`;
+                  else if (oIdx === qObj.ans) cls += ` reveal-correct`;
+                }
+                return `
+                  <button type="button" class="${cls}" onclick="answerBloomQuestion(${qIdx}, ${oIdx})">
+                    <span style="font-weight:800;">${labels[oIdx]})</span>
+                    <span>${opt}</span>
+                  </button>
+                `;
+              }).join(``)}
+            </div>
+            <div class="q-feedback ${answered ? `show ${isCorrect ? `ok` : `bad`}` : ``}">
+              <strong>${isCorrect ? `پاسخ صحیح:` : `توضیح آموزشی:`}</strong> ${qObj.fb}
+            </div>
+          </div>
+        `;
+      }).join(``);
+
+      renderMathInNode(list);
+      if (appState.bloomSubmitted) {
+        renderBloomReport(false);
+      }
+      updateTopProgressStats();
+    }
+
+    function answerBloomQuestion(qIdx, optIdx) {
+      appState.bloomAnswers[qIdx] = optIdx;
+      renderBloomExam();
+      saveState();
+    }
+
+    function renderBloomReport(fromButton) {
+      const answeredCount = Object.keys(appState.bloomAnswers).length;
+      const statusMsg = document.getElementById(`bloom-status-msg`);
+      if (fromButton && answeredCount === 0) {
+        if (statusMsg) statusMsg.textContent = `لطفاً ابتدا حداقل به چند سوال از آزمون جامع پاسخ دهید.`;
+        return;
+      }
+      if (statusMsg) statusMsg.textContent = ``;
+      appState.bloomSubmitted = true;
+
+      let totalCorrect = 0;
+      const byLevel = {};
+      BLOOM_LEVELS.forEach(lvl => { byLevel[lvl.key] = { label: lvl.label, total: 0, correct: 0 }; });
+
+      BLOOM_EXAM.forEach((qObj, idx) => {
+        byLevel[qObj.bloomKey].total++;
+        if (appState.bloomAnswers[idx] === qObj.ans) {
+          totalCorrect++;
+          byLevel[qObj.bloomKey].correct++;
+        }
+      });
+
+      const scoreOutOf20 = totalCorrect * 2;
+      const pct = Math.round((totalCorrect / BLOOM_EXAM.length) * 100);
+      let advice = ``;
+      if (pct >= 80) {
+        advice = `تسلط عالی! شما نه‌تنها مفاهیم پایه را می‌دانید، بلکه در سطوح بالای تحلیل، ارزشیابی و آفرینش هرم بلوم نیز عملکردی درخشان دارید.`;
+      } else if (pct >= 50) {
+        advice = `عملکرد خوب و رو به رشد! برای رسیدن به سطح تیزهوشانی، بخش‌های «تحلیل بدفهمی» و «آزمایشگاه‌های ریاضی» درس‌هایی که اشتباه داشتید را دوباره تمرین کنید.`;
+      } else {
+        advice = `آغاز خوبی است؛ پیشنهاد می‌شود نقشه ذهنی را مرور کرده و مثال‌های گام‌به‌گام ۸ راهبرد را یک‌بار با دقت کامل پیش ببرید.`;
+      }
+
+      const reportBox = document.getElementById(`bloom-report-box`);
+      if (!reportBox) return;
+      reportBox.style.display = `grid`;
+      reportBox.innerHTML = `
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-md); border-bottom:2px solid var(--outline); padding-bottom:var(--space-md);">
+          <div>
+            <h3 style="margin:0; color:var(--primary); font-size:var(--headline-size);">کارنامه تحلیلی هرم بلوم — فصل اول ریاضی هفتم</h3>
+            <span style="font-size:var(--label-size); color:var(--on-surface-variant);">طراح آزمون: شهلا مصطفایی | کانال ایتا: <span class="math-ltr">@RiaziAfzar</span></span>
+          </div>
+          <div style="display:flex; gap:var(--space-md);">
+            <div class="stat-tile">
+              <span class="stat-label">نمره از ۲۰:</span>
+              <span class="stat-value num-tabular">${toPersianDigits(scoreOutOf20)}</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-label">درصد تسلط:</span>
+              <span class="stat-value num-tabular">${toPersianDigits(pct)}٪</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bloom-bars">
+          ${BLOOM_LEVELS.map(lvl => {
+            const st = byLevel[lvl.key];
+            const ratioPct = st.total > 0 ? Math.round((st.correct / st.total) * 100) : 0;
+            return `
+              <div class="bloom-bar-row">
+                <strong style="font-size:var(--label-size); color:var(--primary);">${st.label}</strong>
+                <div class="bloom-track">
+                  <div class="bloom-fill" style="width:${ratioPct}%; background-color:${ratioPct >= 60 ? `var(--secondary)` : (ratioPct > 0 ? `var(--outline)` : `var(--error)`)};"></div>
+                </div>
+                <span class="num-tabular" style="font-size:var(--label-size); font-weight:700;">${toPersianDigits(st.correct)} از ${toPersianDigits(st.total)} (${toPersianDigits(ratioPct)}٪)</span>
+              </div>
+            `;
+          }).join(``)}
+        </div>
+
+        <div class="ped-box sampad-box">
+          <h4 style="margin:0; color:var(--primary);">توصیه پداگوژیک کارنامه:</h4>
+          <p style="margin:0;">${advice}</p>
+        </div>
+      `;
+
+      updateTopProgressStats();
+      saveState();
+    }
+
+    // =========================================================================
+    // 12. TOP STATS & RESET
+    // =========================================================================
+    function updateTopProgressStats() {
+      let lessonsDone = 0;
+      let totalCorrect = 0;
+
+      LESSONS.forEach(l => {
+        if (isLessonQuizComplete(l.id)) lessonsDone++;
+        l.quiz.forEach((qObj, qIdx) => {
+          if (appState.lessonQuizAnswers[`${l.id}_${qIdx}`] === qObj.ans) totalCorrect++;
+        });
+      });
+
+      const elDone = document.getElementById(`stat-lessons-done`);
+      const elScore = document.getElementById(`stat-quiz-score`);
+      const elBloom = document.getElementById(`stat-bloom-score`);
+
+      if (elDone) elDone.textContent = `${toPersianDigits(lessonsDone)} از ۹`;
+      if (elScore) elScore.textContent = `${toPersianDigits(totalCorrect)} از ۴۵`;
+      if (elBloom) {
+        if (appState.bloomSubmitted) {
+          let bCorrect = 0;
+          BLOOM_EXAM.forEach((q, idx) => { if (appState.bloomAnswers[idx] === q.ans) bCorrect++; });
+          elBloom.textContent = `${toPersianDigits(bCorrect * 2)} از ۲۰`;
+        } else {
+          elBloom.textContent = `ثبت نشده`;
+        }
+      }
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `تایید بازنشانی؟`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `بازنشانی پیشرفت`;
+
+      appState.lessonQuizAnswers = {};
+      appState.bloomAnswers = {};
+      appState.bloomSubmitted = false;
+      LESSONS.forEach(l => { appState.exampleStepsShown[l.id] = 1; });
+
+      const reportBox = document.getElementById(`bloom-report-box`);
+      if (reportBox) reportBox.style.display = `none`;
+
+      buildTOC();
+      buildLessons();
+      renderBloomExam();
+      selectMindNode(`root`);
+      updateTopProgressStats();
+      saveState();
+    }
+
+    // =========================================================================
+    // 13. INITIALIZATION & PERSISTENCE RESTORE
+    // =========================================================================
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.selectedMindNode) appState.selectedMindNode = saved.selectedMindNode;
+            if (saved.exampleStepsShown) Object.assign(appState.exampleStepsShown, saved.exampleStepsShown);
+            if (saved.lessonQuizAnswers) appState.lessonQuizAnswers = saved.lessonQuizAnswers;
+            if (saved.bloomAnswers) appState.bloomAnswers = saved.bloomAnswers;
+            if (typeof saved.bloomSubmitted === `boolean`) appState.bloomSubmitted = saved.bloomSubmitted;
+            if (saved.labs) Object.assign(appState.labs, saved.labs);
+          }
+        }
+      } catch (e) {}
+
+      buildTOC();
+      selectMindNode(appState.selectedMindNode || `root`);
+      buildLessons();
+      renderBloomExam();
+      updateTopProgressStats();
+      renderIcons();
+
+      // Defer KaTeX auto-render slightly in case deferred script finishes after DOMContentLoaded
+      setTimeout(() => {
+        renderMathInNode(document.body);
+      }, 150);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    window.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
