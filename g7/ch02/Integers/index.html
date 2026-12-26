@@ -1,0 +1,2876 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="charter">
+  <title>درسنامه تعاملی فصل دوم ریاضی هفتم: عددهای صحیح | شهلا مصطفایی</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1 & 2. User-Requested Palette + Charter Tokens */
+      --background: #F8F6EE;               /* کرم روشن - پس‌زمینه بوم */
+      --surface-container-low: #FFFDF8;    /* ورق روشن کارت‌ها */
+      --surface-container: #EFEAD9;        /* کرم عمیق‌تر */
+      --surface-container-high: #E5DEC8;   /* پس‌زمینه سرستون جداول و هاور */
+
+      --on-surface: #1A232E;               /* متن اصلی خوانا */
+      --on-surface-variant: #4B5563;       /* متن ثانویه */
+
+      --primary: #102E45;                  /* سرمه‌ای تیره - کادر و هدر */
+      --on-primary: #F8F6EE;               /* متن کرم روی سرمه‌ای */
+      --primary-container: #E3EBF2;        /* شست‌وشوی سرمه‌ای ملایم */
+      --on-primary-container: #102E45;
+
+      --gold-main: #DFA63D;                /* طلایی خردلی - تیتر اصلی و شاخص‌ها */
+      --outline: #C8922E;                  /* حاشیه طلایی برنزی */
+      --outline-variant: #DBD1B8;          /* خط جداکننده ملایم */
+      --tertiary: #7A530E;                 /* طلایی تیره برای متن روی کرم (WCAG AA) */
+
+      --secondary: #1F5E4B;                /* سبز بطری برای درست و مثبت */
+      --secondary-bg: #EAF3EF;
+      --positive: #1F5E4B;
+      --warning: #8C5A08;
+      --warning-bg: #FBF4E4;
+      --error: #9B2C2C;                    /* زرشکی تیره برای بدفهمی و خطا */
+      --error-bg: #FBEAEA;
+      --on-error: #F8F6EE;
+      --sampad: #3B2D6E;                   /* بنفش نجیب برای نکات سمپادی و تیزهوشانی */
+      --sampad-bg: #F0EDF8;
+
+      --data-1: #102E45;
+      --data-2: #7A530E;
+      --data-3: #1F5E4B;
+      --data-4: #4A6FA5;
+      --data-context: #C2BBA9;
+
+      --focus: #DFA63D;
+
+      --font-headline: 'Vazirmatn', system-ui, sans-serif;
+      --font-body: 'Vazirmatn', system-ui, sans-serif;
+      --font-label: 'Vazirmatn', 'JetBrains Mono', monospace;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.25rem;
+
+      --brass-rule: 2px solid var(--outline);
+      --gold-rule: 3px solid var(--gold-main);
+      --navy-frame: 2px solid var(--primary);
+      --hairline: 1px solid var(--outline-variant);
+      --leaf-underline: 0 2px 0 var(--outline-variant);
+
+      /* Type scale - Narrative */
+      --display-size: clamp(2rem, 1.4rem + 2.4vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem);
+      --subhead-size: clamp(1.125rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.08rem);
+      --label-size: 0.8125rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 3.5rem;
+      --space-3xl: 5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.75;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Focus visibility */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .math-ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      padding: 0 var(--space-xs);
+      font-family: var(--font-mono);
+    }
+
+    /* Title Band (Charter Navy + Gold Headline) */
+    .title-band {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-bottom: var(--gold-rule);
+      padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+    }
+    .title-band-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: end;
+    }
+    .brand-kicker {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--gold-main);
+      border-bottom: 1px solid var(--outline);
+      padding-bottom: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.25;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--gold-main);
+    }
+    .title-band .lede {
+      margin: 0;
+      color: var(--on-primary);
+      font-size: var(--subhead-size);
+      max-width: 62ch;
+      line-height: 1.7;
+    }
+
+    /* Author & Progress Folio Card inside Hero */
+    .hero-dossier {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border-top: var(--gold-rule);
+      border-right: var(--navy-frame);
+      border-left: var(--navy-frame);
+      border-bottom: var(--navy-frame);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .dossier-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-xs) 0;
+      border-bottom: var(--hairline);
+      font-size: 0.92rem;
+    }
+    .dossier-row:last-of-type { border-bottom: none; }
+    .dossier-label { color: var(--on-surface-variant); font-weight: 500; }
+    .dossier-value { color: var(--primary); font-weight: 700; font-variant-numeric: tabular-nums; }
+    .dossier-brand {
+      margin-top: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--brass-rule);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 700;
+    }
+
+    /* Chapter Navigation Bar (in-flow) */
+    .nav-strip {
+      background-color: var(--surface-container);
+      border-bottom: var(--navy-frame);
+      padding: var(--space-sm) var(--space-lg);
+    }
+    .nav-strip-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .nav-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background-color: var(--surface-container-low);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .nav-link-btn:hover {
+      background-color: var(--primary);
+      color: var(--gold-main);
+    }
+
+    /* Main Container */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Section Headings (Charter Brass + Navy Frame) */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .section-head {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-top: var(--gold-rule);
+      border-bottom: var(--gold-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: var(--headline-size);
+      font-weight: 800;
+      color: var(--gold-main);
+      line-height: 1.3;
+    }
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border: 1px solid var(--gold-main);
+      color: var(--gold-main);
+      padding: var(--space-xs) var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 600;
+      border-radius: var(--rounded);
+    }
+    .section-sub {
+      margin: var(--space-xs) 0 0 0;
+      color: var(--on-primary);
+      font-size: 0.95rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--primary);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background-color: var(--primary-container);
+      color: var(--primary);
+    }
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      color: var(--primary);
+    }
+    .btn-secondary:hover {
+      background-color: var(--primary-container);
+    }
+    .btn-gold {
+      background-color: var(--gold-main);
+      color: var(--primary);
+      border-color: var(--primary);
+      font-weight: 700;
+    }
+    .btn-gold:hover {
+      background-color: var(--surface-container);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Mind Map Section */
+    .mindmap-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .figure-card {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--primary);
+      border-top: var(--gold-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .mindmap-svg-wrap {
+      width: 100%;
+      min-height: 360px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+    }
+    .mindmap-node {
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+    .mindmap-node:hover rect {
+      stroke: var(--gold-main);
+      stroke-width: 3px;
+    }
+    .mindmap-inspector {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .inspector-kicker {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-xs);
+    }
+    .inspector-title {
+      margin: 0;
+      font-size: var(--subhead-size);
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .inspector-list {
+      margin: 0;
+      padding-right: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Lesson Content Grid */
+    .lesson-body-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .prose-card {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-top: var(--navy-frame);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .prose-card h3 {
+      margin: 0 0 var(--space-sm) 0;
+      font-size: var(--subhead-size);
+      color: var(--primary);
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .prose-card ul, .prose-card ol {
+      margin: var(--space-sm) 0;
+      padding-right: var(--space-lg);
+    }
+    .prose-card li { margin-bottom: var(--space-xs); }
+    .formula-box {
+      background-color: var(--surface-container);
+      border-right: 4px solid var(--primary);
+      padding: var(--space-sm) var(--space-md);
+      margin: var(--space-md) 0;
+      border-radius: var(--rounded);
+      font-weight: 600;
+    }
+
+    /* Math Lab Box */
+    .lab-card {
+      background-color: var(--surface-container-low);
+      border: var(--navy-frame);
+      border-top: var(--gold-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .lab-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+    .lab-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .lab-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--tertiary);
+      border: 1px solid var(--outline);
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .lab-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+      background-color: var(--background);
+      padding: var(--space-md);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+    }
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 120px;
+    }
+    .control-group label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .control-group select, .control-group input[type="number"], .control-group input[type="range"] {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+    }
+    .lab-stage {
+      min-height: 220px;
+      background-color: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: var(--space-md);
+    }
+    .lab-readout {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-weight: 600;
+    }
+    .lab-readout strong { color: var(--gold-main); }
+
+    /* Callout Cards Grid: Tip, Misconception, Sampad */
+    .callout-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .callout-card {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .callout-tip { border-top: 4px solid var(--secondary); }
+    .callout-misconception { border-top: 4px solid var(--error); }
+    .callout-sampad { border-top: 4px solid var(--sampad); }
+
+    .callout-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      width: fit-content;
+    }
+    .pill-tip { background-color: var(--secondary-bg); color: var(--secondary); }
+    .pill-misconception { background-color: var(--error-bg); color: var(--error); }
+    .pill-sampad { background-color: var(--sampad-bg); color: var(--sampad); }
+
+    /* Step-by-Step Worked Example Stepper */
+    .stepper-box {
+      background-color: var(--background);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .stepper-q {
+      font-weight: 700;
+      color: var(--primary);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-xs);
+    }
+    .stepper-steps {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-height: 90px;
+    }
+    .step-item {
+      padding: var(--space-sm);
+      background-color: var(--surface-container-low);
+      border-right: 3px solid var(--gold-main);
+      border-radius: var(--rounded);
+      font-size: 0.94rem;
+      animation: fadeStep var(--dur-short) var(--ease-out);
+    }
+    .step-num {
+      font-weight: 800;
+      color: var(--tertiary);
+      margin-left: var(--space-xs);
+    }
+    .stepper-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+      padding-top: var(--space-xs);
+      border-top: var(--hairline);
+    }
+    .stepper-progress {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+    .stepper-btns {
+      display: flex;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+    }
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.85rem;
+    }
+
+    /* Interactive Quizzes (5Q per lesson & 10Q Bloom Final) */
+    .quiz-panel {
+      background-color: var(--surface-container-low);
+      border: var(--navy-frame);
+      border-top: var(--gold-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .quiz-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      border-bottom: var(--brass-rule);
+      padding-bottom: var(--space-md);
+    }
+    .quiz-header h3 {
+      margin: 0;
+      color: var(--primary);
+      font-size: var(--subhead-size);
+      font-weight: 800;
+    }
+    .quiz-score-badge {
+      background-color: var(--primary);
+      color: var(--gold-main);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .quiz-questions-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+    .q-card {
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .q-num {
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .q-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      color: var(--tertiary);
+      background-color: var(--surface-container-low);
+    }
+    .q-badge-bloom {
+      background-color: var(--primary-container);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .q-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .opt-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      text-align: right;
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .opt-btn:hover:not(:disabled) {
+      background-color: var(--primary-container);
+    }
+    .opt-btn.is-correct {
+      background-color: var(--secondary-bg);
+      border-color: var(--secondary);
+      color: var(--secondary);
+      font-weight: 700;
+    }
+    .opt-btn.is-wrong {
+      background-color: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+      font-weight: 700;
+    }
+    .q-feedback {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.92rem;
+      display: none;
+    }
+    .q-feedback.show { display: block; }
+    .q-feedback.fb-ok {
+      background-color: var(--secondary-bg);
+      border-right: 4px solid var(--secondary);
+      color: var(--secondary);
+    }
+    .q-feedback.fb-err {
+      background-color: var(--error-bg);
+      border-right: 4px solid var(--error);
+      color: var(--error);
+    }
+
+    /* Bloom Pyramid Dashboard */
+    .bloom-dashboard {
+      background-color: var(--surface-container);
+      border: var(--navy-frame);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .bloom-bars {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .bloom-row {
+      display: grid;
+      grid-template-columns: 130px minmax(0, 1fr) 55px;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .bloom-track {
+      height: 14px;
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .bloom-fill {
+      height: 100%;
+      background-color: var(--primary);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Tables */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+      margin: var(--space-sm) 0;
+    }
+    .data-table th {
+      background-color: var(--surface-container-high);
+      color: var(--primary);
+      font-weight: 700;
+      text-align: right;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--brass-rule);
+    }
+    .data-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+    }
+
+    /* Chips / Counters */
+    .counters-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      justify-content: center;
+    }
+    .counter-chip {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.82rem;
+      font-family: var(--font-mono);
+      border: 2px solid var(--primary);
+    }
+    .chip-pos {
+      background-color: var(--primary);
+      color: var(--gold-main);
+    }
+    .chip-neg {
+      background-color: var(--surface-container-low);
+      color: var(--primary);
+    }
+    .chip-neutral {
+      opacity: 0.38;
+      text-decoration: line-through;
+      border-style: dashed;
+    }
+
+    /* Matrix Table in Lab 4 */
+    .sign-matrix {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: center;
+      font-weight: 700;
+    }
+    .sign-matrix th, .sign-matrix td {
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-sm);
+    }
+    .sign-matrix th {
+      background-color: var(--surface-container);
+      color: var(--primary);
+    }
+    .sign-matrix td.active-cell {
+      background-color: var(--primary);
+      color: var(--gold-main);
+      outline: 2px solid var(--gold-main);
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-top: var(--gold-rule);
+      padding: var(--space-xl) var(--space-lg);
+      margin-top: var(--space-2xl);
+    }
+    .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-lg);
+    }
+    .footer-title {
+      color: var(--gold-main);
+      font-weight: 800;
+      font-size: 1.15rem;
+      margin-bottom: var(--space-xs);
+    }
+
+    @keyframes fadeStep {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 900px) {
+      .title-band-inner,
+      .mindmap-layout,
+      .lesson-body-grid,
+      .bloom-dashboard {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-xl); }
+      .title-band { padding: var(--space-xl) var(--space-md); }
+      .bloom-row { grid-template-columns: 105px minmax(0, 1fr) 48px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="title-band">
+    <div class="title-band-inner">
+      <div>
+        <div class="brand-kicker">
+          <i data-lucide="compass" aria-hidden="true" width="16" height="16"></i>
+          <span>آموزش تعاملی ریاضی هفتم | طراحی و تدوین: شهلا مصطفایی | کانال ایتا: <bdi dir="ltr">@RiaziAfzar</bdi></span>
+        </div>
+        <h1>فصل دوم: عددهای صحیح</h1>
+        <p class="lede">
+          درسنامه جامع و آزمایشگاهی چهار درس عددهای صحیح همراه با نقشه ذهنی، مثال‌های مرحله‌به‌مرحله، تحلیل بدفهمی‌های دانش‌آموزان، نکات سمپادی و تیزهوشانی، چهار آزمونک ۵ سوالی و آزمون نهایی طبق هرم بلوم.
+        </p>
+      </div>
+
+      <aside class="hero-dossier" aria-label="کارنامه پیشرفت و شناسنامه اثر">
+        <div class="dossier-row">
+          <span class="dossier-label">طراح درسنامه</span>
+          <span class="dossier-value">شهلا مصطفایی</span>
+        </div>
+        <div class="dossier-row">
+          <span class="dossier-label">کانال ایتا</span>
+          <span class="dossier-value"><bdi dir="ltr">@RiaziAfzar</bdi></span>
+        </div>
+        <div class="dossier-row">
+          <span class="dossier-label">پیشرفت آزمونک‌های ۴ درس</span>
+          <span class="dossier-value" id="hero-quiz-progress">۰ از ۲۰ سوال</span>
+        </div>
+        <div class="dossier-row">
+          <span class="dossier-label">نمره آزمون هرم بلوم</span>
+          <span class="dossier-value" id="hero-bloom-score">۰ از ۱۰</span>
+        </div>
+        <div class="dossier-brand">
+          <span>منبع محتوا: کتاب درسی ریاضی هفتم</span>
+          <button type="button" class="btn btn-secondary btn-sm" id="reset-all-btn" onclick="handleResetAll(this)">پاک‌سازی پیشرفت</button>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <nav class="nav-strip" aria-label="فهرست سریع فصل دوم">
+    <div class="nav-strip-inner">
+      <div class="nav-links">
+        <a class="nav-link-btn" href="#mindmap-sec">نقشه ذهنی</a>
+        <a class="nav-link-btn" href="#lesson-1">درس ۱: عددهای علامت‌دار</a>
+        <a class="nav-link-btn" href="#lesson-2">درس ۲: جمع و تفریق (۱)</a>
+        <a class="nav-link-btn" href="#lesson-3">درس ۳: جمع و تفریق (۲)</a>
+        <a class="nav-link-btn" href="#lesson-4">درس ۴: ضرب و تقسیم</a>
+        <a class="nav-link-btn" href="#bloom-exam-sec">آزمون پایانی هرم بلوم</a>
+      </div>
+      <span style="font-size: var(--label-size); font-weight: 700; color: var(--primary);">کانال ایتا: <bdi dir="ltr">@RiaziAfzar</bdi></span>
+    </div>
+  </nav>
+
+  <main class="page-grid">
+
+    <!-- SECTION 1: INTERACTIVE MIND MAP -->
+    <section id="mindmap-sec" class="section-block">
+      <div class="section-head">
+        <div>
+          <h2>نقشه ذهنی تعاملی فصل دوم (عددهای صحیح)</h2>
+          <p class="section-sub">روی هر شاخه در نقشه کلیک کنید تا ساختار درس، مفاهیم کلیدی و مسیر مطالعه آن نمایش داده شود.</p>
+        </div>
+        <span class="section-tag">طراح: شهلا مصطفایی</span>
+      </div>
+
+      <div class="mindmap-layout">
+        <div class="figure-card">
+          <div class="mindmap-svg-wrap">
+            <svg viewBox="0 0 680 390" width="100%" role="img" aria-label="نقشه ذهنی چهار درس و نکات فصل عددهای صحیح">
+              <!-- Connector lines -->
+              <line x1="340" y1="195" x2="540" y2="68" stroke="var(--outline)" stroke-width="2.5"></line>
+              <line x1="340" y1="195" x2="140" y2="68" stroke="var(--outline)" stroke-width="2.5"></line>
+              <line x1="340" y1="195" x2="540" y2="322" stroke="var(--outline)" stroke-width="2.5"></line>
+              <line x1="340" y1="195" x2="140" y2="322" stroke="var(--outline)" stroke-width="2.5"></line>
+              <line x1="340" y1="195" x2="575" y2="195" stroke="var(--sampad)" stroke-width="2" stroke-dasharray="5,4"></line>
+              <line x1="340" y1="195" x2="105" y2="195" stroke="var(--error)" stroke-width="2" stroke-dasharray="5,4"></line>
+
+              <!-- Center Node -->
+              <g class="mindmap-node" onclick="selectMindNode('center')">
+                <rect x="245" y="155" width="190" height="80" rx="6" fill="var(--primary)" stroke="var(--gold-main)" stroke-width="3"></rect>
+                <text x="340" y="188" text-anchor="middle" fill="var(--gold-main)" font-size="16" font-weight="800">فصل ۲: عددهای صحیح</text>
+                <text x="340" y="214" text-anchor="middle" fill="var(--on-primary)" font-size="12">مثبت، صفر، منفی (Z)</text>
+              </g>
+
+              <!-- Lesson 1 -->
+              <g class="mindmap-node" onclick="selectMindNode('l1')">
+                <rect x="445" y="25" width="195" height="72" rx="4" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2"></rect>
+                <text x="542" y="53" text-anchor="middle" fill="var(--primary)" font-size="14" font-weight="800">درس ۱: عددهای علامت‌دار</text>
+                <text x="542" y="77" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11.5">دما، ارتفاع، صفر، قرینه</text>
+              </g>
+
+              <!-- Lesson 2 -->
+              <g class="mindmap-node" onclick="selectMindNode('l2')">
+                <rect x="40" y="25" width="200" height="72" rx="4" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2"></rect>
+                <text x="140" y="53" text-anchor="middle" fill="var(--primary)" font-size="14" font-weight="800">درس ۲: جمع و تفریق (۱)</text>
+                <text x="140" y="77" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11.5">مهره سیاه/سفید، محور، قرینه</text>
+              </g>
+
+              <!-- Lesson 3 -->
+              <g class="mindmap-node" onclick="selectMindNode('l3')">
+                <rect x="445" y="288" width="195" height="72" rx="4" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2"></rect>
+                <text x="542" y="316" text-anchor="middle" fill="var(--primary)" font-size="14" font-weight="800">درس ۳: جمع و تفریق (۲)</text>
+                <text x="542" y="340" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11.5">دهگان و یکان، تخمین، حذف پرانتز</text>
+              </g>
+
+              <!-- Lesson 4 -->
+              <g class="mindmap-node" onclick="selectMindNode('l4')">
+                <rect x="40" y="288" width="200" height="72" rx="4" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2"></rect>
+                <text x="140" y="316" text-anchor="middle" fill="var(--primary)" font-size="14" font-weight="800">درس ۴: ضرب و تقسیم</text>
+                <text x="140" y="340" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11.5">جدول علائم، صفر، اولویت</text>
+              </g>
+
+              <!-- Sampad Node -->
+              <g class="mindmap-node" onclick="selectMindNode('sampad')">
+                <rect x="490" y="162" width="175" height="66" rx="4" fill="var(--sampad-bg)" stroke="var(--sampad)" stroke-width="2"></rect>
+                <text x="577" y="189" text-anchor="middle" fill="var(--sampad)" font-size="13" font-weight="800">نکات تیزهوشانی</text>
+                <text x="577" y="211" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11">میانگین، حرکت نسبی، پرانتز</text>
+              </g>
+
+              <!-- Misconception Node -->
+              <g class="mindmap-node" onclick="selectMindNode('miscon')">
+                <rect x="15" y="162" width="175" height="66" rx="4" fill="var(--error-bg)" stroke="var(--error)" stroke-width="2"></rect>
+                <text x="102" y="189" text-anchor="middle" fill="var(--error)" font-size="13" font-weight="800">بدفهمی‌های رایج</text>
+                <text x="102" y="211" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11">خطای صفر و جمع/ضرب علائم</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <div class="figure-card mindmap-inspector" id="mindmap-inspector">
+          <div>
+            <div class="inspector-kicker" id="mm-kicker">شاخه انتخاب‌شده در نقشه ذهنی</div>
+            <h3 class="inspector-title" id="mm-title">فصل ۲: عددهای صحیح</h3>
+            <p id="mm-desc" style="margin: var(--space-sm) 0;">
+              اعداد صحیح شامل عددهای طبیعی مثبت، عدد صفر (مبدأ مقایسه) و قرینه‌های منفی آن‌ها هستند. روی هر شاخه در نقشه کلیک کنید.
+            </p>
+            <ul class="inspector-list" id="mm-bullets">
+              <li>شناخت اعداد علامت‌دار در پدیده‌های واقعی (دما، عمق، ارتفاع)</li>
+              <li>تسلط بر چهار عمل اصلی (+، −، ×، ÷) روی اعداد علامت‌دار</li>
+              <li>پرهیز از ۴ خطای پرتکرار امتحانی و تمرین مسائل سمپادی</li>
+            </ul>
+          </div>
+          <div style="display:flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+            <a class="btn btn-primary" id="mm-jump" href="#lesson-1">شروع از درس اول</a>
+            <span style="font-size: var(--label-size); color: var(--tertiary); font-weight: 700;"><bdi dir="ltr">@RiaziAfzar</bdi></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- LESSON 1 -->
+    <!-- ============================================================ -->
+    <section id="lesson-1" class="section-block">
+      <div class="section-head">
+        <div>
+          <h2>درس اول: معرفی عددهای علامت‌دار</h2>
+          <p class="section-sub">کاربرد اعداد علامت‌دار در زندگی، جایگاه عدد صفر به عنوان مبدأ، قرینه و قرینهٔ قرینه</p>
+        </div>
+        <span class="section-tag">هدف اول | شهلا مصطفایی</span>
+      </div>
+
+      <div class="lesson-body-grid">
+        <article class="prose-card">
+          <h3><i data-lucide="book-open" aria-hidden="true" width="20" height="20"></i>درسنامه جامع درس اول</h3>
+          <p>
+            برای نمایش کمیت‌هایی که دو جهتِ مخالف دارند (مثل گرما و سرمای هوا، ارتفاع بالای سطح دریا و عمق زیر آب، یا طبقات بالا و زیرزمین در آسانسور)، از <strong>عددهای علامت‌دار</strong> استفاده می‌کنیم.
+          </p>
+          <ul>
+            <li><strong>عدد صفر (مبدأ مقایسه):</strong> صفر نقطه شروع و مرز میان مثبت‌ها و منفی‌هاست؛ بنابراین عدد صفر <strong>نه مثبت است و نه منفی</strong>.</li>
+            <li><strong>عددهای صحیح مثبت:</strong> همان عددهای طبیعی هستند که با علامت مثبت یا بدون علامت نوشته می‌شوند؛ مانند <span class="math-ltr" dir="ltr">$+3 = 3$</span> و <span class="math-ltr" dir="ltr">$+7 = 7$</span>.</li>
+            <li><strong>مجموعه عددهای صحیح:</strong> شامل عددهای صحیح مثبت، صفر و عددهای صحیح منفی است.</li>
+            <li><strong>قرینه عدد:</strong> دو عدد که روی محور از صفر به یک اندازه ولی در دو جهت مخالف فاصله دارند، قرینه هم هستند. قرینه صفر خود صفر است.</li>
+          </ul>
+          <div class="formula-box">
+            قانون قرینهٔ قرینه: قرینهٔ هر عدد را با علامت منفی نشان می‌دهیم و قرینهٔ قرینه هر عدد برابر خود آن عدد است:
+            <span class="math-ltr" dir="ltr">$-(-a) = +a$</span>
+          </div>
+        </article>
+
+        <!-- Math Lab 1 -->
+        <div class="lab-card">
+          <div class="lab-header">
+            <h3 class="lab-title"><i data-lucide="thermometer" aria-hidden="true" width="20" height="20"></i>آزمایشگاه ریاضی ۱: دماسنج، عمق دریا و محور قرینه</h3>
+            <span class="lab-badge">تعاملی</span>
+          </div>
+          <div class="lab-controls">
+            <div class="control-group">
+              <label for="lab1-slider">انتخاب عدد صحیح (<span class="math-ltr" dir="ltr">$a$</span> بین <span class="math-ltr" dir="ltr">$-10$</span> تا <span class="math-ltr" dir="ltr">$+10$</span>)</label>
+              <input type="range" id="lab1-slider" min="-10" max="10" value="4" oninput="syncLab1FromSlider(this.value)">
+            </div>
+            <div class="control-group" style="max-width: 110px;">
+              <label for="lab1-num">مقدار عددی</label>
+              <input type="number" id="lab1-num" min="-10" max="10" value="4" oninput="syncLab1FromNumber(this.value)">
+            </div>
+          </div>
+          <div class="lab-stage" id="lab1-stage">
+            <!-- Rendered by JS -->
+          </div>
+          <div class="lab-readout" id="lab1-readout">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Lesson 1: Tip, Misconception, Sampad with Step-by-Step Steppers -->
+      <div class="callout-grid">
+        <div class="callout-card callout-tip">
+          <div>
+            <span class="callout-pill pill-tip">نکته آموزشی و مثال گام‌به‌گام</span>
+            <h4 style="margin: var(--space-sm) 0; color: var(--primary);">مقایسه عددهای منفی روی محور</h4>
+            <p style="margin:0 0 var(--space-md) 0;">
+              هر چه روی محور به سمت <strong>راست</strong> برویم عدد بزرگ‌تر و هر چه به سمت <strong>چپ</strong> برویم کوچک‌تر می‌شود. پس بین دو عدد منفی، عددی بزرگ‌تر است که به صفر نزدیک‌تر باشد.
+            </p>
+          </div>
+          <div class="stepper-box" id="stepper-l1-tip"></div>
+        </div>
+
+        <div class="callout-card callout-misconception">
+          <div>
+            <span class="callout-pill pill-misconception">هشدار بدفهمی رایج</span>
+            <h4 style="margin: var(--space-sm) 0; color: var(--error);">مثبت یا منفی پنداشتن صفر و خطای قرینه</h4>
+            <p style="margin:0 0 var(--space-md) 0;">
+              <strong>خطای رایج:</strong> برخی دانش‌آموزان عدد <span class="math-ltr" dir="ltr">$0$</span> را مثبت می‌دانند یا گمان می‌کنند <span class="math-ltr" dir="ltr">$-8 &gt; -3$</span> است چون <span class="math-ltr" dir="ltr">$8 &gt; 3$</span> می‌باشد.
+              <br><strong>اصلاح مفهومی:</strong> صفر نه مثبت است و نه منفی؛ همچنین دمای <span class="math-ltr" dir="ltr">$-3^\circ$</span> گرم‌تر (بزرگ‌تر) از <span class="math-ltr" dir="ltr">$-8^\circ$</span> است.
+            </p>
+          </div>
+          <div class="stepper-box" id="stepper-l1-mis"></div>
+        </div>
+
+        <div class="callout-card callout-sampad">
+          <div>
+            <span class="callout-pill pill-sampad">نکته سمپادی و تیزهوشانی</span>
+            <h4 style="margin: var(--space-sm) 0; color: var(--sampad);">زنجیره قرینه‌ها و شمارش زوج/فرد</h4>
+            <p style="margin:0 0 var(--space-md) 0;">
+              اگر پشت یک عدد <span class="math-ltr" dir="ltr">$n$</span> بار علامت قرینه <span class="math-ltr" dir="ltr">$(-)$</span> بیاید: اگر <span class="math-ltr" dir="ltr">$n$</span> <strong>زوج</strong> باشد خود عدد و اگر <strong>فرد</strong> باشد قرینه آن به دست می‌آید!
+            </p>
+          </div>
+          <div class="stepper-box" id="stepper-l1-sam"></div>
+        </div>
+      </div>
+
+      <!-- Lesson 1 Quiz (5 Questions) -->
+      <div class="quiz-panel" id="quiz-panel-l1"></div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- LESSON 2 -->
+    <!-- ============================================================ -->
+    <section id="lesson-2" class="section-block">
+      <div class="section-head">
+        <div>
+          <h2>درس دوم: جمع و تفریق عددهای صحیح (۱)</h2>
+          <p class="section-sub">مدل دایره‌های سیاه و سفید، حرکت روی محور، تبدیل تفریق به جمع و قوانین تعیین علامت</p>
+        </div>
+        <span class="section-tag">هدف دوم | <bdi dir="ltr">@RiaziAfzar</bdi></span>
+      </div>
+
+      <div class="lesson-body-grid">
+        <article class="prose-card">
+          <h3><i data-lucide="layers" aria-hidden="true" width="20" height="20"></i>درسنامه جامع درس دوم</h3>
+          <ul>
+            <li><strong>مدل دایره‌های سیاه و سفید:</strong> هر دایره سیاه نشانه <span class="math-ltr" dir="ltr">$+1$</span> و هر دایره سفید نشانه <span class="math-ltr" dir="ltr">$-1$</span> است. یک دایره سیاه و یک دایره سفید همدیگر را <strong>خنثی</strong> کرده و حاصل صفر می‌دهند.</li>
+            <li><strong>حرکت روی محور:</strong> حرکت به سمت راست نشانه عدد مثبت و حرکت به سمت چپ نشانه عدد منفی است.</li>
+            <li><strong>تبدیل تفریق به جمع:</strong> تفریق همواره به جمع عدد اول با قرینه عدد دوم تبدیل می‌شود:
+              <div class="formula-box">
+                <span class="math-ltr" dir="ltr">$a - b = a + (-b)$</span> و <span class="math-ltr" dir="ltr">$a - (-b) = a + (+b)$</span>
+              </div>
+            </li>
+            <li><strong>قوانین تعیین علامت در جمع:</strong>
+              <br>۱) <strong>هم‌علامت:</strong> مقادیر بدون علامت با هم جمع می‌شوند و علامت مشترک قرار می‌گیرد.
+              <br>۲) <strong>ناهم‌علامت:</strong> مقدار کمتر را از بیشتر کم کرده و علامت عددی که مقدار بدون علامتش بزرگ‌تر است را می‌گذاریم.
+            </li>
+          </ul>
+        </article>
+
+        <!-- Math Lab 2 -->
+        <div class="lab-card">
+          <div class="lab-header">
+            <h3 class="lab-title"><i data-lucide="circle-dot" aria-hidden="true" width="20" height="20"></i>آزمایشگاه ریاضی ۲: مهره‌های سیاه/سفید و محور حرکت</h3>
+            <span class="lab-badge">مدل دوگانه</span>
+          </div>
+          <div class="lab-controls">
+            <div class="control-group">
+              <label for="lab2-a">عدد اول (<span class="math-ltr" dir="ltr">$a$</span>)</label>
+              <input type="number" id="lab2-a" min="-8" max="8" value="-5" oninput="updateLab2()">
+            </div>
+            <div class="control-group" style="max-width: 90px;">
+              <label for="lab2-op">عملگر</label>
+              <select id="lab2-op" onchange="updateLab2()">
+                <option value="+">+</option>
+                <option value="-" selected>−</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label for="lab2-b">عدد دوم (<span class="math-ltr" dir="ltr">$b$</span>)</label>
+              <input type="number" id="lab2-b" min="-8" max="8" value="-3" oninput="updateLab2()">
+            </div>
+            <div class="control-group">
+              <label for="lab2-mode">شیوه نمایش</label>
+              <select id="lab2-mode" onchange="updateLab2()">
+                <option value="chips">دایره‌های سیاه و سفید</option>
+                <option value="axis">محور اعداد</option>
+              </select>
+            </div>
+          </div>
+          <div class="lab-stage" id="lab2-stage"></div>
+          <div class="lab-readout" id="lab2-readout"></div>
+        </div>
+      </div>
+
+      <div class="callout-grid">
+        <div class="callout-card callout-tip">
+          <div>
+            <span class="callout-pill pill-tip">نکته آموزشی و مثال گام‌به‌گام</span>
+            <h4 style="margin: var(--space-sm) 0; color: var(--primary);">الگوی طلایی در تفریق عددهای صحیح</h4>
+            <p style="margin:0 0 var(--space-md) 0;">
+              پیش از هر کاری، تفریق را به <strong>جمعِ قرینه</strong> تبدیل کنید؛ در این صورت تنها با قانون ساده «هم‌علامت یا ناهم‌علامت» به پاسخ دقیق می‌رسید.
+            </p>
+          </div>
+          <div class="stepper-box" id="stepper-l2-tip"></div>
+        </div>
+
+        <div class="callout-card callout-misconception">
+          <div>
+            <span class="callout-pill pill-misconception">هشدار بدفهمی رایج</span>
+            <h4 style="margin: var(--space-sm) 0; color: var(--error);">سردرگمی جمع منفی‌ها با ضرب علائم</h4>
+            <p style="margin:0 0 var(--space-md) 0;">
+              <strong>خطای بسیار شایع:</strong> دانش‌آموز در عبارت <span class="math-ltr" dir="ltr">$-3 - 4$</span> به اشتباه می‌گوید «منفی در منفی می‌شود مثبت» و می‌نویسد <span class="math-ltr" dir="ltr">$+7$</span>!
+              <br><strong>اصلاح:</strong> اینجا هیچ ضربی در کار نیست؛ دو بدهی (<span class="math-ltr" dir="ltr">$-3$</span> و <span class="math-ltr" dir="ltr">$-4$</span>) با هم جمع شده و پاسخ منفی‌تر (<span class="math-ltr" dir="ltr">$-7$</span>) می‌شود.
+            </p>
+          </div>
+          <div class="stepper-box" id="stepper-l2-mis"></div>
+        </div>
+
+        <div class="callout-card callout-sampad">
+          <div>
+            <span class="callout-pill pill-sampad">نکته سمپادی و تیزهوشانی</span>
+            <h4 style="margin: var(--space-sm) 0; color: var(--sampad);">جمع تلسکوپی و خنثی‌سازی قرینه‌ها</h4>
+            <p style="margin:0 0 var(--space-md) 0;">
+              در جمع دنباله‌های طولانی شامل اعداد مثبت و منفی متوالی، به‌جای جمع دانه به دانه، جفت‌های قرینه را حذف کنید تا فقط چند جمله باقی بماند!
+            </p>
+          </div>
+          <div class="stepper-box" id="stepper-l2-sam"></div>
+        </div>
+      </div>
+
+      <!-- Lesson 2 Quiz (5 Questions) -->
+      <div class="quiz-panel" id="quiz-panel-l2"></div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- LESSON 3 -->
+    <!-- ============================================================ -->
+    <section id="lesson-3" class="section-block">
+      <div class="section-head">
+        <div>
+          <h2>درس سوم: جمع و تفریق عددهای صحیح (۲)</h2>
+          <p class="section-sub">روش تجزیه دهگان و یکان، تخمین تقریبی روی محور، حذف پرانتزهای اضافی و توزیع منفی پشت پرانتز</p>
+        </div>
+        <span class="section-tag">هدف سوم | شهلا مصطفایی</span>
+      </div>
+
+      <div class="lesson-body-grid">
+        <article class="prose-card">
+          <h3><i data-lucide="split" aria-hidden="true" width="20" height="20"></i>درسنامه جامع درس سوم</h3>
+          <ul>
+            <li><strong>حذف پرانتزهای اضافی:</strong> برای ساده‌نوشتن عبارات، علامت جمع و پرانتزهای غیرضروری حذف می‌شوند؛ مثلاً <span class="math-ltr" dir="ltr">$(+4) + (-2) = 4 - 2$</span> و <span class="math-ltr" dir="ltr">$(-15) + (+9) = -15 + 9$</span>.</li>
+            <li><strong>روش تجزیه دهگان و یکان:</strong> برای محاسبه ذهنی و سریع اعداد دو رقمی یا چندرقمی علامت‌دار، هر عدد را به دهگان و یکان هم‌علامتِ خودش می‌شکنیم؛ دهگان‌ها را جدا و یکان‌ها را جدا با هم جمع می‌کنیم.</li>
+            <li><strong>تخمین و محاسبه تقریبی:</strong> پیش از محاسبه دقیق، با گرد کردن اعداد به نزدیک‌ترین ده‌تایی روی محور، محدوده تقریبی پاسخ را حدس می‌زنیم تا اشتباهات علامتی فاحش را سریع کشف کنیم.</li>
+          </ul>
+          <div class="formula-box">
+            تجزیه صحیح یک عدد منفی دو رقمی: <span class="math-ltr" dir="ltr">$-37 = -30 - 7$</span> (هر دو بخش منفی هستند!)
+          </div>
+        </article>
+
+        <!-- Math Lab 3 -->
+        <div class="lab-card">
+          <div class="lab-header">
+            <h3 class="lab-title"><i data-lucide="calculator" aria-hidden="true" width="20" height="20"></i>آزمایشگاه ریاضی ۳: تفکیک دهگان-یکان و حذف پرانتز</h3>
+            <span class="lab-badge">محاسبه‌گر گام‌به‌گام</span>
+          </div>
+          <div class="lab-controls">
+            <div class="control-group">
+              <label for="lab3-a">عدد اول (<span class="math-ltr" dir="ltr">$-99$</span> تا <span class="math-ltr" dir="ltr">$+99$</span>)</label>
+              <input type="number" id="lab3-a" min="-99" max="99" value="-34" oninput="updateLab3()">
+            </div>
+            <div class="control-group" style="max-width: 90px;">
+              <label for="lab3-op">عملگر</label>
+              <select id="lab3-op" onchange="updateLab3()">
+                <option value="+" selected>+</option>
+                <option value="-">−</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label for="lab3-b">عدد دوم (<span class="math-ltr" dir="ltr">$-99$</span> تا <span class="math-ltr" dir="ltr">$+99$</span>)</label>
+              <input type="number" id="lab3-b" min="-99" max="99" value="58" oninput="updateLab3()">
+            </div>
+          </div>
+          <div class="lab-stage" id="lab3-stage"></div>
+          <div class="lab-readout" id="lab3-readout"></div>
+        </div>
+      </div>
+
+      <div class="callout-grid">
+        <div class="callout-card callout-tip">
+          <div>
+            <span class="callout-pill pill-tip">نکته آموزشی و مثال گام‌به‌گام</span>
+            <h4 style="margin: var(--space-sm) 0; color: var(--primary);">ساده‌سازی زنجیره‌ای با حذف پرانتز</h4>
+            <p style="margin:0 0 var(--space-md) 0;">
+              در عبارات طولانی، ابتدا پرانتزها را حذف کرده و سپس مثبت‌ها را با هم و منفی‌ها را با هم دسته‌بندی کنید؛ این کار خطای محاسباتی را به حداقل می‌رساند.
+            </p>
+          </div>
+          <div class="stepper-box" id="stepper-l3-tip"></div>
+        </div>
+
+        <div class="callout-card callout-misconception">
+          <div>
+            <span class="callout-pill pill-misconception">هشدار بدفهمی رایج</span>
+            <h4 style="margin: var(--space-sm) 0; color: var(--error);">اشتباه در تجزیه یکان عدد منفی و پرانتز منفی</h4>
+            <p style="margin:0 0 var(--space-md) 0;">
+              <strong>بدفهمی ۱:</strong> نوشتن <span class="math-ltr" dir="ltr">$-46 = -40 + 6$</span> (که می‌شود <span class="math-ltr" dir="ltr">$-34$</span> و غلط است!). درست: <span class="math-ltr" dir="ltr">$-40 - 6$</span>.
+              <br><strong>بدفهمی ۲:</strong> تبدیل <span class="math-ltr" dir="ltr">$-(a - b)$</span> به <span class="math-ltr" dir="ltr">$-a - b$</span> به جای <span class="math-ltr" dir="ltr">$-a + b$</span>.
+            </p>
+          </div>
+          <div class="stepper-box" id="stepper-l3-mis"></div>
+        </div>
+
+        <div class="callout-card callout-sampad">
+          <div>
+            <span class="callout-pill pill-sampad">نکته سمپادی و تیزهوشانی</span>
+            <h4 style="margin: var(--space-sm) 0; color: var(--sampad);">توزیع منفی پشت پرانتز و میانگین دما</h4>
+            <p style="margin:0 0 var(--space-md) 0;">
+              علامت منفی پشت پرانتز مثل ضرب <span class="math-ltr" dir="ltr">$-1$</span> در تک‌تک جملات داخل پرانتز عمل کرده و همه را قرینه می‌کند. همچنین برای میانگین اعداد علامت‌دار، مجموع با علامت بر تعداد تقسیم می‌شود.
+            </p>
+          </div>
+          <div class="stepper-box" id="stepper-l3-sam"></div>
+        </div>
+      </div>
+
+      <!-- Lesson 3 Quiz (5 Questions) -->
+      <div class="quiz-panel" id="quiz-panel-l3"></div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- LESSON 4 -->
+    <!-- ============================================================ -->
+    <section id="lesson-4" class="section-block">
+      <div class="section-head">
+        <div>
+          <h2>درس چهارم: ضرب و تقسیم عددهای صحیح</h2>
+          <p class="section-sub">قوانین علامت در ضرب و تقسیم، خاصیت عدد صفر، اولویت عملیات و مسائل حرکت نسبی</p>
+        </div>
+        <span class="section-tag">هدف چهارم | <bdi dir="ltr">@RiaziAfzar</bdi></span>
+      </div>
+
+      <div class="lesson-body-grid">
+        <article class="prose-card">
+          <h3><i data-lucide="grid" aria-hidden="true" width="20" height="20"></i>درسنامه جامع درس چهارم</h3>
+          <p>قوانین تعیین علامت در ضرب و تقسیم دقیقاً یکسان هستند:</p>
+          <table class="data-table" aria-label="خلاصه قوانین ضرب و تقسیم علائم">
+            <thead>
+              <tr>
+                <th>وضعیت علامت دو عدد</th>
+                <th>علامت حاصل‌ضرب</th>
+                <th>علامت خارج‌قسمت</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>هم‌علامت (<span class="math-ltr" dir="ltr">$+ , +$</span> یا <span class="math-ltr" dir="ltr">$- , -$</span>)</td>
+                <td><strong>مثبت (<span class="math-ltr" dir="ltr">$+$</span>)</strong></td>
+                <td><strong>مثبت (<span class="math-ltr" dir="ltr">$+$</span>)</strong></td>
+              </tr>
+              <tr>
+                <td>ناهم‌علامت (<span class="math-ltr" dir="ltr">$+ , -$</span> یا <span class="math-ltr" dir="ltr">$- , +$</span>)</td>
+                <td><strong>منفی (<span class="math-ltr" dir="ltr">$-$</span>)</strong></td>
+                <td><strong>منفی (<span class="math-ltr" dir="ltr">$-$</span>)</strong></td>
+              </tr>
+            </tbody>
+          </table>
+          <ul>
+            <li><strong>ضرب و تقسیم با صفر:</strong> حاصل‌ضرب هر عدد صحیح در صفر برابر صفر است (<span class="math-ltr" dir="ltr">$a \times 0 = 0$</span>). اگر حاصل‌ضرب دو عدد صفر باشد، حداقل یکی از آن‌ها صفر است.</li>
+            <li><strong>نکته مهم تقسیم:</strong> صفر تقسیم بر هر عدد غیرصفر برابر صفر است (<span class="math-ltr" dir="ltr">$0 \div (-5) = 0$</span>)، اما تقسیم هر عدد بر صفر <strong>تعریف‌نشده</strong> است.</li>
+          </ul>
+        </article>
+
+        <!-- Math Lab 4 -->
+        <div class="lab-card">
+          <div class="lab-header">
+            <h3 class="lab-title"><i data-lucide="table" aria-hidden="true" width="20" height="20"></i>آزمایشگاه ریاضی ۴: ماتریس علائم و کشف الگو</h3>
+            <span class="lab-badge">آزمایشگاه ضرب و تقسیم</span>
+          </div>
+          <div class="lab-controls">
+            <div class="control-group">
+              <label for="lab4-a">عدد اول (<span class="math-ltr" dir="ltr">$a$</span>)</label>
+              <input type="number" id="lab4-a" min="-12" max="12" value="-4" oninput="updateLab4()">
+            </div>
+            <div class="control-group" style="max-width: 90px;">
+              <label for="lab4-op">عملگر</label>
+              <select id="lab4-op" onchange="updateLab4()">
+                <option value="*" selected>×</option>
+                <option value="/">÷</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label for="lab4-b">عدد دوم (<span class="math-ltr" dir="ltr">$b$</span>)</label>
+              <input type="number" id="lab4-b" min="-12" max="12" value="-3" oninput="updateLab4()">
+            </div>
+          </div>
+          <div class="lab-stage" id="lab4-stage"></div>
+          <div class="lab-readout" id="lab4-readout"></div>
+        </div>
+      </div>
+
+      <div class="callout-grid">
+        <div class="callout-card callout-tip">
+          <div>
+            <span class="callout-pill pill-tip">نکته آموزشی و مثال گام‌به‌گام</span>
+            <h4 style="margin: var(--space-sm) 0; color: var(--primary);">ترتیب و اولویت عملیات در عبارات ترکیبی</h4>
+            <p style="margin:0 0 var(--space-md) 0;">
+              ابتدا داخل پرانتزها، سپس ضرب و تقسیم (از چپ به راست) و در پایان جمع و تفریق را انجام دهید.
+            </p>
+          </div>
+          <div class="stepper-box" id="stepper-l4-tip"></div>
+        </div>
+
+        <div class="callout-card callout-misconception">
+          <div>
+            <span class="callout-pill pill-misconception">هشدار بدفهمی رایج</span>
+            <h4 style="margin: var(--space-sm) 0; color: var(--error);">رعایت نکردن اولویت و تقسیم‌های متوالی</h4>
+            <p style="margin:0 0 var(--space-md) 0;">
+              <strong>خطای رایج:</strong> در عبارت <span class="math-ltr" dir="ltr">$-6 + 2 \times (-5)$</span> برخی دانش‌آموزان ابتدا <span class="math-ltr" dir="ltr">$-6 + 2$</span> را حساب می‌کنند! ضرب بر جمع اولویت دارد.
+            </p>
+          </div>
+          <div class="stepper-box" id="stepper-l4-mis"></div>
+        </div>
+
+        <div class="callout-card callout-sampad">
+          <div>
+            <span class="callout-pill pill-sampad">نکته سمپادی و تیزهوشانی</span>
+            <h4 style="margin: var(--space-sm) 0; color: var(--sampad);">مسائل حرکت نسبی (قطار/زیردریایی) و شمارش منفی‌ها</h4>
+            <p style="margin:0 0 var(--space-md) 0;">
+              در مسائل قطار یا زیردریایی، زمان یا مکان قبل از مبدأ را منفی و بعد از آن را مثبت بگیرید. در ضرب چند عامل غیرصفر، تعداد منفی‌های <strong>فرد</strong> حاصل منفی و تعداد <strong>زوج</strong> حاصل مثبت می‌دهد.
+            </p>
+          </div>
+          <div class="stepper-box" id="stepper-l4-sam"></div>
+        </div>
+      </div>
+
+      <!-- Lesson 4 Quiz (5 Questions) -->
+      <div class="quiz-panel" id="quiz-panel-l4"></div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- FINAL BLOOM'S TAXONOMY EXAM (10 QUESTIONS) -->
+    <!-- ============================================================ -->
+    <section id="bloom-exam-sec" class="section-block">
+      <div class="section-head">
+        <div>
+          <h2>آزمون جامع پایان فصل دوم (۱۰ سوال طبق هرم بلوم)</h2>
+          <p class="section-sub">ارزیابی همه‌جانبه از سطح «یادآوری» تا «آفرینش و تحلیل» همراه با کارنامه تحلیلی هرم بلوم</p>
+        </div>
+        <span class="section-tag">طراح: شهلا مصطفایی | <bdi dir="ltr">@RiaziAfzar</bdi></span>
+      </div>
+
+      <div class="quiz-panel" id="bloom-exam-panel"></div>
+
+      <div class="bloom-dashboard" id="bloom-dashboard">
+        <div>
+          <h3 style="margin: 0 0 var(--space-sm) 0; color: var(--primary);">هرم سطوح شناختی بلوم — وضعیت تسلط شما</h3>
+          <svg viewBox="0 0 360 270" width="100%" role="img" aria-label="نمودار هرم بلوم برای تحلیل نمرات آزمون پایانی" id="bloom-pyramid-svg">
+            <!-- Rendered dynamically -->
+          </svg>
+        </div>
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm); margin-bottom: var(--space-md);">
+            <h3 style="margin:0; color: var(--primary);">کارنامه تفکیکی و بازخورد آموزشی</h3>
+            <button type="button" class="btn btn-gold btn-sm" onclick="downloadBloomReport()">
+              <i data-lucide="download" aria-hidden="true" width="16" height="16"></i>
+              <span>دریافت فایل کارنامه</span>
+            </button>
+          </div>
+          <div class="bloom-bars" id="bloom-bars"></div>
+          <div class="formula-box" id="bloom-advice" style="margin-top: var(--space-md);">
+            به سوالات آزمون پاسخ دهید تا تحلیل دقیق بر اساس سطوح شش‌گانه هرم بلوم برای شما نمایش داده شود.
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-title">درسنامه تعاملی فصل دوم ریاضی هفتم (عددهای صحیح)</div>
+        <p style="margin:0; font-size: 0.92rem;">
+          طراحی، تألیف و تدوین سناریوی آموزشی: <strong>شهلا مصطفایی</strong> — منتشرشده در کانال آموزشی ایتا: <bdi dir="ltr">@RiaziAfzar</bdi>
+        </p>
+      </div>
+      <div style="font-size: 0.88rem; border: 1px solid var(--gold-main); padding: var(--space-xs) var(--space-md); border-radius: var(--rounded); color: var(--gold-main);">
+        منبع محتوای درسی: کتاب ریاضی پایه هفتم (دوره اول متوسطه)
+      </div>
+    </div>
+  </footer>
+
+  <api-shim></api-shim>
+
+  <script>
+    // =========================================================================
+    // 1. DATA DEFINITIONS (Backtick literals throughout for JS safety)
+    // =========================================================================
+
+    const MIND_MAP_DATA = {
+      center: {
+        kicker: `نمای کلی فصل دوم`,
+        title: `فصل ۲: عددهای صحیح`,
+        desc: `عددهای صحیح شامل عددهای طبیعی مثبت، صفر (مبدأ) و قرینه‌های منفی آن‌ها هستند. این فصل در ۴ درس، چیستی اعداد علامت‌دار و چهار عمل اصلی روی آن‌ها را آموزش می‌دهد.`,
+        bullets: [
+          `شناخت کاربرد اعداد مثبت و منفی در دما، ارتفاع، عمق و حرکت`,
+          `جمع و تفریق با دایره‌های سیاه و سفید، محور و تجزیه دهگان-یکان`,
+          `ضرب و تقسیم عددهای صحیح، قوانین علامت و اولویت عملیات`
+        ],
+        href: `#lesson-1`,
+        btnLabel: `شروع از درس اول`
+      },
+      l1: {
+        kicker: `شاخه ۱ از ۴`,
+        title: `درس اول: معرفی عددهای علامت‌دار`,
+        desc: `عدد صفر مبدأ مقایسه است و نه مثبت است و نه منفی. قرینه هر عدد مثبت، عددی منفی و قرینهٔ قرینه هر عدد برابر خود آن است.`,
+        bullets: [
+          `دمای بالای صفر (+) و زیر صفر (−)؛ بالای سطح دریا (+) و عمق آب (−)`,
+          `قاعده اصلی: $-(-a) = +a$`,
+          `مقایسه عددهای منفی روی محور: به سمت راست بزرگ‌تر است`
+        ],
+        href: `#lesson-1`,
+        btnLabel: `رفتن به درس اول`
+      },
+      l2: {
+        kicker: `شاخه ۲ از ۴`,
+        title: `درس دوم: جمع و تفریق عددهای صحیح (۱)`,
+        desc: `برای جمع و تفریق می‌توانیم از مهره‌های سیاه (+۱) و سفید (−۱) یا محور اعداد استفاده کنیم. هر تفریق به جمعِ قرینه تبدیل می‌شود.`,
+        bullets: [
+          `خنثی شدن هر دایره سیاه و سفید کنار هم (حاصل صفر)`,
+          `تبدیل تفریق به جمع: $a - b = a + (-b)$`,
+          `هم‌علامت: جمع مقادیر با علامت مشترک | ناهم‌علامت: تفاضل با علامت عدد بزرگ‌تر`
+        ],
+        href: `#lesson-2`,
+        btnLabel: `رفتن به درس دوم`
+      },
+      l3: {
+        kicker: `شاخه ۳ از ۴`,
+        title: `درس سوم: جمع و تفریق عددهای صحیح (۲)`,
+        desc: `در محاسبه عددهای دو رقمی و چندرقمی، حذف پرانتزهای اضافی، تخمین تقریبی و تفکیک به دهگان و یکان سرعت و دقت را بالا می‌برد.`,
+        bullets: [
+          `ساده‌سازی نوشتاری: $(+4) + (-2) = 4 - 2$`,
+          `تجزیه دهگان و یکان: $-34 = -30 - 4$`,
+          `تخمین حدود پاسخ روی محور پیش از محاسبه دقیق`
+        ],
+        href: `#lesson-3`,
+        btnLabel: `رفتن به درس سوم`
+      },
+      l4: {
+        kicker: `شاخه ۴ از ۴`,
+        title: `درس چهارم: ضرب و تقسیم عددهای صحیح`,
+        desc: `در ضرب و تقسیم عددهای هم‌علامت پاسخ مثبت و در ناهم‌علامت‌ها پاسخ منفی است. ضرب هر عدد در صفر برابر صفر می‌شود.`,
+        bullets: [
+          `هم‌علامت: $(+) \\times (+) = (+)$ و $(-) \\times (-) = (+)$`,
+          `ناهم‌علامت: $(+) \\times (-) = (-)$ و $(-) \\times (+) = (-)$`,
+          `تقسیم بر صفر تعریف‌نشده است و اولویت با پرانتز سپس ضرب و تقسیم است`
+        ],
+        href: `#lesson-4`,
+        btnLabel: `رفتن به درس چهارم`
+      },
+      sampad: {
+        kicker: `تکمیلی و تیزهوشانی`,
+        title: `نکات پیشرفته و سمپادی فصل ۲`,
+        desc: `مباحث ترکیبی شامل توزیع منفی پشت پرانتز چندجمله‌ای، مسائل حرکت نسبی قطار و زیردریایی، جمع‌های تلسکوپی و میانگین اعداد علامت‌دار.`,
+        bullets: [
+          `توزیع منفی پشت پرانتز: $-(a - b + c) = -a + b - c$`,
+          `میانگین دما: تقسیم مجموع علامت‌دار بر تعداد روزها`,
+          `تعیین علامت حاصل‌ضرب‌های طولانی با شمردن تعداد عامل‌های منفی`
+        ],
+        href: `#lesson-4`,
+        btnLabel: `مشاهده نکات تیزهوشانی`
+      },
+      miscon: {
+        kicker: `آسیب‌شناسی یادگیری`,
+        title: `۴ بدفهمی و خطای رایج دانش‌آموزان`,
+        desc: `شناخت دقیق خطاهای متداول در امتحان برای جلوگیری از تکرار آن‌ها در جلسات امتحانی و آزمون‌های تیزهوشان.`,
+        bullets: [
+          `مثبت یا منفی دانستن عدد صفر (صفر خنثی و مبدأ است)`,
+          `اعمال قانون ضرب در جمع منفی‌ها (مثل نوشتن $-3 - 4 = +7$)`,
+          `تجزیه غلط یکان منفی ($-25 = -20 + 5$) و اشتباه در پرانتز منفی`
+        ],
+        href: `#lesson-2`,
+        btnLabel: `بررسی بدفهمی‌ها`
+      }
+    };
+
+    const STEPPERS_DATA = {
+      'stepper-l1-tip': {
+        question: `مثال: اعداد <span class="math-ltr" dir="ltr">$+2, -7, 0, -3, +5$</span> را از کوچک به بزرگ مرتب کرده و قرینه کوچک‌ترین عدد را بیابید.`,
+        steps: [
+          `گام ۱: ابتدا عددهای منفی را بررسی می‌کنیم: بین <span class="math-ltr" dir="ltr">$-7$</span> و <span class="math-ltr" dir="ltr">$-3$</span>، عدد <span class="math-ltr" dir="ltr">$-7$</span> روی محور سمت چپ‌تر است، پس کوچک‌ترین عدد است.`,
+          `گام ۲: عدد صفر بین منفی‌ها و مثبت‌ها قرار می‌گیرد: <span class="math-ltr" dir="ltr">$-7 < -3 < 0$</span>.`,
+          `گام ۳: عددهای مثبت را در ادامه قرار می‌دهیم: <span class="math-ltr" dir="ltr">$-7 < -3 < 0 < +2 < +5$</span>.`,
+          `گام ۴ (پاسخ نهایی): کوچک‌ترین عدد <span class="math-ltr" dir="ltr">$-7$</span> است و قرینه آن <span class="math-ltr" dir="ltr">$-(-7) = +7$</span> می‌شود.`
+        ]
+      },
+      'stepper-l1-mis': {
+        question: `مثال رفع بدفهمی: دمای شهر الف <span class="math-ltr" dir="ltr">$-9^\\circ$</span> و دمای شهر ب <span class="math-ltr" dir="ltr">$-4^\\circ$</span> است. کدام شهر گرم‌تر است و چند درجه اختلاف دما دارند؟`,
+        steps: [
+          `گام ۱ (تشخیص خطای رایج): دانش‌آموز نباید بگوید چون <span class="math-ltr" dir="ltr">$9 > 4$</span> است پس شهر الف گرم‌تر است! در اعداد منفی وضعیت برعکس است.`,
+          `گام ۲: روی محور عمودی دماسنج، <span class="math-ltr" dir="ltr">$-4$</span> بالاتر از <span class="math-ltr" dir="ltr">$-9$</span> و به صفر نزدیک‌تر است؛ پس <strong>شهر ب</strong> گرم‌تر است.`,
+          `گام ۳: برای یافتن اختلاف دما، فاصله بین <span class="math-ltr" dir="ltr">$-9$</span> تا <span class="math-ltr" dir="ltr">$-4$</span> را می‌شماریم: <span class="math-ltr" dir="ltr">$5$</span> واحد (یا <span class="math-ltr" dir="ltr">$-4 - (-9) = +5$</span> درجه اختلاف).`
+        ]
+      },
+      'stepper-l1-sam': {
+        question: `مثال تیزهوشانی: حاصل عبارت <span class="math-ltr" dir="ltr">$-[-(-(-6))]$</span> را بیابید و تعداد اعداد صحیح بین <span class="math-ltr" dir="ltr">$-12$</span> و قرینهٔ آن را محاسبه کنید.`,
+        steps: [
+          `گام ۱: در عبارت <span class="math-ltr" dir="ltr">$-[-(-(-6))]$</span> تعداد ۴ علامت منفی وجود دارد. چون <span class="math-ltr" dir="ltr">$4$</span> زوج است، همه زوج‌جفت خنثی شده و حاصل خود <span class="math-ltr" dir="ltr">$+6$</span> می‌شود.`,
+          `گام ۲: قرینه عدد <span class="math-ltr" dir="ltr">$-12$</span> برابر با <span class="math-ltr" dir="ltr">$+12$</span> است.`,
+          `گام ۳: اعداد صحیح اکیداً بین <span class="math-ltr" dir="ltr">$-12$</span> و <span class="math-ltr" dir="ltr">$+12$</span> شامل: <span class="math-ltr" dir="ltr">$11$</span> عدد منفی (<span class="math-ltr" dir="ltr">$-11$</span> تا <span class="math-ltr" dir="ltr">$-1$</span>)، عدد صفر (<span class="math-ltr" dir="ltr">$1$</span> عدد) و <span class="math-ltr" dir="ltr">$11$</span> عدد مثبت (<span class="math-ltr" dir="ltr">$1$</span> تا <span class="math-ltr" dir="ltr">$11$</span>) هستند.`,
+          `گام ۴ (پاسخ نهایی): مجموعاً <span class="math-ltr" dir="ltr">$11 + 1 + 11 = 23$</span> عدد صحیح بین آن‌ها وجود دارد.`
+        ]
+      },
+      'stepper-l2-tip': {
+        question: `مثال: حاصل عبارت <span class="math-ltr" dir="ltr">$(-9) - (-4) + (-6)$</span> را گام‌به‌گام حساب کنید.`,
+        steps: [
+          `گام ۱: ابتدا تفریق را به جمعِ قرینه تبدیل می‌کنیم: <span class="math-ltr" dir="ltr">$(-9) - (-4) = (-9) + (+4)$</span>.`,
+          `گام ۲: جمع دو عدد ناهم‌علامت <span class="math-ltr" dir="ltr">$(-9) + (+4)$</span> برابر تفاضل <span class="math-ltr" dir="ltr">$9 - 4 = 5$</span> با علامت عدد بزرگ‌تر (<span class="math-ltr" dir="ltr">$-$</span>) یعنی <span class="math-ltr" dir="ltr">$-5$</span> است.`,
+          `گام ۳: حال <span class="math-ltr" dir="ltr">$(-5) + (-6)$</span> را حساب می‌کنیم؛ دو عدد هم‌علامت منفی هستند پس با هم جمع می‌شوند: <span class="math-ltr" dir="ltr">$-11$</span>.`
+        ]
+      },
+      'stepper-l2-mis': {
+        question: `مثال رفع بدفهمی: آیا <span class="math-ltr" dir="ltr">$-8 - (-5)$</span> برابر <span class="math-ltr" dir="ltr">$-13$</span> است یا <span class="math-ltr" dir="ltr">$+3$</span> یا <span class="math-ltr" dir="ltr">$-3$</span>؟`,
+        steps: [
+          `گام ۱ (تشخیص خطا): اگر تفریق را به جمع تبدیل نکنیم، ممکن است دو منفی را با هم جمع کرده و به اشتباه <span class="math-ltr" dir="ltr">$-13$</span> بنویسیم.`,
+          `گام ۲: تفریق <span class="math-ltr" dir="ltr">$- (-5)$</span> را به جمع قرینه تبدیل می‌کنیم: <span class="math-ltr" dir="ltr">$-8 + (+5)$</span>.`,
+          `گام ۳: اکنون دو عدد ناهم‌علامت داریم؛ تفاضل <span class="math-ltr" dir="ltr">$8 - 5 = 3$</span> و چون <span class="math-ltr" dir="ltr">$8 > 5$</span> است علامت منفی قرار می‌گیرد: پاسخ صحیح <strong><span class="math-ltr" dir="ltr">$-3$</span></strong> است.`
+        ]
+      },
+      'stepper-l2-sam': {
+        question: `مثال تیزهوشانی: حاصل مجموع <span class="math-ltr" dir="ltr">$(-15) + (-14) + \\dots + (+16) + (+17)$</span> را سریع حساب کنید.`,
+        steps: [
+          `گام ۱: از <span class="math-ltr" dir="ltr">$-15$</span> تا <span class="math-ltr" dir="ltr">$+15$</span>، هر عدد منفی دقیقاً یک قرینه مثبت در دنباله دارد (مثلاً <span class="math-ltr" dir="ltr">$-15 + 15 = 0$</span> و <span class="math-ltr" dir="ltr">$-14 + 14 = 0$</span>).`,
+          `گام ۲: تمام جملات از <span class="math-ltr" dir="ltr">$-15$</span> تا <span class="math-ltr" dir="ltr">$+15$</span> (به همراه صفر) یکدیگر را خنثی کرده و صفر می‌شوند.`,
+          `گام ۳: تنها دو عدد <span class="math-ltr" dir="ltr">$+16$</span> و <span class="math-ltr" dir="ltr">$+17$</span> باقی می‌مانند؛ پس حاصل نهایی برابر <span class="math-ltr" dir="ltr">$16 + 17 = +33$</span> است.`
+        ]
+      },
+      'stepper-l3-tip': {
+        question: `مثال: عبارت <span class="math-ltr" dir="ltr">$(-26) + (+43) - (+14) - (-17)$</span> را با حذف پرانتز و روش دهگان-یکان حل کنید.`,
+        steps: [
+          `گام ۱ (حذف پرانتز و تبدیل تفریق): <span class="math-ltr" dir="ltr">$-26 + 43 - 14 + 17$</span>.`,
+          `گام ۲ (دسته‌بندی هم‌علامت‌ها): منفی‌ها با هم <span class="math-ltr" dir="ltr">$-26 - 14$</span> و مثبت‌ها با هم <span class="math-ltr" dir="ltr">$+43 + 17$</span>.`,
+          `گام ۳ (تجزیه دهگان و یکان): برای منفی‌ها <span class="math-ltr" dir="ltr">$(-20-10) + (-6-4) = -30 - 10 = -40$</span>؛ برای مثبت‌ها <span class="math-ltr" dir="ltr">$(40+10) + (3+7) = 50 + 10 = +60$</span>.`,
+          `گام ۴ (پاسخ نهایی): <span class="math-ltr" dir="ltr">$-40 + 60 = +20$</span>.`
+        ]
+      },
+      'stepper-l3-mis': {
+        question: `مثال رفع بدفهمی: علی برای محاسبه <span class="math-ltr" dir="ltr">$-52 + 27$</span> نوشت: <span class="math-ltr" dir="ltr">$-50 + 2 + 20 + 7 = -21$</span>. خطای او کجاست؟`,
+        steps: [
+          `گام ۱ (پیدا کردن خطا): علی عدد <span class="math-ltr" dir="ltr">$-52$</span> را به اشتباه <span class="math-ltr" dir="ltr">$-50 + 2$</span> تجزیه کرده است (<span class="math-ltr" dir="ltr">$-50 + 2 = -48$</span> می‌شود نه <span class="math-ltr" dir="ltr">$-52$</span>!).`,
+          `گام ۲ (تجزیه صحیح): هر دو رقم عدد منفی، علامت منفی دارند: <span class="math-ltr" dir="ltr">$-52 = -50 - 2$</span>.`,
+          `گام ۳ (محاسبه درست): دهگان‌ها <span class="math-ltr" dir="ltr">$-50 + 20 = -30$</span> و یکان‌ها <span class="math-ltr" dir="ltr">$-2 + 7 = +5$</span>؛ پس پاسخ صحیح <span class="math-ltr" dir="ltr">$-30 + 5 = -25$</span> است.`
+        ]
+      },
+      'stepper-l3-sam': {
+        question: `مثال تیزهوشانی: اگر دمای ۵ روز هفته <span class="math-ltr" dir="ltr">$-4, -7, +2, -1, +5$</span> باشد و بدانیم <span class="math-ltr" dir="ltr">$A = -(-12 + 5) - (8 - 3)$</span>، میانگین دما و مقدار <span class="math-ltr" dir="ltr">$A$</span> را بیابید.`,
+        steps: [
+          `گام ۱ (میانگین دما): ابتدا مجموع دماها را با علامت جمع می‌کنیم: <span class="math-ltr" dir="ltr">$(-4 - 7 - 1) + (2 + 5) = -12 + 7 = -5$</span>.`,
+          `گام ۲: تقسیم مجموع بر تعداد روزها (<span class="math-ltr" dir="ltr">$5$</span>): میانگین دما برابر <span class="math-ltr" dir="ltr">$(-5) \\div 5 = -1^\\circ$</span> است.`,
+          `گام ۳ (توزیع منفی پشت پرانتز در <span class="math-ltr" dir="ltr">$A$</span>): <span class="math-ltr" dir="ltr">$A = +12 - 5 - 8 + 3$</span>.`,
+          `گام ۴: مثبت‌ها <span class="math-ltr" dir="ltr">$12 + 3 = 15$</span> و منفی‌ها <span class="math-ltr" dir="ltr">$-5 - 8 = -13$</span>، پس <span class="math-ltr" dir="ltr">$A = 15 - 13 = +2$</span>.`
+        ]
+      },
+      'stepper-l4-tip': {
+        question: `مثال: حاصل عبارت ترکیبی <span class="math-ltr" dir="ltr">$(-24) \\div (-4) + (-3) \\times (+5)$</span> را بیابید.`,
+        steps: [
+          `گام ۱ (اولویت تقسیم و ضرب): ابتدا <span class="math-ltr" dir="ltr">$(-24) \\div (-4)$</span> را حساب می‌کنیم؛ دو عدد هم‌علامت هستند، پس پاسخ <span class="math-ltr" dir="ltr">$+6$</span> می‌شود.`,
+          `گام ۲ (ضرب): <span class="math-ltr" dir="ltr">$(-3) \\times (+5)$</span> ناهم‌علامت هستند، پس پاسخ <span class="math-ltr" dir="ltr">$-15$</span> می‌شود.`,
+          `گام ۳ (جمع نهایی): <span class="math-ltr" dir="ltr">$(+6) + (-15) = -9$</span>.`
+        ]
+      },
+      'stepper-l4-mis': {
+        question: `مثال رفع بدفهمی: حاصل <span class="math-ltr" dir="ltr">$-10 + 4 \\times (-2)$</span> کدام است؟ (<span class="math-ltr" dir="ltr">$+12$</span> یا <span class="math-ltr" dir="ltr">$-18$</span>؟)`,
+        steps: [
+          `گام ۱ (هشدار خطا): اگر کسی ابتدا <span class="math-ltr" dir="ltr">$-10 + 4 = -6$</span> را حساب کند و سپس در <span class="math-ltr" dir="ltr">$-2$</span> ضرب کند به <span class="math-ltr" dir="ltr">$+12$</span> می‌رسد که <strong>کاملاً اشتباه</strong> است!`,
+          `گام ۲ (رعایت اولویت): ضرب بر جمع اولویت دارد؛ پس ابتدا <span class="math-ltr" dir="ltr">$4 \\times (-2) = -8$</span> را حساب می‌کنیم.`,
+          `گام ۳ (نتیجه درست): حال <span class="math-ltr" dir="ltr">$-10 + (-8) = -18$</span> به دست می‌آید.`
+        ]
+      },
+      'stepper-l4-sam': {
+        question: `مثال تیزهوشانی (حرکت نسبی): زیردریایی در عمق <span class="math-ltr" dir="ltr">$120$</span> متری سطح دریاست و هر دقیقه <span class="math-ltr" dir="ltr">$15$</span> متر بالا می‌آید. ۴ دقیقه قبل از اکنون در چه عمقی بوده است؟`,
+        steps: [
+          `گام ۱ (انتخاب مبدأ): سطح دریا را <span class="math-ltr" dir="ltr">$0$</span> می‌گیریم؛ عمق فعلی زیردریایی برابر <span class="math-ltr" dir="ltr">$-120$</span> متر است.`,
+          `گام ۲ (علامت سرعت و زمان): بالا آمدن یعنی سرعت <span class="math-ltr" dir="ltr">$+15$</span> متر بر دقیقه؛ «۴ دقیقه قبل» یعنی زمان <span class="math-ltr" dir="ltr">$-4$</span> دقیقه.`,
+          `گام ۳ (تغییر مکان نسبت به الان): <span class="math-ltr" dir="ltr">$(+15) \\times (-4) = -60$</span> متر (یعنی ۶۰ متر پایین‌تر از موقعیت فعلی بوده است).`,
+          `گام ۴ (پاسخ نهایی): موقعیت ۴ دقیقه قبل برابر <span class="math-ltr" dir="ltr">$-120 + (-60) = -180$</span> متر (عمق ۱۸۰ متری) است.`
+        ]
+      }
+    };
+
+    const QUIZZES_DATA = {
+      l1: {
+        title: `آزمونک درس اول (۵ سوال امتحانی و پرتکرار)`,
+        questions: [
+          {
+            tag: `سوال پرتکرار امتحانی`,
+            text: `کدام گزینه درباره عدد صفر صحیح است؟`,
+            options: [
+              `صفر کوچک‌ترین عدد صحیح مثبت است.`,
+              `صفر نه مثبت است و نه منفی.`,
+              `قرینه عدد صفر وجود ندارد.`,
+              `صفر از همه عددهای منفی کوچک‌تر است.`
+            ],
+            correct: 1,
+            feedback: `عدد صفر مبدأ مقایسه روی محور است؛ بنابراین نه مثبت است و نه منفی. قرینه صفر نیز خود صفر است و از تمام اعداد منفی بزرگ‌تر می‌باشد.`
+          },
+          {
+            tag: `سوال امتحانی`,
+            text: `حاصل عبارت <span class="math-ltr" dir="ltr">$-(-(-14))$</span> کدام است؟`,
+            options: [
+              `<span class="math-ltr" dir="ltr">$+14$</span>`,
+              `<span class="math-ltr" dir="ltr">$-14$</span>`,
+              `<span class="math-ltr" dir="ltr">$0$</span>`,
+              `<span class="math-ltr" dir="ltr">$+28$</span>`
+            ],
+            correct: 1,
+            feedback: `سه علامت منفی (تعداد فرد) پشت عدد ۱۴ قرار گرفته است. قرینهٔ قرینهٔ ۱۴ برابر خود ۱۴ و قرینه آن برابر <span class="math-ltr" dir="ltr">$-14$</span> می‌شود.`
+          },
+          {
+            tag: `سوال مفهومی`,
+            text: `چند عدد صحیح بین <span class="math-ltr" dir="ltr">$-4$</span> و <span class="math-ltr" dir="ltr">$+3$</span> قرار دارد؟`,
+            options: [`۵ عدد`, `۶ عدد`, `۷ عدد`, `۸ عدد`],
+            correct: 1,
+            feedback: `اعداد صحیح بین <span class="math-ltr" dir="ltr">$-4$</span> و <span class="math-ltr" dir="ltr">$+3$</span> عبارتند از: <span class="math-ltr" dir="ltr">$-3, -2, -1, 0, +1, +2$</span> که مجموعاً ۶ عدد هستند.`
+          },
+          {
+            tag: `سوال پرتکرار امتحانی`,
+            text: `کدام نامساوی درست است؟`,
+            options: [
+              `<span class="math-ltr" dir="ltr">$-18 &gt; -9$</span>`,
+              `<span class="math-ltr" dir="ltr">$-5 &gt; 0$</span>`,
+              `<span class="math-ltr" dir="ltr">$-2 &gt; -11$</span>`,
+              `<span class="math-ltr" dir="ltr">$0 &lt; -1$</span>`
+            ],
+            correct: 2,
+            feedback: `روی محور اعداد، <span class="math-ltr" dir="ltr">$-2$</span> به صفر نزدیک‌تر و در سمت راست <span class="math-ltr" dir="ltr">$-11$</span> قرار دارد؛ پس <span class="math-ltr" dir="ltr">$-2 &gt; -11$</span> درست است.`
+          },
+          {
+            tag: `سوال کاربردی`,
+            text: `غواصی در عمق <span class="math-ltr" dir="ltr">$18$</span> متری سطح دریاست. اگر <span class="math-ltr" dir="ltr">$6$</span> متر به سمت بالا شنا کند، موقعیت جدید او با چه عددی نشان داده می‌شود؟`,
+            options: [
+              `<span class="math-ltr" dir="ltr">$-24$</span>`,
+              `<span class="math-ltr" dir="ltr">$-12$</span>`,
+              `<span class="math-ltr" dir="ltr">$+12$</span>`,
+              `<span class="math-ltr" dir="ltr">$+6$</span>`
+            ],
+            correct: 1,
+            feedback: `عمق ۱۸ متری یعنی <span class="math-ltr" dir="ltr">$-18$</span>؛ با ۶ متر بالا آمدن (<span class="math-ltr" dir="ltr">$+6$</span>) به عمق <span class="math-ltr" dir="ltr">$12$</span> متری می‌رسد که با <span class="math-ltr" dir="ltr">$-12$</span> نمایش داده می‌شود.`
+          }
+        ]
+      },
+      l2: {
+        title: `آزمونک درس دوم (۵ سوال امتحانی و پرتکرار)`,
+        questions: [
+          {
+            tag: `سوال پرتکرار امتحانی`,
+            text: `در مدل دایره‌های سیاه و سفید، اگر ۷ دایره سفید و ۴ دایره سیاه داشته باشیم، حاصل نهایی چیست؟`,
+            options: [
+              `<span class="math-ltr" dir="ltr">$+3$</span>`,
+              `<span class="math-ltr" dir="ltr">$-3$</span>`,
+              `<span class="math-ltr" dir="ltr">$-11$</span>`,
+              `<span class="math-ltr" dir="ltr">$+11$</span>`
+            ],
+            correct: 1,
+            feedback: `۴ دایره سیاه با ۴ دایره سفید خنثی می‌شوند و ۳ دایره سفید (<span class="math-ltr" dir="ltr">$-1$</span>) باقی می‌ماند؛ یعنی <span class="math-ltr" dir="ltr">$(-7) + (+4) = -3$</span>.`
+          },
+          {
+            tag: `سوال امتحانی`,
+            text: `حاصل عبارت <span class="math-ltr" dir="ltr">$(-11) - (-6)$</span> کدام است؟`,
+            options: [
+              `<span class="math-ltr" dir="ltr">$-17$</span>`,
+              `<span class="math-ltr" dir="ltr">$+5$</span>`,
+              `<span class="math-ltr" dir="ltr">$-5$</span>`,
+              `<span class="math-ltr" dir="ltr">$+17$</span>`
+            ],
+            correct: 2,
+            feedback: `تفریق به جمع قرینه تبدیل می‌شود: <span class="math-ltr" dir="ltr">$(-11) + (+6) = -5$</span>.`
+          },
+          {
+            tag: `سنجش بدفهمی`,
+            text: `حاصل عبارت <span class="math-ltr" dir="ltr">$-7 - 8$</span> برابر است با:`,
+            options: [
+              `<span class="math-ltr" dir="ltr">$+15$</span>`,
+              `<span class="math-ltr" dir="ltr">$-1$</span>`,
+              `<span class="math-ltr" dir="ltr">$+1$</span>`,
+              `<span class="math-ltr" dir="ltr">$-15$</span>`
+            ],
+            correct: 3,
+            feedback: `دقت کنید اینجا جمع دو عدد هم‌علامت منفی است: <span class="math-ltr" dir="ltr">$(-7) + (-8) = -15$</span> (قانون ضرب علائم فقط در ضرب کاربرد دارد!).`
+          },
+          {
+            tag: `سوال محور اعداد`,
+            text: `حرکت از نقطه صفر به اندازه <span class="math-ltr" dir="ltr">$5$</span> واحد به چپ و سپس <span class="math-ltr" dir="ltr">$9$</span> واحد به راست، معادل کدام عبارت است؟`,
+            options: [
+              `<span class="math-ltr" dir="ltr">$(-5) + (+9) = +4$</span>`,
+              `<span class="math-ltr" dir="ltr">$(+5) + (-9) = -4$</span>`,
+              `<span class="math-ltr" dir="ltr">$(-5) - (+9) = -14$</span>`,
+              `<span class="math-ltr" dir="ltr">$(+5) + (+9) = +14$</span>`
+            ],
+            correct: 0,
+            feedback: `حرکت به چپ نشانه عدد منفی (<span class="math-ltr" dir="ltr">$-5$</span>) و حرکت به راست نشانه عدد مثبت (<span class="math-ltr" dir="ltr">$+9$</span>) است؛ پس <span class="math-ltr" dir="ltr">$(-5) + (+9) = +4$</span>.`
+          },
+          {
+            tag: `سوال تیزهوشانی`,
+            text: `مجموع اعداد صحیح از <span class="math-ltr" dir="ltr">$-10$</span> تا <span class="math-ltr" dir="ltr">$+12$</span> کدام است؟`,
+            options: [`<span class="math-ltr" dir="ltr">$+12$</span>`, `<span class="math-ltr" dir="ltr">$+23$</span>`, `<span class="math-ltr" dir="ltr">$+22$</span>`, `<span class="math-ltr" dir="ltr">$0$</span>`],
+            correct: 1,
+            feedback: `اعداد <span class="math-ltr" dir="ltr">$-10$</span> تا <span class="math-ltr" dir="ltr">$+10$</span> یکدیگر را خنثی می‌کنند و فقط <span class="math-ltr" dir="ltr">$11 + 12 = +23$</span> باقی می‌ماند.`
+          }
+        ]
+      },
+      l3: {
+        title: `آزمونک درس سوم (۵ سوال امتحانی و پرتکرار)`,
+        questions: [
+          {
+            tag: `سوال پرتکرار امتحانی`,
+            text: `شکل ساده شده (بدون پرانتز اضافی) عبارت <span class="math-ltr" dir="ltr">$(-18) + (-12) - (-5)$</span> کدام است؟`,
+            options: [
+              `<span class="math-ltr" dir="ltr">$-18 - 12 - 5$</span>`,
+              `<span class="math-ltr" dir="ltr">$-18 + 12 + 5$</span>`,
+              `<span class="math-ltr" dir="ltr">$-18 - 12 + 5$</span>`,
+              `<span class="math-ltr" dir="ltr">$18 - 12 + 5$</span>`
+            ],
+            correct: 2,
+            feedback: `جمع با منفی به صورت <span class="math-ltr" dir="ltr">$-12$</span> و تفریقِ منفی به صورت <span class="math-ltr" dir="ltr">$+5$</span> نوشته می‌شود: <span class="math-ltr" dir="ltr">$-18 - 12 + 5$</span>.`
+          },
+          {
+            tag: `سنجش بدفهمی`,
+            text: `کدام روش برای تجزیه <span class="math-ltr" dir="ltr">$-63 + 25$</span> به دهگان و یکان صحیح است؟`,
+            options: [
+              `<span class="math-ltr" dir="ltr">$(-60 + 20) + (3 + 5)$</span>`,
+              `<span class="math-ltr" dir="ltr">$(-60 + 20) + (-3 + 5)$</span>`,
+              `<span class="math-ltr" dir="ltr">$(-60 - 20) + (-3 + 5)$</span>`,
+              `<span class="math-ltr" dir="ltr">$(60 + 20) + (-3 - 5)$</span>`
+            ],
+            correct: 1,
+            feedback: `عدد <span class="math-ltr" dir="ltr">$-63$</span> به <span class="math-ltr" dir="ltr">$-60 - 3$</span> و <span class="math-ltr" dir="ltr">$+25$</span> به <span class="math-ltr" dir="ltr">$+20 + 5$</span> تجزیه می‌شود؛ پس <span class="math-ltr" dir="ltr">$(-60 + 20) + (-3 + 5) = -40 + 2 = -38$</span>.`
+          },
+          {
+            tag: `سوال امتحانی`,
+            text: `حاصل عبارت <span class="math-ltr" dir="ltr">$-35 + 19 - 25 + 31$</span> کدام است؟`,
+            options: [`<span class="math-ltr" dir="ltr">$-10$</span>`, `<span class="math-ltr" dir="ltr">$+10$</span>`, `<span class="math-ltr" dir="ltr">$-20$</span>`, `<span class="math-ltr" dir="ltr">$0$</span>`],
+            correct: 0,
+            feedback: `منفی‌ها با هم <span class="math-ltr" dir="ltr">$-35 - 25 = -60$</span> و مثبت‌ها با هم <span class="math-ltr" dir="ltr">$19 + 31 = +50$</span>؛ پس <span class="math-ltr" dir="ltr">$-60 + 50 = -10$</span>.`
+          },
+          {
+            tag: `سوال پرانتز و علامت`,
+            text: `ساده شده عبارت <span class="math-ltr" dir="ltr">$-(-14 + 9) - (6 - 11)$</span> کدام است؟`,
+            options: [`<span class="math-ltr" dir="ltr">$0$</span>`, `<span class="math-ltr" dir="ltr">$+10$</span>`, `<span class="math-ltr" dir="ltr">$-10$</span>`, `<span class="math-ltr" dir="ltr">$+2$</span>`],
+            correct: 1,
+            feedback: `داخل پرانتز اول <span class="math-ltr" dir="ltr">$-5$</span> است که قرینه‌اش <span class="math-ltr" dir="ltr">$+5$</span> می‌شود؛ پرانتز دوم <span class="math-ltr" dir="ltr">$-5$</span> است که با منفی پشتش <span class="math-ltr" dir="ltr">$+5$</span> می‌شود: <span class="math-ltr" dir="ltr">$5 + 5 = +10$</span>.`
+          },
+          {
+            tag: `سوال تخمین و میانگین`,
+            text: `میانگین چهار عدد <span class="math-ltr" dir="ltr">$-8, +4, -12, 0$</span> کدام است؟`,
+            options: [`<span class="math-ltr" dir="ltr">$-16$</span>`, `<span class="math-ltr" dir="ltr">$-4$</span>`, `<span class="math-ltr" dir="ltr">$+4$</span>`, `<span class="math-ltr" dir="ltr">$-5$</span>`],
+            correct: 1,
+            feedback: `مجموع اعداد برابر <span class="math-ltr" dir="ltr">$-8 + 4 - 12 + 0 = -16$</span> است؛ با تقسیم بر ۴ عدد، میانگین برابر <span class="math-ltr" dir="ltr">$-4$</span> می‌شود.`
+          }
+        ]
+      },
+      l4: {
+        title: `آزمونک درس چهارم (۵ سوال امتحانی و پرتکرار)`,
+        questions: [
+          {
+            tag: `سوال پرتکرار امتحانی`,
+            text: `حاصل عبارت <span class="math-ltr" dir="ltr">$(-48) \\div (-6) \\times (-2)$</span> کدام است؟`,
+            options: [`<span class="math-ltr" dir="ltr">$+16$</span>`, `<span class="math-ltr" dir="ltr">$-16$</span>`, `<span class="math-ltr" dir="ltr">$+4$</span>`, `<span class="math-ltr" dir="ltr">$-4$</span>`],
+            correct: 1,
+            feedback: `از چپ به راست: ابتدا <span class="math-ltr" dir="ltr">$(-48) \\div (-6) = +8$</span> و سپس <span class="math-ltr" dir="ltr">$(+8) \\times (-2) = -16$</span>.`
+          },
+          {
+            tag: `سوال اولویت عملیات`,
+            text: `مقدار عبارت <span class="math-ltr" dir="ltr">$-12 + 3 \\times (-4)$</span> برابر با کدام گزینه است؟`,
+            options: [`<span class="math-ltr" dir="ltr">$+36$</span>`, `<span class="math-ltr" dir="ltr">$0$</span>`, `<span class="math-ltr" dir="ltr">$-24$</span>`, `<span class="math-ltr" dir="ltr">$-13$</span>`],
+            correct: 2,
+            feedback: `ضرب بر جمع اولویت دارد: ابتدا <span class="math-ltr" dir="ltr">$3 \\times (-4) = -12$</span> و سپس <span class="math-ltr" dir="ltr">$-12 + (-12) = -24$</span>.`
+          },
+          {
+            tag: `سوال خاصیت صفر`,
+            text: `اگر <span class="math-ltr" dir="ltr">$(-5) \\times (x + 3) = 0$</span> باشد، مقدار <span class="math-ltr" dir="ltr">$x$</span> کدام است؟`,
+            options: [`<span class="math-ltr" dir="ltr">$0$</span>`, `<span class="math-ltr" dir="ltr">$+3$</span>`, `<span class="math-ltr" dir="ltr">$-3$</span>`, `<span class="math-ltr" dir="ltr">$+5$</span>`],
+            correct: 2,
+            feedback: `وقتی حاصل‌ضرب دو عدد صفر می‌شود و یکی از آن‌ها <span class="math-ltr" dir="ltr">$-5$</span> (غیرصفر) است، عامل دیگر باید صفر باشد: <span class="math-ltr" dir="ltr">$x + 3 = 0 \\Rightarrow x = -3$</span>.`
+          },
+          {
+            tag: `سوال امتحانی`,
+            text: `کدام عبارت <strong>تعریف‌نشده</strong> است؟`,
+            options: [
+              `<span class="math-ltr" dir="ltr">$0 \\div (-7)$</span>`,
+              `<span class="math-ltr" dir="ltr">$(-7) \\times 0$</span>`,
+              `<span class="math-ltr" dir="ltr">$(-7) \\div 0$</span>`,
+              `<span class="math-ltr" dir="ltr">$0 + (-7)$</span>`
+            ],
+            correct: 2,
+            feedback: `تقسیم هر عدد صحیح بر صفر (یعنی قرار گرفتن صفر در مخرج یا مقسوم‌علیه) در ریاضی تعریف‌نشده است.`
+          },
+          {
+            tag: `سوال تیزهوشانی`,
+            text: `حاصل‌ضرب <span class="math-ltr" dir="ltr">$9$</span> عدد منفی و <span class="math-ltr" dir="ltr">$6$</span> عدد مثبت (غیرصفر) دارای چه علامتی است؟`,
+            options: [`مثبت`, `منفی`, `صفر`, `قابل تعیین نیست`],
+            correct: 1,
+            feedback: `اعداد مثبت تأثیری در تغییر علامت ندارند. چون تعداد عامل‌های منفی <span class="math-ltr" dir="ltr">$9$</span> (عددی فرد) است، حاصل‌ضرب نهایی قطعاً <strong>منفی</strong> است.`
+          }
+        ]
+      }
+    };
+
+    const BLOOM_LEVELS = [
+      { id: `remember`, name: `۱. یادآوری (دانش)`, short: `یادآوری` },
+      { id: `understand`, name: `۲. درک و فهم`, short: `درک و فهم` },
+      { id: `apply`, name: `۳. کاربرد`, short: `کاربرد` },
+      { id: `analyze`, name: `۴. تحلیل`, short: `تحلیل` },
+      { id: `evaluate`, name: `۵. ارزیابی`, short: `ارزیابی` },
+      { id: `create`, name: `۶. آفرینش`, short: `آفرینش` }
+    ];
+
+    const BLOOM_EXAM_QUESTIONS = [
+      {
+        bloom: `remember`,
+        bloomLabel: `سطح ۱ بلوم: یادآوری`,
+        text: `قرینهٔ قرینهٔ عدد <span class="math-ltr" dir="ltr">$-19$</span> برابر با کدام عدد است؟`,
+        options: [`<span class="math-ltr" dir="ltr">$+19$</span>`, `<span class="math-ltr" dir="ltr">$-19$</span>`, `<span class="math-ltr" dir="ltr">$0$</span>`, `<span class="math-ltr" dir="ltr">$-38$</span>`],
+        correct: 1,
+        feedback: `طبق تعریف، قرینهٔ قرینه هر عدد برابر با خود آن عدد است؛ پس <span class="math-ltr" dir="ltr">$-(-(-19)) = -19$</span>.`
+      },
+      {
+        bloom: `remember`,
+        bloomLabel: `سطح ۱ بلوم: یادآوری`,
+        text: `حاصل تقسیم دو عدد صحیح ناهم‌علامت همیشه عددی ... است.`,
+        options: [`مثبت`, `منفی`, `صفر`, `بزرگ‌تر از یک`],
+        correct: 1,
+        feedback: `در ضرب و تقسیم عددهای صحیح، حاصل دو عدد ناهم‌علامت همواره منفی است.`
+      },
+      {
+        bloom: `understand`,
+        bloomLabel: `سطح ۲ بلوم: درک و فهم`,
+        text: `اگر در یک کیسه تعداد دایره‌های سفید <span class="math-ltr" dir="ltr">$5$</span> عدد بیشتر از دایره‌های سیاه باشد، این کیسه نشان‌دهنده کدام عدد است؟`,
+        options: [`<span class="math-ltr" dir="ltr">$+5$</span>`, `<span class="math-ltr" dir="ltr">$-5$</span>`, `<span class="math-ltr" dir="ltr">$0$</span>`, `<span class="math-ltr" dir="ltr">$-10$</span>`],
+        correct: 1,
+        feedback: `هر دایره سیاه و سفید یکدیگر را خنثی می‌کنند؛ بنابراین ۵ دایره سفید اضافه معادل عدد <span class="math-ltr" dir="ltr">$-5$</span> است.`
+      },
+      {
+        bloom: `understand`,
+        bloomLabel: `سطح ۲ بلوم: درک و فهم`,
+        text: `عبارت «دمای هوا از <span class="math-ltr" dir="ltr">$-6^\\circ$</span> به <span class="math-ltr" dir="ltr">$+3^\\circ$</span> رسید» نشان‌دهنده چند درجه تغییر و در چه جهتی است؟`,
+        options: [
+          `<span class="math-ltr" dir="ltr">$3$</span> درجه کاهش`,
+          `<span class="math-ltr" dir="ltr">$9$</span> درجه کاهش`,
+          `<span class="math-ltr" dir="ltr">$9$</span> درجه افزایش`,
+          `<span class="math-ltr" dir="ltr">$3$</span> درجه افزایش`
+        ],
+        correct: 2,
+        feedback: `تغییر دما برابر دمای پایانی منهای دمای اولیه است: <span class="math-ltr" dir="ltr">$(+3) - (-6) = +9$</span>؛ یعنی ۹ درجه افزایش.`
+      },
+      {
+        bloom: `apply`,
+        bloomLabel: `سطح ۳ بلوم: کاربرد`,
+        text: `حاصل عبارت <span class="math-ltr" dir="ltr">$(-47) + (+29) - (-18)$</span> کدام است؟`,
+        options: [`<span class="math-ltr" dir="ltr">$0$</span>`, `<span class="math-ltr" dir="ltr">$-36$</span>`, `<span class="math-ltr" dir="ltr">$+36$</span>`, `<span class="math-ltr" dir="ltr">$-4$</span>`],
+        correct: 0,
+        feedback: `ابتدا با حذف پرانتز: <span class="math-ltr" dir="ltr">$-47 + 29 + 18$</span>. جمع مثبت‌ها <span class="math-ltr" dir="ltr">$29 + 18 = +47$</span> می‌شود؛ پس <span class="math-ltr" dir="ltr">$-47 + 47 = 0$</span>.`
+      },
+      {
+        bloom: `apply`,
+        bloomLabel: `سطح ۳ بلوم: کاربرد`,
+        text: `مقدار عبارت <span class="math-ltr" dir="ltr">$20 - (-4) \\times (-3) + (-8) \\div (+2)$</span> کدام است؟`,
+        options: [`<span class="math-ltr" dir="ltr">$+4$</span>`, `<span class="math-ltr" dir="ltr">$+28$</span>`, `<span class="math-ltr" dir="ltr">$-4$</span>`, `<span class="math-ltr" dir="ltr">$-28$</span>`],
+        correct: 0,
+        feedback: `طبق اولویت: <span class="math-ltr" dir="ltr">$(-4) \\times (-3) = +12$</span> و <span class="math-ltr" dir="ltr">$(-8) \\div (+2) = -4$</span>. حال عبارت می‌شود: <span class="math-ltr" dir="ltr">$20 - 12 - 4 = +4$</span>.`
+      },
+      {
+        bloom: `analyze`,
+        bloomLabel: `سطح ۴ بلوم: تحلیل`,
+        text: `دانش‌آموزی عبارت <span class="math-ltr" dir="ltr">$-(12 - 5) - (-3 - 4)$</span> را چنین حل کرده: گام ۱: <span class="math-ltr" dir="ltr">$-12 - 5$</span>، گام ۲: <span class="math-ltr" dir="ltr">$+3 + 4$</span>، گام ۳: <span class="math-ltr" dir="ltr">$-17 + 7 = -10$</span>. خطای اصلی او در کدام گام است؟`,
+        options: [
+          `در گام ۱ علامت منفی پشت پرانتز را در <span class="math-ltr" dir="ltr">$-5$</span> ضرب نکرده است.`,
+          `در گام ۲ باید <span class="math-ltr" dir="ltr">$-3 - 4$</span> را به صورت <span class="math-ltr" dir="ltr">$-3 + 4$</span> می‌نوشت.`,
+          `در گام ۳ جمع <span class="math-ltr" dir="ltr">$-17 + 7$</span> را اشتباه محاسبه کرده است.`,
+          `هیچ خطایی در راه‌حل او وجود ندارد.`
+        ],
+        correct: 0,
+        feedback: `تحلیل دقیق: در گام ۱، عبارت <span class="math-ltr" dir="ltr">$-(12 - 5)$</span> باید به صورت <span class="math-ltr" dir="ltr">$-12 + 5$</span> باز می‌شد! پاسخ درست کل عبارت برابر <span class="math-ltr" dir="ltr">$-7 + 7 = 0$</span> است.`
+      },
+      {
+        bloom: `analyze`,
+        bloomLabel: `سطح ۴ بلوم: تحلیل`,
+        text: `قطاری با سرعت ثابت <span class="math-ltr" dir="ltr">$60$</span> کیلومتر بر ساعت به سمت شرق (جهت مثبت) در حرکت است و اکنون از ایستگاه مبدأ (نقطه صفر) عبور می‌کند. <span class="math-ltr" dir="ltr">$3$</span> ساعت قبل در چه مکانی بوده و <span class="math-ltr" dir="ltr">$2$</span> ساعت بعد کجا خواهد بود؟`,
+        options: [
+          `<span class="math-ltr" dir="ltr">$+180$</span> و <span class="math-ltr" dir="ltr">$-120$</span>`,
+          `<span class="math-ltr" dir="ltr">$-180$</span> و <span class="math-ltr" dir="ltr">$+120$</span>`,
+          `<span class="math-ltr" dir="ltr">$-60$</span> و <span class="math-ltr" dir="ltr">$+120$</span>`,
+          `<span class="math-ltr" dir="ltr">$-180$</span> و <span class="math-ltr" dir="ltr">$+180$</span>`
+        ],
+        correct: 1,
+        feedback: `۳ ساعت قبل یعنی زمان <span class="math-ltr" dir="ltr">$-3$</span>، پس <span class="math-ltr" dir="ltr">$(+60) \\times (-3) = -180$</span> (۱۸۰ کیلومتر غرب مبدأ). ۲ ساعت بعد یعنی <span class="math-ltr" dir="ltr">$(+60) \\times (+2) = +120$</span>.`
+      },
+      {
+        bloom: `evaluate`,
+        bloomLabel: `سطح ۵ بلوم: ارزیابی`,
+        text: `کدام داوری درباره این ادعا درست است: «حاصل‌ضرب دو عدد صحیح غیرصفر، همیشه از مجموع آن‌ها بزرگ‌تر است.»`,
+        options: [
+          `درست است؛ زیرا ضرب دو عدد هم‌علامت همیشه مثبت و بزرگ می‌شود.`,
+          `نادرست است؛ مثال نقض: برای دو عدد <span class="math-ltr" dir="ltr">$-3$</span> و <span class="math-ltr" dir="ltr">$+2$</span>، حاصل‌ضرب (<span class="math-ltr" dir="ltr">$-6$</span>) کوچک‌تر از مجموع (<span class="math-ltr" dir="ltr">$-1$</span>) است.`,
+          `نادرست است؛ فقط وقتی هر دو عدد منفی باشند حاصل‌ضرب از مجموع کوچک‌تر است.`,
+          `درست است؛ مشروط بر اینکه حداقل یکی از اعداد از ۱۰ بیشتر باشد.`
+        ],
+        correct: 1,
+        feedback: `ارزیابی با مثال نقض: اگر دو عدد ناهم‌علامت باشند مثل <span class="math-ltr" dir="ltr">$-3$</span> و <span class="math-ltr" dir="ltr">$+2$</span>، حاصل‌ضرب (<span class="math-ltr" dir="ltr">$-6$</span>) از مجموع (<span class="math-ltr" dir="ltr">$-1$</span>) کوچک‌تر می‌شود (یا حتی برای <span class="math-ltr" dir="ltr">$1$</span> و <span class="math-ltr" dir="ltr">$5$</span>، ضرب <span class="math-ltr" dir="ltr">$5$</span> از جمع <span class="math-ltr" dir="ltr">$6$</span> کوچک‌تر است!).`
+      },
+      {
+        bloom: `create`,
+        bloomLabel: `سطح ۶ بلوم: آفرینش`,
+        text: `با انتخاب دقیق سه عدد متمایز از مجموعه <span class="math-ltr" dir="ltr">$\\{-5, -2, 0, +3, +4\\}$</span> و قرار دادن آن‌ها در عبارت <span class="math-ltr" dir="ltr">$(a \\times b) - c$</span>، <strong>بزرگ‌ترین</strong> مقدار ممکن که می‌توان ساخت کدام است؟`,
+        options: [`<span class="math-ltr" dir="ltr">$+17$</span>`, `<span class="math-ltr" dir="ltr">$+15$</span>`, `<span class="math-ltr" dir="ltr">$+14$</span>`, `<span class="math-ltr" dir="ltr">$+20$</span>`],
+        correct: 0,
+        feedback: `برای بیشینه‌کردن <span class="math-ltr" dir="ltr">$(a \\times b) - c$</span> باید حاصل‌ضرب <span class="math-ltr" dir="ltr">$a \\times b$</span> را بیشینه و <span class="math-ltr" dir="ltr">$c$</span> را کوچک‌ترین عدد منفی بگیریم: اگر <span class="math-ltr" dir="ltr">$a = +4, b = +3$</span> و <span class="math-ltr" dir="ltr">$c = -5$</span> باشد: <span class="math-ltr" dir="ltr">$(4 \\times 3) - (-5) = 12 + 5 = +17$</span>! (حتی با <span class="math-ltr" dir="ltr">$(-5)\\times(-2)-0 = 10$</span> کمتر می‌شود).`
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE & PERSISTENCE
+    // =========================================================================
+
+    const appState = {
+      mindNode: `center`,
+      steppers: {},
+      quizzes: { l1: {}, l2: {}, l3: {}, l4: {} },
+      bloomExam: {}
+    };
+
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Silent guard inside sandbox
+      }
+    }
+
+    async function loadState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.mindNode && MIND_MAP_DATA[saved.mindNode]) appState.mindNode = saved.mindNode;
+            if (saved.steppers && typeof saved.steppers === `object`) appState.steppers = saved.steppers;
+            if (saved.quizzes && typeof saved.quizzes === `object`) {
+              for (const k of [`l1`, `l2`, `l3`, `l4`]) {
+                if (saved.quizzes[k]) appState.quizzes[k] = saved.quizzes[k];
+              }
+            }
+            if (saved.bloomExam && typeof saved.bloomExam === `object`) appState.bloomExam = saved.bloomExam;
+          }
+        }
+      } catch (err) {
+        // Ignore if unavailable
+      }
+    }
+
+    // =========================================================================
+    // 3. MATH RENDERING HELPER (KaTeX + LTR protection)
+    // =========================================================================
+
+    function renderMathIn(el) {
+      if (!el || typeof window.renderMathInElement !== `function`) return;
+      window.renderMathInElement(el, {
+        delimiters: [
+          { left: `$$`, right: `$$`, display: true },
+          { left: `$`, right: `$`, display: false }
+        ],
+        throwOnError: false
+      });
+    }
+
+    function fmtSigned(n) {
+      if (n > 0) return `+${n}`;
+      return `${n}`;
+    }
+
+    // =========================================================================
+    // 4. MIND MAP CONTROLLER
+    // =========================================================================
+
+    function selectMindNode(nodeKey) {
+      const data = MIND_MAP_DATA[nodeKey];
+      if (!data) return;
+      appState.mindNode = nodeKey;
+
+      const kickerEl = document.getElementById(`mm-kicker`);
+      const titleEl = document.getElementById(`mm-title`);
+      const descEl = document.getElementById(`mm-desc`);
+      const bulletsEl = document.getElementById(`mm-bullets`);
+      const jumpEl = document.getElementById(`mm-jump`);
+
+      if (kickerEl) kickerEl.textContent = data.kicker;
+      if (titleEl) titleEl.textContent = data.title;
+      if (descEl) descEl.textContent = data.desc;
+      if (bulletsEl) {
+        bulletsEl.innerHTML = data.bullets.map(b => `<li>${b}</li>`).join(``);
+        // Convert inline $...$ inside bullets to LTR wrapped math
+        bulletsEl.querySelectorAll(`li`).forEach(li => {
+          li.innerHTML = li.innerHTML.replace(/\$([^$]+)\$/g, `<span class="math-ltr" dir="ltr">$$$1$$</span>`);
+        });
+        renderMathIn(bulletsEl);
+      }
+      if (jumpEl) {
+        jumpEl.setAttribute(`href`, data.href);
+        jumpEl.textContent = data.btnLabel;
+      }
+      saveState();
+    }
+
+    // =========================================================================
+    // 5. STEPPER CONTROLLER (Hoisted functions)
+    // =========================================================================
+
+    function renderStepper(id) {
+      const container = document.getElementById(id);
+      const data = STEPPERS_DATA[id];
+      if (!container || !data) return;
+
+      const count = Math.min(Math.max(appState.steppers[id] || 1, 1), data.steps.length);
+      appState.steppers[id] = count;
+
+      let stepsHtml = ``;
+      for (let i = 0; i < count; i++) {
+        stepsHtml += `<div class="step-item"><span class="step-num">●</span>${data.steps[i]}</div>`;
+      }
+
+      const isFirst = count <= 1;
+      const isLast = count >= data.steps.length;
+
+      container.innerHTML = `
+        <div class="stepper-q">${data.question}</div>
+        <div class="stepper-steps">${stepsHtml}</div>
+        <div class="stepper-controls">
+          <span class="stepper-progress">مرحله ${count} از ${data.steps.length}</span>
+          <div class="stepper-btns">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="stepPrev('${id}')" ${isFirst ? `disabled` : ``}>مرحله قبل</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="stepNext('${id}')" ${isLast ? `disabled` : ``}>${isLast ? `پایان حل` : `مرحله بعد`}</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="stepReset('${id}')">از نو</button>
+          </div>
+        </div>
+      `;
+      renderMathIn(container);
+    }
+
+    function stepNext(id) {
+      const data = STEPPERS_DATA[id];
+      if (!data) return;
+      const cur = appState.steppers[id] || 1;
+      if (cur < data.steps.length) {
+        appState.steppers[id] = cur + 1;
+        renderStepper(id);
+        saveState();
+      }
+    }
+
+    function stepPrev(id) {
+      const cur = appState.steppers[id] || 1;
+      if (cur > 1) {
+        appState.steppers[id] = cur - 1;
+        renderStepper(id);
+        saveState();
+      }
+    }
+
+    function stepReset(id) {
+      appState.steppers[id] = 1;
+      renderStepper(id);
+      saveState();
+    }
+
+    // =========================================================================
+    // 6. MATH LABS (1 to 4)
+    // =========================================================================
+
+    // --- Lab 1: Thermometer, Sea Level & Opposite Mirror ---
+    function syncLab1FromSlider(val) {
+      const numEl = document.getElementById(`lab1-num`);
+      if (numEl) numEl.value = val;
+      renderLab1(parseInt(val, 10));
+    }
+
+    function syncLab1FromNumber(val) {
+      let n = parseInt(val, 10);
+      if (isNaN(n)) n = 0;
+      n = Math.max(-10, Math.min(10, n));
+      const sliderEl = document.getElementById(`lab1-slider`);
+      if (sliderEl) sliderEl.value = n;
+      renderLab1(n);
+    }
+
+    function renderLab1(a) {
+      const stage = document.getElementById(`lab1-stage`);
+      const readout = document.getElementById(`lab1-readout`);
+      if (!stage || !readout) return;
+
+      const opp = -a;
+      const mapX = v => 220 + v * 17; // -10 -> 50, 0 -> 220, +10 -> 390
+      const ax = mapX(a);
+      const ox = mapX(opp);
+
+      let contextText = `سطح دریا (مبدأ صفر؛ نه مثبت و نه منفی)`;
+      if (a > 0) contextText = `ارتفاع ${a * 100} متر بالای سطح دریا (دما: ${fmtSigned(a)}°C)`;
+      if (a < 0) contextText = `عمق ${Math.abs(a) * 100} متر زیر سطح دریا (دما: ${fmtSigned(a)}°C)`;
+
+      // Vertical bar height inside sea/mountain SVG
+      const barY = 75 - a * 5.5; // +10 -> 20, 0 -> 75, -10 -> 130
+
+      stage.innerHTML = `
+        <svg viewBox="0 0 440 165" width="100%" role="img" aria-label="نمودار تعاملی محور قرینه و سطح دریا">
+          <!-- Sea level / Thermometer mini scene on right side (x: 15..95) -->
+          <rect x="10" y="12" width="75" height="63" fill="var(--primary-container)" stroke="var(--outline-variant)"></rect>
+          <rect x="10" y="75" width="75" height="65" fill="var(--primary)" opacity="0.18" stroke="var(--outline-variant)"></rect>
+          <line x1="8" y1="75" x2="87" y2="75" stroke="var(--primary)" stroke-width="2"></line>
+          <text x="47" y="71" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--primary)">سطح دریا (۰)</text>
+          <circle cx="47" cy="${barY}" r="6" fill="var(--gold-main)" stroke="var(--primary)" stroke-width="2"></circle>
+
+          <!-- Horizontal Number Line (x: 110..430) -> wait let's center number line across bottom -->
+          <line x1="108" y1="95" x2="428" y2="95" stroke="var(--primary)" stroke-width="2.5"></line>
+          <text x="268" y="24" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--primary)">نمایش عدد (${fmtSigned(a)}) و قرینه آن (${fmtSigned(opp)}) روی محور</text>
+          ${Array.from({ length: 21 }, (_, idx) => {
+            const v = idx - 10;
+            const x = 268 + v * 15;
+            const isZero = v === 0;
+            return `
+              <line x1="${x}" y1="${isZero ? 85 : 90}" x2="${x}" y2="${isZero ? 105 : 100}" stroke="${isZero ? `var(--gold-main)` : `var(--primary)`}" stroke-width="${isZero ? 2.5 : 1.2}"></line>
+              ${v % 2 === 0 ? `<text x="${x}" y="118" text-anchor="middle" font-size="9.5" font-family="var(--font-mono)" fill="var(--on-surface)">${v}</text>` : ``}
+            `;
+          }).join(``)}
+
+          <!-- Highlight a and -a -->
+          <circle cx="${268 + a * 15}" cy="95" r="7" fill="var(--primary)" stroke="var(--gold-main)" stroke-width="2"></circle>
+          <text x="${268 + a * 15}" y="77" text-anchor="middle" font-size="11" font-weight="800" fill="var(--primary)">a = ${fmtSigned(a)}</text>
+
+          ${a !== 0 ? `
+            <circle cx="${268 + opp * 15}" cy="95" r="6" fill="var(--surface-container-low)" stroke="var(--error)" stroke-width="2.5"></circle>
+            <text x="${268 + opp * 15}" y="138" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--error)">قرینه: ${fmtSigned(opp)}</text>
+            <path d="M ${268 + a * 15} 88 Q 268 42 ${268 + opp * 15} 88" fill="none" stroke="var(--outline)" stroke-width="1.8" stroke-dasharray="4,3"></path>
+          ` : ``}
+        </svg>
+        <div style="font-size: 0.92rem; color: var(--on-surface); text-align: center; font-weight: 600;">${contextText}</div>
+      `;
+
+      readout.innerHTML = `
+        <span>قرینه اول: <strong class="math-ltr" dir="ltr">-(${fmtSigned(a)}) = ${fmtSigned(opp)}</strong></span>
+        <span>قرینهٔ قرینه: <strong class="math-ltr" dir="ltr">-(-(${fmtSigned(a)})) = ${fmtSigned(a)}</strong></span>
+      `;
+    }
+
+    // --- Lab 2: Black/White Counters & Axis ---
+    function updateLab2() {
+      const aEl = document.getElementById(`lab2-a`);
+      const opEl = document.getElementById(`lab2-op`);
+      const bEl = document.getElementById(`lab2-b`);
+      const modeEl = document.getElementById(`lab2-mode`);
+      const stage = document.getElementById(`lab2-stage`);
+      const readout = document.getElementById(`lab2-readout`);
+      if (!aEl || !opEl || !bEl || !modeEl || !stage || !readout) return;
+
+      let a = Math.max(-8, Math.min(8, parseInt(aEl.value, 10) || 0));
+      let b = Math.max(-8, Math.min(8, parseInt(bEl.value, 10) || 0));
+      const op = opEl.value;
+      const mode = modeEl.value;
+
+      // Convert subtraction to addition of opposite
+      const effB = op === `-` ? -b : b;
+      const res = a + effB;
+
+      const conversionHtml = op === `-`
+        ? `تبدیل تفریق به جمعِ قرینه: <span class="math-ltr" dir="ltr">$(${fmtSigned(a)}) - (${fmtSigned(b)}) = (${fmtSigned(a)}) + (${fmtSigned(effB)})$</span>`
+        : `عبارت جمع: <span class="math-ltr" dir="ltr">$(${fmtSigned(a)}) + (${fmtSigned(effB)})$</span>`;
+
+      if (mode === `chips`) {
+        const posCount = (a > 0 ? a : 0) + (effB > 0 ? effB : 0);
+        const negCount = (a < 0 ? Math.abs(a) : 0) + (effB < 0 ? Math.abs(effB) : 0);
+        const pairs = Math.min(posCount, negCount);
+
+        let chipsHtml = `<div class="counters-wrap">`;
+        for (let i = 0; i < posCount; i++) {
+          const isZero = i < pairs;
+          chipsHtml += `<span class="counter-chip chip-pos ${isZero ? `chip-neutral` : ``}" title="+1">+1</span>`;
+        }
+        for (let i = 0; i < negCount; i++) {
+          const isZero = i < pairs;
+          chipsHtml += `<span class="counter-chip chip-neg ${isZero ? `chip-neutral` : ``}" title="-1">-1</span>`;
+        }
+        if (posCount === 0 && negCount === 0) {
+          chipsHtml += `<span style="color: var(--on-surface-variant); font-weight: 700;">مهره‌ای وجود ندارد (مقدار صفر)</span>`;
+        }
+        chipsHtml += `</div>`;
+
+        stage.innerHTML = `
+          <div style="text-align: center; font-weight: 600; color: var(--primary);">${conversionHtml}</div>
+          ${chipsHtml}
+          <div style="text-align: center; font-size: 0.88rem; color: var(--on-surface-variant);">
+            تعداد جفت‌های خنثی (سیاه + سفید = صفر): <strong>${pairs} جفت</strong> — مهره‌های باقی‌مانده: <strong>${Math.abs(res)}</strong> عدد (${res > 0 ? `سیاه / مثبت` : res < 0 ? `سفید / منفی` : `خنثی`})
+          </div>
+        `;
+      } else {
+        // Axis SVG from -16 to +16
+        const mapX = v => 220 + v * 12;
+        const x0 = mapX(0);
+        const x1 = mapX(a);
+        const x2 = mapX(res);
+        stage.innerHTML = `
+          <div style="text-align: center; font-weight: 600; color: var(--primary);">${conversionHtml}</div>
+          <svg viewBox="0 0 440 125" width="100%" role="img" aria-label="حرکت روی محور اعداد صحیح">
+            <line x1="20" y1="82" x2="420" y2="82" stroke="var(--primary)" stroke-width="2"></line>
+            ${Array.from({ length: 33 }, (_, i) => {
+              const v = i - 16;
+              const x = mapX(v);
+              return `
+                <line x1="${x}" y1="${v === 0 ? 73 : 78}" x2="${x}" y2="${v === 0 ? 91 : 86}" stroke="var(--primary)" stroke-width="${v === 0 ? 2 : 1}"></line>
+                ${v % 4 === 0 ? `<text x="${x}" y="106" text-anchor="middle" font-size="9" font-family="var(--font-mono)" fill="var(--on-surface)">${v}</text>` : ``}
+              `;
+            }).join(``)}
+            <!-- First jump: 0 to a -->
+            <path d="M ${x0} 76 Q ${(x0 + x1) / 2} 46 ${x1} 76" fill="none" stroke="var(--primary)" stroke-width="2.5"></path>
+            <text x="${(x0 + x1) / 2}" y="53" text-anchor="middle" font-size="10" font-weight="700" fill="var(--primary)">${fmtSigned(a)}</text>
+            <!-- Second jump: a to res -->
+            <path d="M ${x1} 76 Q ${(x1 + x2) / 2} 24 ${x2} 76" fill="none" stroke="var(--gold-main)" stroke-width="2.8"></path>
+            <text x="${(x1 + x2) / 2}" y="35" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--tertiary)">${fmtSigned(effB)}</text>
+            <circle cx="${x2}" cy="82" r="6" fill="var(--secondary)" stroke="var(--primary)" stroke-width="1.5"></circle>
+          </svg>
+        `;
+      }
+
+      readout.innerHTML = `
+        <span>تفسیر: ${a === 0 && effB === 0 ? `هر دو عدد صفر هستند` : (a * effB >= 0 ? `هم‌علامت (جمع مقادیر)` : `ناهم‌علامت (تفاضل و علامت بزرگ‌تر)`)}</span>
+        <span>حاصل نهایی: <strong class="math-ltr" dir="ltr">${fmtSigned(res)}</strong></span>
+      `;
+      renderMathIn(stage);
+    }
+
+    // --- Lab 3: Tens & Ones Decomposition & Parenthesis Simplification ---
+    function updateLab3() {
+      const aEl = document.getElementById(`lab3-a`);
+      const opEl = document.getElementById(`lab3-op`);
+      const bEl = document.getElementById(`lab3-b`);
+      const stage = document.getElementById(`lab3-stage`);
+      const readout = document.getElementById(`lab3-readout`);
+      if (!aEl || !opEl || !bEl || !stage || !readout) return;
+
+      const a = Math.max(-99, Math.min(99, parseInt(aEl.value, 10) || 0));
+      const b = Math.max(-99, Math.min(99, parseInt(bEl.value, 10) || 0));
+      const op = opEl.value;
+
+      const effB = op === `-` ? -b : b;
+      const res = a + effB;
+
+      const aTens = Math.trunc(a / 10) * 10;
+      const aOnes = a - aTens;
+      const bTens = Math.trunc(effB / 10) * 10;
+      const bOnes = effB - bTens;
+
+      const sumTens = aTens + bTens;
+      const sumOnes = aOnes + bOnes;
+
+      const estA = Math.round(a / 10) * 10;
+      const estB = Math.round(effB / 10) * 10;
+      const estRes = estA + estB;
+
+      stage.innerHTML = `
+        <div style="display:flex; flex-direction:column; gap: var(--space-xs); font-size: 0.94rem;">
+          <div><strong>۱. حذف پرانتزهای اضافی:</strong> <span class="math-ltr" dir="ltr">$(${fmtSigned(a)}) ${op} (${fmtSigned(b)}) = ${a} ${effB >= 0 ? `+ ${effB}` : `- ${Math.abs(effB)}`}$</span></div>
+          <div><strong>۲. تفکیک دهگان و یکان:</strong> <span class="math-ltr" dir="ltr">$(${fmtSigned(aTens)} ${fmtSigned(aOnes)}) + (${fmtSigned(bTens)} ${fmtSigned(bOnes)})$</span></div>
+          <div><strong>۳. جمع جداگانه دهگان‌ها و یکان‌ها:</strong> دهگان‌ها <span class="math-ltr" dir="ltr">$(${fmtSigned(aTens)} + (${fmtSigned(bTens)}) = ${fmtSigned(sumTens)})$</span> و یکان‌ها <span class="math-ltr" dir="ltr">$(${fmtSigned(aOnes)} + (${fmtSigned(bOnes)}) = ${fmtSigned(sumOnes)})$</span></div>
+          <div><strong>۴. تخمین تقریبی (گرد به ده‌تایی):</strong> <span class="math-ltr" dir="ltr">${estA} + (${estB}) = ${fmtSigned(estRes)}</span> (پاسخ دقیق نزدیک این عدد است)</div>
+        </div>
+      `;
+      readout.innerHTML = `
+        <span>ترکیب دهگان و یکان: <strong class="math-ltr" dir="ltr">${fmtSigned(sumTens)} + (${fmtSigned(sumOnes)})</strong></span>
+        <span>پاسخ دقیق: <strong class="math-ltr" dir="ltr">${fmtSigned(res)}</strong></span>
+      `;
+      renderMathIn(stage);
+    }
+
+    // --- Lab 4: Sign Matrix & Pattern ---
+    function updateLab4() {
+      const aEl = document.getElementById(`lab4-a`);
+      const opEl = document.getElementById(`lab4-op`);
+      const bEl = document.getElementById(`lab4-b`);
+      const stage = document.getElementById(`lab4-stage`);
+      const readout = document.getElementById(`lab4-readout`);
+      if (!aEl || !opEl || !bEl || !stage || !readout) return;
+
+      const a = Math.max(-12, Math.min(12, parseInt(aEl.value, 10) || 0));
+      const b = Math.max(-12, Math.min(12, parseInt(bEl.value, 10) || 0));
+      const op = opEl.value;
+
+      const pp = a > 0 && b > 0;
+      const pn = a > 0 && b < 0;
+      const np = a < 0 && b > 0;
+      const nn = a < 0 && b < 0;
+
+      let resultText = ``;
+      let ruleExplain = ``;
+      if (op === `*`) {
+        const prod = a * b;
+        resultText = fmtSigned(prod);
+        if (a === 0 || b === 0) {
+          ruleExplain = `حاصل‌ضرب هر عدد صحیح در صفر برابر صفر است.`;
+        } else if (a * b > 0) {
+          ruleExplain = `دو عدد هم‌علامت هستند؛ پس حاصل‌ضرب <strong>مثبت</strong> است.`;
+        } else {
+          ruleExplain = `دو عدد ناهم‌علامت هستند؛ پس حاصل‌ضرب <strong>منفی</strong> است.`;
+        }
+      } else {
+        if (b === 0) {
+          resultText = `تعریف‌نشده!`;
+          ruleExplain = `تقسیم بر صفر در ریاضی امکان‌پذیر نیست (تعریف‌نشده).`;
+        } else if (a === 0) {
+          resultText = `0`;
+          ruleExplain = `صفر تقسیم بر هر عدد غیرصفر برابر صفر است.`;
+        } else {
+          const quot = a / b;
+          const isInt = Number.isInteger(quot);
+          resultText = isInt ? fmtSigned(quot) : quot.toFixed(2);
+          ruleExplain = a * b > 0
+            ? `دو عدد هم‌علامت هستند؛ خارج‌قسمت <strong>مثبت</strong> است.${!isInt ? ` (بر هم بخش‌پذیر نیستند)` : ``}`
+            : `دو عدد ناهم‌علامت هستند؛ خارج‌قسمت <strong>منفی</strong> است.${!isInt ? ` (بر هم بخش‌پذیر نیستند)` : ``}`;
+        }
+      }
+
+      const opSym = op === `*` ? `×` : `÷`;
+
+      stage.innerHTML = `
+        <table class="sign-matrix" aria-label="جدول تعاملی علامت در ضرب و تقسیم">
+          <thead>
+            <tr>
+              <th>${opSym}</th>
+              <th>عدد دوم مثبت (+)</th>
+              <th>عدد دوم منفی (−)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>عدد اول مثبت (+)</th>
+              <td class="${pp ? `active-cell` : ``}">مثبت (+)</td>
+              <td class="${pn ? `active-cell` : ``}">منفی (−)</td>
+            </tr>
+            <tr>
+              <th>عدد اول منفی (−)</th>
+              <td class="${np ? `active-cell` : ``}">منفی (−)</td>
+              <td class="${nn ? `active-cell` : ``}">مثبت (+)</td>
+            </tr>
+          </tbody>
+        </table>
+        <div style="font-size: 0.9rem; color: var(--on-surface-variant); text-align: center;">
+          الگوی کشف علامت: <span class="math-ltr" dir="ltr">$(-3)\\times 2=-6$</span> ، <span class="math-ltr" dir="ltr">$(-3)\\times 1=-3$</span> ، <span class="math-ltr" dir="ltr">$(-3)\\times 0=0$</span> $\\leftarrow$ <span class="math-ltr" dir="ltr">$(-3)\\times (-1)=+3$</span>
+        </div>
+      `;
+
+      readout.innerHTML = `
+        <span>${ruleExplain}</span>
+        <span>نتیجه: <strong class="math-ltr" dir="ltr">(${fmtSigned(a)}) ${opSym} (${fmtSigned(b)}) = ${resultText}</strong></span>
+      `;
+      renderMathIn(stage);
+    }
+
+    // =========================================================================
+    // 7. LESSON QUIZZES (4 x 5 Questions)
+    // =========================================================================
+
+    function renderLessonQuiz(lessonKey) {
+      const panel = document.getElementById(`quiz-panel-${lessonKey}`);
+      const data = QUIZZES_DATA[lessonKey];
+      if (!panel || !data) return;
+
+      const answers = appState.quizzes[lessonKey] || {};
+      let correctCount = 0;
+      let answeredCount = 0;
+
+      data.questions.forEach((q, idx) => {
+        if (answers[idx] !== undefined) {
+          answeredCount++;
+          if (answers[idx] === q.correct) correctCount++;
+        }
+      });
+
+      let qsHtml = ``;
+      data.questions.forEach((q, idx) => {
+        const picked = answers[idx];
+        const isAnswered = picked !== undefined;
+        const isRight = picked === q.correct;
+
+        let optsHtml = ``;
+        q.options.forEach((opt, oIdx) => {
+          let cls = `opt-btn`;
+          if (isAnswered) {
+            if (oIdx === q.correct) cls += ` is-correct`;
+            else if (oIdx === picked) cls += ` is-wrong`;
+          }
+          optsHtml += `
+            <button type="button" class="${cls}" onclick="answerLessonQuiz('${lessonKey}', ${idx}, ${oIdx})">
+              <span>${idx + 1 > 0 ? [`الف`, `ب`, `ج`, `د`][oIdx] : ``})</span>
+              <span>${opt}</span>
+            </button>
+          `;
+        });
+
+        qsHtml += `
+          <div class="q-card">
+            <div class="q-meta">
+              <span class="q-num">سوال ${idx + 1}</span>
+              <span class="q-badge">${q.tag}</span>
+            </div>
+            <div>${q.text}</div>
+            <div class="q-options">${optsHtml}</div>
+            <div class="q-feedback ${isAnswered ? `show ${isRight ? `fb-ok` : `fb-err`}` : ``}">
+              <strong>${isRight ? `آفرین! پاسخ صحیح است:` : `نیاز به دقت بیشتر:`}</strong> ${q.feedback}
+            </div>
+          </div>
+        `;
+      });
+
+      panel.innerHTML = `
+        <div class="quiz-header">
+          <div>
+            <h3>${data.title}</h3>
+            <span style="font-size: 0.85rem; color: var(--on-surface-variant);">طراح: شهلا مصطفایی | کانال ایتا: <bdi dir="ltr">@RiaziAfzar</bdi></span>
+          </div>
+          <div style="display:flex; gap: var(--space-sm); align-items:center; flex-wrap:wrap;">
+            <span class="quiz-score-badge">امتیاز: ${correctCount} از ۵ (پاسخ‌داده‌شده: ${answeredCount})</span>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="resetLessonQuiz('${lessonKey}', this)">شروع مجدد آزمونک</button>
+          </div>
+        </div>
+        <div class="quiz-questions-list">${qsHtml}</div>
+      `;
+      renderMathIn(panel);
+      updateHeroCounters();
+    }
+
+    function answerLessonQuiz(lessonKey, qIdx, optIdx) {
+      if (!appState.quizzes[lessonKey]) appState.quizzes[lessonKey] = {};
+      appState.quizzes[lessonKey][qIdx] = optIdx;
+      renderLessonQuiz(lessonKey);
+      saveState();
+    }
+
+    function resetLessonQuiz(lessonKey, btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `کلیک دوباره برای پاک کردن`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+      }
+      appState.quizzes[lessonKey] = {};
+      renderLessonQuiz(lessonKey);
+      saveState();
+    }
+
+    // =========================================================================
+    // 8. BLOOM'S TAXONOMY FINAL EXAM (10 QUESTIONS) & DIAGNOSTIC PYRAMID
+    // =========================================================================
+
+    function renderBloomExam() {
+      const panel = document.getElementById(`bloom-exam-panel`);
+      if (!panel) return;
+
+      const answers = appState.bloomExam || {};
+      let correctCount = 0;
+      let answeredCount = 0;
+
+      BLOOM_EXAM_QUESTIONS.forEach((q, idx) => {
+        if (answers[idx] !== undefined) {
+          answeredCount++;
+          if (answers[idx] === q.correct) correctCount++;
+        }
+      });
+
+      let qsHtml = ``;
+      BLOOM_EXAM_QUESTIONS.forEach((q, idx) => {
+        const picked = answers[idx];
+        const isAnswered = picked !== undefined;
+        const isRight = picked === q.correct;
+
+        let optsHtml = ``;
+        q.options.forEach((opt, oIdx) => {
+          let cls = `opt-btn`;
+          if (isAnswered) {
+            if (oIdx === q.correct) cls += ` is-correct`;
+            else if (oIdx === picked) cls += ` is-wrong`;
+          }
+          optsHtml += `
+            <button type="button" class="${cls}" onclick="answerBloomExam(${idx}, ${oIdx})">
+              <span>${[`الف`, `ب`, `ج`, `د`][oIdx]})</span>
+              <span>${opt}</span>
+            </button>
+          `;
+        });
+
+        qsHtml += `
+          <div class="q-card">
+            <div class="q-meta">
+              <span class="q-num">سوال ${idx + 1} از ۱۰</span>
+              <span class="q-badge q-badge-bloom">${q.bloomLabel}</span>
+            </div>
+            <div>${q.text}</div>
+            <div class="q-options">${optsHtml}</div>
+            <div class="q-feedback ${isAnswered ? `show ${isRight ? `fb-ok` : `fb-err`}` : ``}">
+              <strong>${isRight ? `پاسخ دقیق و صحیح!` : `بررسی خطا:`}</strong> ${q.feedback}
+            </div>
+          </div>
+        `;
+      });
+
+      panel.innerHTML = `
+        <div class="quiz-header">
+          <div>
+            <h3>آزمون پایانی جامع (۱۰ سوال طبقه‌بندی شده بر اساس ۶ سطح هرم بلوم)</h3>
+            <span style="font-size: 0.85rem; color: var(--on-surface-variant);">گزارش تحلیلی پس از انتخاب گزینه‌ها در کارنامه زیر به‌روزرسانی می‌شود.</span>
+          </div>
+          <div style="display:flex; gap: var(--space-sm); align-items:center; flex-wrap:wrap;">
+            <span class="quiz-score-badge">نمره کل: ${correctCount} از ۱۰ (پاسخ: ${answeredCount}/10)</span>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="resetBloomExam(this)">پاک‌سازی آزمون پایانی</button>
+          </div>
+        </div>
+        <div class="quiz-questions-list">${qsHtml}</div>
+      `;
+
+      renderMathIn(panel);
+      renderBloomDashboard();
+      updateHeroCounters();
+    }
+
+    function answerBloomExam(qIdx, optIdx) {
+      appState.bloomExam[qIdx] = optIdx;
+      renderBloomExam();
+      saveState();
+    }
+
+    function resetBloomExam(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `کلیک دوباره برای پاک کردن`;
+        return;
+      }
+      if (btn) btn.dataset.armed = `false`;
+      appState.bloomExam = {};
+      renderBloomExam();
+      saveState();
+    }
+
+    function renderBloomDashboard() {
+      const svgEl = document.getElementById(`bloom-pyramid-svg`);
+      const barsEl = document.getElementById(`bloom-bars`);
+      const adviceEl = document.getElementById(`bloom-advice`);
+      if (!svgEl || !barsEl || !adviceEl) return;
+
+      const stats = {};
+      BLOOM_LEVELS.forEach(lvl => {
+        stats[lvl.id] = { total: 0, right: 0, answered: 0 };
+      });
+
+      BLOOM_EXAM_QUESTIONS.forEach((q, idx) => {
+        stats[q.bloom].total++;
+        const picked = appState.bloomExam[idx];
+        if (picked !== undefined) {
+          stats[q.bloom].answered++;
+          if (picked === q.correct) stats[q.bloom].right++;
+        }
+      });
+
+      // Pyramid levels (top = create, bottom = remember)
+      const tiers = [
+        { id: `create`, label: `۶. آفرینش`, y: 12, h: 36, wTop: 32, wBot: 76 },
+        { id: `evaluate`, label: `۵. ارزیابی`, y: 52, h: 36, wTop: 80, wBot: 126 },
+        { id: `analyze`, label: `۴. تحلیل`, y: 92, h: 36, wTop: 130, wBot: 176 },
+        { id: `apply`, label: `۳. کاربرد`, y: 132, h: 36, wTop: 180, wBot: 226 },
+        { id: `understand`, label: `۲. درک و فهم`, y: 172, h: 36, wTop: 230, wBot: 276 },
+        { id: `remember`, label: `۱. یادآوری`, y: 212, h: 40, wTop: 280, wBot: 330 }
+      ];
+
+      const cx = 180;
+      svgEl.innerHTML = tiers.map(t => {
+        const st = stats[t.id];
+        const ratio = st.total > 0 ? st.right / st.total : 0;
+        let fill = `var(--surface-container-low)`;
+        let txtColor = `var(--primary)`;
+        if (st.answered > 0) {
+          if (ratio === 1) {
+            fill = `var(--secondary)`;
+            txtColor = `var(--on-primary)`;
+          } else if (ratio >= 0.5) {
+            fill = `var(--gold-main)`;
+            txtColor = `var(--primary)`;
+          } else {
+            fill = `var(--error)`;
+            txtColor = `var(--on-primary)`;
+          }
+        }
+        const pts = `${cx - t.wTop / 2},${t.y} ${cx + t.wTop / 2},${t.y} ${cx + t.wBot / 2},${t.y + t.h} ${cx - t.wBot / 2},${t.y + t.h}`;
+        return `
+          <polygon points="${pts}" fill="${fill}" stroke="var(--primary)" stroke-width="1.8"></polygon>
+          <text x="${cx}" y="${t.y + t.h / 2 + 4}" text-anchor="middle" font-size="11.5" font-weight="800" fill="${txtColor}">${t.label}</text>
+        `;
+      }).join(``);
+
+      barsEl.innerHTML = BLOOM_LEVELS.map(lvl => {
+        const st = stats[lvl.id];
+        const pct = st.total > 0 ? Math.round((st.right / st.total) * 100) : 0;
+        return `
+          <div class="bloom-row">
+            <span>${lvl.name}</span>
+            <div class="bloom-track"><div class="bloom-fill" style="width: ${pct}%;"></div></div>
+            <span style="text-align:left; font-variant-numeric: tabular-nums;">${st.right}/${st.total}</span>
+          </div>
+        `;
+      }).join(``);
+
+      const totalAnswered = Object.keys(appState.bloomExam).length;
+      const totalRight = BLOOM_EXAM_QUESTIONS.reduce((acc, q, i) => acc + (appState.bloomExam[i] === q.correct ? 1 : 0), 0);
+
+      if (totalAnswered === 0) {
+        adviceEl.innerHTML = `به سوالات آزمون پاسخ دهید تا وضعیت تسلط شما در هر شش سطح هرم بلوم تحلیل شود.`;
+      } else if (totalAnswered < 10) {
+        adviceEl.innerHTML = `تا اینجا به <strong>${totalAnswered} از ۱۰</strong> سوال پاسخ داده‌اید (نمره فعلی: <strong>${totalRight}</strong>). به باقی سوالات پاسخ دهید تا کارنامه کامل بلوم صادر شود.`;
+      } else {
+        const weak = BLOOM_LEVELS.filter(l => stats[l.id].right < stats[l.id].total).map(l => l.short);
+        if (totalRight >= 9) {
+          adviceEl.innerHTML = `<strong>تسلط عالی (${totalRight} از ۱۰):</strong> شما در تمام سطوح هرم بلوم، از یادآوری تا تحلیل و آفرینش، عملکرد درخشانی داشتید و آماده آزمون‌های تیزهوشان هستید! (طراح: شهلا مصطفایی | <bdi dir="ltr">@RiaziAfzar</bdi>)`;
+        } else if (totalRight >= 6) {
+          adviceEl.innerHTML = `<strong>تسلط خوب (${totalRight} از ۱۰):</strong> مفاهیم پایه را خوب آموخته‌اید. پیشنهاد می‌شود برای تثبیت کامل، بخش‌های مرتبط با سطوح <em>${weak.join(`، `)}</em> را با آزمایشگاه‌های ریاضی مرور کنید.`;
+        } else {
+          adviceEl.innerHTML = `<strong>نیاز به مرور مجدد (${totalRight} از ۱۰):</strong> ابتدا مثال‌های مرحله‌به‌مرحله درسنامه و کادرهای «هشدار بدفهمی» را با دقت دوباره بررسی کرده و آزمونک هر درس را تمرین کنید.`;
+        }
+      }
+    }
+
+    function downloadBloomReport() {
+      const totalRight = BLOOM_EXAM_QUESTIONS.reduce((acc, q, i) => acc + (appState.bloomExam[i] === q.correct ? 1 : 0), 0);
+      const totalAnswered = Object.keys(appState.bloomExam).length;
+
+      let lines = [
+        `کارنامه تحلیلی فصل دوم ریاضی هفتم (عددهای صحیح)`,
+        `طراح و مؤلف: شهلا مصطفایی | کانال ایتا: @RiaziAfzar`,
+        `==================================================`,
+        `نمره آزمون پایانی هرم بلوم: ${totalRight} از ۱۰ (پاسخ‌داده‌شده: ${totalAnswered} سوال)`,
+        ``
+      ];
+
+      BLOOM_LEVELS.forEach(lvl => {
+        const qs = BLOOM_EXAM_QUESTIONS.map((q, i) => ({ q, i })).filter(x => x.q.bloom === lvl.id);
+        const r = qs.filter(x => appState.bloomExam[x.i] === x.q.correct).length;
+        lines.push(`${lvl.name}: ${r} از ${qs.length}`);
+      });
+
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `kargozar-bloom-fasl2-riazi7.txt`
+        });
+      }
+    }
+
+    // =========================================================================
+    // 9. HERO PROGRESS & RESET
+    // =========================================================================
+
+    function updateHeroCounters() {
+      const qProgEl = document.getElementById(`hero-quiz-progress`);
+      const bloomEl = document.getElementById(`hero-bloom-score`);
+
+      let totalQuizAns = 0;
+      let totalQuizRight = 0;
+      [`l1`, `l2`, `l3`, `l4`].forEach(k => {
+        const ans = appState.quizzes[k] || {};
+        QUIZZES_DATA[k].questions.forEach((q, i) => {
+          if (ans[i] !== undefined) {
+            totalQuizAns++;
+            if (ans[i] === q.correct) totalQuizRight++;
+          }
+        });
+      });
+
+      const bloomRight = BLOOM_EXAM_QUESTIONS.reduce((acc, q, i) => acc + (appState.bloomExam[i] === q.correct ? 1 : 0), 0);
+
+      if (qProgEl) qProgEl.textContent = `${totalQuizRight} صحیح (${totalQuizAns} از ۲۰ سوال)`;
+      if (bloomEl) bloomEl.textContent = `${bloomRight} از ۱۰`;
+    }
+
+    function handleResetAll(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `تأیید پاک‌سازی؟`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `پاک‌سازی پیشرفت`;
+
+      appState.mindNode = `center`;
+      appState.steppers = {};
+      appState.quizzes = { l1: {}, l2: {}, l3: {}, l4: {} };
+      appState.bloomExam = {};
+
+      initAllViews();
+      saveState();
+    }
+
+    function initAllViews() {
+      selectMindNode(appState.mindNode);
+      Object.keys(STEPPERS_DATA).forEach(renderStepper);
+      [`l1`, `l2`, `l3`, `l4`].forEach(renderLessonQuiz);
+      renderBloomExam();
+      renderLab1(parseInt((document.getElementById(`lab1-slider`) || {}).value || 4, 10));
+      updateLab2();
+      updateLab3();
+      updateLab4();
+      updateHeroCounters();
+    }
+
+    // =========================================================================
+    // 10. INITIALIZATION
+    // =========================================================================
+
+    document.addEventListener(`DOMContentLoaded`, async function () {
+      await loadState();
+      initAllViews();
+      renderMathIn(document.body);
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    });
+  </script>
+</body>
+</html>
