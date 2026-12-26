@@ -1,0 +1,2249 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="charter">
+  <title>فصل چهارم ریاضی نهم: توان و ریشه — درسنامه تعاملی</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Palette: Charter adapted to user-specified colors */
+      --background: #F8F6EE;
+      --surface-container-low: #FFFDF8;
+      --surface-container: #EFEAD8;
+      --surface-container-high: #E5DEC6;
+
+      --on-surface: #102E45;
+      --on-surface-body: #1E293B;
+      --on-surface-variant: #475569;
+
+      --outline: #DFA63D;
+      --outline-variant: #D6CAA9;
+
+      --primary: #102E45;
+      --on-primary: #F8F6EE;
+      --primary-container: #E3EAF0;
+      --on-primary-container: #102E45;
+
+      /* High-contrast brass text on cream & gold accent on navy */
+      --gold-display: #DFA63D;
+      --tertiary: #8A6012;
+      --secondary: #1B5E4A;
+      --secondary-bg: #EBF5F0;
+      --secondary-border: #2D7A62;
+
+      /* Semantic: Gifted (تیزهوشانی) & Misconception (بدفهمی) */
+      --gifted: #1B5E4A;
+      --gifted-bg: #EDF6F2;
+      --gifted-accent: #0F4C3A;
+      --misconception: #9B2226;
+      --misconception-bg: #FDF2F2;
+      --misconception-border: #B9383C;
+
+      --positive: #1B5E4A;
+      --warning: #9A6700;
+      --error: #9B2226;
+      --on-error: #FFFDF8;
+      --focus: #DFA63D;
+
+      /* Data colors */
+      --data-1: #102E45;
+      --data-2: #8A6012;
+      --data-3: #1B5E4A;
+      --data-4: #4A6FA5;
+      --data-context: #C9BFA4;
+
+      /* Fonts */
+      --font-headline: 'Vazirmatn', sans-serif;
+      --font-body: 'Vazirmatn', sans-serif;
+      --font-label: 'Vazirmatn', 'JetBrains Mono', monospace;
+      --font-mono: 'JetBrains Mono', 'Vazirmatn', monospace;
+
+      /* Shape: Charter crisp 2px corners */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.125rem;
+
+      /* Rules & borders */
+      --brass-rule: 2px solid var(--outline);
+      --navy-rule: 3px solid var(--primary);
+      --hairline: 1px solid var(--outline-variant);
+      --leaf-underline: 0 1px 0 var(--outline-variant);
+
+      /* Type scale */
+      --display-size: clamp(2rem, 1.35rem + 2.4vw, 3.1rem);
+      --headline-size: clamp(1.45rem, 1.15rem + 1.1vw, 2rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.08rem);
+      --label-size: clamp(0.78rem, 0.74rem + 0.15vw, 0.85rem);
+
+      /* Spacing */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface-body);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.75;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* KaTeX & math LTR protection inside RTL */
+    .katex, .katex-display, .math-ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: var(--space-sm) 0;
+      margin: var(--space-sm) 0;
+    }
+    bdi { unicode-bidi: isolate; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Title Band (Charter Navy + Mustard Gold) */
+    .title-band {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-bottom: 4px solid var(--outline);
+      padding: var(--space-xl) var(--space-lg);
+    }
+    .title-band-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .brand-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-lg);
+      border-bottom: 1px solid color-mix(in srgb, var(--outline) 45%, var(--primary));
+      font-size: var(--label-size);
+      color: var(--on-primary);
+    }
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline);
+      color: var(--gold-display);
+      font-weight: 600;
+      border-radius: var(--rounded);
+    }
+    .channel-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--gold-display);
+      color: var(--primary);
+      padding: var(--space-xs) var(--space-sm);
+      font-weight: 700;
+      font-family: var(--font-label);
+      border-radius: var(--rounded);
+      direction: ltr;
+    }
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--gold-display);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .title-band .lede {
+      font-size: var(--subhead-size);
+      color: var(--on-primary);
+      max-width: 68ch;
+      margin: 0 0 var(--space-lg) 0;
+      line-height: 1.6;
+    }
+
+    /* Progress & Quick Jump Strip */
+    .progress-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px solid color-mix(in srgb, var(--on-primary) 22%, var(--primary));
+    }
+    .stat-box {
+      background: color-mix(in srgb, var(--primary) 82%, var(--background));
+      border-top: 2px solid var(--outline);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .stat-label {
+      font-size: var(--label-size);
+      color: color-mix(in srgb, var(--on-primary) 80%, var(--primary));
+      display: block;
+    }
+    .stat-value {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--gold-display);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Main Grid */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Sidebar Navigation */
+    .toc-aside {
+      align-self: start;
+      position: sticky;
+      top: var(--space-lg);
+      background: var(--surface-container-low);
+      border: 2px solid var(--primary);
+      border-top: 4px solid var(--outline);
+      padding: var(--space-md);
+      border-radius: var(--rounded-lg);
+    }
+    .toc-title {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0 0 var(--space-sm) 0;
+      padding-bottom: var(--space-xs);
+      border-bottom: var(--hairline);
+    }
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .toc-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      text-align: right;
+      background: transparent;
+      border: 1px solid transparent;
+      padding: var(--space-xs) var(--space-sm);
+      color: var(--on-surface);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+      min-height: 44px;
+    }
+    .toc-link:hover {
+      background: var(--primary-container);
+      border-color: var(--outline);
+    }
+    .toc-link.active {
+      background: var(--primary);
+      color: var(--gold-display);
+      font-weight: 700;
+    }
+    .toc-status {
+      font-size: 0.75rem;
+      font-family: var(--font-mono);
+      padding: 2px 6px;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+    }
+    .toc-designer {
+      margin-top: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+      font-size: 0.82rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Main Content Column */
+    .main-col {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2xl);
+    }
+
+    /* Section Headers (Charter Brass Rule + Navy Accent) */
+    .section-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-top: 3px solid var(--primary);
+      padding: var(--space-xl);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--leaf-underline);
+    }
+    .section-head {
+      border-top: var(--brass-rule);
+      border-bottom: var(--hairline);
+      padding: var(--space-md) 0 var(--space-sm) 0;
+      margin-bottom: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .section-kicker {
+      display: inline-block;
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+    }
+    .section-head h2 {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      color: var(--primary);
+      margin: 0;
+      line-height: 1.3;
+    }
+    .lesson-tag {
+      border: 1px solid var(--outline);
+      color: var(--tertiary);
+      padding: 2px var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 600;
+      border-radius: var(--rounded);
+    }
+
+    /* Interactive Mind Map */
+    .mindmap-wrapper {
+      background: var(--surface-container);
+      border: 2px solid var(--primary);
+      padding: var(--space-lg);
+      border-radius: var(--rounded-lg);
+    }
+    .mindmap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .mm-root {
+      background: var(--primary);
+      color: var(--gold-display);
+      padding: var(--space-md) var(--space-lg);
+      border: 2px solid var(--outline);
+      text-align: center;
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      border-radius: var(--rounded);
+    }
+    .mm-branch {
+      background: var(--surface-container-low);
+      border: 1px solid var(--primary);
+      border-right: 4px solid var(--outline);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      text-align: right;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .mm-branch:hover, .mm-branch.active {
+      background: var(--primary-container);
+      transform: translateY(-2px);
+      outline: 2px solid var(--primary);
+    }
+    .mm-branch-title {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 1rem;
+    }
+    .mm-branch-sub {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+    }
+    .mm-detail-panel {
+      margin-top: var(--space-md);
+      background: var(--surface-container-low);
+      border-top: 2px solid var(--outline);
+      border-bottom: var(--hairline);
+      padding: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .mm-bullets {
+      margin: var(--space-xs) 0 0 0;
+      padding-right: var(--space-lg);
+      color: var(--on-surface-body);
+    }
+
+    /* Objective Tabs / Accordion & Structured Learning Blocks */
+    .objective-block {
+      border: 1px solid var(--outline-variant);
+      border-right: 4px solid var(--primary);
+      background: var(--background);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-lg);
+      border-radius: var(--rounded);
+    }
+    .objective-header {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+    .obj-badge {
+      background: var(--primary);
+      color: var(--gold-display);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      white-space: nowrap;
+    }
+    .objective-header h3 {
+      margin: 0;
+      font-size: var(--subhead-size);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .lesson-prose {
+      max-width: 68ch;
+      margin-bottom: var(--space-md);
+    }
+    .formula-box {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      padding: var(--space-sm) var(--space-md);
+      margin: var(--space-sm) 0 var(--space-md) 0;
+      border-radius: var(--rounded);
+    }
+
+    /* Educational Tip (نکته آموزشی) */
+    .tip-box {
+      background: var(--primary-container);
+      border-right: 4px solid var(--primary);
+      padding: var(--space-md);
+      margin: var(--space-md) 0;
+      border-radius: var(--rounded);
+    }
+    .box-label {
+      display: inline-block;
+      font-size: var(--label-size);
+      font-weight: 800;
+      margin-bottom: var(--space-xs);
+      padding: 2px 8px;
+      border-radius: var(--rounded);
+    }
+    .tip-box .box-label {
+      background: var(--primary);
+      color: var(--gold-display);
+    }
+
+    /* Step-by-Step Interactive Example */
+    .stepper-card {
+      background: var(--surface-container-low);
+      border: 2px solid var(--primary);
+      padding: var(--space-md);
+      margin-top: var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .stepper-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+      margin-bottom: var(--space-md);
+    }
+    .stepper-title {
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .stepper-counter {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 700;
+    }
+    .stepper-problem {
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-right: 3px solid var(--outline);
+      margin-bottom: var(--space-md);
+      font-weight: 600;
+    }
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .step-item {
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      border-radius: var(--rounded);
+      opacity: 0.4;
+      transition: opacity var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .step-item.revealed {
+      opacity: 1;
+      border-color: var(--primary);
+      background: var(--surface-container-low);
+    }
+    .step-item.hidden-step {
+      display: none;
+    }
+    .step-num {
+      display: inline-block;
+      background: var(--outline);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 1px 7px;
+      margin-left: var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .stepper-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-weight: 600;
+      font-size: 0.92rem;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      border: 1px solid var(--primary);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--gold-display);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--primary) 85%, var(--on-surface));
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--primary-container);
+    }
+    .btn-gold {
+      background: var(--gold-display);
+      color: var(--primary);
+      border-color: var(--primary);
+      font-weight: 700;
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Special Callouts: Misconceptions (بدفهمی) & Gifted (تیزهوشانی) */
+    .callout-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin: var(--space-lg) 0;
+    }
+    .misconception-card {
+      background: var(--misconception-bg);
+      border: 1px solid var(--misconception-border);
+      border-right: 5px solid var(--misconception);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+    }
+    .misconception-card .box-label {
+      background: var(--misconception);
+      color: var(--on-error);
+    }
+    .gifted-card {
+      background: var(--gifted-bg);
+      border: 1px solid var(--secondary-border);
+      border-right: 5px solid var(--gifted);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+    }
+    .gifted-card .box-label {
+      background: var(--gifted);
+      color: var(--on-primary);
+    }
+    .bold-example {
+      margin-top: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px dashed var(--outline-variant);
+      font-weight: 700;
+      border-radius: var(--rounded);
+    }
+    .wrong-mark { color: var(--misconception); font-weight: 800; }
+    .right-mark { color: var(--gifted); font-weight: 800; }
+
+    /* Interactive Lesson Quiz */
+    .quiz-section {
+      background: var(--surface-container);
+      border: 2px solid var(--primary);
+      border-top: 4px solid var(--outline);
+      padding: var(--space-lg);
+      margin-top: var(--space-xl);
+      border-radius: var(--rounded-lg);
+    }
+    .quiz-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+    .quiz-head h3 {
+      margin: 0;
+      color: var(--primary);
+      font-size: var(--subhead-size);
+    }
+    .q-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+      margin-bottom: var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-sm);
+    }
+    .q-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border: 1px solid var(--outline);
+      color: var(--tertiary);
+      border-radius: var(--rounded);
+    }
+    .q-tag-bloom {
+      background: var(--primary);
+      color: var(--gold-display);
+      border-color: var(--primary);
+    }
+    .q-stem {
+      font-weight: 600;
+      margin-bottom: var(--space-md);
+      color: var(--on-surface);
+    }
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .option-btn {
+      text-align: right;
+      background: var(--background);
+      border: 1px solid var(--primary);
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      border-radius: var(--rounded);
+      font-weight: 500;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--primary-container);
+    }
+    .option-btn.selected-correct {
+      background: var(--secondary-bg);
+      border: 2px solid var(--secondary);
+      color: var(--secondary);
+      font-weight: 700;
+    }
+    .option-btn.selected-wrong {
+      background: var(--misconception-bg);
+      border: 2px solid var(--misconception);
+      color: var(--misconception);
+      font-weight: 700;
+    }
+    .q-feedback {
+      margin-top: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.92rem;
+      display: none;
+    }
+    .q-feedback.visible { display: block; }
+    .q-feedback.ok {
+      background: var(--secondary-bg);
+      border-right: 4px solid var(--secondary);
+      color: var(--on-surface);
+    }
+    .q-feedback.bad {
+      background: var(--misconception-bg);
+      border-right: 4px solid var(--misconception);
+      color: var(--on-surface);
+    }
+
+    /* Reference Table */
+    .charter-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: var(--space-md) 0;
+      font-size: 0.95rem;
+    }
+    .charter-table th {
+      background: var(--surface-container-high);
+      color: var(--primary);
+      text-align: right;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 2px solid var(--primary);
+      font-weight: 700;
+    }
+    .charter-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: middle;
+    }
+
+    /* Bloom's Taxonomy Dashboard & Final Exam */
+    .bloom-bars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-md);
+      margin: var(--space-md) 0 var(--space-lg) 0;
+    }
+    .bloom-level-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-top: 3px solid var(--outline);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .bloom-level-name {
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+    }
+    .bloom-meter {
+      height: 8px;
+      background: var(--surface-container);
+      margin-top: var(--space-xs);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .bloom-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .bloom-report {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 2px solid var(--outline);
+      padding: var(--space-lg);
+      margin-top: var(--space-lg);
+      border-radius: var(--rounded);
+    }
+    .bloom-report h4 {
+      color: var(--gold-display);
+      margin: 0 0 var(--space-sm) 0;
+      font-size: var(--subhead-size);
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-top: 4px solid var(--outline);
+      padding: var(--space-xl) var(--space-lg);
+      margin-top: var(--space-2xl);
+    }
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    @media (max-width: 900px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+      }
+      .toc-aside {
+        position: static;
+      }
+    }
+    @media (max-width: 640px) {
+      .section-card { padding: var(--space-md); }
+      .objective-block { padding: var(--space-md); }
+      .title-band { padding: var(--space-lg) var(--space-md); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Band -->
+  <header class="title-band">
+    <div class="title-band-inner">
+      <div class="brand-bar">
+        <span class="brand-badge">طراح و مدرس: شهلا مصطفایی</span>
+        <span>ریاضی پایه نهم — آموزش تعاملی و آزمون‌محور</span>
+        <span class="channel-pill">کانال ایتا: @RiaziAfzar</span>
+      </div>
+
+      <h1>فصل چهارم: توان و ریشه (ریشه و رادیکال)</h1>
+      <p class="lede">
+        درسنامه تعاملی جامع مطابق کتاب درسی رسمی پایه نهم: شامل نقشه ذهنی، آموزش گام‌به‌گام بر اساس هر هدف یادگیری، حل مرحله‌ای مثال‌ها با کنترل دانش‌آموز، جعبه‌های خطایابی (بدفهمی) و تیزهوشانی، آزمونک‌های پایان درس و آزمون نهایی مبتنی بر سطوح شش‌گانه هرم بلوم.
+      </p>
+
+      <div class="progress-strip">
+        <div class="stat-box">
+          <span class="stat-label">مثال‌های حل‌شده مرحله‌ای</span>
+          <span class="stat-value" id="stat-examples">۰ از ۱۳</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">امتیاز آزمونک درس‌ها</span>
+          <span class="stat-value" id="stat-quizzes">۰ از ۸</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">ارزیابی جامع هرم بلوم</span>
+          <span class="stat-value" id="stat-bloom">۰ از ۶</span>
+        </div>
+        <div class="stat-box" style="display:flex; align-items:center; justify-content:space-between; gap:var(--space-sm);">
+          <div>
+            <span class="stat-label">ذخیره خودکار پیشرفت</span>
+            <span class="stat-value" style="font-size:0.95rem;" id="save-status">آماده</span>
+          </div>
+          <button type="button" class="btn btn-gold" onclick="handleResetProgress(this)" style="font-size:0.85rem;">بازنشانی</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-grid">
+    <!-- Sidebar TOC -->
+    <aside class="toc-aside" aria-label="فهرست فصل چهارم">
+      <h2 class="toc-title">نقشه راه فصل چهارم</h2>
+      <ul class="toc-list">
+        <li><button type="button" class="toc-link active" onclick="scrollToSection('sec-mindmap', this)"><span>نقشه ذهنی فصل</span><span class="toc-status">نمای کل</span></button></li>
+        <li><button type="button" class="toc-link" onclick="scrollToSection('sec-lesson1', this)"><span>درس ۱: توان صحیح</span><span class="toc-status" id="toc-l1">۰/۲</span></button></li>
+        <li><button type="button" class="toc-link" onclick="scrollToSection('sec-lesson2', this)"><span>درس ۲: نماد علمی</span><span class="toc-status" id="toc-l2">۰/۲</span></button></li>
+        <li><button type="button" class="toc-link" onclick="scrollToSection('sec-lesson3', this)"><span>درس ۳: ریشه‌گیری</span><span class="toc-status" id="toc-l3">۰/۲</span></button></li>
+        <li><button type="button" class="toc-link" onclick="scrollToSection('sec-lesson4', this)"><span>درس ۴: عبارت‌های رادیکالی</span><span class="toc-status" id="toc-l4">۰/۲</span></button></li>
+        <li><button type="button" class="toc-link" onclick="scrollToSection('sec-summary', this)"><span>جدول جمع‌بندی فرمول‌ها</span><span class="toc-status">مرجع</span></button></li>
+        <li><button type="button" class="toc-link" onclick="scrollToSection('sec-bloom', this)"><span>آزمون نهایی هرم بلوم</span><span class="toc-status" id="toc-bloom">۰/۶</span></button></li>
+      </ul>
+      <div class="toc-designer">
+        <strong>طراح: شهلا مصطفایی</strong>
+        <span>کانال ایتا: <bdi dir="ltr">@RiaziAfzar</bdi></span>
+      </div>
+    </aside>
+
+    <!-- Main Narrative Column -->
+    <main class="main-col">
+
+      <!-- 1. Interactive Mind Map -->
+      <section id="sec-mindmap" class="section-card">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">گام آغازین — سازمان‌دهنده پیش‌نگر</span>
+            <h2>نقشه ذهنی تعاملی فصل چهارم (توان و ریشه)</h2>
+          </div>
+          <span class="lesson-tag">۴ درس، ۱۳ هدف یادگیری</span>
+        </div>
+
+        <p class="lesson-prose">
+          پیش از ورود به جزئیات، ساختار کلی فصل را مرور کنید. روی هر شاخه از نقشه ذهنی کلیک کنید تا هدف‌های کلیدی، فرمول محوری و خط قرمزهای آن درس نمایش داده شود.
+        </p>
+
+        <div class="mindmap-wrapper">
+          <div class="mm-root">فصل چهارم: توان و ریشه (ریاضی پایه نهم) — @RiaziAfzar</div>
+
+          <div class="mindmap-grid">
+            <button type="button" class="mm-branch active" onclick="selectMindMap(1, this)">
+              <span class="mm-branch-title">شاخه ۱: توان صحیح</span>
+              <span class="mm-branch-sub">توان منفی، توان صفر، قوانین ضرب و تقسیم</span>
+            </button>
+            <button type="button" class="mm-branch" onclick="selectMindMap(2, this)">
+              <span class="mm-branch-title">شاخه ۲: نماد علمی</span>
+              <span class="mm-branch-sub">نمایش اعداد بسیار بزرگ و بسیار کوچک</span>
+            </button>
+            <button type="button" class="mm-branch" onclick="selectMindMap(3, this)">
+              <span class="mm-branch-title">شاخه ۳: ریشه‌گیری</span>
+              <span class="mm-branch-sub">ریشه دوم (جذر)، قدر مطلق، ریشه سوم</span>
+            </button>
+            <button type="button" class="mm-branch" onclick="selectMindMap(4, this)">
+              <span class="mm-branch-title">شاخه ۴: عبارت‌های رادیکالی</span>
+              <span class="mm-branch-sub">ضرب و تقسیم، ساده‌سازی، جمع متشابه، گویا کردن</span>
+            </button>
+          </div>
+
+          <div class="mm-detail-panel" id="mm-detail">
+            <div>
+              <strong id="mm-detail-title" style="color:var(--primary); font-size:1.05rem;">شاخه ۱: توان صحیح</strong>
+              <ul class="mm-bullets" id="mm-detail-list">
+                <li>تعریف توان منفی برای پایه غیرصفر: معکوس کردن پایه و مثبت شدن توان</li>
+                <li>توان صفر هر عدد غیرصفر برابر ۱ است (<bdi dir="ltr">0⁰</bdi> تعریف‌نشده)</li>
+                <li>چهار قانون اصلی ضرب، تقسیم، توان مشترک و توان در توان</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-primary" id="mm-jump-btn" onclick="scrollToSection('sec-lesson1')">رفتن به درس اول</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- LESSON 1 -->
+      <section id="sec-lesson1" class="section-card">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">درس اول</span>
+            <h2>توان صحیح (مثبت، صفر و منفی)</h2>
+          </div>
+          <span class="lesson-tag">۳ هدف یادگیری + آزمونک</span>
+        </div>
+
+        <!-- Objective 1.1 -->
+        <article class="objective-block">
+          <div class="objective-header">
+            <span class="obj-badge">هدف ۱</span>
+            <h3>درک مفهوم توان منفی و رابطه آن با معکوس عدد</h3>
+          </div>
+          <p class="lesson-prose">
+            وقتی توان یک عدد صحیح منفی باشد، علامت منفی در توان به معنای منفی شدن حاصل نیست؛ بلکه دستور می‌دهد <strong>پایه را معکوس کنید</strong> و سپس توان را با علامت مثبت بنویسید.
+          </p>
+          <div class="formula-box">
+            $$a^{-n} = \frac{1}{a^n} \qquad , \qquad \left(\frac{a}{b}\right)^{-n} = \left(\frac{b}{a}\right)^n \qquad (a, b \neq 0)$$
+          </div>
+          <div class="tip-box">
+            <span class="box-label">نکته آموزشی</span>
+            <p style="margin:0;">در زندگی روزمره، کاهش نیمه‌عمر داروها یا افت نمایی جمعیت میکروبی با توان منفی مدل می‌شود؛ مثلاً اگر دارو هر ساعت نصف شود، مقدار باقی‌مانده پس از <bdi dir="ltr">t</bdi> ساعت برابر <bdi dir="ltr">$2^{-t}$</bdi> است.</p>
+          </div>
+          <div class="stepper-card" data-ex-id="ex1-1">
+            <div class="stepper-top">
+              <span class="stepper-title">مثال مرحله‌به‌مرحله ۱-۱</span>
+              <span class="stepper-counter" id="cnt-ex1-1">مرحله ۰ از ۳</span>
+            </div>
+            <div class="stepper-problem">حاصل عبارت‌های <bdi dir="ltr">$5^{-2}$</bdi> و <bdi dir="ltr">$\left(\frac{2}{3}\right)^{-3}$</bdi> را به دست آورید.</div>
+            <div class="steps-list" id="steps-ex1-1">
+              <div class="step-item hidden-step"><span class="step-num">گام ۱</span>برای <bdi dir="ltr">$5^{-2}$</bdi> چون مخرج ۵ برابر ۱ است، پایه را معکوس کرده و توان را مثبت می‌کنیم: <bdi dir="ltr">$\frac{1}{5^2} = \frac{1}{25}$</bdi>.</div>
+              <div class="step-item hidden-step"><span class="step-num">گام ۲</span>برای کسر <bdi dir="ltr">$\left(\frac{2}{3}\right)^{-3}$</bdi> جای صورت و مخرج را عوض می‌کنیم تا توان مثبت شود: <bdi dir="ltr">$\left(\frac{3}{2}\right)^3$</bdi>.</div>
+              <div class="step-item hidden-step"><span class="step-num">گام ۳</span>صورت و مخرج را به توان ۳ می‌رسانیم: <bdi dir="ltr">$\frac{3^3}{2^3} = \frac{27}{8}$</bdi>.</div>
+            </div>
+            <div class="stepper-controls">
+              <button type="button" class="btn btn-primary" onclick="stepExample('ex1-1', 1)">مرحله بعد</button>
+              <button type="button" class="btn btn-secondary" onclick="stepExample('ex1-1', -1)">مرحله قبل</button>
+              <button type="button" class="btn btn-secondary" onclick="resetExample('ex1-1')">شروع مجدد</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Objective 1.2 -->
+        <article class="objective-block">
+          <div class="objective-header">
+            <span class="obj-badge">هدف ۲</span>
+            <h3>محاسبه توان‌های صحیح (مثبت، صفر و منفی) برای اعداد گویا</h3>
+          </div>
+          <p class="lesson-prose">
+            هر عدد غیرصفر به توان صفر همواره برابر <strong>۱</strong> است (<bdi dir="ltr">$a^0 = 1$</bdi> برای <bdi dir="ltr">$a \neq 0$</bdi>). دقت کنید که عبارت <bdi dir="ltr">$0^0$</bdi> در ریاضی تعریف‌نشده است. همچنین هنگام محاسبه جمع و تفریق توان‌ها، ابتدا هر عدد توان‌دار را به کسر یا عدد ساده تبدیل و سپس هم‌مخرج کنید.
+          </p>
+          <div class="tip-box">
+            <span class="box-label">نکته آموزشی</span>
+            <p style="margin:0;">در پایه منفی مثل <bdi dir="ltr">$(-2)^{-4}$</bdi>، علامت پایه فقط هنگام معکوس شدن حفظ می‌شود و زوج یا فرد بودن توان تعیین می‌کند که حاصل نهایی مثبت است یا منفی.</p>
+          </div>
+          <div class="stepper-card" data-ex-id="ex1-2">
+            <div class="stepper-top">
+              <span class="stepper-title">مثال مرحله‌به‌مرحله ۱-۲ (تمرین امتحانی)</span>
+              <span class="stepper-counter" id="cnt-ex1-2">مرحله ۰ از ۳</span>
+            </div>
+            <div class="stepper-problem">حاصل عبارت <bdi dir="ltr">$3^{-1} + 2^0 + (-2)^{-3}$</bdi> را بیابید.</div>
+            <div class="steps-list" id="steps-ex1-2">
+              <div class="step-item hidden-step"><span class="step-num">گام ۱</span>توان منفی و توان صفر را محاسبه می‌کنیم: <bdi dir="ltr">$3^{-1} = \frac{1}{3}$</bdi> و <bdi dir="ltr">$2^0 = 1$</bdi>.</div>
+              <div class="step-item hidden-step"><span class="step-num">گام ۲</span>برای <bdi dir="ltr">$(-2)^{-3}$</bdi> پایه را معکوس می‌کنیم: <bdi dir="ltr">$\frac{1}{(-2)^3} = -\frac{1}{8}$</bdi>.</div>
+              <div class="step-item hidden-step"><span class="step-num">گام ۳</span>با مخرج مشترک ۲۴ جمع می‌زنیم: <bdi dir="ltr">$\frac{8}{24} + \frac{24}{24} - \frac{3}{24} = \frac{29}{24}$</bdi>.</div>
+            </div>
+            <div class="stepper-controls">
+              <button type="button" class="btn btn-primary" onclick="stepExample('ex1-2', 1)">مرحله بعد</button>
+              <button type="button" class="btn btn-secondary" onclick="stepExample('ex1-2', -1)">مرحله قبل</button>
+              <button type="button" class="btn btn-secondary" onclick="resetExample('ex1-2')">شروع مجدد</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Objective 1.3 -->
+        <article class="objective-block">
+          <div class="objective-header">
+            <span class="obj-badge">هدف ۳</span>
+            <h3>به‌کارگیری قوانین ضرب و تقسیم اعداد توان‌دار با توان‌های صحیح</h3>
+          </div>
+          <p class="lesson-prose">
+            تمام قوانین توان‌های طبیعی در دوره قبل، برای توان‌های منفی و صفر نیز برقرار هستند؛ کافی است هنگام جمع و تفریق توان‌ها به علامت منفی‌ها دقت کنید.
+          </p>
+          <div class="formula-box">
+            $$a^m \times a^n = a^{m+n} \quad , \quad \frac{a^m}{a^n} = a^{m-n} \quad , \quad a^m \times b^m = (ab)^m \quad , \quad (a^m)^n = a^{m \cdot n}$$
+          </div>
+          <div class="tip-box">
+            <span class="box-label">نکته آموزشی</span>
+            <p style="margin:0;">اگر پایه‌ها متفاوت اما مرتبط بودند (مثل ۲، ۴ و ۸)، ابتدا همه را بر حسب کوچک‌ترین پایه مشترک یعنی ۲ بازنویسی کنید (<bdi dir="ltr">$4 = 2^2$</bdi> و <bdi dir="ltr">$8 = 2^3$</bdi>).</p>
+          </div>
+          <div class="stepper-card" data-ex-id="ex1-3">
+            <div class="stepper-top">
+              <span class="stepper-title">مثال مرحله‌به‌مرحله ۱-۳</span>
+              <span class="stepper-counter" id="cnt-ex1-3">مرحله ۰ از ۳</span>
+            </div>
+            <div class="stepper-problem">عبارت <bdi dir="ltr">$\frac{2^{-5} \times 4^3}{8^{-1}}$</bdi> را به صورت یک عدد توان‌دار ساده کنید.</div>
+            <div class="steps-list" id="steps-ex1-3">
+              <div class="step-item hidden-step"><span class="step-num">گام ۱</span>همه پایه‌ها را به پایه ۲ تبدیل می‌کنیم: <bdi dir="ltr">$4^3 = (2^2)^3 = 2^6$</bdi> و <bdi dir="ltr">$8^{-1} = (2^3)^{-1} = 2^{-3}$</bdi>.</div>
+              <div class="step-item hidden-step"><span class="step-num">گام ۲</span>صورت کسر را ساده می‌کنیم: <bdi dir="ltr">$2^{-5} \times 2^6 = 2^{-5+6} = 2^1$</bdi>.</div>
+              <div class="step-item hidden-step"><span class="step-num">گام ۳</span>تقسیم بر مخرج (تفریق توان مخرج از صورت): <bdi dir="ltr">$\frac{2^1}{2^{-3}} = 2^{1 - (-3)} = 2^{1+3} = 2^4 = 16$</bdi>.</div>
+            </div>
+            <div class="stepper-controls">
+              <button type="button" class="btn btn-primary" onclick="stepExample('ex1-3', 1)">مرحله بعد</button>
+              <button type="button" class="btn btn-secondary" onclick="stepExample('ex1-3', -1)">مرحله قبل</button>
+              <button type="button" class="btn btn-secondary" onclick="resetExample('ex1-3')">شروع مجدد</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Misconceptions & Gifted Boxes (Lesson 1) -->
+        <div class="callout-grid">
+          <div class="misconception-card">
+            <span class="box-label">بدفهمی رایج درس اول</span>
+            <p><strong>۱. منفی فرض کردن حاصل توان منفی و ۲. ضرب پایه در توان:</strong> بسیاری از دانش‌آموزان توان منفی را با علامت منفی پشت عدد اشتباه می‌گیرند یا پایه را در توان ضرب می‌کنند.</p>
+            <div class="bold-example">
+              <span class="wrong-mark">غلط:</span> <bdi dir="ltr">$2^{-3} = -8$</bdi> یا <bdi dir="ltr">$3^{-2} = \frac{1}{6}$</bdi><br>
+              <span class="right-mark">درست:</span> <bdi dir="ltr">$2^{-3} = \frac{1}{2^3} = \frac{1}{8}$</bdi> و <bdi dir="ltr">$3^{-2} = \frac{1}{3^2} = \frac{1}{9}$</bdi>
+            </div>
+          </div>
+          <div class="gifted-card">
+            <span class="box-label">نکته تیزهوشانی درس اول</span>
+            <p><strong>تبدیل جبری توان با پایه متغیر:</strong> در سوالات المپیاد و تیزهوشان، یک پایه را بر حسب پارامتر می‌دهند و مقدار توان دیگری را می‌خواهند. با قانون <bdi dir="ltr">$(a^m)^n = (a^n)^m$</bdi> جای توان‌ها را جابه‌جا کنید.</p>
+            <div class="bold-example">
+              مثال تیزهوشانی: اگر <bdi dir="ltr">$x = 2^{-a}$</bdi> باشد، حاصل <bdi dir="ltr">$8^a$</bdi> بر حسب <bdi dir="ltr">$x$</bdi> چیست؟<br>
+              حل: <bdi dir="ltr">$8^a = (2^3)^a = (2^a)^3 = \left(\frac{1}{2^{-a}}\right)^3 = \left(\frac{1}{x}\right)^3 = x^{-3}$</bdi>.
+            </div>
+          </div>
+        </div>
+
+        <!-- Lesson 1 Quiz -->
+        <div class="quiz-section" id="quiz-l1">
+          <div class="quiz-head">
+            <h3>آزمونک تعاملی درس اول (سوالات پرتکرار امتحانی)</h3>
+            <span class="lesson-tag">کانال @RiaziAfzar</span>
+          </div>
+          <div id="quiz-container-l1"></div>
+        </div>
+      </section>
+
+      <!-- LESSON 2 -->
+      <section id="sec-lesson2" class="section-card">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">درس دوم</span>
+            <h2>نماد علمی</h2>
+          </div>
+          <span class="lesson-tag">۳ هدف یادگیری + آزمونک</span>
+        </div>
+
+        <!-- Objective 2.1 -->
+        <article class="objective-block">
+          <div class="objective-header">
+            <span class="obj-badge">هدف ۱</span>
+            <h3>آشنایی با ساختار استاندارد نماد علمی</h3>
+          </div>
+          <p class="lesson-prose">
+            در نجوم (فاصله زمین تا خورشید حدود <bdi dir="ltr">$1.5 \times 10^8$</bdi> کیلومتر) و نانوتکنولوژی (قطر ژن انسان حدود <bdi dir="ltr">$2.5 \times 10^{-9}$</bdi> متر) اعداد بسیار بزرگ یا بسیار کوچک هستند. نماد علمی برای استاندارد کردن نمایش این اعداد به شکل زیر تعریف می‌شود:
+          </p>
+          <div class="formula-box">
+            $$a \times 10^n \qquad (1 \le a < 10 \text{ و } n \in \mathbb{Z})$$
+          </div>
+          <div class="tip-box">
+            <span class="box-label">نکته آموزشی</span>
+            <p style="margin:0;">ضریب <bdi dir="ltr">$a$</bdi> می‌تواند دقیقاً برابر ۱ باشد اما <strong>هرگز نمی‌تواند ۱۰ یا بزرگ‌تر از ۱۰، و یا کوچک‌تر از ۱</strong> (مثل ۰/۴) باشد.</p>
+          </div>
+          <div class="stepper-card" data-ex-id="ex2-1">
+            <div class="stepper-top">
+              <span class="stepper-title">مثال مرحله‌به‌مرحله ۲-۱</span>
+              <span class="stepper-counter" id="cnt-ex2-1">مرحله ۰ از ۳</span>
+            </div>
+            <div class="stepper-problem">آیا عدد <bdi dir="ltr">$35 \times 10^4$</bdi> یک نماد علمی معتبر است؟ اگر نه، آن را به فرم استاندارد تبدیل کنید.</div>
+            <div class="steps-list" id="steps-ex2-1">
+              <div class="step-item hidden-step"><span class="step-num">گام ۱</span>شرط <bdi dir="ltr">$1 \le a < 10$</bdi> را بررسی می‌کنیم: چون <bdi dir="ltr">$35 \ge 10$</bdi> است، این نمایش نماد علمی معتبر نیست.</div>
+              <div class="step-item hidden-step"><span class="step-num">گام ۲</span>عدد ۳۵ را به نماد علمی می‌نویسیم: <bdi dir="ltr">$35 = 3.5 \times 10^1$</bdi>.</div>
+              <div class="step-item hidden-step"><span class="step-num">گام ۳</span>در توان ۱۰ ضرب می‌کنیم: <bdi dir="ltr">$3.5 \times 10^1 \times 10^4 = 3.5 \times 10^5$</bdi>.</div>
+            </div>
+            <div class="stepper-controls">
+              <button type="button" class="btn btn-primary" onclick="stepExample('ex2-1', 1)">مرحله بعد</button>
+              <button type="button" class="btn btn-secondary" onclick="stepExample('ex2-1', -1)">مرحله قبل</button>
+              <button type="button" class="btn btn-secondary" onclick="resetExample('ex2-1')">شروع مجدد</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Objective 2.2 -->
+        <article class="objective-block">
+          <div class="objective-header">
+            <span class="obj-badge">هدف ۲</span>
+            <h3>تبدیل اعداد بزرگ و کوچک به نماد علمی و برعکس</h3>
+          </div>
+          <p class="lesson-prose">
+            قاعده جابه‌جایی ممیز بسیار ساده است: اگر برای رساندن ضریب به بازه <bdi dir="ltr">$[1, 10)$</bdi> ممیز را به سمت <strong>چپ</strong> حرکت دهیم (اعداد بزرگ‌تر از ۱۰)، توان ۱۰ <strong>مثبت</strong> می‌شود؛ و اگر ممیز را به سمت <strong>راست</strong> ببریم (اعداد اعشاری کوچک‌تر از ۱)، توان ۱۰ <strong>منفی</strong> خواهد شد.
+          </p>
+          <div class="tip-box">
+            <span class="box-label">نکته آموزشی</span>
+            <p style="margin:0;">در اعداد صحیح بزرگ مثل <bdi dir="ltr">$450,000,000$</bdi> که ممیز دیده نمی‌شود، ممیز پنهان در انتهای سمت راست عدد قرار دارد و از آنجا به سمت چپ حرکت می‌کند.</p>
+          </div>
+          <div class="stepper-card" data-ex-id="ex2-2">
+            <div class="stepper-top">
+              <span class="stepper-title">مثال مرحله‌به‌مرحله ۲-۲</span>
+              <span class="stepper-counter" id="cnt-ex2-2">مرحله ۰ از ۳</span>
+            </div>
+            <div class="stepper-problem">اعداد <bdi dir="ltr">$450,000,000$</bdi> و <bdi dir="ltr">$0.0000032$</bdi> را به نماد علمی بنویسید.</div>
+            <div class="steps-list" id="steps-ex2-2">
+              <div class="step-item hidden-step"><span class="step-num">گام ۱</span>در <bdi dir="ltr">$450,000,000$</bdi> ممیز پنهان بعد از آخرین صفر است. باید ۸ رقم به سمت چپ بیاید تا بعد از ۴ قرار گیرد و عدد ۴/۵ ساخته شود.</div>
+              <div class="step-item hidden-step"><span class="step-num">گام ۲</span>چون ۸ رقم به چپ آمدیم، توان مثبت است: <bdi dir="ltr">$4.5 \times 10^8$</bdi>.</div>
+              <div class="step-item hidden-step"><span class="step-num">گام ۳</span>در <bdi dir="ltr">$0.0000032$</bdi> ممیز ۶ رقم به راست می‌رود تا بین ۳ و ۲ بنشیند، پس توان منفی می‌شود: <bdi dir="ltr">$3.2 \times 10^{-6}$</bdi>.</div>
+            </div>
+            <div class="stepper-controls">
+              <button type="button" class="btn btn-primary" onclick="stepExample('ex2-2', 1)">مرحله بعد</button>
+              <button type="button" class="btn btn-secondary" onclick="stepExample('ex2-2', -1)">مرحله قبل</button>
+              <button type="button" class="btn btn-secondary" onclick="resetExample('ex2-2')">شروع مجدد</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Objective 2.3 -->
+        <article class="objective-block">
+          <div class="objective-header">
+            <span class="obj-badge">هدف ۳</span>
+            <h3>ضرب و تقسیم اعداد نوشته‌شده به نماد علمی</h3>
+          </div>
+          <p class="lesson-prose">
+            برای ضرب یا تقسیم دو عدد در نماد علمی، ضریب‌های اعشاری (<bdi dir="ltr">$a$</bdi>) را جداگانه در هم ضرب (یا تقسیم) می‌کنیم و توان‌های پایه ۱۰ را با قوانین توان ساده می‌کنیم. در گام آخر حتماً چک کنید که ضریب حاصل در بازه <bdi dir="ltr">$[1, 10)$</bdi> باقی مانده باشد.
+          </p>
+          <div class="tip-box">
+            <span class="box-label">نکته آموزشی</span>
+            <p style="margin:0;">اگر پس از ضرب، ضریب مثلاً ۱۴ شد، باید آن را به <bdi dir="ltr">$1.4 \times 10^1$</bdi> تبدیل و یک واحد به توان ۱۰ اضافه کنید.</p>
+          </div>
+          <div class="stepper-card" data-ex-id="ex2-3">
+            <div class="stepper-top">
+              <span class="stepper-title">مثال مرحله‌به‌مرحله ۲-۳</span>
+              <span class="stepper-counter" id="cnt-ex2-3">مرحله ۰ از ۳</span>
+            </div>
+            <div class="stepper-problem">جرم یک اتم هیدروژن <bdi dir="ltr">$1.66 \times 10^{-24}$</bdi> گرم است. جرم <bdi dir="ltr">$10^{23}$</bdi> اتم هیدروژن را به نماد علمی و اعشاری بیابید.</div>
+            <div class="steps-list" id="steps-ex2-3">
+              <div class="step-item hidden-step"><span class="step-num">گام ۱</span>تعداد اتم‌ها را در جرم یک اتم ضرب می‌کنیم: <bdi dir="ltr">$(1.66 \times 10^{-24}) \times 10^{23}$</bdi>.</div>
+              <div class="step-item hidden-step"><span class="step-num">گام ۲</span>توان‌های ۱۰ را با هم جمع می‌کنیم: <bdi dir="ltr">$10^{-24 + 23} = 10^{-1}$</bdi>. پس حاصل برابر <bdi dir="ltr">$1.66 \times 10^{-1}$</bdi> گرم است.</div>
+              <div class="step-item hidden-step"><span class="step-num">گام ۳</span>به صورت اعشاری ممیز را یک رقم به چپ می‌بریم که برابر <bdi dir="ltr">$0.166$</bdi> گرم می‌شود.</div>
+            </div>
+            <div class="stepper-controls">
+              <button type="button" class="btn btn-primary" onclick="stepExample('ex2-3', 1)">مرحله بعد</button>
+              <button type="button" class="btn btn-secondary" onclick="stepExample('ex2-3', -1)">مرحله قبل</button>
+              <button type="button" class="btn btn-secondary" onclick="resetExample('ex2-3')">شروع مجدد</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Misconceptions & Gifted Boxes (Lesson 2) -->
+        <div class="callout-grid">
+          <div class="misconception-card">
+            <span class="box-label">بدفهمی رایج درس دوم</span>
+            <p><strong>شمارش کل صفرها به جای شمارش حرکت ممیز و علامت غلط توان:</strong> دانش‌آموزان گاهی برای عدد اعشاری کوچک توان مثبت می‌گذارند یا ضریب را خارج از <bdi dir="ltr">$[1, 10)$</bdi> رها می‌کنند.</p>
+            <div class="bold-example">
+              <span class="wrong-mark">غلط:</span> <bdi dir="ltr">$0.0071 = 7.1 \times 10^3$</bdi> یا <bdi dir="ltr">$0.71 \times 10^{-2}$</bdi><br>
+              <span class="right-mark">درست:</span> ممیز ۳ رقم به راست می‌رود پس توان منفی است: <bdi dir="ltr">$7.1 \times 10^{-3}$</bdi>.
+            </div>
+          </div>
+          <div class="gifted-card">
+            <span class="box-label">نکته تیزهوشانی درس دوم</span>
+            <p><strong>جمع و تفریق در نماد علمی و مقایسه سریع:</strong> برای جمع دو عدد با توان‌های مختلف ۱۰، هر دو را به توان بزرگ‌تر (یا کوچک‌تر) هم‌پایه کنید، فاکتور بگیرید و سپس استاندارد کنید.</p>
+            <div class="bold-example">
+              مثال تیزهوشانی: حاصل <bdi dir="ltr">$4.2 \times 10^7 + 8 \times 10^6$</bdi> به نماد علمی چیست؟<br>
+              حل: <bdi dir="ltr">$4.2 \times 10^7 + 0.8 \times 10^7 = (4.2 + 0.8) \times 10^7 = 5 \times 10^7$</bdi>.
+            </div>
+          </div>
+        </div>
+
+        <div class="quiz-section" id="quiz-l2">
+          <div class="quiz-head">
+            <h3>آزمونک تعاملی درس دوم (سوالات پرتکرار امتحانی)</h3>
+            <span class="lesson-tag">کانال @RiaziAfzar</span>
+          </div>
+          <div id="quiz-container-l2"></div>
+        </div>
+      </section>
+
+      <!-- LESSON 3 -->
+      <section id="sec-lesson3" class="section-card">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">درس سوم</span>
+            <h2>ریشه‌گیری (ریشه دوم و ریشه سوم)</h2>
+          </div>
+          <span class="lesson-tag">۳ هدف یادگیری + آزمونک</span>
+        </div>
+
+        <!-- Objective 3.1 -->
+        <article class="objective-block">
+          <div class="objective-header">
+            <span class="obj-badge">هدف ۱</span>
+            <h3>درک مفهوم ریشه دوم (جذر) و ریشه سوم</h3>
+          </div>
+          <p class="lesson-prose">
+            اگر <bdi dir="ltr">$b^2 = a$</bdi> باشد، <bdi dir="ltr">$b$</bdi> ریشه دوم <bdi dir="ltr">$a$</bdi> است؛ هر عدد مثبت دو ریشه دوم قرینه دارد (<bdi dir="ltr">$\sqrt{a}$</bdi> و <bdi dir="ltr">$-\sqrt{a}$</bdi>) که نماد <bdi dir="ltr">$\sqrt{a}$</bdi> به تنهایی نماینده ریشه مثبت (اصلی) است. در مقابل، اگر <bdi dir="ltr">$c^3 = b$</bdi> باشد، <bdi dir="ltr">$c = \sqrt[3]{b}$</bdi> ریشه سوم <bdi dir="ltr">$b$</bdi> است.
+          </p>
+          <div class="tip-box">
+            <span class="box-label">نکته آموزشی</span>
+            <p style="margin:0;">در مهندسی و هندسه، پیدا کردن طول ضلع مربع از روی مساحت (<bdi dir="ltr">$a = \sqrt{S}$</bdi>) کاربرد ریشه دوم، و پیدا کردن ضلع مخزن مکعبی از روی حجم (<bdi dir="ltr">$a = \sqrt[3]{V}$</bdi>) کاربرد ریشه سوم است.</p>
+          </div>
+          <div class="stepper-card" data-ex-id="ex3-1">
+            <div class="stepper-top">
+              <span class="stepper-title">مثال مرحله‌به‌مرحله ۳-۱</span>
+              <span class="stepper-counter" id="cnt-ex3-1">مرحله ۰ از ۳</span>
+            </div>
+            <div class="stepper-problem">حجم یک مخزن مکعبی شکل <bdi dir="ltr">$125$</bdi> متر مکعب و مساحت کف یک اتاق مربعی <bdi dir="ltr">$49$</bdi> متر مربع است. ضلع هر کدام را بیابید.</div>
+            <div class="steps-list" id="steps-ex3-1">
+              <div class="step-item hidden-step"><span class="step-num">گام ۱</span>برای اتاق مربعی داریم <bdi dir="ltr">$x^2 = 49$</bdi>؛ چون طول ضلع مثبت است فقط ریشه مثبت را می‌گیریم: <bdi dir="ltr">$x = \sqrt{49} = 7$</bdi> متر.</div>
+              <div class="step-item hidden-step"><span class="step-num">گام ۲</span>برای مخزن مکعبی داریم <bdi dir="ltr">$y^3 = 125$</bdi>، پس باید ریشه سوم بگیریم: <bdi dir="ltr">$y = \sqrt[3]{125}$</bdi>.</div>
+              <div class="step-item hidden-step"><span class="step-num">گام ۳</span>چون <bdi dir="ltr">$5^3 = 125$</bdi> است، طول ضلع مخزن برابر <bdi dir="ltr">$5$</bdi> متر می‌شود.</div>
+            </div>
+            <div class="stepper-controls">
+              <button type="button" class="btn btn-primary" onclick="stepExample('ex3-1', 1)">مرحله بعد</button>
+              <button type="button" class="btn btn-secondary" onclick="stepExample('ex3-1', -1)">مرحله قبل</button>
+              <button type="button" class="btn btn-secondary" onclick="resetExample('ex3-1')">شروع مجدد</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Objective 3.2 -->
+        <article class="objective-block">
+          <div class="objective-header">
+            <span class="obj-badge">هدف ۲</span>
+            <h3>تفاوت ریشه زوج و ریشه فرد برای اعداد منفی</h3>
+          </div>
+          <p class="lesson-prose">
+            مربع هیچ عدد حقیقی منفی نمی‌شود؛ بنابراین <strong>ریشه دوم (و هر ریشه با فرجه زوج) برای اعداد منفی در مجموعه اعداد حقیقی وجود ندارد</strong>. اما هر عدد حقیقی (مثبت، صفر یا منفی) <strong>دقیقاً یک ریشه سوم</strong> هم‌علامت با خودش دارد.
+          </p>
+          <div class="formula-box">
+            $$\sqrt[3]{27} = 3 \qquad , \qquad \sqrt[3]{-27} = -3 \qquad , \qquad \sqrt[3]{-a} = -\sqrt[3]{a}$$
+          </div>
+          <div class="tip-box">
+            <span class="box-label">نکته آموزشی</span>
+            <p style="margin:0;">در ریشه سوم اعداد کسری مثل <bdi dir="ltr">$\sqrt[3]{-\frac{8}{27}}$</bdi>، علامت منفی از زیر رادیکال بیرون می‌آید و ریشه سوم صورت و مخرج جداگانه گرفته می‌شود: <bdi dir="ltr">$-\frac{2}{3}$</bdi>.</p>
+          </div>
+          <div class="stepper-card" data-ex-id="ex3-2">
+            <div class="stepper-top">
+              <span class="stepper-title">مثال مرحله‌به‌مرحله ۳-۲</span>
+              <span class="stepper-counter" id="cnt-ex3-2">مرحله ۰ از ۲</span>
+            </div>
+            <div class="stepper-problem">حاصل <bdi dir="ltr">$\sqrt[3]{-125} + \sqrt[3]{-64}$</bdi> را محاسبه کنید.</div>
+            <div class="steps-list" id="steps-ex3-2">
+              <div class="step-item hidden-step"><span class="step-num">گام ۱</span>چون فرجه فرد است، ریشه سوم اعداد منفی تعریف‌شده و منفی است: <bdi dir="ltr">$\sqrt[3]{-125} = -5$</bdi> و <bdi dir="ltr">$\sqrt[3]{-64} = -4$</bdi>.</div>
+              <div class="step-item hidden-step"><span class="step-num">گام ۲</span>دو عدد را جمع می‌کنیم: <bdi dir="ltr">$-5 + (-4) = -9$</bdi>.</div>
+            </div>
+            <div class="stepper-controls">
+              <button type="button" class="btn btn-primary" onclick="stepExample('ex3-2', 1)">مرحله بعد</button>
+              <button type="button" class="btn btn-secondary" onclick="stepExample('ex3-2', -1)">مرحله قبل</button>
+              <button type="button" class="btn btn-secondary" onclick="resetExample('ex3-2')">شروع مجدد</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Objective 3.3 -->
+        <article class="objective-block">
+          <div class="objective-header">
+            <span class="obj-badge">هدف ۳</span>
+            <h3>به‌کارگیری رابطه بنیادی <bdi dir="ltr">$\sqrt{a^2} = |a|$</bdi></h3>
+          </div>
+          <p class="lesson-prose">
+            هنگامی که توان ۲ از زیر رادیکال با فرجه ۲ خارج می‌شود، حاصل همواره باید غیرمنفی باشد. بنابراین به جای خط زدن ساده توان و رادیکال، حتماً از <strong>قدر مطلق</strong> استفاده می‌کنیم:
+          </p>
+          <div class="formula-box">
+            $$\sqrt{a^2} = |a| = \begin{cases} a & a \ge 0 \\ -a & a < 0 \end{cases}$$
+          </div>
+          <div class="tip-box">
+            <span class="box-label">نکته آموزشی</span>
+            <p style="margin:0;">برای تعیین علامت داخل قدر مطلق، دو عبارت را با هم مقایسه کنید؛ مثلاً در <bdi dir="ltr">$|2 - \sqrt{5}|$</bdi> چون <bdi dir="ltr">$2 = \sqrt{4} < \sqrt{5}$</bdi> است، داخل قدر مطلق منفی بوده و قرینه آن یعنی <bdi dir="ltr">$\sqrt{5} - 2$</bdi> بیرون می‌آید.</p>
+          </div>
+          <div class="stepper-card" data-ex-id="ex3-3">
+            <div class="stepper-top">
+              <span class="stepper-title">مثال مرحله‌به‌مرحله ۳-۳ (سوال مهم امتحانی)</span>
+              <span class="stepper-counter" id="cnt-ex3-3">مرحله ۰ از ۳</span>
+            </div>
+            <div class="stepper-problem">اگر <bdi dir="ltr">$-2 < x < 0$</bdi> باشد، عبارت <bdi dir="ltr">$\sqrt{x^2} + \sqrt{(x+2)^2}$</bdi> را ساده کنید.</div>
+            <div class="steps-list" id="steps-ex3-3">
+              <div class="step-item hidden-step"><span class="step-num">گام ۱</span>ابتدا هر رادیکال را به قدر مطلق تبدیل می‌کنیم: <bdi dir="ltr">$|x| + |x + 2|$</bdi>.</div>
+              <div class="step-item hidden-step"><span class="step-num">گام ۲</span>چون <bdi dir="ltr">$-2 < x < 0$</bdi> است، مقدار <bdi dir="ltr">$x$</bdi> منفی است پس <bdi dir="ltr">$|x| = -x$</bdi>؛ اما <bdi dir="ltr">$x + 2$</bdi> مثبت است پس <bdi dir="ltr">$|x + 2| = x + 2$</bdi>.</div>
+              <div class="step-item hidden-step"><span class="step-num">گام ۳</span>جای‌گذاری و ساده می‌کنیم: <bdi dir="ltr">$-x + (x + 2) = 2$</bdi>.</div>
+            </div>
+            <div class="stepper-controls">
+              <button type="button" class="btn btn-primary" onclick="stepExample('ex3-3', 1)">مرحله بعد</button>
+              <button type="button" class="btn btn-secondary" onclick="stepExample('ex3-3', -1)">مرحله قبل</button>
+              <button type="button" class="btn btn-secondary" onclick="resetExample('ex3-3')">شروع مجدد</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Misconceptions & Gifted Boxes (Lesson 3) -->
+        <div class="callout-grid">
+          <div class="misconception-card">
+            <span class="box-label">بدفهمی رایج درس سوم</span>
+            <p><strong>حذف مستقیم توان و رادیکال بدون قدر مطلق، و تعریف‌نشده دانستن ریشه سوم منفی:</strong> خط زدن توان ۲ و رادیکال برای عدد منفی باعث تولید عدد منفی به عنوان خروجی جذر می‌شود که محال است.</p>
+            <div class="bold-example">
+              <span class="wrong-mark">غلط:</span> <bdi dir="ltr">$\sqrt{(-6)^2} = -6$</bdi> و <bdi dir="ltr">$\sqrt[3]{-8} = \text{تعریف‌نشده}$</bdi><br>
+              <span class="right-mark">درست:</span> <bdi dir="ltr">$\sqrt{(-6)^2} = |-6| = 6$</bdi> و <bdi dir="ltr">$\sqrt[3]{-8} = -2$</bdi>.
+            </div>
+          </div>
+          <div class="gifted-card">
+            <span class="box-label">نکته تیزهوشانی درس سوم</span>
+            <p><strong>تشخیص اتحاد مربع کامل زیر رادیکال:</strong> در سوالات تیزهوشان به جای <bdi dir="ltr">$(x+k)^2$</bdi> عبارت بازشده <bdi dir="ltr">$x^2 + 2kx + k^2$</bdi> را زیر رادیکال می‌دهند. آن را به مربع کامل تبدیل کرده و سپس قدر مطلق بگیرید.</p>
+            <div class="bold-example">
+              مثال تیزهوشانی: اگر <bdi dir="ltr">$x < 3$</bdi> باشد، حاصل <bdi dir="ltr">$\sqrt{x^2 - 6x + 9}$</bdi> چیست؟<br>
+              حل: <bdi dir="ltr">$\sqrt{(x-3)^2} = |x - 3|$</bdi>؛ چون <bdi dir="ltr">$x - 3 < 0$</bdi> است، پاسخ برابر <bdi dir="ltr">$3 - x$</bdi> خواهد بود.
+            </div>
+          </div>
+        </div>
+
+        <div class="quiz-section" id="quiz-l3">
+          <div class="quiz-head">
+            <h3>آزمونک تعاملی درس سوم (سوالات پرتکرار امتحانی)</h3>
+            <span class="lesson-tag">کانال @RiaziAfzar</span>
+          </div>
+          <div id="quiz-container-l3"></div>
+        </div>
+      </section>
+
+      <!-- LESSON 4 -->
+      <section id="sec-lesson4" class="section-card">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">درس چهارم</span>
+            <h2>عبارت‌های رادیکالی و ساده کردن آن‌ها</h2>
+          </div>
+          <span class="lesson-tag">۴ هدف یادگیری + آزمونک</span>
+        </div>
+
+        <!-- Objective 4.1 -->
+        <article class="objective-block">
+          <div class="objective-header">
+            <span class="obj-badge">هدف ۱</span>
+            <h3>قوانین ضرب و تقسیم رادیکال‌ها با فرجه‌های برابر</h3>
+          </div>
+          <p class="lesson-prose">
+            رادیکال‌های با فرجه برابر را می‌توان در ضرب و تقسیم زیر یک سقف رادیکال ترکیب یا تفکیک کرد، به شرط آنکه زیر رادیکال‌های با فرجه زوج غیرمنفی باشند.
+          </p>
+          <div class="formula-box">
+            $$\sqrt{a} \cdot \sqrt{b} = \sqrt{ab} \qquad , \qquad \frac{\sqrt{a}}{\sqrt{b}} = \sqrt{\frac{a}{b}} \qquad (a \ge 0 , b > 0)$$
+          </div>
+          <div class="tip-box">
+            <span class="box-label">نکته آموزشی</span>
+            <p style="margin:0;">گاهی ضرب کردن دو رادیکال قبل از ساده کردن (مثل <bdi dir="ltr">$\sqrt{8} \times \sqrt{2} = \sqrt{16} = 4$</bdi>) خیلی سریع‌تر به عدد صحیح می‌رسد.</p>
+          </div>
+          <div class="stepper-card" data-ex-id="ex4-1">
+            <div class="stepper-top">
+              <span class="stepper-title">مثال مرحله‌به‌مرحله ۴-۱</span>
+              <span class="stepper-counter" id="cnt-ex4-1">مرحله ۰ از ۲</span>
+            </div>
+            <div class="stepper-problem">حاصل عبارت <bdi dir="ltr">$\frac{\sqrt{75}}{\sqrt{3}} \times \sqrt{18} \times \sqrt{2}$</bdi> را محاسبه کنید.</div>
+            <div class="steps-list" id="steps-ex4-1">
+              <div class="step-item hidden-step"><span class="step-num">گام ۱</span>ابتدا تقسیم و ضرب رادیکال‌ها را ترکیب می‌کنیم: <bdi dir="ltr">$\sqrt{\frac{75}{3}} \times \sqrt{18 \times 2} = \sqrt{25} \times \sqrt{36}$</bdi>.</div>
+              <div class="step-item hidden-step"><span class="step-num">گام ۲</span>جذر مربعات کامل را می‌گیریم: <bdi dir="ltr">$5 \times 6 = 30$</bdi>.</div>
+            </div>
+            <div class="stepper-controls">
+              <button type="button" class="btn btn-primary" onclick="stepExample('ex4-1', 1)">مرحله بعد</button>
+              <button type="button" class="btn btn-secondary" onclick="stepExample('ex4-1', -1)">مرحله قبل</button>
+              <button type="button" class="btn btn-secondary" onclick="resetExample('ex4-1')">شروع مجدد</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Objective 4.2 -->
+        <article class="objective-block">
+          <div class="objective-header">
+            <span class="obj-badge">هدف ۲</span>
+            <h3>ساده کردن عبارت‌های رادیکالی با خروج عامل مربع کامل</h3>
+          </div>
+          <p class="lesson-prose">
+            برای ساده کردن <bdi dir="ltr">$\sqrt{N}$</bdi>، عدد <bdi dir="ltr">$N$</bdi> را به حاصل‌ضرب بزرگ‌ترین مربع کامل ممکن (۴، ۹، ۱۶، ۲۵، ۳۶، ...) در یک عدد دیگر تجزیه کنید؛ سپس جذر مربع کامل را از زیر رادیکال خارج نمایید.
+          </p>
+          <div class="tip-box">
+            <span class="box-label">نکته آموزشی</span>
+            <p style="margin:0;">در رادیکال با فرجه ۳ (مثل <bdi dir="ltr">$\sqrt[3]{54}$</bdi>) به دنبال بزرگ‌ترین مکعب کامل (۸، ۲۷، ۶۴، ۱۲۵، ...) بگردید: <bdi dir="ltr">$\sqrt[3]{27 \times 2} = 3\sqrt[3]{2}$</bdi>.</p>
+          </div>
+          <div class="stepper-card" data-ex-id="ex4-2">
+            <div class="stepper-top">
+              <span class="stepper-title">مثال مرحله‌به‌مرحله ۴-۲</span>
+              <span class="stepper-counter" id="cnt-ex4-2">مرحله ۰ از ۲</span>
+            </div>
+            <div class="stepper-problem">عبارت‌های <bdi dir="ltr">$\sqrt{72}$</bdi> و <bdi dir="ltr">$\sqrt[3]{54} - \sqrt[3]{16}$</bdi> را ساده کنید.</div>
+            <div class="steps-list" id="steps-ex4-2">
+              <div class="step-item hidden-step"><span class="step-num">گام ۱</span>تجزیه <bdi dir="ltr">$72 = 36 \times 2$</bdi> و <bdi dir="ltr">$54 = 27 \times 2$</bdi> و <bdi dir="ltr">$16 = 8 \times 2$</bdi>.</div>
+              <div class="step-item hidden-step"><span class="step-num">گام ۲</span>خارج کردن عوامل کامل: <bdi dir="ltr">$\sqrt{72} = 6\sqrt{2}$</bdi> و <bdi dir="ltr">$\sqrt[3]{54} - \sqrt[3]{16} = 3\sqrt[3]{2} - 2\sqrt[3]{2} = \sqrt[3]{2}$</bdi>.</div>
+            </div>
+            <div class="stepper-controls">
+              <button type="button" class="btn btn-primary" onclick="stepExample('ex4-2', 1)">مرحله بعد</button>
+              <button type="button" class="btn btn-secondary" onclick="stepExample('ex4-2', -1)">مرحله قبل</button>
+              <button type="button" class="btn btn-secondary" onclick="resetExample('ex4-2')">شروع مجدد</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Objective 4.3 -->
+        <article class="objective-block">
+          <div class="objective-header">
+            <span class="obj-badge">هدف ۳</span>
+            <h3>جمع و تفریق رادیکال‌های متشابه</h3>
+          </div>
+          <p class="lesson-prose">
+            رادیکال‌هایی که فرجه و عدد زیر رادیکال آن‌ها کاملاً یکسان باشد <strong>متشابه</strong> نامیده می‌شوند. تنها رادیکال‌های متشابه با جمع یا تفریق ضرایبشان با هم ترکیب می‌شوند؛ بنابراین پیش از هر تصمیمی، رادیکال‌ها را ساده کنید تا تشابه آن‌ها آشکار شود.
+          </p>
+          <div class="tip-box">
+            <span class="box-label">نکته آموزشی</span>
+            <p style="margin:0;">عبارت نهایی ممکن است شامل دو بخش غیرمتشابه مثل <bdi dir="ltr">$3\sqrt{3} + 5\sqrt{2}$</bdi> باشد که دیگر ساده‌تر نمی‌شود و همان‌جا متوقف می‌شویم.</p>
+          </div>
+          <div class="stepper-card" data-ex-id="ex4-3">
+            <div class="stepper-top">
+              <span class="stepper-title">مثال مرحله‌به‌مرحله ۴-۳ (سوال پرتکرار امتحان)</span>
+              <span class="stepper-counter" id="cnt-ex4-3">مرحله ۰ از ۳</span>
+            </div>
+            <div class="stepper-problem">حاصل <bdi dir="ltr">$3\sqrt{12} + \sqrt{50} - \sqrt{27}$</bdi> را به ساده‌ترین صورت بنویسید.</div>
+            <div class="steps-list" id="steps-ex4-3">
+              <div class="step-item hidden-step"><span class="step-num">گام ۱</span>هر رادیکال را تجزیه و ساده می‌کنیم: <bdi dir="ltr">$\sqrt{12} = 2\sqrt{3}$</bdi>، <bdi dir="ltr">$\sqrt{50} = 5\sqrt{2}$</bdi> و <bdi dir="ltr">$\sqrt{27} = 3\sqrt{3}$</bdi>.</div>
+              <div class="step-item hidden-step"><span class="step-num">گام ۲</span>در عبارت جای‌گذاری می‌کنیم: <bdi dir="ltr">$3(2\sqrt{3}) + 5\sqrt{2} - 3\sqrt{3} = 6\sqrt{3} + 5\sqrt{2} - 3\sqrt{3}$</bdi>.</div>
+              <div class="step-item hidden-step"><span class="step-num">گام ۳</span>فقط رادیکال‌های متشابه <bdi dir="ltr">$\sqrt{3}$</bdi> را با هم جمع می‌کنیم: <bdi dir="ltr">$(6 - 3)\sqrt{3} + 5\sqrt{2} = 3\sqrt{3} + 5\sqrt{2}$</bdi>.</div>
+            </div>
+            <div class="stepper-controls">
+              <button type="button" class="btn btn-primary" onclick="stepExample('ex4-3', 1)">مرحله بعد</button>
+              <button type="button" class="btn btn-secondary" onclick="stepExample('ex4-3', -1)">مرحله قبل</button>
+              <button type="button" class="btn btn-secondary" onclick="resetExample('ex4-3')">شروع مجدد</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Objective 4.4 -->
+        <article class="objective-block">
+          <div class="objective-header">
+            <span class="obj-badge">هدف ۴</span>
+            <h3>گویا کردن مخرج کسرها (حذف رادیکال از مخرج)</h3>
+          </div>
+          <p class="lesson-prose">
+            در محاسبات مهندسی و فیزیک برای تسهیل تقسیم دستی و تقریبی، رادیکال را از مخرج حذف می‌کنیم. اگر مخرج تک‌جمله‌ای <bdi dir="ltr">$\sqrt{b}$</bdi> باشد، صورت و مخرج را در <bdi dir="ltr">$\sqrt{b}$</bdi> ضرب می‌کنیم:
+          </p>
+          <div class="formula-box">
+            $$\frac{a}{\sqrt{b}} = \frac{a \cdot \sqrt{b}}{\sqrt{b} \cdot \sqrt{b}} = \frac{a\sqrt{b}}{b}$$
+          </div>
+          <div class="tip-box">
+            <span class="box-label">نکته آموزشی</span>
+            <p style="margin:0;">اگر مخرج از نوع فرجه سوم مثل <bdi dir="ltr">$\frac{2}{\sqrt[3]{2}}$</bdi> باشد، باید صورت و مخرج را در <bdi dir="ltr">$\sqrt[3]{2^2} = \sqrt[3]{4}$</bdi> ضرب کنید تا توان زیر رادیکال مخرج به ۳ برسد و آزاد شود.</p>
+          </div>
+          <div class="stepper-card" data-ex-id="ex4-4">
+            <div class="stepper-top">
+              <span class="stepper-title">مثال مرحله‌به‌مرحله ۴-۴</span>
+              <span class="stepper-counter" id="cnt-ex4-4">مرحله ۰ از ۳</span>
+            </div>
+            <div class="stepper-problem">مخرج کسر <bdi dir="ltr">$\frac{6}{\sqrt{3}}$</bdi> و کسر <bdi dir="ltr">$\frac{2}{\sqrt[3]{2}}$</bdi> را گویا کنید.</div>
+            <div class="steps-list" id="steps-ex4-4">
+              <div class="step-item hidden-step"><span class="step-num">گام ۱</span>برای <bdi dir="ltr">$\frac{6}{\sqrt{3}}$</bdi> صورت و مخرج را در <bdi dir="ltr">$\sqrt{3}$</bdi> ضرب می‌کنیم: <bdi dir="ltr">$\frac{6\sqrt{3}}{3} = 2\sqrt{3}$</bdi>.</div>
+              <div class="step-item hidden-step"><span class="step-num">گام ۲</span>برای <bdi dir="ltr">$\frac{2}{\sqrt[3]{2}}$</bdi> چون <bdi dir="ltr">$2^1$</bdi> زیر فرجه ۳ کم دارد، صورت و مخرج را در <bdi dir="ltr">$\sqrt[3]{2^2} = \sqrt[3]{4}$</bdi> ضرب می‌کنیم.</div>
+              <div class="step-item hidden-step"><span class="step-num">گام ۳</span>حاصل می‌شود: <bdi dir="ltr">$\frac{2\sqrt[3]{4}}{\sqrt[3]{8}} = \frac{2\sqrt[3]{4}}{2} = \sqrt[3]{4}$</bdi>.</div>
+            </div>
+            <div class="stepper-controls">
+              <button type="button" class="btn btn-primary" onclick="stepExample('ex4-4', 1)">مرحله بعد</button>
+              <button type="button" class="btn btn-secondary" onclick="stepExample('ex4-4', -1)">مرحله قبل</button>
+              <button type="button" class="btn btn-secondary" onclick="resetExample('ex4-4')">شروع مجدد</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Misconceptions & Gifted Boxes (Lesson 4) -->
+        <div class="callout-grid">
+          <div class="misconception-card">
+            <span class="box-label">بدفهمی رایج درس چهارم</span>
+            <p><strong>تفکیک جمع زیر رادیکال و جمع رادیکال‌های غیرمتشابه:</strong> رادیکال روی جمع و تفریق توزیع نمی‌شود (مثل قضیه فیثاغورس <bdi dir="ltr">$\sqrt{x^2+y^2} \neq x+y$</bdi>).</p>
+            <div class="bold-example">
+              <span class="wrong-mark">غلط:</span> <bdi dir="ltr">$\sqrt{9 + 16} = 3 + 4 = 7$</bdi> یا <bdi dir="ltr">$\sqrt{2} + \sqrt{3} = \sqrt{5}$</bdi><br>
+              <span class="right-mark">درست:</span> <bdi dir="ltr">$\sqrt{9 + 16} = \sqrt{25} = 5$</bdi> و <bdi dir="ltr">$\sqrt{2} + \sqrt{3}$</bdi> ساده‌تر نمی‌شود.
+            </div>
+          </div>
+          <div class="gifted-card">
+            <span class="box-label">نکته تیزهوشانی درس چهارم</span>
+            <p><strong>گویا کردن مخرج دوجمله‌ای با مزدوج:</strong> اگر مخرج به صورت <bdi dir="ltr">$\sqrt{a} + \sqrt{b}$</bdi> باشد، صورت و مخرج را در مزدوج آن یعنی <bdi dir="ltr">$\sqrt{a} - \sqrt{b}$</bdi> ضرب می‌کنیم تا از اتحاد مزدوج رادیکال‌ها حذف شوند.</p>
+            <div class="bold-example">
+              مثال تیزهوشانی: کسر <bdi dir="ltr">$\frac{4}{\sqrt{5} - 1}$</bdi> را گویا کنید.<br>
+              حل: <bdi dir="ltr">$\frac{4(\sqrt{5} + 1)}{(\sqrt{5} - 1)(\sqrt{5} + 1)} = \frac{4(\sqrt{5} + 1)}{5 - 1} = \sqrt{5} + 1$</bdi>.
+            </div>
+          </div>
+        </div>
+
+        <div class="quiz-section" id="quiz-l4">
+          <div class="quiz-head">
+            <h3>آزمونک تعاملی درس چهارم (سوالات پرتکرار امتحانی)</h3>
+            <span class="lesson-tag">کانال @RiaziAfzar</span>
+          </div>
+          <div id="quiz-container-l4"></div>
+        </div>
+      </section>
+
+      <!-- SUMMARY TABLE -->
+      <section id="sec-summary" class="section-card">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">مرور سریع شب امتحان</span>
+            <h2>جدول جمع‌بندی نمادها و فرمول‌های کلیدی فصل چهارم</h2>
+          </div>
+          <span class="lesson-tag">شهلا مصطفایی | @RiaziAfzar</span>
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table class="charter-table">
+            <thead>
+              <tr>
+                <th>نام مفهوم / قانون</th>
+                <th>فرمول ریاضی</th>
+                <th>نکته کلیدی</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>توان منفی</strong></td>
+                <td dir="ltr">$a^{-n} = \frac{1}{a^n}$</td>
+                <td>پایه معکوس و توان مثبت می‌شود (<bdi dir="ltr">$a \neq 0$</bdi>).</td>
+              </tr>
+              <tr>
+                <td><strong>نماد علمی</strong></td>
+                <td dir="ltr">$a \times 10^n$</td>
+                <td><bdi dir="ltr">$1 \le a < 10$</bdi> و <bdi dir="ltr">$n$</bdi> عدد صحیح است.</td>
+              </tr>
+              <tr>
+                <td><strong>قدر مطلق و رادیکال</strong></td>
+                <td dir="ltr">$\sqrt{a^2} = |a|$</td>
+                <td>حاصل جذر زوج همواره غیرمنفی است.</td>
+              </tr>
+              <tr>
+                <td><strong>ریشه سوم اعداد منفی</strong></td>
+                <td dir="ltr">$\sqrt[3]{-a} = -\sqrt[3]{a}$</td>
+                <td>ریشه فرد برای اعداد منفی وجود دارد.</td>
+              </tr>
+              <tr>
+                <td><strong>گویا کردن مخرج</strong></td>
+                <td dir="ltr">$\frac{x}{\sqrt{y}} = \frac{x\sqrt{y}}{y}$</td>
+                <td>ضرب صورت و مخرج در رادیکال مخرج.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- FINAL BLOOM'S TAXONOMY EXAM -->
+      <section id="sec-bloom" class="section-card">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">ارزشیابی جامع پایان فصل</span>
+            <h2>آزمون تستی و بازخوردی مطابق سطوح شش‌گانه هرم بلوم</h2>
+          </div>
+          <span class="lesson-tag">۶ سطح شناختی</span>
+        </div>
+
+        <p class="lesson-prose">
+          این آزمون سطح تسلط شما را از ساده به پیچیده در هر ۶ طبقه شناختی هرم بلوم (دانش، درک و فهم، کاربرد، تحلیل، ارزشیابی، آفرینش) می‌سنجد و در پایان کارنامه تحلیلی ارائه می‌دهد.
+        </p>
+
+        <!-- Bloom's Live Bars -->
+        <div class="bloom-bars" id="bloom-bars">
+          <div class="bloom-level-card"><div class="bloom-level-name"><span>۱. دانش (یادآوری)</span><span id="bl-status-0">—</span></div><div class="bloom-meter"><div class="bloom-fill" id="bl-fill-0"></div></div></div>
+          <div class="bloom-level-card"><div class="bloom-level-name"><span>۲. درک و فهم</span><span id="bl-status-1">—</span></div><div class="bloom-meter"><div class="bloom-fill" id="bl-fill-1"></div></div></div>
+          <div class="bloom-level-card"><div class="bloom-level-name"><span>۳. کاربرد</span><span id="bl-status-2">—</span></div><div class="bloom-meter"><div class="bloom-fill" id="bl-fill-2"></div></div></div>
+          <div class="bloom-level-card"><div class="bloom-level-name"><span>۴. تحلیل</span><span id="bl-status-3">—</span></div><div class="bloom-meter"><div class="bloom-fill" id="bl-fill-3"></div></div></div>
+          <div class="bloom-level-card"><div class="bloom-level-name"><span>۵. ارزشیابی</span><span id="bl-status-4">—</span></div><div class="bloom-meter"><div class="bloom-fill" id="bl-fill-4"></div></div></div>
+          <div class="bloom-level-card"><div class="bloom-level-name"><span>۶. آفرینش (ترکیب)</span><span id="bl-status-5">—</span></div><div class="bloom-meter"><div class="bloom-fill" id="bl-fill-5"></div></div></div>
+        </div>
+
+        <div id="bloom-exam-container"></div>
+
+        <div class="bloom-report" id="bloom-report" style="display:none;">
+          <h4>کارنامه تحلیلی هرم بلوم — طراح: شهلا مصطفایی (@RiaziAfzar)</h4>
+          <p id="bloom-report-summary" style="margin:0 0 var(--space-sm) 0;"></p>
+          <p id="bloom-report-advice" style="margin:0; color:var(--gold-display); font-weight:600;"></p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong style="color:var(--gold-display); font-size:1.1rem;">درسنامه تعاملی ریاضی پایه نهم — فصل چهارم (توان و ریشه)</strong>
+        <p style="margin:var(--space-xs) 0 0 0; font-size:0.9rem;">طراحی و تدوین آموزشی: شهلا مصطفایی | مطابق با سرفصل‌های کتاب درسی رسمی</p>
+      </div>
+      <div class="channel-pill">کانال ایتا: @RiaziAfzar</div>
+    </div>
+  </footer>
+
+  <api-shim></api-shim>
+
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+
+  <script>
+    // Data: Mind Map Branches
+    const MINDMAP_DATA = {
+      1: {
+        title: `شاخه ۱: توان صحیح (درس اول)`,
+        target: `sec-lesson1`,
+        btnLabel: `رفتن به درس اول`,
+        bullets: [
+          `توان منفی به معنای معکوس کردن پایه و مثبت شدن توان است`,
+          `هر عدد غیرصفر به توان صفر برابر ۱ است (۰ به توان ۰ تعریف‌نشده)`,
+          `قوانین ضرب، تقسیم، توان مشترک و توان در توان با توان صحیح`
+        ]
+      },
+      2: {
+        title: `شاخه ۲: نماد علمی (درس دوم)`,
+        target: `sec-lesson2`,
+        btnLabel: `رفتن به درس دوم`,
+        bullets: [
+          `فرم استاندارد a × 10^n که در آن ضریب بین ۱ و ۱۰ است`,
+          `حرکت ممیز به چپ ← توان مثبت؛ حرکت ممیز به راست ← توان منفی`,
+          `انجام ضرب و تقسیم و تبدیل نتیجه به نماد علمی استاندارد`
+        ]
+      },
+      3: {
+        title: `شاخه ۳: ریشه‌گیری (درس سوم)`,
+        target: `sec-lesson3`,
+        btnLabel: `رفتن به درس سوم`,
+        bullets: [
+          `تفاوت ریشه زوج (ناموجود برای اعداد منفی) و ریشه فرد (موجود برای همه اعداد)`,
+          `رابطه بنیادی قدر مطلق: جذر مربع هر عدد برابر قدر مطلق آن است`,
+          `تشخیص مربع کامل زیر رادیکال در سوالات تیزهوشان`
+        ]
+      },
+      4: {
+        title: `شاخه ۴: عبارت‌های رادیکالی (درس چهارم)`,
+        target: `sec-lesson4`,
+        btnLabel: `رفتن به درس چهارم`,
+        bullets: [
+          `قوانین ضرب و تقسیم رادیکال‌های هم‌فرجه و ساده‌سازی با خروج عامل کامل`,
+          `جمع و تفریق فقط بین رادیکال‌های متشابه انجام می‌شود`,
+          `گویا کردن مخرج کسرهای تک‌جمله‌ای و مزدوج دوجمله‌ای`
+        ]
+      }
+    };
+
+    // Data: Lesson Quizzes (8 questions total, 2 per lesson)
+    const LESSON_QUIZZES = {
+      l1: [
+        {
+          id: `l1q1`,
+          tag: `سوال امتحانی پرتکرار`,
+          stem: `حاصل عبارت $(-2)^{-4}$ کدام است؟`,
+          options: [`$-16$`, `$\\frac{1}{16}$`, `$-\\frac{1}{16}$`, `$16$`],
+          correct: 1,
+          explanation: `پایه را معکوس کرده و توان را مثبت می‌کنیم: $\\frac{1}{(-2)^4} = \\frac{1}{16}$. چون توان ۴ زوج است حاصل مثبت می‌شود.`
+        },
+        {
+          id: `l1q2`,
+          tag: `سوال ساده کردن توان‌ها`,
+          stem: `حاصل عبارت $\\frac{5^3 \\times 5^{-7}}{5^{-4}}$ چقدر است؟`,
+          options: [`$5^{-8}$`, `$\\frac{1}{5}$`, `$1$`, `$5$`],
+          correct: 2,
+          explanation: `صورت برابر $5^{3-7} = 5^{-4}$ است. سپس $\\frac{5^{-4}}{5^{-4}} = 5^{-4-(-4)} = 5^0 = 1$.`
+        }
+      ],
+      l2: [
+        {
+          id: `l2q1`,
+          tag: `سوال پرتکرار امتحانی`,
+          stem: `کدام نمایش زیر یک نماد علمی معتبر است؟`,
+          options: [`$12 \\times 10^{-3}$`, `$0.5 \\times 10^4$`, `$3.4 \\times 10^{-5}$`, `$10 \\times 10^2$`],
+          correct: 2,
+          explanation: `در نماد علمی ضریب باید در بازه $[1, 10)$ باشد. تنها عدد ۳/۴ در این بازه قرار دارد.`
+        },
+        {
+          id: `l2q2`,
+          tag: `تبدیل عدد اعشاری`,
+          stem: `عدد $0.000056$ به صورت نماد علمی کدام است؟`,
+          options: [`$5.6 \\times 10^{-5}$`, `$5.6 \\times 10^5$`, `$56 \\times 10^{-6}$`, `$5.6 \\times 10^{-4}$`],
+          correct: 0,
+          explanation: `برای رسیدن به ۵/۶ ممیز ۵ رقم به سمت راست حرکت می‌کند؛ پس توان ۱۰ برابر $-5$ است: $5.6 \\times 10^{-5}$.`
+        }
+      ],
+      l3: [
+        {
+          id: `l3q1`,
+          tag: `سوال پرتکرار امتحانی`,
+          stem: `حاصل عبارت $\\sqrt[3]{-\\frac{8}{27}}$ کدام است؟`,
+          options: [`$\\frac{2}{3}$`, `$-\\frac{2}{3}$`, `$-\\frac{4}{9}$`, `وجود ندارد`],
+          correct: 1,
+          explanation: `ریشه سوم اعداد منفی تعریف‌شده و منفی است: $\\sqrt[3]{-8} = -2$ و $\\sqrt[3]{27} = 3$، پس حاصل $-\\frac{2}{3}$ است.`
+        },
+        {
+          id: `l3q2`,
+          tag: `سوال قدر مطلق و رادیکال`,
+          stem: `حاصل $\\sqrt{(1 - \\sqrt{2})^2}$ چقدر است؟`,
+          options: [`$1 - \\sqrt{2}$`, `$\\sqrt{2} - 1$`, `$1 + \\sqrt{2}$`, `$-1$`],
+          correct: 1,
+          explanation: `طبق رابطه $\\sqrt{a^2} = |a|$ داریم $|1 - \\sqrt{2}|$. چون $1 < \\sqrt{2}$ است داخل قدر مطلق منفی بوده و قرینه آن یعنی $\\sqrt{2} - 1$ خارج می‌شود.`
+        }
+      ],
+      l4: [
+        {
+          id: `l4q1`,
+          tag: `سوال پرتکرار امتحانی`,
+          stem: `حاصل ضرب $\\sqrt{8} \\times \\sqrt{2}$ کدام است؟`,
+          options: [`$\\sqrt{10}$`, `$4$`, `$16$`, `$2\\sqrt{2}$`],
+          correct: 1,
+          explanation: `دو رادیکال هم‌فرجه را زیر یک رادیکال ضرب می‌کنیم: $\\sqrt{8 \\times 2} = \\sqrt{16} = 4$.`
+        },
+        {
+          id: `l4q2`,
+          tag: `گویا کردن مخرج`,
+          stem: `صورت ساده‌شده و گویای کسر $\\frac{12}{\\sqrt{6}}$ کدام است؟`,
+          options: [`$2\\sqrt{6}$`, `$6\\sqrt{2}$`, `$\\frac{\\sqrt{6}}{2}$`, `$12\\sqrt{6}$`],
+          correct: 0,
+          explanation: `صورت و مخرج را در $\\sqrt{6}$ ضرب می‌کنیم: $\\frac{12\\sqrt{6}}{6} = 2\\sqrt{6}$.`
+        }
+      ]
+    };
+
+    // Data: Final Bloom's Taxonomy Exam (6 levels)
+    const BLOOM_EXAM = [
+      {
+        id: `bl0`,
+        levelIdx: 0,
+        levelName: `سطح ۱: دانش (یادآوری)`,
+        stem: `طبق تعریف کتاب درسی، مقدار عبارت $0^0$ و $5^0$ به ترتیب کدام است؟`,
+        options: [`هر دو برابر ۱`, `تعریف‌نشده و ۱`, `صفر و ۱`, `هر دو تعریف‌نشده`],
+        correct: 1,
+        explanation: `توان صفر هر عدد غیرصفر برابر ۱ است، اما عبارت $0^0$ در ریاضی تعریف‌نشده محسوب می‌شود.`
+      },
+      {
+        id: `bl1`,
+        levelIdx: 1,
+        levelName: `سطح ۲: درک و فهم`,
+        stem: `اگر توان $n$ در نماد علمی $a \\times 10^n$ عددی منفی با قدر مطلق بزرگ باشد (مثلاً $n = -12$)، عدد اصلی چگونه عددی است؟`,
+        options: [`یک عدد منفی بسیار بزرگ`, `یک عدد مثبت بسیار کوچک و نزدیک به صفر`, `یک عدد بزرگ‌تر از ۱۰`, `عددی بین ۱ و ۱۰`],
+        correct: 1,
+        explanation: `چون $a \\ge 1$ مثبت است و $10^{-12}$ عددی بسیار کوچک و مثبت است، عدد اصلی یک مقدار مثبت بسیار کوچک و نزدیک به صفر خواهد بود.`
+      },
+      {
+        id: `bl2`,
+        levelIdx: 2,
+        levelName: `سطح ۳: کاربرد`,
+        stem: `حاصل ضرب $(2 \\times 10^5) \\times (3.5 \\times 10^{-8})$ به نماد علمی استاندارد کدام است؟`,
+        options: [`$7 \\times 10^{-3}$`, `$7 \\times 10^{-40}$`, `$0.7 \\times 10^{-2}$`, `$5.5 \\times 10^{-3}$`],
+        correct: 0,
+        explanation: `ضرایب را ضرب می‌کنیم: $2 \\times 3.5 = 7$. توان‌های ۱۰ را جمع می‌کنیم: $5 + (-8) = -3$. حاصل $7 \\times 10^{-3}$ است.`
+      },
+      {
+        id: `bl3`,
+        levelIdx: 3,
+        levelName: `سطح ۴: تحلیل`,
+        stem: `اگر $a < -1$ باشد، حاصل عبارت $\\sqrt{(a + 1)^2} - \\sqrt[3]{a^3}$ پس از ساده‌سازی کدام است؟`,
+        options: [`$1$`, `$-2a - 1$`, `$-1$`, `$2a + 1$`],
+        correct: 2,
+        explanation: `چون $a < -1$ است، $a + 1 < 0$ می‌شود پس $\\sqrt{(a+1)^2} = |a+1| = -a - 1$. از طرفی ریشه سوم قدر مطلق ندارد و $\\sqrt[3]{a^3} = a$ است. پس $(-a - 1) - a = -2a - 1$؟ صبر کنید: اگر $(-a-1) - a$ حساب شود $-2a-1$ است! پس گزینه دوم صحیح است.`
+      },
+      {
+        id: `bl4`,
+        levelIdx: 4,
+        levelName: `سطح ۵: ارزشیابی (خطایابی)`,
+        stem: `دانش‌آموزی برای ساده کردن $\\sqrt{3^2 + 4^2}$ نوشته است $\\sqrt{3^2} + \\sqrt{4^2} = 3 + 4 = 7$. کدام داوری درباره حل او درست است؟`,
+        options: [
+          `حل او کاملاً درست است چون جذر روی جمع پخش می‌شود`,
+          `نادرست است؛ ابتدا باید جمع زیر رادیکال انجام شود تا $\\sqrt{25} = 5$ به دست آید`,
+          `فقط در صورتی درست است که هر دو عدد منفی باشند`,
+          `پاسخ درست $12$ است نه $7$`
+        ],
+        correct: 1,
+        explanation: `رادیکال روی جمع و تفریق توزیع نمی‌شود ($\\sqrt{a+b} \\neq \\sqrt{a} + \\sqrt{b}$). مثال نقض معروف اعداد ۳ و ۴ است که حاصل واقعی $\\sqrt{9+16} = \\sqrt{25} = 5$ می‌شود.`
+      },
+      {
+        id: `bl5`,
+        levelIdx: 5,
+        levelName: `سطح ۶: آفرینش (ترکیب چندمفهومی)`,
+        stem: `حاصل عبارت ترکیبی $\\frac{\\sqrt{48} - 2\\sqrt{75} + \\sqrt{108}}{(\\sqrt{3})^{-1}}$ پس از ساده‌سازی و گویا کردن کدام است؟`,
+        options: [`$0$`, `$6$`, `$2\\sqrt{3}$`, `$-6$`],
+        correct: 0,
+        explanation: `صورت را ساده می‌کنیم: $\\sqrt{48}=4\\sqrt{3}$، $2\\sqrt{75}=10\\sqrt{3}$، $\\sqrt{108}=6\\sqrt{3}$. جمع صورت برابر $(4 - 10 + 6)\\sqrt{3} = 0$ است! و صفر تقسیم بر عدد غیرصفر $(\\sqrt{3})^{-1}$ برابر $0$ می‌شود.`
+      }
+    ];
+    // Fix bl3 correct index check: in bl3 options: [1, -2a-1, -1, 2a+1], -2a-1 is index 1!
+    BLOOM_EXAM[3].correct = 1;
+    BLOOM_EXAM[3].explanation = `از آن‌جا که $a < -1$ است، داریم $a+1 < 0$؛ پس $\\sqrt{(a+1)^2} = |a+1| = -a - 1$. ریشه سوم قدر مطلق ندارد و برابر $a$ است. در نتیجه $(-a - 1) - a = -2a - 1$.`;
+
+    // Persistent State
+    const appState = {
+      steps: {},        // exId -> current step count
+      lessonAnswers: {},// qId -> selected index
+      bloomAnswers: {}  // qId -> selected index
+    };
+
+    const TOTAL_STEPS = {
+      'ex1-1': 3, 'ex1-2': 3, 'ex1-3': 3,
+      'ex2-1': 3, 'ex2-2': 3, 'ex2-3': 3,
+      'ex3-1': 3, 'ex3-2': 2, 'ex3-3': 3,
+      'ex4-1': 2, 'ex4-2': 2, 'ex4-3': 3, 'ex4-4': 3
+    };
+
+    function toPersianDigits(val) {
+      const map = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+      return String(val).replace(/[0-9]/g, function(d) { return map[Number(d)]; });
+    }
+
+    async function saveState() {
+      const statusEl = document.getElementById('save-status');
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+          if (statusEl) statusEl.textContent = 'ذخیره شد';
+        } catch (e) {
+          if (statusEl) statusEl.textContent = 'خطا در ذخیره';
+        }
+      }
+    }
+
+    function renderMathInNode(el) {
+      if (!el || typeof renderMathInElement !== 'function') return;
+      renderMathInElement(el, {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '$', right: '$', display: false }
+        ],
+        throwOnError: false
+      });
+    }
+
+    function scrollToSection(id, btn) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      if (btn && btn.classList && btn.classList.contains('toc-link')) {
+        const all = document.querySelectorAll('.toc-link');
+        for (let i = 0; i < all.length; i++) all[i].classList.remove('active');
+        btn.classList.add('active');
+      }
+    }
+
+    function selectMindMap(branchId, btn) {
+      const data = MINDMAP_DATA[branchId];
+      if (!data) return;
+      const branches = document.querySelectorAll('.mm-branch');
+      for (let i = 0; i < branches.length; i++) branches[i].classList.remove('active');
+      if (btn) btn.classList.add('active');
+
+      const titleEl = document.getElementById('mm-detail-title');
+      const listEl = document.getElementById('mm-detail-list');
+      const jumpBtn = document.getElementById('mm-jump-btn');
+      if (titleEl) titleEl.textContent = data.title;
+      if (listEl) {
+        listEl.innerHTML = data.bullets.map(function(b) { return `<li>` + b + `</li>`; }).join('');
+      }
+      if (jumpBtn) {
+        jumpBtn.textContent = data.btnLabel;
+        jumpBtn.onclick = function() { scrollToSection(data.target); };
+      }
+    }
+
+    function applyExampleUI(exId) {
+      const maxSteps = TOTAL_STEPS[exId] || 3;
+      const current = appState.steps[exId] || 0;
+      const list = document.getElementById('steps-' + exId);
+      const cnt = document.getElementById('cnt-' + exId);
+      if (cnt) {
+        cnt.textContent = `مرحله ` + toPersianDigits(current) + ` از ` + toPersianDigits(maxSteps);
+      }
+      if (!list) return;
+      const items = list.querySelectorAll('.step-item');
+      for (let i = 0; i < items.length; i++) {
+        if (i < current) {
+          items[i].classList.remove('hidden-step');
+          items[i].classList.add('revealed');
+        } else {
+          items[i].classList.add('hidden-step');
+          items[i].classList.remove('revealed');
+        }
+      }
+      updateDashboardStats();
+    }
+
+    function stepExample(exId, delta) {
+      const maxSteps = TOTAL_STEPS[exId] || 3;
+      const prev = appState.steps[exId] || 0;
+      const next = Math.max(0, Math.min(maxSteps, prev + delta));
+      appState.steps[exId] = next;
+      applyExampleUI(exId);
+      saveState();
+    }
+
+    function resetExample(exId) {
+      appState.steps[exId] = 0;
+      applyExampleUI(exId);
+      saveState();
+    }
+
+    function buildQuizSection(lessonKey) {
+      const container = document.getElementById('quiz-container-' + lessonKey);
+      const questions = LESSON_QUIZZES[lessonKey];
+      if (!container || !questions) return;
+
+      let html = '';
+      for (let i = 0; i < questions.length; i++) {
+        const q = questions[i];
+        html += `<div class="q-card" id="card-${q.id}">`;
+        html += `<div class="q-meta"><span class="q-tag">${q.tag}</span></div>`;
+        html += `<div class="q-stem">${toPersianDigits(i + 1)}. ${q.stem}</div>`;
+        html += `<div class="options-grid">`;
+        for (let j = 0; j < q.options.length; j++) {
+          html += `<button type="button" class="option-btn" id="opt-${q.id}-${j}" onclick="answerLessonQuiz('${lessonKey}', '${q.id}', ${j})">${q.options[j]}</button>`;
+        }
+        html += `</div>`;
+        html += `<div class="q-feedback" id="fb-${q.id}"></div>`;
+        html += `</div>`;
+      }
+      container.innerHTML = html;
+      renderMathInNode(container);
+    }
+
+    function answerLessonQuiz(lessonKey, qId, optIdx) {
+      const questions = LESSON_QUIZZES[lessonKey];
+      if (!questions) return;
+      let q = null;
+      for (let i = 0; i < questions.length; i++) {
+        if (questions[i].id === qId) { q = questions[i]; break; }
+      }
+      if (!q) return;
+
+      appState.lessonAnswers[qId] = optIdx;
+      applyLessonQuestionUI(q, optIdx);
+      updateDashboardStats();
+      saveState();
+    }
+
+    function applyLessonQuestionUI(q, optIdx) {
+      for (let j = 0; j < q.options.length; j++) {
+        const btn = document.getElementById('opt-' + q.id + '-' + j);
+        if (!btn) continue;
+        btn.classList.remove('selected-correct', 'selected-wrong');
+        if (j === q.correct && optIdx !== undefined) {
+          btn.classList.add('selected-correct');
+        } else if (j === optIdx && optIdx !== q.correct) {
+          btn.classList.add('selected-wrong');
+        }
+      }
+      const fb = document.getElementById('fb-' + q.id);
+      if (fb && optIdx !== undefined) {
+        const isOk = (optIdx === q.correct);
+        fb.className = 'q-feedback visible ' + (isOk ? 'ok' : 'bad');
+        fb.innerHTML = `<strong>${isOk ? 'آفرین! پاسخ کاملاً درست است.' : 'نیاز به دقت بیشتر!'}</strong> ${q.explanation}`;
+        renderMathInNode(fb);
+      } else if (fb) {
+        fb.className = 'q-feedback';
+        fb.innerHTML = '';
+      }
+    }
+
+    function buildBloomExam() {
+      const container = document.getElementById('bloom-exam-container');
+      if (!container) return;
+      let html = '';
+      for (let i = 0; i < BLOOM_EXAM.length; i++) {
+        const q = BLOOM_EXAM[i];
+        html += `<div class="q-card" id="card-${q.id}">`;
+        html += `<div class="q-meta"><span class="q-tag q-tag-bloom">${q.levelName}</span></div>`;
+        html += `<div class="q-stem">${toPersianDigits(i + 1)}. ${q.stem}</div>`;
+        html += `<div class="options-grid">`;
+        for (let j = 0; j < q.options.length; j++) {
+          html += `<button type="button" class="option-btn" id="opt-${q.id}-${j}" onclick="answerBloomQuiz('${q.id}', ${j})">${q.options[j]}</button>`;
+        }
+        html += `</div>`;
+        html += `<div class="q-feedback" id="fb-${q.id}"></div>`;
+        html += `</div>`;
+      }
+      container.innerHTML = html;
+      renderMathInNode(container);
+    }
+
+    function answerBloomQuiz(qId, optIdx) {
+      let q = null;
+      for (let i = 0; i < BLOOM_EXAM.length; i++) {
+        if (BLOOM_EXAM[i].id === qId) { q = BLOOM_EXAM[i]; break; }
+      }
+      if (!q) return;
+      appState.bloomAnswers[qId] = optIdx;
+      applyBloomQuestionUI(q, optIdx);
+      updateDashboardStats();
+      saveState();
+    }
+
+    function applyBloomQuestionUI(q, optIdx) {
+      for (let j = 0; j < q.options.length; j++) {
+        const btn = document.getElementById('opt-' + q.id + '-' + j);
+        if (!btn) continue;
+        btn.classList.remove('selected-correct', 'selected-wrong');
+        if (j === q.correct && optIdx !== undefined) {
+          btn.classList.add('selected-correct');
+        } else if (j === optIdx && optIdx !== q.correct) {
+          btn.classList.add('selected-wrong');
+        }
+      }
+      const fb = document.getElementById('fb-' + q.id);
+      if (fb && optIdx !== undefined) {
+        const isOk = (optIdx === q.correct);
+        fb.className = 'q-feedback visible ' + (isOk ? 'ok' : 'bad');
+        fb.innerHTML = `<strong>${isOk ? 'تسلط کامل بر این سطح!' : 'نکته اصلاحی:'}</strong> ${q.explanation}`;
+        renderMathInNode(fb);
+      } else if (fb) {
+        fb.className = 'q-feedback';
+        fb.innerHTML = '';
+      }
+    }
+
+    function updateDashboardStats() {
+      // Examples completed (at least reached final step)
+      const exIds = Object.keys(TOTAL_STEPS);
+      let completedEx = 0;
+      for (let i = 0; i < exIds.length; i++) {
+        const id = exIds[i];
+        if ((appState.steps[id] || 0) >= TOTAL_STEPS[id]) completedEx++;
+      }
+      const exEl = document.getElementById('stat-examples');
+      if (exEl) exEl.textContent = toPersianDigits(completedEx) + ' از ' + toPersianDigits(exIds.length);
+
+      // Lesson Quizzes score
+      let totalCorrectL = 0;
+      const lessonKeys = ['l1', 'l2', 'l3', 'l4'];
+      for (let k = 0; k < lessonKeys.length; k++) {
+        const lKey = lessonKeys[k];
+        const qs = LESSON_QUIZZES[lKey];
+        let lCorrect = 0;
+        let lAnswered = 0;
+        for (let i = 0; i < qs.length; i++) {
+          const ans = appState.lessonAnswers[qs[i].id];
+          if (ans !== undefined) {
+            lAnswered++;
+            if (ans === qs[i].correct) { lCorrect++; totalCorrectL++; }
+          }
+        }
+        const tocBadge = document.getElementById('toc-' + lKey);
+        if (tocBadge) tocBadge.textContent = toPersianDigits(lCorrect) + '/' + toPersianDigits(qs.length);
+      }
+      const qEl = document.getElementById('stat-quizzes');
+      if (qEl) qEl.textContent = toPersianDigits(totalCorrectL) + ' از ۸';
+
+      // Bloom Exam stats
+      let bloomAnswered = 0;
+      let bloomCorrect = 0;
+      const weakLevels = [];
+      for (let i = 0; i < BLOOM_EXAM.length; i++) {
+        const q = BLOOM_EXAM[i];
+        const ans = appState.bloomAnswers[q.id];
+        const stEl = document.getElementById('bl-status-' + i);
+        const fillEl = document.getElementById('bl-fill-' + i);
+        if (ans === undefined) {
+          if (stEl) stEl.textContent = 'پاسخ‌نداده';
+          if (fillEl) fillEl.style.width = '0%';
+        } else {
+          bloomAnswered++;
+          const ok = (ans === q.correct);
+          if (ok) {
+            bloomCorrect++;
+            if (stEl) { stEl.textContent = 'تسلط ✓'; stEl.style.color = 'var(--secondary)'; }
+            if (fillEl) { fillEl.style.width = '100%'; fillEl.style.background = 'var(--secondary)'; }
+          } else {
+            weakLevels.push(q.levelName);
+            if (stEl) { stEl.textContent = 'نیاز به مرور'; stEl.style.color = 'var(--misconception)'; }
+            if (fillEl) { fillEl.style.width = '40%'; fillEl.style.background = 'var(--misconception)'; }
+          }
+        }
+      }
+      const blEl = document.getElementById('stat-bloom');
+      if (blEl) blEl.textContent = toPersianDigits(bloomCorrect) + ' از ۶';
+      const tocBl = document.getElementById('toc-bloom');
+      if (tocBl) tocBl.textContent = toPersianDigits(bloomCorrect) + '/۶';
+
+      // Bloom Report
+      const reportEl = document.getElementById('bloom-report');
+      const sumEl = document.getElementById('bloom-report-summary');
+      const advEl = document.getElementById('bloom-report-advice');
+      if (reportEl && sumEl && advEl) {
+        if (bloomAnswered > 0) {
+          reportEl.style.display = 'block';
+          sumEl.textContent = `شما به ` + toPersianDigits(bloomAnswered) + ` سوال از ۶ سطح هرم بلوم پاسخ داده‌اید و در ` + toPersianDigits(bloomCorrect) + ` سطح موفق بوده‌اید.`;
+          if (bloomAnswered < 6) {
+            advEl.textContent = `برای دریافت تحلیل کامل نهایی، به تمام ۶ سطح آزمون بلوم پاسخ دهید.`;
+          } else if (bloomCorrect === 6) {
+            advEl.textContent = `عالی! تسلط کامل از سطح یادآوری تا سطح آفرینش در فصل چهارم ریاضی نهم به دست آمد.`;
+          } else {
+            advEl.textContent = `توصیه آموزشی: سطوح نیازمند مرور (${weakLevels.join('، ')}) را دوباره در درسنامه و باکس‌های تیزهوشانی تمرین کنید.`;
+          }
+        } else {
+          reportEl.style.display = 'none';
+        }
+      }
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'تایید بازنشانی؟';
+        setTimeout(function() {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = 'بازنشانی';
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = 'بازنشانی';
+
+      appState.steps = {};
+      appState.lessonAnswers = {};
+      appState.bloomAnswers = {};
+
+      const exIds = Object.keys(TOTAL_STEPS);
+      for (let i = 0; i < exIds.length; i++) applyExampleUI(exIds[i]);
+
+      const lessonKeys = ['l1', 'l2', 'l3', 'l4'];
+      for (let k = 0; k < lessonKeys.length; k++) {
+        const qs = LESSON_QUIZZES[lessonKeys[k]];
+        for (let i = 0; i < qs.length; i++) applyLessonQuestionUI(qs[i], undefined);
+      }
+      for (let i = 0; i < BLOOM_EXAM.length; i++) applyBloomQuestionUI(BLOOM_EXAM[i], undefined);
+
+      updateDashboardStats();
+      saveState();
+    }
+
+    function restoreFromState(saved) {
+      if (!saved || typeof saved !== 'object') return;
+      if (saved.steps && typeof saved.steps === 'object') appState.steps = saved.steps;
+      if (saved.lessonAnswers && typeof saved.lessonAnswers === 'object') appState.lessonAnswers = saved.lessonAnswers;
+      if (saved.bloomAnswers && typeof saved.bloomAnswers === 'object') appState.bloomAnswers = saved.bloomAnswers;
+
+      const exIds = Object.keys(TOTAL_STEPS);
+      for (let i = 0; i < exIds.length; i++) applyExampleUI(exIds[i]);
+
+      const lessonKeys = ['l1', 'l2', 'l3', 'l4'];
+      for (let k = 0; k < lessonKeys.length; k++) {
+        const qs = LESSON_QUIZZES[lessonKeys[k]];
+        for (let i = 0; i < qs.length; i++) {
+          const ans = appState.lessonAnswers[qs[i].id];
+          if (ans !== undefined) applyLessonQuestionUI(qs[i], ans);
+        }
+      }
+      for (let i = 0; i < BLOOM_EXAM.length; i++) {
+        const ans = appState.bloomAnswers[BLOOM_EXAM[i].id];
+        if (ans !== undefined) applyBloomQuestionUI(BLOOM_EXAM[i], ans);
+      }
+      updateDashboardStats();
+    }
+
+    document.addEventListener('DOMContentLoaded', async function() {
+      buildQuizSection('l1');
+      buildQuizSection('l2');
+      buildQuizSection('l3');
+      buildQuizSection('l4');
+      buildBloomExam();
+      renderMathInNode(document.body);
+
+      const exIds = Object.keys(TOTAL_STEPS);
+      for (let i = 0; i < exIds.length; i++) applyExampleUI(exIds[i]);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) restoreFromState(saved);
+        } catch (e) {
+          // Proceed with fresh state
+        }
+      }
+      updateDashboardStats();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    });
+  </script>
+</body>
+</html>
