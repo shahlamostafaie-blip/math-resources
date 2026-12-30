@@ -1,0 +1,2432 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="vitals">
+  <title>آزمون جامع فصل چهارم ریاضی هفتم — هندسه و استدلال | ریاضی افزار</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700;800&family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+  <script defer src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Vitals calm low-glare reading psychology for 7th graders) */
+      --background: #f2f7f8;
+      --surface-container-low: #ffffff;
+      --surface-container: #e4f1f3;
+      --surface-container-high: #d5e8eb;
+
+      /* Text */
+      --on-surface: #1b2b33;
+      --on-surface-variant: #43565e;
+
+      /* Rules */
+      --outline: #738b93;
+      --outline-variant: #cfe0e3;
+
+      /* Accents */
+      --primary: #0d6e7b;
+      --on-primary: #ffffff;
+      --primary-container: #e1f1f3;
+      --on-primary-container: #094952;
+      --secondary: #1b5e3a;
+      --tertiary: #247247;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Semantic UI states */
+      --positive: #1f6f43;
+      --positive-bg: #e7f5ed;
+      --positive-ink: #134a2c;
+      --warning: #9a5b00;
+      --warning-bg: #fff5e5;
+      --warning-ink: #6b3e00;
+      --error-bg: #fdeceb;
+      --error-ink: #7d1914;
+      --focus: #0d6e7b;
+
+      /* Data series */
+      --data-1: #0d6e7b;
+      --data-2: #247247;
+      --data-3: #9a5b00;
+      --data-4: #4e569c;
+      --data-context: #b8c7ca;
+
+      /* Fonts — B Nazanin primary per user request, with Persian/Arabic fallback */
+      --font-headline: 'B Nazanin', 'BNazanin', 'B-Nazanin', 'Vazirmatn', 'Noto Sans Arabic', sans-serif;
+      --font-body: 'B Nazanin', 'BNazanin', 'B-Nazanin', 'Vazirmatn', 'Noto Sans Arabic', sans-serif;
+      --font-label: 'B Nazanin', 'BNazanin', 'B-Nazanin', 'Vazirmatn', 'Noto Sans Arabic', sans-serif;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 2px 6px rgb(27 43 51 / 0.05), 0 8px 20px rgb(27 43 51 / 0.05);
+      --focus-ring: 0 0 0 3px rgb(13 110 123 / 0.25);
+
+      /* Type scale (sized generously for B Nazanin legibility and 7th-grade comfort) */
+      --display-size: clamp(1.85rem, 1.45rem + 1.4vw, 2.45rem);
+      --headline-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.65rem);
+      --subhead-size: clamp(1.1875rem, 1.1rem + 0.35vw, 1.35rem);
+      --body-size: clamp(1.125rem, 1.05rem + 0.25vw, 1.25rem);
+      --label-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1.02rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.75;
+      letter-spacing: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Top Vitals bar */
+    .page-shell {
+      border-top: var(--top-bar);
+      min-height: 100vh;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Header section */
+    .hero-header {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-inline-start: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg) var(--space-xl);
+      box-shadow: var(--card-lift);
+    }
+
+    .hero-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--positive-bg);
+      color: var(--secondary);
+      line-height: 1.4;
+    }
+    .chip[data-status="info"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip[data-status="warn"] {
+      background: var(--warning-bg);
+      color: var(--warning-ink);
+    }
+    .chip[data-status="alert"] {
+      background: var(--error-bg);
+      color: var(--error-ink);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .lede {
+      font-size: var(--body-size);
+      line-height: 1.75;
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+      margin: var(--space-sm) 0 0;
+    }
+
+    /* Controls bar */
+    .controls-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 220px;
+      max-width: 300px;
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .text-input {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      min-height: 44px;
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .text-input:focus {
+      border-color: var(--primary);
+      box-shadow: var(--focus-ring);
+      outline: none;
+    }
+
+    .mode-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      background: var(--surface-container);
+      padding: var(--space-xs);
+      border-radius: var(--rounded);
+      gap: var(--space-xs);
+    }
+
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      min-height: 40px;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .seg-btn:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .seg-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-lg);
+      font-weight: 700;
+      font-size: var(--label-size);
+      min-height: 44px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+    }
+
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--primary-container);
+    }
+
+    .btn-quiet {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-quiet:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    .btn-danger-soft {
+      background: var(--error-bg);
+      color: var(--error-ink);
+      border-color: var(--error);
+    }
+
+    /* Status cards row */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .status-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-inline-start: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .status-card[data-status="ok"] { border-inline-start-color: var(--tertiary); }
+    .status-card[data-status="warn"] { border-inline-start-color: var(--warning); }
+    .status-card[data-status="alert"] { border-inline-start-color: var(--error); }
+
+    .stat-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .stat-value {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: clamp(1.5rem, 1.3rem + 0.7vw, 1.9rem);
+      line-height: 1.2;
+      color: var(--on-surface);
+    }
+    .stat-caption {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .stat-caption.is-ok { color: var(--secondary); font-weight: 700; }
+    .stat-caption.is-warn { color: var(--warning-ink); font-weight: 700; }
+
+    /* Target-range bar (Vitals treatment 5) */
+    .meter-track {
+      position: relative;
+      height: 12px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+    .meter-target-band {
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: 70%;
+      width: 30%;
+      background: var(--positive-bg);
+      border-inline-start: 2px dashed var(--tertiary);
+    }
+    .meter-fill {
+      position: relative;
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .meter-fill.is-mastery { background: var(--tertiary); }
+
+    /* Main workspace layout */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 310px;
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Question card */
+    .question-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-inline-start: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg) var(--space-xl);
+      box-shadow: var(--card-lift);
+    }
+
+    .question-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      margin-bottom: var(--space-md);
+    }
+
+    .flag-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      color: var(--on-surface-variant);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      min-height: 40px;
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .flag-btn:hover { background: var(--surface-container); }
+    .flag-btn[aria-pressed="true"] {
+      background: var(--warning-bg);
+      color: var(--warning-ink);
+      border-color: var(--warning);
+    }
+
+    .objective-line {
+      font-size: var(--label-size);
+      color: var(--on-primary-container);
+      background: var(--primary-container);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-md);
+      display: inline-block;
+      font-weight: 700;
+    }
+
+    .question-prompt {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.8;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md);
+    }
+
+    .diagram-box {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-bottom: var(--space-lg);
+      min-height: 110px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    #q-diagram-svg {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+    .diagram-box svg {
+      width: 100%;
+      max-width: 440px;
+      height: auto;
+      display: block;
+    }
+    .diagram-caption {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Options list */
+    .options-list {
+      display: grid;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: right;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      min-height: 54px;
+      font-size: var(--body-size);
+      line-height: 1.7;
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+    .option-btn[aria-checked="true"] {
+      background: var(--primary-container);
+      box-shadow: inset 0 0 0 2px var(--primary);
+    }
+    .option-btn.is-correct {
+      background: var(--positive-bg);
+      box-shadow: inset 0 0 0 2px var(--tertiary);
+      color: var(--positive-ink);
+    }
+    .option-btn.is-wrong {
+      background: var(--error-bg);
+      box-shadow: inset 0 0 0 2px var(--error);
+      color: var(--error-ink);
+    }
+
+    .option-letter {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: var(--label-size);
+      margin-top: 2px;
+    }
+    .option-btn[aria-checked="true"] .option-letter {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .option-btn.is-correct .option-letter {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .option-btn.is-wrong .option-letter {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    .option-text {
+      flex: 1;
+    }
+
+    /* Diagnostic feedback box */
+    .feedback-panel {
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-lg);
+      border: var(--card-border);
+      border-inline-start: var(--status-bar-width) solid var(--primary);
+      background: var(--surface-container);
+      animation: fadeSlideUp var(--dur-short) var(--ease-out);
+    }
+    .feedback-panel.is-ok {
+      background: var(--positive-bg);
+      border-inline-start-color: var(--tertiary);
+    }
+    .feedback-panel.is-wrong {
+      background: var(--warning-bg);
+      border-inline-start-color: var(--warning);
+    }
+
+    .feedback-title {
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      margin: 0 0 var(--space-sm);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .feedback-panel.is-ok .feedback-title { color: var(--positive-ink); }
+    .feedback-panel.is-wrong .feedback-title { color: var(--warning-ink); }
+
+    .feedback-block {
+      margin-top: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+    }
+    .feedback-block strong {
+      color: var(--on-primary-container);
+    }
+
+    .question-nav-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    /* Sidebar Navigator */
+    .sidebar-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .sidebar-heading {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .filter-pill {
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.875rem;
+      font-weight: 700;
+      min-height: 36px;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .filter-pill:hover { background: var(--surface-container); }
+    .filter-pill[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .q-map-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+
+    .q-dot {
+      position: relative;
+      height: 44px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .q-dot:hover { background: var(--surface-container); }
+    .q-dot.is-current {
+      box-shadow: 0 0 0 2px var(--primary);
+      border-color: var(--primary);
+      font-weight: 800;
+    }
+    .q-dot.is-answered {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+    .q-dot.is-ok {
+      background: var(--positive-bg);
+      color: var(--positive-ink);
+      border-color: var(--tertiary);
+    }
+    .q-dot.is-wrong {
+      background: var(--error-bg);
+      color: var(--error-ink);
+      border-color: var(--error);
+    }
+    .q-dot.is-flagged::after {
+      content: "";
+      position: absolute;
+      top: 4px;
+      inset-inline-end: 4px;
+      width: 7px;
+      height: 7px;
+      border-radius: var(--rounded-full);
+      background: var(--warning);
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .legend-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      border: 1px solid var(--outline);
+    }
+    .legend-swatch.is-ok { background: var(--positive-bg); border-color: var(--tertiary); }
+    .legend-swatch.is-wrong { background: var(--error-bg); border-color: var(--error); }
+    .legend-swatch.is-answered { background: var(--primary-container); border-color: var(--primary); }
+    .legend-swatch.is-flag { background: var(--warning); border-color: var(--warning); border-radius: 999px; }
+
+    /* Final Scorecard / Diagnostic Report */
+    .report-section {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-inline-start: var(--status-bar-width) solid var(--tertiary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--card-lift);
+      display: none;
+    }
+    .report-section.is-visible {
+      display: block;
+      animation: fadeSlideUp var(--dur-long) var(--ease-out);
+    }
+
+    .report-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      margin-bottom: var(--space-lg);
+    }
+
+    .report-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      margin: 0;
+    }
+
+    .lesson-breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .lesson-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .misconception-list {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .misconception-item {
+      background: var(--warning-bg);
+      border: 1px solid var(--outline-variant);
+      border-inline-start: 4px solid var(--warning);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      color: var(--on-surface);
+    }
+
+    /* Quick reference collapsible */
+    .guide-details {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .guide-summary {
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      cursor: pointer;
+      color: var(--primary);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .guide-box {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .guide-box h4 {
+      margin: 0 0 var(--space-xs);
+      color: var(--primary);
+      font-size: var(--body-size);
+    }
+    .guide-box ul {
+      margin: 0;
+      padding-inline-start: var(--space-lg);
+      font-size: var(--label-size);
+    }
+
+    /* Footer */
+    .page-footer {
+      border-top: 1px solid var(--outline-variant);
+      padding: var(--space-lg) 0 var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+    }
+
+    /* KaTeX BiDi fix in RTL */
+    .katex {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-size: 0.98em;
+    }
+    .katex-display {
+      direction: ltr;
+      unicode-bidi: isolate;
+      overflow-x: auto;
+      margin: 0.6em 0;
+    }
+
+    .inline-msg {
+      font-size: var(--label-size);
+      color: var(--primary);
+      font-weight: 700;
+      min-height: 1.4em;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 900px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-sm); gap: var(--space-md); }
+      .hero-header, .question-card, .report-section { padding: var(--space-md); }
+      .controls-panel { padding: var(--space-md); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <main class="page-grid">
+
+      <!-- Header -->
+      <header class="hero-header">
+        <div class="hero-top-row">
+          <div class="chip-group">
+            <span class="chip" data-status="info">ریاضی هفتم — فصل چهارم</span>
+            <span class="chip">کانال ریاضی افزار (<bdi dir="ltr">@RiaziAfzar</bdi>)</span>
+            <span class="chip" data-status="warn">طراح: خانم مصطفایی</span>
+          </div>
+          <span class="chip" id="header-progress-chip">آماده شروع</span>
+        </div>
+        <h1 class="title">آزمون جامع و هوشمند هندسه و استدلال</h1>
+        <p class="lede">
+          ۲۰ پرسش چهارگزینه‌ای استاندارد برای تثبیت مفاهیم هر چهار درس فصل چهارم، کشف بدفهمی‌های رایج و دریافت بازخورد گام‌به‌گام.
+          با آرامش بخوانید، شکل‌ها را بررسی کنید و از اشتباه‌هایتان نکته بیاموزید.
+        </p>
+      </header>
+
+      <!-- Controls -->
+      <section class="controls-panel" aria-label="تنظیمات آزمون">
+        <div class="field-group">
+          <label class="field-label" for="student-name-input">نام و نام خانوادگی دانش‌آموز (اختیاری)</label>
+          <input id="student-name-input" class="text-input" type="text" maxlength="60" oninput="handleNameChange(this.value)">
+        </div>
+
+        <div class="mode-group">
+          <span class="field-label">حالت برگزاری</span>
+          <div class="segmented" role="group" aria-label="انتخاب حالت آزمون">
+            <button type="button" class="seg-btn" id="mode-practice-btn" aria-pressed="true" onclick="setMode('practice')">
+              تمرینی (بازخورد فوری)
+            </button>
+            <button type="button" class="seg-btn" id="mode-exam-btn" aria-pressed="false" onclick="setMode('exam')">
+              آزمون رسمی (کارنامه در پایان)
+            </button>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button type="button" class="btn btn-primary" id="finish-exam-btn" onclick="finishExam()">
+            ثبت و مشاهده کارنامه
+          </button>
+          <button type="button" class="btn btn-quiet" id="reset-quiz-btn" onclick="resetQuiz(this)">
+            شروع مجدد
+          </button>
+        </div>
+      </section>
+
+      <!-- Summary Status Cards -->
+      <section class="stats-grid" aria-label="وضعیت کلی پیشرفت">
+        <div class="status-card" data-status="info">
+          <span class="stat-label">پرسش‌های پاسخ‌داده‌شده</span>
+          <span class="stat-value" id="stat-answered">۰ از ۲۰</span>
+          <div class="meter-track" aria-hidden="true">
+            <div class="meter-fill" id="progress-meter-fill"></div>
+          </div>
+          <span class="stat-caption" id="stat-answered-cap">برای شروع اولین گزینه را انتخاب کنید</span>
+        </div>
+
+        <div class="status-card" id="stat-score-card" data-status="ok">
+          <span class="stat-label">تسلط و نمره از ۲۰</span>
+          <span class="stat-value" id="stat-score">—</span>
+          <div class="meter-track" aria-hidden="true">
+            <div class="meter-target-band" title="محدوده هدف تسلط کامل: ۷۰٪ تا ۱۰۰٪"></div>
+            <div class="meter-fill is-mastery" id="score-meter-fill"></div>
+          </div>
+          <span class="stat-caption" id="stat-score-cap">محدوده هدف: ۷۰٪ به بالا</span>
+        </div>
+
+        <div class="status-card" data-status="warn">
+          <span class="stat-label">سوال‌های نشان‌دار برای مرور</span>
+          <span class="stat-value" id="stat-flagged">۰ سوال</span>
+          <span class="stat-caption" id="stat-flagged-cap">سوال‌های چالشی را نشان‌گذاری کنید</span>
+        </div>
+
+        <div class="status-card" data-status="info">
+          <span class="stat-label">پوشش اهداف ۴ درس فصل</span>
+          <span class="stat-value" id="stat-lessons-summary">۴ درس</span>
+          <span class="stat-caption" id="stat-lessons-cap">پاره‌خط • زاویه و چندضلعی • تبدیل • هم‌نهشتی</span>
+        </div>
+      </section>
+
+      <!-- Main Workspace -->
+      <section class="workspace-grid" aria-label="محیط پرسش و ناوبری">
+        <!-- Active Question Card -->
+        <article class="question-card" id="question-card">
+          <div class="question-meta">
+            <div class="chip-group">
+              <span class="chip" data-status="info" id="q-number-badge">سوال ۱ از ۲۰</span>
+              <span class="chip" id="q-lesson-badge">درس ۱: روابط بین پاره‌خط‌ها</span>
+              <span class="chip" data-status="warn" id="q-misconception-badge">سنجش بدفهمی رایج</span>
+            </div>
+            <button type="button" class="flag-btn" id="q-flag-btn" aria-pressed="false" onclick="toggleFlagCurrent()">
+              <i data-lucide="bookmark" aria-hidden="true" style="width:16px;height:16px;"></i>
+              <span>نشان‌گذاری برای مرور</span>
+            </button>
+          </div>
+
+          <div class="objective-line" id="q-objective">هدف آموزشی: ...</div>
+          <h2 class="question-prompt" id="q-prompt">...</h2>
+
+          <div class="diagram-box" id="q-diagram-box" hidden>
+            <div id="q-diagram-svg"></div>
+            <span class="diagram-caption" id="q-diagram-caption"></span>
+          </div>
+
+          <div class="options-list" id="q-options" role="radiogroup" aria-label="گزینه‌های سوال"></div>
+
+          <div class="feedback-panel" id="q-feedback" hidden></div>
+
+          <div class="question-nav-footer">
+            <div class="action-row">
+              <button type="button" class="btn btn-quiet" id="prev-q-btn" onclick="prevQuestion()">
+                سوال قبلی
+              </button>
+              <button type="button" class="btn btn-primary" id="next-q-btn" onclick="nextQuestion()">
+                سوال بعدی
+              </button>
+            </div>
+            <span class="inline-msg" id="nav-inline-msg" role="status"></span>
+          </div>
+        </article>
+
+        <!-- Sidebar Navigator -->
+        <aside class="sidebar-panel" aria-label="نقشه سوالات و فیلتر درس">
+          <h3 class="sidebar-heading">نقشه ۲۰ سوال فصل چهارم</h3>
+
+          <div class="filter-pills" role="group" aria-label="فیلتر بر اساس درس">
+            <button type="button" class="filter-pill" data-filter="all" aria-pressed="true" onclick="setLessonFilter('all')">همه (۲۰)</button>
+            <button type="button" class="filter-pill" data-filter="1" aria-pressed="false" onclick="setLessonFilter('1')">درس ۱ (۴)</button>
+            <button type="button" class="filter-pill" data-filter="2" aria-pressed="false" onclick="setLessonFilter('2')">درس ۲ (۸)</button>
+            <button type="button" class="filter-pill" data-filter="3" aria-pressed="false" onclick="setLessonFilter('3')">درس ۳ (۴)</button>
+            <button type="button" class="filter-pill" data-filter="4" aria-pressed="false" onclick="setLessonFilter('4')">درس ۴ (۴)</button>
+          </div>
+
+          <div class="q-map-grid" id="q-map-grid"></div>
+
+          <div class="legend-row">
+            <span class="legend-item"><span class="legend-swatch is-ok"></span> درست</span>
+            <span class="legend-item"><span class="legend-swatch is-wrong"></span> نیاز به بررسی</span>
+            <span class="legend-item"><span class="legend-swatch is-answered"></span> پاسخ داده‌شده</span>
+            <span class="legend-item"><span class="legend-swatch is-flag"></span> نشان‌دار</span>
+          </div>
+
+          <button type="button" class="btn btn-secondary" onclick="jumpToNextUnanswered()">
+            رفتن به اولین سوال بی‌پاسخ
+          </button>
+        </aside>
+      </section>
+
+      <!-- Final Diagnostic Report -->
+      <section class="report-section" id="report-section" aria-label="کارنامه تحلیلی و بدفهمی‌ها">
+        <div class="report-header">
+          <div>
+            <h2 class="report-title" id="report-title">کارنامه تحلیلی فصل چهارم</h2>
+            <p class="lede" id="report-subtitle">جمع‌بندی عملکرد شما در هر چهار درس به همراه فهرست بدفهمی‌های نیازمند مرور</p>
+          </div>
+          <div class="action-row">
+            <button type="button" class="btn btn-secondary" onclick="exportReport()">
+              دانلود کارنامه متنی
+            </button>
+            <button type="button" class="btn btn-quiet" onclick="jumpToFirstMistake()">
+              مرور اولین پاسخ نادرست
+            </button>
+          </div>
+        </div>
+
+        <div class="lesson-breakdown-grid" id="lesson-breakdown-grid"></div>
+
+        <div>
+          <h3 class="sidebar-heading">تحلیل بدفهمی‌های مشاهده‌شده</h3>
+          <div class="misconception-list" id="misconception-list"></div>
+        </div>
+      </section>
+
+      <!-- Quick Reference Sheet (Available in Practice Mode) -->
+      <details class="guide-details" id="quick-guide-details">
+        <summary class="guide-summary">
+          <span>برگه مرور سریع فرمول‌ها و نکات کلیدی فصل چهارم (مخصوص حالت تمرینی)</span>
+          <span>باز / بسته کردن</span>
+        </summary>
+        <div class="guide-grid" id="quick-guide-content">
+          <div class="guide-box">
+            <h4>درس ۱: پاره‌خط‌ها</h4>
+            <ul>
+              <li>تعداد پاره‌خط‌ها با $n$ نقطه هم‌خط: $\frac{n(n-1)}{2}$</li>
+              <li>تعداد نیم‌خط‌ها روی خط راست: $2n$</li>
+              <li>نابرابری مثلثی: مجموع هر دو ضلع اکیداً بزرگ‌تر از ضلع سوم است.</li>
+            </ul>
+          </div>
+          <div class="guide-box">
+            <h4>درس ۲: زاویه‌ها و چندضلعی‌ها</h4>
+            <ul>
+              <li>متمم: مجموع $90^\circ$ | مکمل: مجموع $180^\circ$</li>
+              <li>زاویه بین عقربه‌های ساعت: $|30H - 5.5M|$</li>
+              <li>چندضلعی مقعر حداقل یک زاویه داخلی بزرگ‌تر از $180^\circ$ دارد.</li>
+            </ul>
+          </div>
+          <div class="guide-box">
+            <h4>درس ۳: تبدیل‌های هندسی</h4>
+            <ul>
+              <li>انتقال: جابه‌جایی بدون چرخش و بدون تغییر ابعاد.</li>
+              <li>تقارن نسبت به محور $X$: عرض ($y$) قرینه می‌شود.</li>
+              <li>کاشی‌کاری منتظم: فقط مثلث متساوی‌الاضلاع، مربع و شش‌ضلعی منتظم.</li>
+            </ul>
+          </div>
+          <div class="guide-box">
+            <h4>درس ۴: شکل‌های هم‌نهشت</h4>
+            <ul>
+              <li>نماد هم‌نهشتی: $\cong$ (ترتیب رأس‌های متناظر حیاتی است).</li>
+              <li>هم‌مساحت بودن به تنهایی نشانه هم‌نهشتی نیست.</li>
+              <li>در دو شکل هم‌نهشت، محیط، مساحت، ارتفاع و نیمسازهای متناظر نیز برابرند.</li>
+            </ul>
+          </div>
+        </div>
+      </details>
+
+      <!-- Footer -->
+      <footer class="page-footer">
+        <span>آزمون تثبیت و سنجش اهداف فصل چهارم ریاضی هفتم (هندسه و استدلال)</span>
+        <span>طراح: <strong>خانم مصطفایی</strong> • کانال آموزشی <strong>ریاضی افزار</strong> (<bdi dir="ltr">@RiaziAfzar</bdi>)</span>
+      </footer>
+    </main>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    const PERSIAN_DIGITS = [`۰`, `۱`, `۲`, `۳`, `۴`, `۵`, `۶`, `۷`, `۸`, `۹`];
+    const OPTION_LABELS = [`الف`, `ب`, `ج`, `د`];
+
+    function toFa(val) {
+      return String(val).replace(/\d/g, (d) => PERSIAN_DIGITS[Number(d)]);
+    }
+
+    const LESSONS = {
+      1: `درس ۱: روابط بین پاره‌خط‌ها`,
+      2: `درس ۲: زاویه‌ها و چندضلعی‌ها`,
+      3: `درس ۳: تبدیل‌های هندسی`,
+      4: `درس ۴: شکل‌های مساوی (هم‌نهشت)`
+    };
+
+    const QUESTIONS = [
+      {
+        id: 1,
+        lesson: 1,
+        objective: `شناخت دقیق مفاهیم پایه هندسه (نقطه، خط راست، نیم‌خط و پاره‌خط)`,
+        misconceptionTag: `بدفهمی تعداد خطوط عبوری از یک نقطه`,
+        prompt: `کدام‌یک از عبارت‌های زیر درباره‌ی مفاهیم پایه‌ی هندسه نادرست است؟`,
+        options: [
+          `از دو نقطه‌ی متمایز، تنها و تنها یک خط راست می‌گذرد.`,
+          `نیم‌خط از یک طرف به نقطه‌ی مبدأ محدود است و از طرف دیگر تا بی‌نهایت ادامه دارد.`,
+          `از یک نقطه می‌توان دو خط راست عبور داد، اما همه خط‌های عبوری از آن نقطه بر هم منطبق می‌شوند.`,
+          `پاره‌خط بخشی از خط راست است که هر دو سر آن محدود است و می‌توان طول آن را اندازه گرفت.`
+        ],
+        correct: 2,
+        wrongReasons: {
+          0: `این گزینه کاملاً درست است؛ دو نقطه متمایز دقیقاً یک خط راست را مشخص می‌کنند.`,
+          1: `این گزینه درست است؛ نیم‌خط یک سر بسته (رأس یا مبدأ) و یک سر باز دارد.`,
+          3: `این گزینه درست است؛ برخلاف خط و نیم‌خط، فقط پاره‌خط طول مشخص و محدود دارد.`
+        },
+        explanation: `از یک نقطه‌ی مشترک می‌توان بی‌نهایت خط راست متمایز در جهت‌های گوناگون عبور داد؛ بنابراین عبارت گزینه‌ی «ج» نادرست است.`,
+        takeaway: `از یک نقطه بی‌نهایت خط راست می‌گذرد، اما از دو نقطه‌ی متمایز فقط یک خط راست عبور می‌کند.`
+      },
+      {
+        id: 2,
+        lesson: 1,
+        objective: `محاسبه جمع و تفریق طول پاره‌خط‌ها و تشخیص شرط دقیق نقطه‌ی وسط`,
+        misconceptionTag: `بدفهمی: هر نقطه بین دو سر را وسط فرض کردن`,
+        prompt: `روی یک خط راست، نقاط $A$، $B$، $M$ و $C$ به ترتیب قرار دارند. اگر $\\overline{AB} = 4\\text{ cm}$، $\\overline{BM} = 3\\text{ cm}$ و $\\overline{MC} = 7\\text{ cm}$ باشد، کدام نتیجه قطعاً درست است؟`,
+        svgType: `seg_mid`,
+        svgCaption: `نمایش شماتیک ترتیب نقاط روی خط راست (بدون مقیاس دقیق خط‌کشی)`,
+        options: [
+          `نقطه‌ی $B$ وسط پاره‌خط $AM$ است، زیرا بین $A$ و $M$ قرار دارد.`,
+          `نقطه‌ی $M$ وسط پاره‌خط $AC$ است، زیرا روی $AC$ قرار دارد و $\\overline{AM} = \\overline{MC} = 7\\text{ cm}$ است.`,
+          `نقطه‌ی $M$ وسط پاره‌خط $BC$ است، زیرا $\\overline{BM} + \\overline{MC} = \\overline{BC}$ می‌شود.`,
+          `طول کل پاره‌خط $AC$ برابر با $10\\text{ cm}$ است.`
+        ],
+        correct: 1,
+        wrongReasons: {
+          0: `تله‌ی مفهومی! صرفِ قرار گرفتن یک نقطه بین $A$ و $M$ به معنای وسط بودن آن نیست؛ اینجا $\\overline{AB}=4$ و $\\overline{BM}=3$ است که برابر نیستند.`,
+          2: `این رابطه فقط جمع طول‌هاست و نشان‌دهنده برابری نیست؛ اینجا $\\overline{BM}=3$ ولی $\\overline{MC}=7$ است.`,
+          3: `در جمع طول پاره‌خط‌ها باید هر سه بخش را جمع بزنیم: $4 + 3 + 7 = 14\\text{ cm}$، نه $10\\text{ cm}$.`
+        },
+        explanation: `ابتدا طول $AM$ را محاسبه می‌کنیم: $\\overline{AM} = \\overline{AB} + \\overline{BM} = 4 + 3 = 7\\text{ cm}$. از طرفی $\\overline{MC} = 7\\text{ cm}$ است. چون $M$ روی $AC$ است و دو بخش مساوی می‌سازد، پس $M$ وسط $AC$ است.`,
+        takeaway: `نقطه‌ی وسط باید حتماً روی پاره‌خط باشد و آن را به دو قسمت کاملاً برابر تقسیم کند.`
+      },
+      {
+        id: 3,
+        lesson: 1,
+        objective: `کاربرد نابرابری مثلثی برای تشخیص تشکیل مثلث با سه پاره‌خط`,
+        misconceptionTag: `بدفهمی حالت تساوی مجموع دو ضلع با ضلع سوم`,
+        prompt: `با کدام‌یک از دسته‌های زیر که طول سه پاره‌خط بر حسب سانتی‌متر داده شده است، نمی‌توان یک مثلث ساخت؟`,
+        options: [
+          `$5$، $6$ و $10$`,
+          `$7$، $7$ و $7$`,
+          `$4$، $5$ و $9$`,
+          `$6$، $8$ و $11$`
+        ],
+        correct: 2,
+        wrongReasons: {
+          0: `این سه طول مثلث می‌سازند؛ زیرا مجموع دو ضلع کوچک‌تر یعنی $5 + 6 = 11$ از ضلع بزرگ‌تر ($10$) بیشتر است.`,
+          1: `این سه طول یک مثلث متساوی‌الاضلاع می‌سازند ($7 + 7 = 14 > 7$).`,
+          3: `این سه طول مثلث می‌سازند؛ زیرا $6 + 8 = 14 > 11$ است.`
+        },
+        explanation: `طبق نابرابری مثلثی، مجموع طول دو ضلع کوچک‌تر باید اکیداً بزرگ‌تر از ضلع سوم باشد. برای اعداد $4$، $5$ و $9$ داریم $4 + 5 = 9$؛ یعنی دو پاره‌خط کاملاً روی ضلع سوم می‌خوابند و مثلثی تشکیل نمی‌شود.`,
+        takeaway: `در نابرابری مثلثی علامت حتماً «بزرگ‌تر» ($>$) است، نه «بزرگ‌تر یا مساوی» ($\\ge$).`
+      },
+      {
+        id: 4,
+        lesson: 1,
+        objective: `شمارش دقیق پاره‌خط‌ها و نیم‌خط‌ها روی یک خط راست`,
+        misconceptionTag: `بدفهمی اشتباه گرفتن شمارش نیم‌خط و پاره‌خط`,
+        prompt: `روی یک خط راست، $5$ نقطه‌ی متمایز $A, B, C, D, E$ قرار دارند. تعداد کل پاره‌خط‌ها و تعداد کل نیم‌خط‌هایی که مبدأ آن‌ها یکی از این نقاط است، به ترتیب کدام است؟`,
+        svgType: `five_points`,
+        svgCaption: `خط راست شامل ۵ نقطه‌ی متمایز`,
+        options: [
+          `$10$ پاره‌خط و $5$ نیم‌خط`,
+          `$10$ پاره‌خط و $10$ نیم‌خط`,
+          `$4$ پاره‌خط و $10$ نیم‌خط`,
+          `$20$ پاره‌خط و $10$ نیم‌خط`
+        ],
+        correct: 1,
+        wrongReasons: {
+          0: `دقت کنید! $5$ نیم‌خط مربوط به حالتی است که نقاط روی یک «شعاع یا نیم‌خط» باشند، نه روی یک «خط راست» که از دو طرف ادامه دارد.`,
+          2: `عدد $4$ فقط تعداد پاره‌خط‌های کوچکِ مجاور است؛ پاره‌خط‌های ترکیبی مثل $AC$، $AD$ و $AE$ را جا انداخته‌اید.`,
+          3: `در فرمول شمارش پاره‌خط‌ها تقسیم بر $2$ را فراموش کرده‌اید؛ $AB$ و $BA$ یک پاره‌خط هستند!`
+        },
+        explanation: `با $n = 5$ روی خط راست: تعداد پاره‌خط‌ها برابر $\\frac{5 \\times (5 - 1)}{2} = 10$ است. همچنین از هر نقطه روی خط راست دو نیم‌خط در دو جهت مخالف خارج می‌شود، پس تعداد نیم‌خط‌ها برابر $2 \\times 5 = 10$ است.`,
+        takeaway: `روی خط راست با $n$ نقطه: تعداد پاره‌خط‌ها $= \\frac{n(n-1)}{2}$ و تعداد نیم‌خط‌ها $= 2n$.`
+      },
+      {
+        id: 5,
+        lesson: 2,
+        objective: `نوشتن روابط جبری و ضریبی برای ترکیب زاویه‌های مجاور`,
+        misconceptionTag: `بدفهمی شمارش زاویه‌های جزئی تشکیل‌دهنده زاویه اصلی`,
+        prompt: `در شکل زیر، زاویه‌های کوچک $\\hat{O}_1$، $\\hat{O}_2$، $\\hat{O}_3$ و $\\hat{O}_4$ همگی با هم برابرند. کدام رابطه نادرست است؟`,
+        svgType: `rays_o`,
+        svgCaption: `پنج نیم‌خط خروجی از رأس O و چهار زاویه برابر`,
+        options: [
+          `$\\widehat{xOu} = 4\\hat{O}_1$`,
+          `$\\widehat{xOt} = 3\\hat{O}_1$`,
+          `$\\widehat{yOu} = 2\\hat{O}_1$`,
+          `$\\widehat{yOt} = 2\\hat{O}_1$`
+        ],
+        correct: 2,
+        wrongReasons: {
+          0: `این رابطه درست است؛ از $Ox$ تا $Ou$ هر ۴ زاویه‌ی برابر قرار دارند.`,
+          1: `این رابطه درست است؛ بین $Ox$ و $Ot$ سه زاویه‌ی $\\hat{O}_1, \\hat{O}_2, \\hat{O}_3$ قرار گرفته‌اند.`,
+          3: `این رابطه درست است؛ بین $Oy$ و $Ot$ دقیقاً دو زاویه‌ی $\\hat{O}_2$ و $\\hat{O}_3$ قرار دارند.`
+        },
+        explanation: `بین دو ضلع $Oy$ و $Ou$ سه زاویه‌ی برابر ($\\hat{O}_2, \\hat{O}_3, \\hat{O}_4$) وجود دارد؛ بنابراین $\\widehat{yOu} = 3\\hat{O}_1$ است و نوشتن $2\\hat{O}_1$ نادرست می‌باشد.`,
+        takeaway: `برای نوشتن ضریب زاویه‌ی مرکب، همیشه تعداد «فضاهای بین دو ضلع» را روی شکل بشمارید.`
+      },
+      {
+        id: 6,
+        lesson: 2,
+        objective: `شناخت زاویه‌های متمم و حل معادله‌ی کلامی مرتبط با آن`,
+        misconceptionTag: `بدفهمی جای‌گذاری ۹۰ و ۱۸۰ یا اشتباه گرفتن زاویه با متمم آن`,
+        prompt: `اگر اندازه‌ی زاویه‌ای $3$ برابر متمم خود باشد، اندازه‌ی این زاویه چند درجه است؟`,
+        options: [
+          `$22.5^\\circ$`,
+          `$45^\\circ$`,
+          `$67.5^\\circ$`,
+          `$135^\\circ$`
+        ],
+        correct: 2,
+        wrongReasons: {
+          0: `عدد $22.5^\\circ$ اندازه‌ی «متمم» است، نه خود زاویه‌ای که سوال خواسته! باید $3 \\times 22.5^\\circ$ را حساب می‌کردید.`,
+          1: `$45^\\circ$ زمانی است که زاویه با متمم خودش «برابر» باشد، نه ۳ برابر آن.`,
+          3: `این عدد حاصل استفاده از مکمل ($180^\\circ$) به جای متمم ($90^\\circ$) است. مجموع دو زاویه متمم $90^\\circ$ می‌شود.`
+        },
+        explanation: `اگر زاویه را $x$ بگیریم، متمم آن $90^\\circ - x$ است. طبق مسئله: $x = 3(90^\\circ - x) \\implies x = 270^\\circ - 3x \\implies 4x = 270^\\circ \\implies x = 67.5^\\circ$.`,
+        takeaway: `متمم یعنی مجموع $90^\\circ$ (حرف «ت» شبیه ۹۰) و همیشه پس از حل $x$ بررسی کنید سوال خود زاویه را خواسته یا متممش را.`
+      },
+      {
+        id: 7,
+        lesson: 2,
+        objective: `درک روابط زاویه‌های مکمل و تفاضل ثابت مکمل و متمم یک زاویه`,
+        misconceptionTag: `بدفهمی وابستگی تفاضل مکمل و متمم به اندازه زاویه`,
+        prompt: `اگر اندازه‌ی یک زاویه‌ی تند برابر $x$ باشد، اختلاف اندازه‌ی «مکمل» و «متمم» آن همواره کدام مقدار است؟`,
+        options: [
+          `بستگی به مقدار $x$ دارد و با تغییر $x$ عوض می‌شود.`,
+          `همواره برابر با $45^\\circ$ است.`,
+          `همواره برابر با $90^\\circ$ است.`,
+          `همواره برابر با $180^\\circ$ است.`
+        ],
+        correct: 2,
+        wrongReasons: {
+          0: `در ظاهر $x$ وجود دارد، اما وقتی دو عبارت جبری را از هم کم می‌کنیم، متغیر $x$ با قرینه‌اش خط می‌خورد!`,
+          1: `عدد $45^\\circ$ زاویه بین نیمسازهای دو زاویه متمم است، نه اختلاف مکمل و متمم.`,
+          3: `$180^\\circ$ مجموع دو زاویه مکمل است، نه اختلاف مکمل و متمم.`
+        },
+        explanation: `مکمل زاویه $x$ برابر $(180^\\circ - x)$ و متمم آن برابر $(90^\\circ - x)$ است. اختلاف این دو برابر است با: $(180^\\circ - x) - (90^\\circ - x) = 180^\\circ - 90^\\circ = 90^\\circ$.`,
+        takeaway: `اختلاف مکمل و متمم هر زاویه حاده همواره مقدار ثابت $90^\\circ$ است.`
+      },
+      {
+        id: 8,
+        lesson: 2,
+        objective: `استفاده از قانون زاویه‌های متقابل به رأس و مکمل در تقاطع دو خط راست`,
+        misconceptionTag: `بدفهمی تشخیص متقابل به رأس و مکمل در خطوط متقاطع`,
+        prompt: `دو خط راست در نقطه‌ی $O$ یکدیگر را قطع کرده‌اند. اگر مجموع سه زاویه از چهار زاویه‌ی ایجادشده برابر $290^\\circ$ باشد، اندازه‌ی کوچک‌ترین زاویه و زاویه‌ی متقابل به رأس آن کدام است؟`,
+        svgType: `intersecting_lines`,
+        svgCaption: `تقاطع دو خط راست و تشکیل دو جفت زاویه متقابل به رأس`,
+        options: [
+          `$70^\\circ$ و $110^\\circ$`,
+          `هر دو برابر $70^\\circ$ هستند.`,
+          `هر دو برابر $110^\\circ$ هستند.`,
+          `زاویه‌ها در این حالت باید با هم برابر و هر دو $90^\\circ$ باشند.`
+        ],
+        correct: 1,
+        wrongReasons: {
+          0: `دقت کنید! $70^\\circ$ و $110^\\circ$ دو زاویه‌ی «مکمل و مجاور» هستند، در حالی که دو زاویه‌ی «متقابل به رأس» همواره با هم برابرند.`,
+          2: `زاویه‌های $110^\\circ$ جفت بزرگ‌تر هستند، اما سوال «کوچک‌ترین زاویه» و متقابل به رأس آن را پرسیده است.`,
+          3: `دو خط متقاطع فقط وقتی بر هم عمود باشند زاویه $90^\\circ$ می‌سازند؛ در اینجا مجموع سه زاویه $290^\\circ$ است نه $270^\\circ$.`
+        },
+        explanation: `مجموع ۴ زاویه حول یک نقطه $360^\\circ$ است؛ پس زاویه‌ی چهارم برابر $360^\\circ - 290^\\circ = 70^\\circ$ می‌شود. زاویه‌ی متقابل به رأس آن نیز هم‌اندازه و برابر $70^\\circ$ است (دو زاویه‌ی دیگر هم $110^\\circ$ هستند).`,
+        takeaway: `زاویه‌های متقابل به رأس دو شرط دارند: رأس مشترک و اضلاع در امتداد دو خط راست متقاطع؛ و همواره با هم برابرند.`
+      },
+      {
+        id: 9,
+        lesson: 2,
+        objective: `کاربرد تعریف نیمساز و محاسبه زاویه بین نیمسازهای دو زاویه مجاور و مکمل`,
+        misconceptionTag: `بدفهمی زاویه بین نیمسازهای مکمل (۹۰) و متمم (۴۵)`,
+        prompt: `دو زاویه‌ی مجاور روی یک خط راست قرار دارند (مکمل یکدیگرند). اگر نیمساز هر دو زاویه را رسم کنیم، اندازه‌ی زاویه‌ی بین این دو نیمساز چند درجه است؟`,
+        svgType: `bisectors_supp`,
+        svgCaption: `نیمسازهای OM و ON برای دو زاویه‌ی مجاور و مکمل`,
+        options: [
+          `$45^\\circ$`,
+          `$60^\\circ$`,
+          `$90^\\circ$ (راست / قائمه)`,
+          `بستگی به اندازه‌ی زاویه‌های اولیه دارد.`
+        ],
+        correct: 2,
+        wrongReasons: {
+          0: `عدد $45^\\circ$ مربوط به زاویه‌ی بین نیمسازهای دو زاویه‌ی مجاور و «متمم» ($\\frac{90^\\circ}{2}$) است، نه مکمل!`,
+          1: `نصفِ زاویه‌ی نیم‌صفحه ($180^\\circ$) برابر $90^\\circ$ است، نه $60^\\circ$.`,
+          3: `حتی اگر زاویه‌ها تغییر کنند، مجموع آن‌ها همیشه $180^\\circ$ می‌ماند و نصف مجموعشان نیز همواره $90^\\circ$ ثابت است.`
+        },
+        explanation: `اگر دو زاویه $\\alpha$ و $\\beta$ روی خط راست باشند، $\\alpha + \\beta = 180^\\circ$. نیمسازها نصف هر زاویه را برمی‌دارند، پس زاویه بین دو نیمساز برابر $\\frac{\\alpha}{2} + \\frac{\\beta}{2} = \\frac{180^\\circ}{2} = 90^\\circ$ است.`,
+        takeaway: `نیمسازهای دو زاویه مجاور و مکمل همواره بر هم عمودند ($90^\\circ$) و نیمسازهای دو زاویه مجاور و متمم زاویه $45^\\circ$ می‌سازند.`
+      },
+      {
+        id: 10,
+        lesson: 2,
+        objective: `محاسبه دقیق زاویه بین عقربه‌های ساعت‌شمار و دقیقه‌شمار`,
+        misconceptionTag: `بدفهمی ثابت فرض کردن عقربه ساعت‌شمار یا حذف قدرمطلق`,
+        prompt: `در ساعت $3:30$، اندازه‌ی زاویه‌ی کوچک‌تر بین عقربه‌ی ساعت‌شمار و دقیقه‌شمار چند درجه است؟`,
+        svgType: `clock_330`,
+        svgCaption: `موقعیت عقربه‌های ساعت‌شمار و دقیقه‌شمار در ساعت ۳:۳۰`,
+        options: [
+          `$90^\\circ$`,
+          `$75^\\circ$`,
+          `$-75^\\circ$`,
+          `$105^\\circ$`
+        ],
+        correct: 1,
+        wrongReasons: {
+          0: `تله‌ی رایج! در ساعت $3:30$ عقربه‌ی ساعت‌شمار روی عدد $3$ ثابت نمانده، بلکه نصف راه تا $4$ جلو رفته است ($15^\\circ$).`,
+          2: `در فرمول ساعت، فراموش کردن قدرمطلق باعث عدد منفی می‌شود؛ اندازه زاویه همواره عددی نامنفی است.`,
+          3: `عقربه ساعت‌شمار به سمت عدد $6$ (دقیقه‌شمار) جلو رفته است، پس زاویه باید $15^\\circ$ کمتر از $90^\\circ$ شود، نه بیشتر.`
+        },
+        explanation: `با قرار دادن $H = 3$ و $M = 30$ در فرمول زاویه ساعت: $\\theta = |30 \\times 3 - 5.5 \\times 30| = |90 - 165| = |-75| = 75^\\circ$.`,
+        takeaway: `در فرمول $|30H - 5.5M|$ همیشه قدرمطلق را اعمال کنید و اگر حاصل از $180^\\circ$ بیشتر شد، آن را از $360^\\circ$ کم کنید.`
+      },
+      {
+        id: 11,
+        lesson: 2,
+        objective: `تحلیل جدول دسته‌بندی مثلث‌ها بر اساس اضلاع و زاویه‌ها`,
+        misconceptionTag: `بدفهمی امکان وجود مثلث متساوی‌الاضلاع قائم‌الزاویه`,
+        prompt: `با توجه به اینکه مجموع زاویه‌های داخلی هر مثلث برابر $180^\\circ$ است، کدام‌یک از مثلث‌های زیر غیرممکن است؟`,
+        options: [
+          `مثلث متساوی‌الساقین با یک زاویه‌ی باز ($120^\\circ$)`,
+          `مثلث با ضلع‌های نامساوی و یک زاویه‌ی راست ($90^\\circ$)`,
+          `مثلث متساوی‌الاضلاع با یک زاویه‌ی راست ($90^\\circ$)`,
+          `مثلث متساوی‌الساقین با یک زاویه‌ی راست ($90^\\circ$)`
+        ],
+        correct: 2,
+        wrongReasons: {
+          0: `این حالت کاملاً ممکن است! زاویه‌های این مثلث $120^\\circ$، $30^\\circ$ و $30^\\circ$ می‌شوند.`,
+          1: `این حالت ممکن است؛ مثل گونیای با زاویه‌های $90^\\circ$، $60^\\circ$ و $30^\\circ$.`,
+          3: `این حالت ممکن است؛ مثل گونیای متساوی‌الساقین با زاویه‌های $90^\\circ$، $45^\\circ$ و $45^\\circ$.`
+        },
+        explanation: `در مثلث متساوی‌الاضلاع هر سه ضلع و هر سه زاویه با هم برابرند؛ بنابراین هر زاویه دقیقاً $\\frac{180^\\circ}{3} = 60^\\circ$ است و هرگز نمی‌تواند زاویه‌ی $90^\\circ$ یا زاویه‌ی باز داشته باشد.`,
+        takeaway: `مثلث متساوی‌الاضلاع فقط می‌تواند حاده‌الزاویه (سه زاویه‌ی $60^\\circ$) باشد.`
+      },
+      {
+        id: 12,
+        lesson: 2,
+        objective: `تشخیص دقیق چندضلعی محدب (کوژ)، مقعر (کاو) و منتظم`,
+        misconceptionTag: `بدفهمی اشتباه گرفتن زاویه باز (منفرجه) با زاویه بزرگ‌تر از ۱۸۰ درجه`,
+        prompt: `کدام‌یک از تعریف‌های زیر ویژگی دقیق یک «چندضلعی مقعر (کاو)» را بیان می‌کند؟`,
+        svgType: `concave_poly`,
+        svgCaption: `مقایسه زاویه داخلی فرورفته (بزرگ‌تر از ۱۸۰ درجه) در چندضلعی مقعر`,
+        options: [
+          `چندضلعی‌ای که دست‌کم یک زاویه‌ی داخلی باز (بین $90^\\circ$ تا $180^\\circ$) داشته باشد.`,
+          `چندضلعی‌ای که دست‌کم یک زاویه‌ی داخلی بزرگ‌تر از $180^\\circ$ داشته باشد.`,
+          `چندضلعی‌ای که ضلع‌ها و زاویه‌های آن با هم برابر نباشند.`,
+          `چندضلعی‌ای که تعداد قطرهای آن از تعداد ضلع‌هایش بیشتر باشد.`
+        ],
+        correct: 1,
+        wrongReasons: {
+          0: `تله‌ی مهم! مثلاً شش‌ضلعی منتظم زاویه‌های $120^\\circ$ (باز) دارد ولی کاملاً محدب است. شرط مقعر بودن، زاویه «بزرگ‌تر از $180^\\circ$» است.`,
+          2: `یک مستطیل یا لوزی غیرمربع هم ضلع‌ها و زاویه‌های برابر ندارند (منتظم نیستند) اما کاملاً محدب‌اند.`,
+          3: `هر پنج‌ضلعی محدب هم $5$ قطر و هر شش‌ضلعی محدب $9$ قطر دارد و با این حال محدب هستند.`
+        },
+        explanation: `چندضلعی مقعر (کاو) شکلی است که حداقل یک فرورفتگی داشته باشد، یعنی دست‌کم یک زاویه‌ی داخلی آن بزرگ‌تر از $180^\\circ$ باشد و با امتداد برخی اضلاع، خط وارد شکل شود.`,
+        takeaway: `زاویه باز ($90^\\circ$ تا $180^\\circ$) شکل را مقعر نمی‌کند؛ معیار مقعر بودن، زاویه‌ی داخلی بزرگ‌تر از $180^\\circ$ است.`
+      },
+      {
+        id: 13,
+        lesson: 3,
+        objective: `محاسبه انتقال مختصاتی و شناخت ویژگی حفظ جهت در انتقال`,
+        misconceptionTag: `بدفهمی چرخش شکل در حین انتقال یا تفریق بردار انتقال`,
+        prompt: `اگر نقطه‌ی $P = \\begin{bmatrix} 3 \\\\ -2 \\end{bmatrix}$ را با بردار انتقال $\\begin{bmatrix} -5 \\\\ 4 \\end{bmatrix}$ منتقل کنیم، مختصات نقطه‌ی تصویر کدام است و در انتقال یک شکل چه تغییری رخ می‌دهد؟`,
+        svgType: `translation_vec`,
+        svgCaption: `انتقال نقطه در صفحه مختصات بدون چرخش`,
+        options: [
+          `$\\begin{bmatrix} -2 \\\\ 2 \\end{bmatrix}$؛ شکل بدون چرخش و تغییر ابعاد فقط جابه‌جا می‌شود.`,
+          `$\\begin{bmatrix} 8 \\\\ -6 \\end{bmatrix}$؛ شکل بدون تغییر ابعاد جابه‌جا می‌شود.`,
+          `$\\begin{bmatrix} -2 \\\\ 2 \\end{bmatrix}$؛ جهت و زاویه‌ی قرارگیری شکل می‌چرخد اما مساحت ثابت می‌ماند.`,
+          `$\\begin{bmatrix} -2 \\\\ -2 \\end{bmatrix}$؛ شکل نسبت به محور طول‌ها قرینه می‌شود.`
+        ],
+        correct: 0,
+        wrongReasons: {
+          1: `بردار انتقال را به جای جمع کردن، از نقطه کم کرده‌اید! همیشه نقطه اولیه را با بردار انتقال جمع کنید.`,
+          2: `در انتقال، شکل هیچ‌گونه چرخشی ندارد و تمام اضلاع موازی وضعیت اولیه خود باقی می‌مانند.`,
+          3: `عرض نقطه باید $-2 + 4 = +2$ شود؛ $-2$ نتیجه قرینه کردن اضافی است.`
+        },
+        explanation: `برای یافتن تصویر در انتقال، مختصات نقطه را با بردار انتقال جمع می‌کنیم: $\\begin{bmatrix} 3 + (-5) \\\\ -2 + 4 \\end{bmatrix} = \\begin{bmatrix} -2 \\\\ 2 \\end{bmatrix}$. در انتقال تمام نقاط به یک اندازه و در یک جهت جابه‌جا می‌شوند و چرخشی رخ نمی‌دهد.`,
+        takeaway: `انتقال = جمع مختصات با بردار انتقال + حفظ کامل جهت و ابعاد شکل.`
+      },
+      {
+        id: 14,
+        lesson: 3,
+        objective: `یافتن تصویر در تقارن محوری و درک حفظ مساحت در تبدیل‌های صلب`,
+        misconceptionTag: `بدفهمی تغییر مساحت یا قرینه کردن اشتباه محورها`,
+        prompt: `یک مثلث به مساحت $12\\text{ cm}^2$ را نسبت به محور طول‌ها (محور $X$) قرینه کرده‌ایم. اگر یکی از رأس‌های مثلث اولیه $\\begin{bmatrix} -2 \\\\ 5 \\end{bmatrix}$ باشد، مختصات رأس متناظر و مساحت مثلث تصویر کدام است؟`,
+        options: [
+          `رأس $\\begin{bmatrix} 2 \\\\ 5 \\end{bmatrix}$ و مساحت $12\\text{ cm}^2$`,
+          `رأس $\\begin{bmatrix} -2 \\\\ -5 \\end{bmatrix}$ و مساحت $12\\text{ cm}^2$`,
+          `رأس $\\begin{bmatrix} -2 \\\\ -5 \\end{bmatrix}$ و مساحت $-12\\text{ cm}^2$`,
+          `رأس $\\begin{bmatrix} 2 \\\\ -5 \\end{bmatrix}$ و مساحت $12\\text{ cm}^2$`
+        ],
+        correct: 1,
+        wrongReasons: {
+          0: `این مختصات قرینه نسبت به محور عرض‌ها (محور $Y$) است، نه محور طول‌ها ($X$)!`,
+          2: `تله‌ی مفهومی! مساحت و طول پاره‌خط‌ها هیچ‌گاه منفی نمی‌شوند و تبدیل‌های هندسی صلب مساحت را دقیقاً ثابت نگه می‌دارند.`,
+          3: `قرینه کردن هر دو عدد ($x$ و $y$) مربوط به تقارن مرکزی نسبت به مبدأ مختصات است.`
+        },
+        explanation: `در تقارن نسبت به محور $X$، طول ($x$) ثابت می‌ماند و علامت عرض ($y$) قرینه می‌شود، پس $\\begin{bmatrix} -2 \\\\ 5 \\end{bmatrix} \\to \\begin{bmatrix} -2 \\\\ -5 \\end{bmatrix}$. چون تقارن یک تبدیل صلب است، مساحت تغییر نمی‌کند و همچنان $12\\text{ cm}^2$ است.`,
+        takeaway: `قرینه نسبت به محور $X$: عرض ($y$) قرینه می‌شود. قرینه نسبت به محور $Y$: طول ($x$) قرینه می‌شود. مساحت همیشه ثابت است.`
+      },
+      {
+        id: 15,
+        lesson: 3,
+        objective: `شناخت ویژگی‌های دوران، اثر مرکز دوران و ارتباط دوران ۱۸۰ درجه با تقارن مرکزی`,
+        misconceptionTag: `بدفهمی بی‌تاثیر بودن تغییر مرکز دوران`,
+        prompt: `کدام‌یک از جمله‌های زیر درباره‌ی دوران یک شکل هندسی حول یک نقطه نادرست است؟`,
+        svgType: `rotation_center`,
+        svgCaption: `دوران شکل حول مرکز دوران O با زاویه ۱۸۰ درجه`,
+        options: [
+          `فاصله‌ی تمام نقاط شکل تا مرکز دوران، پس از چرخش ثابت می‌ماند.`,
+          `دوران $180^\\circ$ حول نقطه‌ی $O$ دقیقاً همان تقارن مرکزی نسبت به نقطه‌ی $O$ است.`,
+          `دوران یک مثلث حول یکی از رأس‌هایش با دوران همان مثلث حول مرکزش، تصویر را دقیقاً در جای یکسانی قرار می‌دهد.`,
+          `تصویر حاصل از دوران با شکل اولیه هم‌نهشت است و اندازه زاویه‌هایش تغییر نمی‌کند.`
+        ],
+        correct: 2,
+        wrongReasons: {
+          0: `این جمله درست است؛ نقطه مرکز دوران مثل میخ پرگار عمل می‌کند و فاصله‌ی هر نقطه تا مرکز ثابت می‌ماند.`,
+          1: `این جمله درست است؛ در دوران $180^\\circ$ هر نقطه در امتداد خط واصل به مرکز و به همان فاصله در طرف مقابل می‌افتد.`,
+          3: `این جمله درست است؛ دوران نیز مانند انتقال و تقارن ابعاد و زاویه‌ها را حفظ می‌کند.`
+        },
+        explanation: `تغییر مرکز دوران، محل قرارگیری شکل تصویر را در صفحه تغییر می‌دهد (اگرچه شکل تصویر در هر دو حالت با شکل اولیه هم‌نهشت است).`,
+        takeaway: `در دوران، سه چیز مشخص است: مرکز دوران، زاویه دوران و جهت چرخش (ساعت‌گرد یا پادساعت‌گرد).`
+      },
+      {
+        id: 16,
+        lesson: 3,
+        objective: `شناخت شرط کاشی‌کاری صفحه با چندضلعی‌های منتظم`,
+        misconceptionTag: `بدفهمی کاشی‌کاری صفحه با پنج‌ضلعی یا هر چندضلعی منتظم`,
+        prompt: `صفحه را با استفاده از تنها یک نوع چندضلعی منتظم و بدون هیچ درز یا هم‌پوشانی کاشی‌کاری می‌کنیم. کدام دسته از چندضلعی‌ها این شرط را دارند و چرا؟`,
+        options: [
+          `مثلث متساوی‌الاضلاع، مربع و پنج‌ضلعی منتظم؛ زیرا تعداد ضلع‌های کمی دارند.`,
+          `مثلث متساوی‌الاضلاع، مربع و شش‌ضلعی منتظم؛ زیرا زاویه‌ی داخلی آن‌ها ($60^\\circ, 90^\\circ, 120^\\circ$) بر $360^\\circ$ بخش‌پذیر است.`,
+          `فقط مربع؛ زیرا زاویه‌ی $90^\\circ$ دارد.`,
+          `همه‌ی چندضلعی‌های منتظم می‌توانند به تنهایی صفحه را کاشی‌کاری کنند.`
+        ],
+        correct: 1,
+        wrongReasons: {
+          0: `زاویه‌ی داخلی پنج‌ضلعی منتظم $108^\\circ$ است؛ اگر سه پنج‌ضلعی را کنار هم بگذاریم $324^\\circ$ می‌شود و $36^\\circ$ شکاف خالی می‌ماند!`,
+          2: `مربع تنها شکل نیست؛ ۶ مثلث متساوی‌الاضلاع ($6 \\times 60^\\circ$) و ۳ شش‌ضلعی منتظم ($3 \\times 120^\\circ$) نیز در یک رأس $360^\\circ$ می‌سازند.`,
+          3: `بسیاری از چندضلعی‌های منتظم (مانند پنج‌ضلعی، هفت‌ضلعی و هشت‌ضلعی) به تنهایی شکاف باقی می‌گذارند.`
+        },
+        explanation: `برای کاشی‌کاری بدون درز، مجموع زاویه‌های چندضلعی‌هایی که در یک رأس به هم می‌رسند باید دقیقاً $360^\\circ$ شود. این شرط در میان چندضلعی‌های منتظم فقط برای $60^\\circ$ (مثلث)، $90^\\circ$ (مربع) و $120^\\circ$ (شش‌ضلعی) برقرار است.`,
+        takeaway: `فقط ۳ چندضلعی منتظم به تنهایی کاشی‌کاری می‌کنند: مثلث متساوی‌الاضلاع، مربع و شش‌ضلعی منتظم.`
+      },
+      {
+        id: 17,
+        lesson: 4,
+        objective: `درک تعریف هم‌نهشتی و تمیز دادن آن از هم‌مساحت بودن`,
+        misconceptionTag: `بدفهمی هم‌مساحت بودن به عنوان هم‌نهشتی`,
+        prompt: `یک مربع به ضلع $4\\text{ cm}$ و یک مستطیل به ابعاد $2\\text{ cm}$ در $8\\text{ cm}$ را با هم مقایسه کنید. کدام گزینه کاملاً درست است؟`,
+        svgType: `area_vs_congruent`,
+        svgCaption: `مقایسه مربع ۴×۴ و مستطیل ۲×۸ (هر دو با مساحت ۱۶ سانتی‌مترمربع)`,
+        options: [
+          `چون مساحت هر دو برابر $16\\text{ cm}^2$ است، پس این دو شکل هم‌نهشت هستند.`,
+          `با یک دوران و انتقال مناسب می‌توان مستطیل را کاملاً روی مربع منطبق کرد.`,
+          `این دو شکل هم‌مساحت هستند، اما هم‌نهشت نیستند زیرا با هیچ تبدیل صلبی بر هم منطبق نمی‌شوند.`,
+          `اگر محیط دو شکل برابر باشد حتماً هم‌نهشت هستند، اما مساحت کافی نیست.`
+        ],
+        correct: 2,
+        wrongReasons: {
+          0: `این یکی از رایج‌ترین بدفهمی‌هاست! هم‌مساحت بودن ضامن هم‌نهشتی نیست؛ ابعاد و ضلع‌های متناظر هم باید برابر باشند.`,
+          1: `ضلع $8\\text{ cm}$ مستطیل با هیچ‌کدام از ضلع‌های $4\\text{ cm}$ مربع برابر نیست، پس روی هم منطبق نمی‌شوند.`,
+          3: `برابری محیط هم به تنهایی کافی نیست (مثلاً مربع $5 \\times 5$ و مستطیل $2 \\times 8$ هر دو محیط $20$ دارند ولی هم‌نهشت نیستند).`
+        },
+        explanation: `دو شکل هم‌نهشت ($\\cong$) باید با انتقال، تقارن یا دوران کاملاً بر هم منطبق شوند و اضلاع و زاویه‌های نظیر به نظیر مساوی داشته باشند. مربع $4 \\times 4$ و مستطیل $2 \\times 8$ مساحت یکسانی دارند ولی اضلاعشان برابر نیست.`,
+        takeaway: `هر دو شکل هم‌نهشت حتماً هم‌مساحت هستند، اما عکس آن (هم‌مساحت $\\implies$ هم‌نهشت) همیشه درست نیست.`
+      },
+      {
+        id: 18,
+        lesson: 4,
+        objective: `استفاده از ترتیب رأس‌ها در نماد هم‌نهشتی برای یافتن زاویه‌های متناظر`,
+        misconceptionTag: `بدفهمی بی‌توجهی به ترتیب حروف در تساوی هم‌نهشتی`,
+        prompt: `دو مثلث هم‌نهشت $\\triangle ABC \\cong \\triangle KML$ مفروض است. اگر $\\hat{A} = 50^\\circ$ و $\\hat{B} = 70^\\circ$ باشد، اندازه‌ی زاویه‌ی $\\hat{L}$ چند درجه است؟`,
+        svgType: `congruent_triangles`,
+        svgCaption: `تساوی هم‌نهشتی و تناظر رأس‌ها بر اساس ترتیب حروف`,
+        options: [
+          `$50^\\circ$`,
+          `$70^\\circ$`,
+          `$60^\\circ$`,
+          `$120^\\circ$`
+        ],
+        correct: 2,
+        wrongReasons: {
+          0: `رأس $A$ (حرف اول) با رأس $K$ متناظر است؛ بنابراین $\\hat{K} = 50^\\circ$ است نه $\\hat{L}$.`,
+          1: `رأس $B$ (حرف دوم) با رأس $M$ متناظر است؛ بنابراین $\\hat{M} = 70^\\circ$ است نه $\\hat{L}$.`,
+          3: `عدد $120^\\circ$ مجموع دو زاویه‌ی $A$ و $B$ است؛ برای یافتن زاویه‌ی سوم باید آن را از $180^\\circ$ کم کنید.`
+        },
+        explanation: `با توجه به ترتیب حروف در $\\triangle ABC \\cong \\triangle KML$، حرف سوم ($C$) متناظر با حرف سوم ($L$) است. از طرفی در مثلث $ABC$ داریم: $\\hat{C} = 180^\\circ - (50^\\circ + 70^\\circ) = 60^\\circ$. پس $\\hat{L} = 60^\\circ$ است.`,
+        takeaway: `در نماد هم‌نهشتی، همیشه حرف اول با اول، دوم با دوم و سوم با سوم متناظر و برابر است.`
+      },
+      {
+        id: 19,
+        lesson: 4,
+        objective: `کاربرد برابری اضلاع متناظر و اجزای فرعی (محیط) در شکل‌های هم‌نهشت`,
+        misconceptionTag: `بدفهمی در حل معادله اضلاع متناظر یا نادیده گرفتن برابری محیط`,
+        prompt: `اگر $\\triangle MNP \\cong \\triangle XYZ$ باشد و داشته باشیم $\\overline{MN} = 2x - 3$، $\\overline{XY} = 11$ و محیط مثلث $MNP$ برابر $30\\text{ cm}$ باشد، مقدار $x$ و محیط مثلث $XYZ$ به ترتیب کدام است؟`,
+        options: [
+          `$x = 4$ و محیط برابر $30\\text{ cm}$`,
+          `$x = 7$ و محیط برابر $30\\text{ cm}$`,
+          `$x = 7$ و محیط مثلث $XYZ$ را نمی‌توان تعیین کرد.`,
+          `$x = 5.5$ و محیط برابر $15\\text{ cm}$`
+        ],
+        correct: 1,
+        wrongReasons: {
+          0: `در حل معادله $2x - 3 = 11$ عدد $-3$ را به اشتباه کم کرده‌اید! وقتی $-3$ به سمت دیگر می‌رود باید $+3$ شود.`,
+          2: `در دو مثلث هم‌نهشت علاوه بر اضلاع و زاویه‌ها، اجزای فرعی مانند محیط، مساحت، ارتفاع‌ها و میانه‌های متناظر نیز با هم برابرند.`,
+          3: `ابتدا $2x = 14$ می‌شود که پس از تقسیم بر $2$ مقدار $x = 7$ به دست می‌آید؛ محیط نیز عیناً برابر $30\\text{ cm}$ است.`
+        },
+        explanation: `ضلع $MN$ (حروف اول و دوم) متناظر با ضلع $XY$ (حروف اول و دوم) است: $2x - 3 = 11 \\implies 2x = 14 \\implies x = 7$. همچنین چون دو مثلث هم‌نهشت هستند، محیط‌های آن‌ها نیز کاملاً برابر ($30\\text{ cm}$) است.`,
+        takeaway: `هم‌نهشتی یعنی تمام ویژگی‌های اندازه‌گیری متناظر (اضلاع، زاویه‌ها، محیط، مساحت، ارتفاع و نیمساز) برابرند.`
+      },
+      {
+        id: 20,
+        lesson: 4,
+        objective: `استدلال هم‌نهشتی دو مثلث در متوازی‌الاضلاع و نوشتن ترتیب صحیح رأس‌ها`,
+        misconceptionTag: `بدفهمی جابه‌جا نوشتن رأس‌های متناظر هنگام دوران ۱۸۰ درجه در متوازی‌الاضلاع`,
+        prompt: `در متوازی‌الاضلاع $ABCD$ قطر $AC$ رسم شده است. با دوران $180^\\circ$ حول مرکز متوازی‌الاضلاع، دو مثلث ایجادشده بر هم منطبق می‌شوند. کدام عبارت هم‌نهشتی با ترتیب صحیح رأس‌ها نوشته شده است؟`,
+        svgType: `parallelogram_diag`,
+        svgCaption: `متوازی‌الاضلاع ABCD با قطر مشترک AC`,
+        options: [
+          `$\\triangle ABC \\cong \\triangle ADC$`,
+          `$\\triangle ABC \\cong \\triangle CDA$`,
+          `$\\triangle ABC \\cong \\triangle CAD$`,
+          `قطر متوازی‌الاضلاع آن را به دو مثلث هم‌مساحت تقسیم می‌کند، اما هم‌نهشت نیستند.`
+        ],
+        correct: 1,
+        wrongReasons: {
+          0: `تله‌ی ترتیب حروف! در دوران $180^\\circ$ رأس $A$ روی رأس $C$ می‌افتد نه روی خودش؛ اگر بنویسید $\\triangle ADC$، یعنی $\\overline{AB}$ برابر $\\overline{AD}$ فرض شده که در متوازی‌الاضلاع همیشه درست نیست.`,
+          2: `اینجا رأس $B$ در مقابل $A$ نوشته شده، در حالی که $B$ باید مقابل رأس متناظرش یعنی $D$ باشد.`,
+          3: `در متوازی‌الاضلاع اضلاع روبه‌رو برابرند و قطر مشترک است؛ پس با دوران $180^\\circ$ دو مثلث کاملاً بر هم منطبق و هم‌نهشت می‌شوند.`
+        },
+        explanation: `با دوران $180^\\circ$ حول نقطه‌ی وسط قطر $AC$، رأس $A$ به جای $C$، رأس $B$ به جای $D$ و رأس $C$ به جای $A$ می‌رود (همچنین $\\overline{AB}=\\overline{CD}$، $\\overline{BC}=\\overline{DA}$ و $\\overline{AC}=\\overline{CA}$). بنابراین ترتیب صحیح برابر $\\triangle ABC \\cong \\triangle CDA$ است.`,
+        takeaway: `در چهارضلعی‌هایی مثل متوازی‌الاضلاع، برای کشف تناظر دقیق رأس‌ها تصور کنید یک مثلث را $180^\\circ$ دور مرکز چرخانده‌اید.`
+      }
+    ];
+
+    function getSvgMarkup(type) {
+      if (type === `seg_mid`) {
+        return `<svg viewBox="0 0 420 96" aria-hidden="true">
+          <line x1="25" y1="48" x2="395" y2="48" stroke="var(--outline)" stroke-width="2"/>
+          <line x1="50" y1="48" x2="365" y2="48" stroke="var(--primary)" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="50" cy="48" r="6" fill="var(--primary)"/>
+          <circle cx="140" cy="48" r="6" fill="var(--primary)"/>
+          <circle cx="207.5" cy="48" r="6.5" fill="var(--tertiary)"/>
+          <circle cx="365" cy="48" r="6" fill="var(--primary)"/>
+          <text x="50" y="28" text-anchor="middle" fill="var(--on-surface)" font-size="15" font-weight="700">A</text>
+          <text x="140" y="28" text-anchor="middle" fill="var(--on-surface)" font-size="15" font-weight="700">B</text>
+          <text x="207.5" y="28" text-anchor="middle" fill="var(--tertiary)" font-size="15" font-weight="800">M</text>
+          <text x="365" y="28" text-anchor="middle" fill="var(--on-surface)" font-size="15" font-weight="700">C</text>
+          <text x="95" y="76" text-anchor="middle" fill="var(--on-surface-variant)" font-size="13">4 cm</text>
+          <text x="174" y="76" text-anchor="middle" fill="var(--on-surface-variant)" font-size="13">3 cm</text>
+          <text x="286" y="76" text-anchor="middle" fill="var(--on-surface-variant)" font-size="13">7 cm</text>
+        </svg>`;
+      }
+      if (type === `five_points`) {
+        return `<svg viewBox="0 0 420 84" aria-hidden="true">
+          <line x1="25" y1="48" x2="395" y2="48" stroke="var(--primary)" stroke-width="3"/>
+          <polygon points="20,48 30,42 30,54" fill="var(--primary)"/>
+          <polygon points="400,48 390,42 390,54" fill="var(--primary)"/>
+          <circle cx="75" cy="48" r="5.5" fill="var(--on-surface)"/>
+          <circle cx="142" cy="48" r="5.5" fill="var(--on-surface)"/>
+          <circle cx="210" cy="48" r="5.5" fill="var(--on-surface)"/>
+          <circle cx="278" cy="48" r="5.5" fill="var(--on-surface)"/>
+          <circle cx="345" cy="48" r="5.5" fill="var(--on-surface)"/>
+          <text x="75" y="28" text-anchor="middle" fill="var(--on-surface)" font-size="15" font-weight="700">A</text>
+          <text x="142" y="28" text-anchor="middle" fill="var(--on-surface)" font-size="15" font-weight="700">B</text>
+          <text x="210" y="28" text-anchor="middle" fill="var(--on-surface)" font-size="15" font-weight="700">C</text>
+          <text x="278" y="28" text-anchor="middle" fill="var(--on-surface)" font-size="15" font-weight="700">D</text>
+          <text x="345" y="28" text-anchor="middle" fill="var(--on-surface)" font-size="15" font-weight="700">E</text>
+        </svg>`;
+      }
+      if (type === `rays_o`) {
+        return `<svg viewBox="0 0 360 190" aria-hidden="true">
+          <line x1="60" y1="160" x2="320" y2="160" stroke="var(--primary)" stroke-width="3"/>
+          <line x1="60" y1="160" x2="295" y2="95" stroke="var(--primary)" stroke-width="2.5"/>
+          <line x1="60" y1="160" x2="245" y2="42" stroke="var(--primary)" stroke-width="2.5"/>
+          <line x1="60" y1="160" x2="175" y2="18" stroke="var(--primary)" stroke-width="2.5"/>
+          <line x1="60" y1="160" x2="98" y2="18" stroke="var(--primary)" stroke-width="3"/>
+          <path d="M 122 160 A 62 62 0 0 0 119 143" fill="none" stroke="var(--tertiary)" stroke-width="2"/>
+          <path d="M 128 140 A 70 70 0 0 0 118 119" fill="none" stroke="var(--tertiary)" stroke-width="2"/>
+          <path d="M 125 114 A 78 78 0 0 0 105 95" fill="none" stroke="var(--tertiary)" stroke-width="2"/>
+          <path d="M 108 88 A 86 86 0 0 0 83 76" fill="none" stroke="var(--tertiary)" stroke-width="2"/>
+          <circle cx="60" cy="160" r="5" fill="var(--on-surface)"/>
+          <text x="45" y="172" fill="var(--on-surface)" font-size="15" font-weight="700">O</text>
+          <text x="330" y="164" fill="var(--on-surface)" font-size="14" font-weight="700">x</text>
+          <text x="304" y="95" fill="var(--on-surface)" font-size="14" font-weight="700">y</text>
+          <text x="255" y="42" fill="var(--on-surface)" font-size="14" font-weight="700">z</text>
+          <text x="184" y="20" fill="var(--on-surface)" font-size="14" font-weight="700">t</text>
+          <text x="106" y="20" fill="var(--on-surface)" font-size="14" font-weight="700">u</text>
+          <text x="155" y="152" fill="var(--tertiary)" font-size="12" font-weight="700">O₁</text>
+          <text x="150" y="124" fill="var(--tertiary)" font-size="12" font-weight="700">O₂</text>
+          <text x="136" y="95" fill="var(--tertiary)" font-size="12" font-weight="700">O₃</text>
+          <text x="105" y="68" fill="var(--tertiary)" font-size="12" font-weight="700">O₄</text>
+        </svg>`;
+      }
+      if (type === `intersecting_lines`) {
+        return `<svg viewBox="0 0 340 160" aria-hidden="true">
+          <line x1="40" y1="80" x2="300" y2="80" stroke="var(--primary)" stroke-width="3"/>
+          <line x1="110" y1="20" x2="230" y2="140" stroke="var(--primary)" stroke-width="3"/>
+          <path d="M 135 55 A 35 35 0 0 1 170 45" fill="none" stroke="var(--warning)" stroke-width="2.5"/>
+          <path d="M 205 105 A 35 35 0 0 1 170 115" fill="none" stroke="var(--warning)" stroke-width="2.5"/>
+          <circle cx="170" cy="80" r="5" fill="var(--on-surface)"/>
+          <text x="170" y="62" text-anchor="middle" fill="var(--on-surface-variant)" font-size="13" font-weight="700">O</text>
+          <text x="130" y="72" text-anchor="middle" fill="var(--tertiary)" font-size="13" font-weight="700">۷۰°</text>
+          <text x="210" y="97" text-anchor="middle" fill="var(--tertiary)" font-size="13" font-weight="700">۷۰°</text>
+          <text x="180" y="42" text-anchor="middle" fill="var(--warning-ink)" font-size="13" font-weight="700">۱۱۰°</text>
+        </svg>`;
+      }
+      if (type === `bisectors_supp`) {
+        return `<svg viewBox="0 0 360 160" aria-hidden="true">
+          <line x1="30" y1="135" x2="330" y2="135" stroke="var(--on-surface)" stroke-width="3"/>
+          <line x1="180" y1="135" x2="255" y2="35" stroke="var(--primary)" stroke-width="3"/>
+          <line x1="180" y1="135" x2="290" y2="85" stroke="var(--tertiary)" stroke-width="2.5" stroke-dasharray="6 4"/>
+          <line x1="180" y1="135" x2="112" y2="42" stroke="var(--tertiary)" stroke-width="2.5" stroke-dasharray="6 4"/>
+          <path d="M 164 114 A 26 26 0 0 1 203 124" fill="none" stroke="var(--warning)" stroke-width="2.5"/>
+          <circle cx="180" cy="135" r="4.5" fill="var(--on-surface)"/>
+          <text x="180" y="153" text-anchor="middle" fill="var(--on-surface)" font-size="14" font-weight="700">O</text>
+          <text x="24" y="139" text-anchor="end" fill="var(--on-surface)" font-size="14" font-weight="700">A</text>
+          <text x="338" y="139" fill="var(--on-surface)" font-size="14" font-weight="700">B</text>
+          <text x="262" y="32" fill="var(--primary)" font-size="14" font-weight="700">C</text>
+          <text x="298" y="84" fill="var(--tertiary)" font-size="13" font-weight="700">N (نیمساز)</text>
+          <text x="104" y="38" text-anchor="end" fill="var(--tertiary)" font-size="13" font-weight="700">M (نیمساز)</text>
+        </svg>`;
+      }
+      if (type === `clock_330`) {
+        return `<svg viewBox="0 0 220 220" aria-hidden="true">
+          <circle cx="110" cy="110" r="88" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="3.5"/>
+          <circle cx="110" cy="110" r="4" fill="var(--on-surface)"/>
+          <text x="110" y="40" text-anchor="middle" fill="var(--on-surface-variant)" font-size="14" font-weight="700">12</text>
+          <text x="180" y="115" text-anchor="middle" fill="var(--on-surface-variant)" font-size="14" font-weight="700">3</text>
+          <text x="167" y="153" text-anchor="middle" fill="var(--on-surface-variant)" font-size="14" font-weight="700">4</text>
+          <text x="110" y="186" text-anchor="middle" fill="var(--on-surface-variant)" font-size="14" font-weight="700">6</text>
+          <text x="40" y="115" text-anchor="middle" fill="var(--on-surface-variant)" font-size="14" font-weight="700">9</text>
+          <!-- Hour hand at 3:30 (105 deg from 12 = 15 deg below horizontal) -->
+          <line x1="110" y1="110" x2="156" y2="122" stroke="var(--on-surface)" stroke-width="5" stroke-linecap="round"/>
+          <!-- Minute hand at 6 -->
+          <line x1="110" y1="110" x2="110" y2="174" stroke="var(--primary)" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M 139 118 A 30 30 0 0 1 110 140" fill="none" stroke="var(--warning)" stroke-width="2.5"/>
+          <text x="136" y="144" fill="var(--warning-ink)" font-size="13" font-weight="800">؟</text>
+        </svg>`;
+      }
+      if (type === `concave_poly`) {
+        return `<svg viewBox="0 0 360 150" aria-hidden="true">
+          <!-- Convex pentagon -->
+          <polygon points="75,22 132,58 110,122 40,122 18,58" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2.5"/>
+          <text x="75" y="142" text-anchor="middle" fill="var(--on-surface-variant)" font-size="13" font-weight="700">محدب (همه زاویه‌ها &lt; ۱۸۰°)</text>
+          <!-- Concave dart polygon -->
+          <polygon points="265,22 332,122 265,86 198,122" fill="var(--warning-bg)" stroke="var(--warning)" stroke-width="2.5"/>
+          <path d="M 248 95 A 20 20 0 1 1 282 95" fill="none" stroke="var(--error)" stroke-width="2.5"/>
+          <text x="265" y="72" text-anchor="middle" fill="var(--error)" font-size="12" font-weight="800">&gt; ۱۸۰°</text>
+          <text x="265" y="142" text-anchor="middle" fill="var(--on-surface-variant)" font-size="13" font-weight="700">مقعر (دارای زاویه فرورفته)</text>
+        </svg>`;
+      }
+      if (type === `translation_vec`) {
+        return `<svg viewBox="0 0 320 180" aria-hidden="true">
+          <line x1="20" y1="120" x2="300" y2="120" stroke="var(--outline)" stroke-width="1.5"/>
+          <line x1="160" y1="15" x2="160" y2="165" stroke="var(--outline)" stroke-width="1.5"/>
+          <circle cx="220" cy="145" r="5" fill="var(--on-surface-variant)"/>
+          <text x="228" y="152" fill="var(--on-surface-variant)" font-size="12" font-weight="700">P(3,-2)</text>
+          <line x1="220" y1="145" x2="125" y2="85" stroke="var(--primary)" stroke-width="2.5" stroke-dasharray="5 4"/>
+          <circle cx="120" cy="82" r="5.5" fill="var(--tertiary)"/>
+          <text x="112" y="74" text-anchor="end" fill="var(--tertiary)" font-size="12" font-weight="800">P'(؟)</text>
+        </svg>`;
+      }
+      if (type === `rotation_center`) {
+        return `<svg viewBox="0 0 340 150" aria-hidden="true">
+          <polygon points="75,40 130,85 75,85" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2.5"/>
+          <circle cx="170" cy="85" r="5" fill="var(--warning)"/>
+          <text x="170" y="106" text-anchor="middle" fill="var(--warning-ink)" font-size="13" font-weight="800">O (مرکز دوران)</text>
+          <path d="M 140 50 A 45 45 0 0 1 200 50" fill="none" stroke="var(--outline)" stroke-width="2" stroke-dasharray="4 3"/>
+          <polygon points="265,130 210,85 265,85" fill="var(--positive-bg)" stroke="var(--tertiary)" stroke-width="2.5"/>
+          <text x="170" y="34" text-anchor="middle" fill="var(--on-surface-variant)" font-size="12" font-weight="700">دوران ۱۸۰ درجه</text>
+        </svg>`;
+      }
+      if (type === `area_vs_congruent`) {
+        return `<svg viewBox="0 0 380 140" aria-hidden="true">
+          <rect x="35" y="25" width="76" height="76" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2.5"/>
+          <text x="73" y="68" text-anchor="middle" fill="var(--on-primary-container)" font-size="13" font-weight="800">۴ × ۴</text>
+          <text x="73" y="124" text-anchor="middle" fill="var(--on-surface-variant)" font-size="13">مساحت = ۱۶</text>
+          <rect x="175" y="45" width="152" height="38" fill="var(--warning-bg)" stroke="var(--warning)" stroke-width="2.5"/>
+          <text x="251" y="69" text-anchor="middle" fill="var(--warning-ink)" font-size="13" font-weight="800">۲ × ۸</text>
+          <text x="251" y="124" text-anchor="middle" fill="var(--on-surface-variant)" font-size="13">مساحت = ۱۶</text>
+        </svg>`;
+      }
+      if (type === `congruent_triangles`) {
+        return `<svg viewBox="0 0 380 145" aria-hidden="true">
+          <polygon points="45,115 145,115 80,35" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2.5"/>
+          <text x="38" y="126" fill="var(--on-surface)" font-size="14" font-weight="700">B (70°)</text>
+          <text x="150" y="126" fill="var(--on-surface)" font-size="14" font-weight="700">C</text>
+          <text x="80" y="26" text-anchor="middle" fill="var(--on-surface)" font-size="14" font-weight="700">A (50°)</text>
+          <text x="190" y="80" text-anchor="middle" fill="var(--primary)" font-size="22" font-weight="800">≅</text>
+          <polygon points="235,35 335,35 300,115" fill="var(--positive-bg)" stroke="var(--tertiary)" stroke-width="2.5"/>
+          <text x="225" y="28" fill="var(--on-surface)" font-size="14" font-weight="700">K</text>
+          <text x="338" y="28" fill="var(--on-surface)" font-size="14" font-weight="700">M</text>
+          <text x="300" y="134" text-anchor="middle" fill="var(--error)" font-size="14" font-weight="800">L (؟)</text>
+        </svg>`;
+      }
+      if (type === `parallelogram_diag`) {
+        return `<svg viewBox="0 0 340 145" aria-hidden="true">
+          <polygon points="85,30 275,30 235,115 45,115" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2.5"/>
+          <line x1="85" y1="30" x2="235" y2="115" stroke="var(--tertiary)" stroke-width="2.5" stroke-dasharray="6 4"/>
+          <circle cx="160" cy="72.5" r="4.5" fill="var(--warning)"/>
+          <text x="78" y="24" text-anchor="end" fill="var(--on-surface)" font-size="14" font-weight="700">A</text>
+          <text x="282" y="24" fill="var(--on-surface)" font-size="14" font-weight="700">B</text>
+          <text x="242" y="128" fill="var(--on-surface)" font-size="14" font-weight="700">C</text>
+          <text x="38" y="128" text-anchor="end" fill="var(--on-surface)" font-size="14" font-weight="700">D</text>
+        </svg>`;
+      }
+      return ``;
+    }
+
+    let appState = {
+      studentName: ``,
+      mode: `practice`, // 'practice' | 'exam'
+      currentIndex: 0,
+      lessonFilter: `all`,
+      answers: {}, // { [qId]: optionIndex }
+      flagged: {}, // { [qId]: true }
+      examSubmitted: false
+    };
+
+    function getFilteredQuestions() {
+      if (appState.lessonFilter === `all`) return QUESTIONS;
+      const lessonNum = Number(appState.lessonFilter);
+      return QUESTIONS.filter((q) => q.lesson === lessonNum);
+    }
+
+    function shouldRevealFeedback(qId) {
+      if (appState.mode === `practice`) {
+        return appState.answers[qId] !== undefined;
+      }
+      return appState.examSubmitted;
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Safe fallback if shim is absent
+      }
+    }
+
+    function renderMathInContainer(el) {
+      if (!el) return;
+      if (typeof window.renderMathInElement === `function`) {
+        window.renderMathInElement(el, {
+          delimiters: [
+            { left: `$$`, right: `$$`, display: true },
+            { left: `$`, right: `$`, display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function renderIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function renderStats() {
+      const answeredCount = Object.keys(appState.answers).length;
+      const flaggedCount = Object.keys(appState.flagged).filter((k) => appState.flagged[k]).length;
+
+      let correctCount = 0;
+      QUESTIONS.forEach((q) => {
+        if (appState.answers[q.id] === q.correct) correctCount += 1;
+      });
+
+      const elAnswered = document.getElementById(`stat-answered`);
+      if (elAnswered) elAnswered.textContent = `${toFa(answeredCount)} از ۲۰`;
+
+      const elAnsweredCap = document.getElementById(`stat-answered-cap`);
+      if (elAnsweredCap) {
+        elAnsweredCap.textContent = answeredCount === 20
+          ? `همه‌ی پرسش‌ها پاسخ داده شدند`
+          : `${toFa(20 - answeredCount)} سوال باقی مانده است`;
+      }
+
+      const progressFill = document.getElementById(`progress-meter-fill`);
+      if (progressFill) {
+        progressFill.style.width = `${Math.round((answeredCount / 20) * 100)}%`;
+      }
+
+      const canShowScore = appState.mode === `practice` || appState.examSubmitted;
+      const elScore = document.getElementById(`stat-score`);
+      const elScoreCap = document.getElementById(`stat-score-cap`);
+      const elScoreCard = document.getElementById(`stat-score-card`);
+      const scoreFill = document.getElementById(`score-meter-fill`);
+
+      if (elScore && elScoreCap && elScoreCard && scoreFill) {
+        if (!canShowScore) {
+          elScore.textContent = `در حال آزمون`;
+          elScoreCap.textContent = `نمره پس از ثبت نهایی نمایش داده می‌شود`;
+          elScoreCap.className = `stat-caption`;
+          elScoreCard.dataset.status = `info`;
+          scoreFill.style.width = `0%`;
+        } else {
+          const pct = Math.round((correctCount / 20) * 100);
+          elScore.textContent = `${toFa(correctCount)} از ۲۰ (${toFa(pct)}٪)`;
+          scoreFill.style.width = `${pct}%`;
+          if (pct >= 70) {
+            elScoreCap.textContent = `در محدوده‌ی هدف تسلط کامل`;
+            elScoreCap.className = `stat-caption is-ok`;
+            elScoreCard.dataset.status = `ok`;
+          } else if (answeredCount === 0) {
+            elScoreCap.textContent = `محدوده هدف: ۷۰٪ به بالا`;
+            elScoreCap.className = `stat-caption`;
+            elScoreCard.dataset.status = `info`;
+          } else {
+            elScoreCap.textContent = `نیاز به مرور نکات نادرست برای رسیدن به ۷۰٪`;
+            elScoreCap.className = `stat-caption is-warn`;
+            elScoreCard.dataset.status = `warn`;
+          }
+        }
+      }
+
+      const elFlagged = document.getElementById(`stat-flagged`);
+      if (elFlagged) elFlagged.textContent = `${toFa(flaggedCount)} سوال`;
+
+      const elHeaderChip = document.getElementById(`header-progress-chip`);
+      if (elHeaderChip) {
+        if (appState.examSubmitted || answeredCount === 20) {
+          elHeaderChip.textContent = `ارزشیابی تکمیل شد`;
+          elHeaderChip.dataset.status = `ok`;
+        } else if (answeredCount > 0) {
+          elHeaderChip.textContent = `${toFa(answeredCount)} از ۲۰ انجام شده`;
+          elHeaderChip.dataset.status = `info`;
+        } else {
+          elHeaderChip.textContent = `آماده شروع`;
+          elHeaderChip.dataset.status = `info`;
+        }
+      }
+
+      // Lock quick reference sheet during active exam mode
+      const guideEl = document.getElementById(`quick-guide-details`);
+      if (guideEl) {
+        if (appState.mode === `exam` && !appState.examSubmitted) {
+          guideEl.open = false;
+          guideEl.hidden = true;
+        } else {
+          guideEl.hidden = false;
+        }
+      }
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[appState.currentIndex];
+      if (!q) return;
+
+      const qNumBadge = document.getElementById(`q-number-badge`);
+      if (qNumBadge) qNumBadge.textContent = `سوال ${toFa(appState.currentIndex + 1)} از ۲۰`;
+
+      const qLessonBadge = document.getElementById(`q-lesson-badge`);
+      if (qLessonBadge) qLessonBadge.textContent = LESSONS[q.lesson];
+
+      const qMiscBadge = document.getElementById(`q-misconception-badge`);
+      if (qMiscBadge) qMiscBadge.textContent = q.misconceptionTag;
+
+      const qObj = document.getElementById(`q-objective`);
+      if (qObj) qObj.textContent = `هدف آموزشی: ${q.objective}`;
+
+      const qPrompt = document.getElementById(`q-prompt`);
+      if (qPrompt) qPrompt.textContent = q.prompt;
+
+      const flagBtn = document.getElementById(`q-flag-btn`);
+      if (flagBtn) {
+        const isFlagged = Boolean(appState.flagged[q.id]);
+        flagBtn.setAttribute(`aria-pressed`, isFlagged ? `true` : `false`);
+        const span = flagBtn.querySelector(`span`);
+        if (span) span.textContent = isFlagged ? `نشان‌گذاری شده` : `نشان‌گذاری برای مرور`;
+      }
+
+      const diagBox = document.getElementById(`q-diagram-box`);
+      const diagSvg = document.getElementById(`q-diagram-svg`);
+      const diagCap = document.getElementById(`q-diagram-caption`);
+      if (diagBox && diagSvg && diagCap) {
+        if (q.svgType) {
+          diagSvg.innerHTML = getSvgMarkup(q.svgType);
+          diagCap.textContent = q.svgCaption || ``;
+          diagBox.hidden = false;
+        } else {
+          diagSvg.innerHTML = ``;
+          diagBox.hidden = true;
+        }
+      }
+
+      const optionsWrap = document.getElementById(`q-options`);
+      const chosen = appState.answers[q.id];
+      const reveal = shouldRevealFeedback(q.id);
+
+      if (optionsWrap) {
+        optionsWrap.innerHTML = ``;
+        q.options.forEach((optText, idx) => {
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `option-btn`;
+          btn.setAttribute(`role`, `radio`);
+          btn.setAttribute(`aria-checked`, chosen === idx ? `true` : `false`);
+
+          if (reveal) {
+            if (idx === q.correct) {
+              btn.classList.add(`is-correct`);
+            } else if (chosen === idx && idx !== q.correct) {
+              btn.classList.add(`is-wrong`);
+            }
+          }
+
+          btn.onclick = function() {
+            selectOption(q.id, idx);
+          };
+
+          const letter = document.createElement(`span`);
+          letter.className = `option-letter`;
+          letter.textContent = OPTION_LABELS[idx];
+
+          const text = document.createElement(`span`);
+          text.className = `option-text`;
+          text.textContent = optText;
+
+          btn.appendChild(letter);
+          btn.appendChild(text);
+          optionsWrap.appendChild(btn);
+        });
+      }
+
+      const fbPanel = document.getElementById(`q-feedback`);
+      if (fbPanel) {
+        if (reveal) {
+          const isCorrect = chosen === q.correct;
+          fbPanel.hidden = false;
+          fbPanel.className = `feedback-panel ${isCorrect ? `is-ok` : `is-wrong`}`;
+
+          let specificMsg = ``;
+          if (chosen === undefined) {
+            specificMsg = `شما به این سوال پاسخ نداده‌اید. گزینه‌ی صحیح <strong>${OPTION_LABELS[q.correct]}</strong> است.`;
+          } else if (isCorrect) {
+            specificMsg = `آفرین! گزینه‌ی <strong>${OPTION_LABELS[q.correct]}</strong> را به درستی انتخاب کردید و از دام آموزشی این سوال عبور نمودید.`;
+          } else {
+            const trapText = q.wrongReasons && q.wrongReasons[chosen] ? q.wrongReasons[chosen] : ``;
+            specificMsg = `گزینه‌ی انتخابی شما (<strong>${OPTION_LABELS[chosen]}</strong>) نادرست است. ${trapText}`;
+          }
+
+          fbPanel.innerHTML = `
+            <div class="feedback-title">
+              <span>${isCorrect ? `پاسخ کاملاً درست است` : `بررسی بدفهمی و راهنمای حل`}</span>
+            </div>
+            <p style="margin:0;">${specificMsg}</p>
+            <div class="feedback-block">
+              <strong>راه‌حل گام‌به‌گام:</strong> ${q.explanation}
+            </div>
+            <div class="feedback-block">
+              <strong>نکته‌ی طلایی تثبیت یادگیری:</strong> ${q.takeaway}
+            </div>
+          `;
+        } else {
+          fbPanel.hidden = true;
+          fbPanel.innerHTML = ``;
+        }
+      }
+
+      const prevBtn = document.getElementById(`prev-q-btn`);
+      const nextBtn = document.getElementById(`next-q-btn`);
+      const filtered = getFilteredQuestions();
+      const posInFilter = filtered.findIndex((item) => item.id === q.id);
+
+      if (prevBtn) prevBtn.disabled = posInFilter <= 0;
+      if (nextBtn) nextBtn.disabled = posInFilter === -1 || posInFilter >= filtered.length - 1;
+
+      const cardEl = document.getElementById(`question-card`);
+      renderMathInContainer(cardEl);
+      renderIcons();
+    }
+
+    function renderMap() {
+      const grid = document.getElementById(`q-map-grid`);
+      if (!grid) return;
+      grid.innerHTML = ``;
+
+      const filtered = getFilteredQuestions();
+      const currentQ = QUESTIONS[appState.currentIndex];
+
+      filtered.forEach((q) => {
+        const dot = document.createElement(`button`);
+        dot.type = `button`;
+        dot.className = `q-dot`;
+        dot.textContent = toFa(q.id);
+        dot.setAttribute(`aria-label`, `رفتن به سوال ${toFa(q.id)}`);
+
+        if (currentQ && currentQ.id === q.id) dot.classList.add(`is-current`);
+        if (appState.flagged[q.id]) dot.classList.add(`is-flagged`);
+
+        const ans = appState.answers[q.id];
+        if (ans !== undefined) {
+          if (shouldRevealFeedback(q.id)) {
+            dot.classList.add(ans === q.correct ? `is-ok` : `is-wrong`);
+          } else {
+            dot.classList.add(`is-answered`);
+          }
+        }
+
+        dot.onclick = function() {
+          goToQuestionIndex(q.id - 1);
+        };
+        grid.appendChild(dot);
+      });
+
+      document.querySelectorAll(`.filter-pill`).forEach((pill) => {
+        pill.setAttribute(`aria-pressed`, pill.dataset.filter === appState.lessonFilter ? `true` : `false`);
+      });
+    }
+
+    function renderReport() {
+      const reportEl = document.getElementById(`report-section`);
+      if (!reportEl) return;
+
+      const answeredCount = Object.keys(appState.answers).length;
+      const showReport = appState.examSubmitted || (appState.mode === `practice` && answeredCount === 20);
+
+      if (!showReport) {
+        reportEl.classList.remove(`is-visible`);
+        return;
+      }
+
+      reportEl.classList.add(`is-visible`);
+
+      const namePart = appState.studentName.trim() ? ` — ${appState.studentName.trim()}` : ``;
+      const titleEl = document.getElementById(`report-title`);
+      if (titleEl) titleEl.textContent = `کارنامه تحلیلی فصل چهارم${namePart}`;
+
+      let totalCorrect = 0;
+      const lessonStats = {
+        1: { total: 0, correct: 0 },
+        2: { total: 0, correct: 0 },
+        3: { total: 0, correct: 0 },
+        4: { total: 0, correct: 0 }
+      };
+      const triggeredMisconceptions = [];
+
+      QUESTIONS.forEach((q) => {
+        lessonStats[q.lesson].total += 1;
+        const ans = appState.answers[q.id];
+        if (ans === q.correct) {
+          totalCorrect += 1;
+          lessonStats[q.lesson].correct += 1;
+        } else if (ans !== undefined) {
+          triggeredMisconceptions.push({
+            id: q.id,
+            tag: q.misconceptionTag,
+            takeaway: q.takeaway
+          });
+        }
+      });
+
+      const pct = Math.round((totalCorrect / 20) * 100);
+      const subEl = document.getElementById(`report-subtitle`);
+      if (subEl) {
+        let levelMsg = `نیاز به مرور و تمرین بیشتر`;
+        if (pct >= 85) levelMsg = `تسلط عالی بر اهداف فصل چهارم`;
+        else if (pct >= 70) levelMsg = `تسلط خوب و قابل قبول`;
+        else if (pct >= 50) levelMsg = `رو به پیشرفت؛ مرور بدفهمی‌ها توصیه می‌شود`;
+        subEl.textContent = `نمره شما: ${toFa(totalCorrect)} از ۲۰ (${toFa(pct)}٪) — وضعیت: ${levelMsg}`;
+      }
+
+      const breakdownGrid = document.getElementById(`lesson-breakdown-grid`);
+      if (breakdownGrid) {
+        breakdownGrid.innerHTML = ``;
+        [1, 2, 3, 4].forEach((lNum) => {
+          const st = lessonStats[lNum];
+          const lPct = Math.round((st.correct / st.total) * 100);
+          const card = document.createElement(`div`);
+          card.className = `lesson-card`;
+          const statusLabel = lPct >= 75 ? `تسلط کامل` : (lPct >= 50 ? `نیاز به تمرین` : `نیاز به مرور مجدد`);
+          const statusAttr = lPct >= 75 ? `` : (lPct >= 50 ? `warn` : `alert`);
+
+          card.innerHTML = `
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm);margin-bottom:var(--space-xs);">
+              <strong>${LESSONS[lNum]}</strong>
+              <span class="chip" ${statusAttr ? `data-status="${statusAttr}"` : ``}>${statusLabel}</span>
+            </div>
+            <div style="font-weight:800;font-size:var(--subhead-size);">${toFa(st.correct)} از ${toFa(st.total)} (${toFa(lPct)}٪)</div>
+            <div class="meter-track" aria-hidden="true">
+              <div class="meter-fill ${lPct >= 75 ? `is-mastery` : ``}" style="width:${lPct}%;"></div>
+            </div>
+          `;
+          breakdownGrid.appendChild(card);
+        });
+      }
+
+      const miscList = document.getElementById(`misconception-list`);
+      if (miscList) {
+        miscList.innerHTML = ``;
+        if (triggeredMisconceptions.length === 0 && answeredCount === 20) {
+          miscList.innerHTML = `<div class="feedback-panel is-ok" style="margin:0;">آفرین! در هیچ‌یک از بدفهمی‌های رایج فصل چهارم گرفتار نشدید.</div>`;
+        } else if (triggeredMisconceptions.length === 0) {
+          miscList.innerHTML = `<div class="feedback-panel" style="margin:0;">هنوز پاسخ نادرستی ثبت نشده است. سوالات بی‌پاسخ را تکمیل کنید تا تحلیل دقیق‌تر انجام شود.</div>`;
+        } else {
+          triggeredMisconceptions.forEach((m) => {
+            const item = document.createElement(`div`);
+            item.className = `misconception-item`;
+            item.innerHTML = `
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--space-sm);margin-bottom:var(--space-xs);">
+                <strong>سوال ${toFa(m.id)} — ${m.tag}</strong>
+                <button type="button" class="filter-pill" onclick="goToQuestionIndex(${m.id - 1})">مشاهده سوال</button>
+              </div>
+              <div>${m.takeaway}</div>
+            `;
+            miscList.appendChild(item);
+          });
+        }
+      }
+      renderMathInContainer(reportEl);
+    }
+
+    function renderAll() {
+      const nameInput = document.getElementById(`student-name-input`);
+      if (nameInput && nameInput.value !== appState.studentName) {
+        nameInput.value = appState.studentName;
+      }
+
+      const pBtn = document.getElementById(`mode-practice-btn`);
+      const eBtn = document.getElementById(`mode-exam-btn`);
+      if (pBtn) pBtn.setAttribute(`aria-pressed`, appState.mode === `practice` ? `true` : `false`);
+      if (eBtn) eBtn.setAttribute(`aria-pressed`, appState.mode === `exam` ? `true` : `false`);
+
+      renderStats();
+      renderQuestion();
+      renderMap();
+      renderReport();
+    }
+
+    /* Hoisted event handlers */
+    function handleNameChange(val) {
+      appState.studentName = val;
+      persistState();
+    }
+
+    function setMode(nextMode) {
+      if (appState.mode === nextMode) return;
+      appState.mode = nextMode;
+      const msg = document.getElementById(`nav-inline-msg`);
+      if (msg) {
+        msg.textContent = nextMode === `practice`
+          ? `حالت تمرینی فعال شد: بازخورد پس از هر پاسخ نمایش داده می‌شود.`
+          : `حالت آزمون رسمی فعال شد: پس از پایان روی «ثبت و مشاهده کارنامه» کلیک کنید.`;
+      }
+      renderAll();
+      persistState();
+    }
+
+    function selectOption(qId, optIdx) {
+      if (appState.mode === `exam` && appState.examSubmitted) return;
+      appState.answers[qId] = optIdx;
+      const msg = document.getElementById(`nav-inline-msg`);
+      if (msg) msg.textContent = ``;
+      renderAll();
+      persistState();
+    }
+
+    function toggleFlagCurrent() {
+      const q = QUESTIONS[appState.currentIndex];
+      if (!q) return;
+      appState.flagged[q.id] = !appState.flagged[q.id];
+      renderAll();
+      persistState();
+    }
+
+    function goToQuestionIndex(idx) {
+      if (idx < 0 || idx >= QUESTIONS.length) return;
+      appState.currentIndex = idx;
+      renderAll();
+      persistState();
+    }
+
+    function prevQuestion() {
+      const filtered = getFilteredQuestions();
+      const q = QUESTIONS[appState.currentIndex];
+      const pos = filtered.findIndex((item) => item.id === q.id);
+      if (pos > 0) {
+        appState.currentIndex = filtered[pos - 1].id - 1;
+        renderAll();
+        persistState();
+      }
+    }
+
+    function nextQuestion() {
+      const filtered = getFilteredQuestions();
+      const q = QUESTIONS[appState.currentIndex];
+      const pos = filtered.findIndex((item) => item.id === q.id);
+      if (pos >= 0 && pos < filtered.length - 1) {
+        appState.currentIndex = filtered[pos + 1].id - 1;
+        renderAll();
+        persistState();
+      }
+    }
+
+    function setLessonFilter(filterVal) {
+      appState.lessonFilter = filterVal;
+      const filtered = getFilteredQuestions();
+      if (filtered.length > 0 && !filtered.some((item) => item.id === QUESTIONS[appState.currentIndex].id)) {
+        appState.currentIndex = filtered[0].id - 1;
+      }
+      renderAll();
+      persistState();
+    }
+
+    function jumpToNextUnanswered() {
+      const firstUnanswered = QUESTIONS.find((q) => appState.answers[q.id] === undefined);
+      const msg = document.getElementById(`nav-inline-msg`);
+      if (firstUnanswered) {
+        appState.lessonFilter = `all`;
+        appState.currentIndex = firstUnanswered.id - 1;
+        if (msg) msg.textContent = ``;
+        renderAll();
+        persistState();
+      } else if (msg) {
+        msg.textContent = `آفرین! به همه‌ی ۲۰ سوال پاسخ داده‌اید.`;
+      }
+    }
+
+    function finishExam() {
+      appState.examSubmitted = true;
+      const msg = document.getElementById(`nav-inline-msg`);
+      if (msg) msg.textContent = `کارنامه تحلیلی در پایین صفحه آماده شد.`;
+      renderAll();
+      persistState();
+      const reportEl = document.getElementById(`report-section`);
+      if (reportEl) reportEl.scrollIntoView({ behavior: `smooth`, block: `start` });
+    }
+
+    function jumpToFirstMistake() {
+      const mistake = QUESTIONS.find((q) => appState.answers[q.id] !== undefined && appState.answers[q.id] !== q.correct);
+      if (mistake) {
+        appState.lessonFilter = `all`;
+        appState.currentIndex = mistake.id - 1;
+        renderAll();
+        const cardEl = document.getElementById(`question-card`);
+        if (cardEl) cardEl.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function resetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.remove(`btn-quiet`);
+        btn.classList.add(`btn-danger-soft`);
+        btn.textContent = `برای شروع مجدد دوباره کلیک کنید`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.classList.remove(`btn-danger-soft`);
+            btn.classList.add(`btn-quiet`);
+            btn.textContent = `شروع مجدد`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.classList.remove(`btn-danger-soft`);
+      btn.classList.add(`btn-quiet`);
+      btn.textContent = `شروع مجدد`;
+
+      appState = {
+        studentName: appState.studentName,
+        mode: appState.mode,
+        currentIndex: 0,
+        lessonFilter: `all`,
+        answers: {},
+        flagged: {},
+        examSubmitted: false
+      };
+      const msg = document.getElementById(`nav-inline-msg`);
+      if (msg) msg.textContent = `آزمون از نو آماده شد.`;
+      renderAll();
+      persistState();
+    }
+
+    function exportReport() {
+      let correct = 0;
+      const lines = [
+        `کارنامه آزمون فصل چهارم ریاضی هفتم (هندسه و استدلال)`,
+        `کانال ریاضی افزار (@RiaziAfzar) | طراح: خانم مصطفایی`,
+        `نام دانش‌آموز: ${appState.studentName.trim() || `ثبت نشده`}`,
+        `--------------------------------------------------`
+      ];
+      QUESTIONS.forEach((q) => {
+        const ans = appState.answers[q.id];
+        const isOk = ans === q.correct;
+        if (isOk) correct += 1;
+        const ansLabel = ans !== undefined ? OPTION_LABELS[ans] : `بی‌پاسخ`;
+        lines.push(`سوال ${q.id} (${LESSONS[q.lesson]}): انتخاب ${ansLabel} | صحیح ${OPTION_LABELS[q.correct]} -> ${isOk ? `درست` : `نادرست`}`);
+      });
+      lines.push(`--------------------------------------------------`);
+      lines.push(`نمره نهایی: ${correct} از 20 (${Math.round((correct / 20) * 100)}%)`);
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+          window.notebookAppApi.triggerFileDownload({
+            content: lines.join(`\n`),
+            contentType: `text/plain`,
+            encoding: `UTF-8`,
+            filename: `karnameh-riazi7-fasl4.txt`
+          });
+        }
+      } catch (err) {
+        // Fallback no-op
+      }
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              studentName: typeof saved.studentName === `string` ? saved.studentName : ``,
+              mode: saved.mode === `exam` ? `exam` : `practice`,
+              currentIndex: Number.isInteger(saved.currentIndex) && saved.currentIndex >= 0 && saved.currentIndex < 20 ? saved.currentIndex : 0,
+              lessonFilter: [`all`, `1`, `2`, `3`, `4`].includes(saved.lessonFilter) ? saved.lessonFilter : `all`,
+              answers: saved.answers && typeof saved.answers === `object` ? saved.answers : {},
+              flagged: saved.flagged && typeof saved.flagged === `object` ? saved.flagged : {},
+              examSubmitted: Boolean(saved.examSubmitted)
+            };
+          }
+        }
+      } catch (err) {
+        // Start clean
+      }
+
+      renderAll();
+
+      // Re-run KaTeX/Lucide once deferred scripts finish loading
+      window.addEventListener(`load`, function() {
+        renderMathInContainer(document.body);
+        renderIcons();
+      });
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (err) {
+        // Safe fallback
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
