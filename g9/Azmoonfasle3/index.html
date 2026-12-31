@@ -1,0 +1,2372 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="vitals">
+  <title>آزمون جامع فصل سوم ریاضی نهم — استدلال و هندسه | ریاضی افزار</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Vitals palette & surface tokens (adapted for 8th/9th grade cognitive calm) */
+      --background: #f1f7f8;
+      --surface-container-low: #ffffff;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
+
+      /* Text */
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+
+      /* Rules */
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+
+      /* Accents */
+      --primary: #0f7c8a;
+      --on-primary: #ffffff;
+      --primary-hover: #0b6470;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --data-4: #5c5fb0;
+      --data-context: #b8c7ca;
+
+      /* 2. User-requested font: B Nazanin first, crisp Persian Google Fonts fallback */
+      --font-headline: 'B Nazanin', 'BNazanin', 'Vazirmatn', 'Noto Naskh Arabic', Tahoma, sans-serif;
+      --font-body: 'B Nazanin', 'BNazanin', 'Vazirmatn', 'Noto Naskh Arabic', Tahoma, sans-serif;
+      --font-label: 'B Nazanin', 'BNazanin', 'Vazirmatn', 'Noto Naskh Arabic', Tahoma, sans-serif;
+
+      /* Shape & Vitals effects */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+
+      /* 3. Shared tokens */
+      --positive: #2e7d4f;
+      --positive-container: #e4f3ea;
+      --on-positive-container: #16492c;
+      --warning: #b86e00;
+      --warning-container: #fdf3e1;
+      --on-warning-container: #6b3f00;
+      --error-container: #fceceb;
+      --on-error-container: #861b15;
+      --focus: var(--primary);
+
+      /* Type scale tailored for B Nazanin legibility in 8th/9th grade */
+      --display-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.375rem);
+      --headline-size: clamp(1.3125rem, 1.15rem + 0.6vw, 1.625rem);
+      --subhead-size: clamp(1.125rem, 1.04rem + 0.35vw, 1.3125rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --label-size: clamp(0.875rem, 0.84rem + 0.15vw, 0.96875rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-shell {
+      border-top: var(--top-bar);
+      min-height: 100vh;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Header Block */
+    .hero-header {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg) var(--space-xl);
+      box-shadow: var(--card-lift);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .hero-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .chip {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--positive-container);
+      color: var(--secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      line-height: 1.5;
+    }
+    .chip[data-status="info"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip[data-status="warn"] {
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+    }
+    .chip[data-status="alert"] {
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.3;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .lede {
+      font-size: var(--subhead-size);
+      line-height: 1.7;
+      color: var(--on-surface-variant);
+      max-width: 70ch;
+      margin: 0;
+    }
+
+    .brand-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--card-border);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .brand-credits {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .brand-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-weight: 700;
+      color: var(--on-primary-container);
+      background: var(--primary-container);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+    }
+
+    /* Telemetry Status Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .status-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-inline-start: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .status-card[data-status="ok"] { border-inline-start-color: var(--tertiary); }
+    .status-card[data-status="warn"] { border-inline-start-color: var(--warning); }
+    .status-card[data-status="alert"] { border-inline-start-color: var(--error); }
+
+    .kpi-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .kpi-value {
+      font-size: clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem);
+      font-weight: 700;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.35;
+    }
+
+    .kpi-caption {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .kpi-caption.is-ok { color: var(--secondary); font-weight: 700; }
+    .kpi-caption.is-warn { color: var(--on-warning-container); font-weight: 700; }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .progress-fill.is-ok { background: var(--tertiary); }
+
+    /* Mode & Filter Controls Toolbar */
+    .controls-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .controls-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .control-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .segmented-control {
+      display: inline-flex;
+      flex-wrap: wrap;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 3px;
+      gap: 4px;
+    }
+
+    .seg-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: 0;
+      border-radius: calc(var(--rounded) - 2px);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .seg-btn:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .seg-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-lg);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .btn-danger-outline {
+      background: var(--surface-container-low);
+      color: var(--error);
+      border-color: var(--outline);
+    }
+    .btn-danger-outline:hover:not(:disabled) {
+      background: var(--error-container);
+      border-color: var(--error);
+    }
+    .btn-danger-armed {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--card-border);
+    }
+
+    .filter-pill {
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .filter-pill:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .filter-pill[aria-pressed="true"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+
+    /* 24-Question Navigator Map */
+    .nav-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .q-dot {
+      min-height: 44px;
+      min-width: 44px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .q-dot:hover {
+      background: var(--surface-container);
+    }
+    .q-dot.is-current {
+      box-shadow: 0 0 0 3px var(--primary);
+      border-color: var(--primary);
+      font-weight: 700;
+    }
+    .q-dot.is-correct {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+      border-color: var(--tertiary);
+    }
+    .q-dot.is-wrong {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      border-color: var(--error);
+    }
+    .q-dot.is-recorded {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+    .q-dot.is-dimmed {
+      opacity: 0.35;
+    }
+
+    /* Active Question Stage */
+    .question-stage {
+      container-type: inline-size;
+    }
+
+    .question-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-inline-start: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg) var(--space-xl);
+      box-shadow: var(--card-lift);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .question-card[data-state="correct"] { border-inline-start-color: var(--tertiary); }
+    .question-card[data-state="wrong"] { border-inline-start-color: var(--error); }
+
+    .question-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--card-border);
+    }
+
+    .question-number {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .question-body-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    @container (min-width: 720px) {
+      .question-body-grid.has-figure {
+        grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.9fr);
+      }
+    }
+
+    .question-stem {
+      font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.28rem);
+      font-weight: 700;
+      line-height: 1.85;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .figure-box {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .figure-box svg {
+      width: 100%;
+      max-width: 300px;
+      height: auto;
+      display: block;
+    }
+    .figure-caption {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-align: center;
+      margin: 0;
+    }
+
+    /* Options List */
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-sm);
+    }
+
+    @container (min-width: 720px) {
+      .options-grid.two-col {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .option-btn {
+      width: 100%;
+      min-height: 54px;
+      text-align: right;
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      line-height: 1.75;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+    .option-btn:disabled {
+      cursor: default;
+    }
+    .option-btn.is-selected {
+      background: var(--primary-container);
+      box-shadow: 0 0 0 2px var(--primary);
+      border-color: var(--primary);
+    }
+    .option-btn.is-correct-reveal {
+      background: var(--positive-container);
+      box-shadow: 0 0 0 2px var(--tertiary);
+      border-color: var(--tertiary);
+      color: var(--on-positive-container);
+    }
+    .option-btn.is-wrong-reveal {
+      background: var(--error-container);
+      box-shadow: 0 0 0 2px var(--error);
+      border-color: var(--error);
+      color: var(--on-error-container);
+    }
+
+    .option-letter {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: var(--label-size);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+    .option-btn.is-selected .option-letter {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .option-btn.is-correct-reveal .option-letter {
+      background: var(--tertiary);
+      border-color: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .option-btn.is-wrong-reveal .option-letter {
+      background: var(--error);
+      border-color: var(--error);
+      color: var(--on-error);
+    }
+
+    .option-text {
+      flex: 1;
+    }
+
+    /* Diagnostic Feedback Callout */
+    .feedback-panel {
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      border-inline-start: var(--status-bar-width) solid var(--primary);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      animation: fadeSlideIn var(--dur-short) var(--ease-out);
+    }
+    .feedback-panel.is-correct {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+      border-inline-start-color: var(--tertiary);
+    }
+    .feedback-panel.is-wrong {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      border-inline-start-color: var(--error);
+    }
+
+    .feedback-title {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .feedback-block {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      color: var(--on-surface);
+      border: var(--card-border);
+      font-size: var(--body-size);
+      line-height: 1.8;
+    }
+    .feedback-block strong {
+      color: var(--primary);
+    }
+    .feedback-panel.is-wrong .feedback-block.is-trap strong {
+      color: var(--error);
+    }
+    .feedback-panel.is-correct .feedback-block.is-rule strong {
+      color: var(--secondary);
+    }
+
+    .question-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--card-border);
+    }
+
+    .status-banner {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+      font-size: var(--label-size);
+      font-weight: 700;
+      display: none;
+    }
+    .status-banner.is-visible {
+      display: block;
+    }
+
+    /* Mastery & Misconceptions Section */
+    .section-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg) var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .section-title {
+      font-size: var(--headline-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .section-subtitle {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .mastery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .lesson-tile {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .lesson-tile-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      font-weight: 700;
+      font-size: var(--label-size);
+    }
+
+    .stacked-bar {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      display: flex;
+    }
+    .bar-seg-ok { background: var(--tertiary); height: 100%; transition: width var(--dur-short) var(--ease-out); }
+    .bar-seg-bad { background: var(--error); height: 100%; transition: width var(--dur-short) var(--ease-out); }
+
+    /* Review Ledger */
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .review-item {
+      background: var(--background);
+      border: var(--card-border);
+      border-inline-start: var(--status-bar-width) solid var(--warning);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .review-item.is-ok {
+      border-inline-start-color: var(--tertiary);
+    }
+    .review-item-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-weight: 700;
+    }
+
+    .empty-state {
+      background: var(--background);
+      border: 1px dashed var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      color: var(--on-surface-variant);
+      text-align: center;
+    }
+
+    /* Math BiDi helpers */
+    .math-inline {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-weight: 700;
+      padding: 0 3px;
+    }
+    .katex {
+      font-size: 0.98em;
+      direction: ltr;
+    }
+
+    /* Footer */
+    .page-footer {
+      text-align: center;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      padding: var(--space-md) 0 var(--space-xl);
+      border-top: var(--card-border);
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-sm); gap: var(--space-md); }
+      .hero-header, .question-card, .section-card { padding: var(--space-md); }
+      .controls-panel { padding: var(--space-md); }
+      .question-footer { flex-direction: column; align-items: stretch; }
+      .question-footer .action-row { justify-content: space-between; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <main class="page-grid">
+
+      <!-- Header -->
+      <header class="hero-header">
+        <div class="hero-top-row">
+          <div class="chip-group">
+            <span class="chip" data-status="info">ریاضی پایه نهم • فصل سوم</span>
+            <span class="chip">پوشش کامل ۵ درس و بدفهمی‌های رایج</span>
+            <span class="chip" data-status="warn">۲۴ سؤال چهارگزینه‌ای با بازخورد فوری</span>
+          </div>
+        </div>
+        <h1 class="title">آزمون جامع و تشخیصی: استدلال و اثبات در هندسه</h1>
+        <p class="lede">
+          این آزمون تعاملی برای تثبیت مفاهیم فصل سوم ریاضی نهم و شناسایی خطاهای رایج هندسی طراحی شده است. در هر سؤال فقط یک گزینه درست است و بلافاصله پس از انتخاب، تحلیل دقیق علمی و دام آموزشی گزینه‌ها را می‌بینید.
+        </p>
+        <div class="brand-bar">
+          <div class="brand-credits">
+            <span class="brand-tag">طراح: خانم مصطفایی</span>
+            <span class="brand-tag">کانال ریاضی افزار • <bdi dir="ltr">@RiaziAfzar</bdi></span>
+          </div>
+          <span>پیشنهاد مطالعه: رنگ‌های آرام و اندازه قلم متناسب با تمرکز دانش‌آموزان تنظیم شده است</span>
+        </div>
+      </header>
+
+      <!-- Live Telemetry Cards -->
+      <section class="kpi-grid" aria-label="خلاصه وضعیت آزمون">
+        <article class="status-card" id="card-progress">
+          <span class="kpi-label">پیشرفت پاسخ‌گویی</span>
+          <div class="kpi-value" id="kpi-progress-val">۰ از ۲۴</div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="progress-bar" style="width: 0%;"></div>
+          </div>
+          <p class="kpi-caption" id="kpi-progress-cap">برای شروع، یکی از گزینه‌های سؤال اول را انتخاب کنید.</p>
+        </article>
+
+        <article class="status-card" id="card-score" data-status="ok">
+          <span class="kpi-label">عملکرد و دقت علمی</span>
+          <div class="kpi-value" id="kpi-score-val">—</div>
+          <p class="kpi-caption is-ok" id="kpi-score-cap">پس از پاسخ‌گویی به سؤالات، درصد دقت شما نمایش داده می‌شود.</p>
+        </article>
+
+        <article class="status-card" id="card-traps" data-status="warn">
+          <span class="kpi-label">بدفهمی‌های شناسایی‌شده</span>
+          <div class="kpi-value" id="kpi-traps-val">۰ مورد</div>
+          <p class="kpi-caption" id="kpi-traps-cap">گزینه‌های دارای خطای رایج برای مرور ثبت می‌شوند.</p>
+        </article>
+
+        <article class="status-card" id="card-mode">
+          <span class="kpi-label">درس فعال کنونی</span>
+          <div class="kpi-value" id="kpi-lesson-val">درس ۱</div>
+          <p class="kpi-caption" id="kpi-lesson-cap">استدلال و مثال نقض</p>
+        </article>
+      </section>
+
+      <!-- Mode, Lesson Filter & 24-Question Map -->
+      <section class="controls-panel" aria-label="تنظیمات و نقشه سؤالات">
+        <div class="controls-top">
+          <div class="control-group">
+            <span class="control-label">حالت برگزاری آزمون:</span>
+            <div class="segmented-control" role="group" aria-label="انتخاب حالت آزمون">
+              <button type="button" class="seg-btn" id="mode-learn-btn" aria-pressed="true" onclick="setMode('learn')">
+                حالت آموزشی (بازخورد فوری)
+              </button>
+              <button type="button" class="seg-btn" id="mode-exam-btn" aria-pressed="false" onclick="setMode('exam')">
+                حالت امتحانی (تصحیح در پایان)
+              </button>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button type="button" class="btn btn-primary" id="finish-exam-btn" onclick="submitExam()" style="display: none;">
+              ثبت نهایی و دریافت کارنامه
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="exportReport()">
+              دانلود گزارش عملکرد
+            </button>
+            <button type="button" class="btn btn-danger-outline" id="reset-btn" onclick="handleReset(this)">
+              شروع مجدد آزمون
+            </button>
+          </div>
+        </div>
+
+        <div class="status-banner" id="mode-notice" role="status"></div>
+
+        <div class="filter-pills" role="group" aria-label="فیلتر بر اساس درس">
+          <button type="button" class="filter-pill" data-filter="all" aria-pressed="true" onclick="setFilter('all')">همه سؤالات (۲۴)</button>
+          <button type="button" class="filter-pill" data-filter="1" aria-pressed="false" onclick="setFilter('1')">درس ۱: استدلال (۵)</button>
+          <button type="button" class="filter-pill" data-filter="2" aria-pressed="false" onclick="setFilter('2')">درس ۲: اثبات در هندسه (۵)</button>
+          <button type="button" class="filter-pill" data-filter="3" aria-pressed="false" onclick="setFilter('3')">درس ۳: هم‌نهشتی مثلث‌ها (۵)</button>
+          <button type="button" class="filter-pill" data-filter="4" aria-pressed="false" onclick="setFilter('4')">درس ۴: حل مسئله (۴)</button>
+          <button type="button" class="filter-pill" data-filter="5" aria-pressed="false" onclick="setFilter('5')">درس ۵: شکل‌های متشابه (۵)</button>
+          <button type="button" class="filter-pill" data-filter="wrong" aria-pressed="false" onclick="setFilter('wrong')">نیازمند مرور</button>
+        </div>
+
+        <div class="nav-strip" id="nav-strip" aria-label="دسترسی سریع به ۲۴ سؤال"></div>
+      </section>
+
+      <!-- Active Question Card -->
+      <section class="question-stage" aria-live="polite">
+        <article class="question-card" id="question-card">
+          <!-- Populated dynamically by renderQuestion() -->
+        </article>
+      </section>
+
+      <!-- Mastery Breakdown by 5 Lessons -->
+      <section class="section-card" aria-label="تسلط به تفکیک ۵ درس فصل سوم">
+        <div>
+          <h2 class="section-title">کارنامه موضوعی ۵ درس فصل سوم</h2>
+          <p class="section-subtitle">روی هر درس کلیک کنید تا سؤالات همان درس را تمرین کنید.</p>
+        </div>
+        <div class="mastery-grid" id="mastery-grid"></div>
+      </section>
+
+      <!-- Misconception & Key Takeaways Review Ledger -->
+      <section class="section-card" aria-label="دفترچه مرور بدفهمی‌ها و نکات ثبت‌شده">
+        <div class="hero-top-row">
+          <div>
+            <h2 class="section-title">دفترچه مرور بدفهمی‌ها و نکات کلیدی</h2>
+            <p class="section-subtitle">سؤالاتی که در آن‌ها دچار خطای رایج شده‌اید یا پاسخ داده‌اید برای مرور هدفمند اینجا جمع‌آوری می‌شوند.</p>
+          </div>
+          <div class="segmented-control" role="group" aria-label="فیلتر دفترچه مرور">
+            <button type="button" class="seg-btn" id="ledger-traps-btn" aria-pressed="true" onclick="setLedgerView('traps')">فقط بدفهمی‌ها</button>
+            <button type="button" class="seg-btn" id="ledger-all-btn" aria-pressed="false" onclick="setLedgerView('answered')">همه پاسخ‌داده‌شده‌ها</button>
+          </div>
+        </div>
+        <div class="review-list" id="review-list"></div>
+      </section>
+
+      <footer class="page-footer">
+        فصل سوم ریاضی پایه نهم (استدلال و اثبات در هندسه) • طراحی و تدوین سؤالات: خانم مصطفایی • کانال ریاضی افزار (<bdi dir="ltr">@RiaziAfzar</bdi>)
+      </footer>
+
+    </main>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    const LESSON_TITLES = {
+      1: `درس ۱: استدلال`,
+      2: `درس ۲: آشنایی با اثبات در هندسه`,
+      3: `درس ۳: هم‌نهشتی مثلث‌ها`,
+      4: `درس ۴: حل مسئله در هندسه`,
+      5: `درس ۵: شکل‌های متشابه`
+    };
+
+    const OPTION_LETTERS = [`الف`, `ب`, `ج`, `د`];
+
+    /* 24 carefully verified questions:
+       Correct index distribution:
+       0 (الف): Q3, Q5, Q9, Q14, Q18, Q21 -> 6
+       1 (ب): Q1, Q7, Q10, Q15, Q16, Q24 -> 6
+       2 (ج): Q2, Q6, Q11, Q12, Q17, Q20 -> 6
+       3 (د): Q4, Q8, Q13, Q19, Q22, Q23 -> 6
+    */
+    const QUESTIONS = [
+      {
+        id: 1,
+        lesson: 1,
+        skill: `تفاوت استدلال با مشاهده و آزمایش`,
+        stem: `دانش‌آموزی زوایای داخلی ۱۰ مثلث مختلف را با نقاله اندازه می‌گیرد و حاصل‌جمع هر ۱۰ مثلث را ۱۸۰ درجه به دست می‌آورد؛ سپس نتیجه می‌گیرد «مجموع زوایای هر مثلثی برابر ۱۸۰ درجه است». این کار او از نظر ریاضی چه وضعیتی دارد؟`,
+        figure: ``,
+        figureCaption: ``,
+        options: [
+          `یک اثبات کامل و قطعی است، چون ۱۰ مثلث با شکل‌های متفاوت بررسی شده‌اند.`,
+          `اثبات ریاضی محسوب نمی‌شود؛ زیرا ابزار و حواس خطا دارند و آزمایش نمی‌تواند همه مثلث‌های بی‌شمار را پوشش دهد.`,
+          `اگر به جای نقاله معمولی از نقاله دیجیتال دقیق‌تر استفاده کند، استدلالش به اثبات تبدیل می‌شود.`,
+          `این کار نوعی مثال نقض به شمار می‌آید.`
+        ],
+        correct: 1,
+        optionFeedback: [
+          `تعمیم مشاهدات محدود یک خطای رایج است! حتی بررسی ۱۰۰ نمونه هم تمام حالت‌های بی‌شمار را دربر نمی‌گیرد.`,
+          `دقیقاً! در ریاضی، اندازه‌گیری و مشاهده تجربی به دلیل خطای حواس و ابزار و همچنین محدود بودن تعداد آزمایش‌ها، هرگز جایگزین اثبات منطقی نمی‌شود.`,
+          `دقت بالاترِ ابزار فقط خطای اندازه‌گیری را کم می‌کند، اما همچنان نمی‌تواند برای بی‌نهایت مثلث موجود در هندسه حکم قطعی صادر کند.`,
+          `مثال نقض مثالی است که یک ادعای کلی را رد کند؛ در حالی که این ۱۰ نمونه ادعا را تأیید کرده‌اند، نه رد.`
+        ],
+        takeaway: `برای اثبات یک حکم کلی در هندسه باید از دانسته‌های قبلی و استدلال منطقی استفاده کرد؛ رسم و اندازه‌گیری چند نمونه فقط به حدس زدن کمک می‌کند.`
+      },
+      {
+        id: 2,
+        lesson: 1,
+        skill: `مثال نقض و ارتفاع‌های مثلث`,
+        stem: `در مورد ادعای «محل برخورد ارتفاع‌های هر مثلث، همواره درون آن مثلث قرار می‌گیرد»، کدام گزینه درست است؟`,
+        figure: `obtuse_alt`,
+        figureCaption: `مثلث منفرجه‌الزاویه و امتداد ارتفاع‌ها در خارج از مثلث`,
+        options: [
+          `ادعا درست است، چون در مثلث متساوی‌الاضلاع و حاده‌الزاویه محل برخورد ارتفاع‌ها درون مثلث است.`,
+          `برای رد این ادعا باید حداقل سه نوع مثلث مختلف پیدا کنیم که ارتفاع‌هایشان بیرون قطع شوند.`,
+          `یک مثلث منفرجه‌الزاویه مثال نقض این ادعاست؛ زیرا امتداد ارتفاع‌های آن در خارج از مثلث به هم می‌رسند.`,
+          `فقط مثلث قائم‌الزاویه مثال نقض این ادعاست، چون محل برخورد ارتفاع‌هایش بیرون از مثلث است.`
+        ],
+        correct: 2,
+        optionFeedback: [
+          `تعمیم حالت خاص! درست بودن ادعا برای مثلث حاده‌الزاویه دلیل درستی آن برای «هر مثلث» نیست.`,
+          `یک بدفهمی مهم: برای رد یک حکم کلی («همواره»)، نیازی به پیدا کردن چند مثال نیست؛ تنها یک مثال نقض کافی است.`,
+          `آفرین! وقتی زاویه مثلث منفرجه (باز) باشد، دو ارتفاع آن بیرون مثلث فرود می‌آیند و محل هم‌رسی امتداد ارتفاع‌ها خارج از مثلث قرار می‌گیرد.`,
+          `دقت کن: در مثلث قائم‌الزاویه محل برخورد ارتفاع‌ها دقیقاً روی رأس زاویه قائمه است (نه بیرون مثلث)، هرچند روی ضلع محسوب می‌شود و نه داخل.`
+        ],
+        takeaway: `مثلث منفرجه‌الزاویه یک مثال نقض کلاسیک برای ادعای «محل برخورد ارتفاع‌ها همیشه داخل مثلث است» محسوب می‌شود.`
+      },
+      {
+        id: 3,
+        lesson: 1,
+        skill: `منطق مثال نقض در برابر مثال تأییدی`,
+        stem: `چرا آوردن تنها یک مثال نقض برای رد یک حکم کلی کافی است، اما آوردن صدها مثال درست برای اثبات یک حکم کلی کافی نیست؟`,
+        figure: ``,
+        figureCaption: ``,
+        options: [
+          `چون حکم کلی ادعا می‌کند ویژگی برای «همه» حالت‌ها برقرار است؛ یک استثنا «همه» را باطل می‌کند، اما صدها مثال همه حالت‌های بی‌شمار را پوشش نمی‌دهند.`,
+          `چون در ریاضی قراردادی است که حداقل ۱۰۰۰ مثال برای اثبات یک قضیه لازم است.`,
+          `چون مثال نقض فقط در اعداد کاربرد دارد و در هندسه نمی‌توان مثال نقض آورد.`,
+          `چون مثال‌های درست معمولاً با ابزار غیردقیق ساخته می‌شوند ولی مثال نقض نیازی به بررسی ندارد.`
+        ],
+        correct: 0,
+        optionFeedback: [
+          `کاملاً درست است! کلمه «همه» یا «همواره» بسیار حساس است؛ یک استثنا کل ادعا را می‌شکند، در حالی که صدها نمونه باز هم تعداد محدودی از بی‌نهایت حالت را بررسی کرده‌اند.`,
+          `هیچ تعداد ثابتی از مثال‌ها (حتی یک میلیون مثال) نمی‌تواند یک حکم کلی با بی‌نهایت حالت را اثبات کند.`,
+          `در هندسه هم مثل حساب و جبر از مثال نقض استفاده می‌کنیم (مثل مثلث منفرجه‌الزاویه برای ارتفاع‌ها یا مستطیل برای تشابه).`,
+          `حتی با دقیق‌ترین ابزارها هم بررسی چند مورد خاص اثبات ریاضی نیست و مثال نقض هم خودش نیازمند بررسی دقیق شرایط فرض و حکم است.`
+        ],
+        takeaway: `یک مثال نقض حکم کلی را به طور قطعی باطل می‌کند، اما هیچ تعدادی از مثال‌های موافق جایگزین اثبات نمی‌شود.`
+      },
+      {
+        id: 4,
+        lesson: 1,
+        skill: `شرط لازم برای یک مثال نقض معتبر`,
+        stem: `کدام عدد می‌تواند یک مثال نقض معتبر برای ادعای «همه اعدادی که بر ۳ بخش‌پذیرند، فرد هستند» باشد؟`,
+        figure: ``,
+        figureCaption: ``,
+        options: [
+          `عدد ۹، چون بر ۳ بخش‌پذیر است و فرد هم هست.`,
+          `عدد ۱۰، چون زوج است و ادعا می‌گفت عدد باید فرد باشد.`,
+          `عدد ۱۵، چون هم بر ۳ و هم بر ۵ بخش‌پذیر است.`,
+          `عدد ۱۲، چون بر ۳ بخش‌پذیر است (فرض را دارد) اما فرد نیست (حکم را نقض می‌کند).`
+        ],
+        correct: 3,
+        optionFeedback: [
+          `عدد ۹ هم فرض (بخش‌پذیری بر ۳) و هم حکم (فرد بودن) را دارد؛ پس مثال موافق است، نه نقض.`,
+          `دام رایج! عدد ۱۰ اصلاً بر ۳ بخش‌پذیر نیست؛ مثال نقض حتماً باید در «فرض» ادعا صدق کند و فقط «حکم» را نقض نماید.`,
+          `عدد ۱۵ بر ۳ بخش‌پذیر است و فرد هم هست؛ پس ادعا را رد نمی‌کند.`,
+          `عالی! عدد ۱۲ شرط اولیه (بخش‌پذیری بر ۳) را دارد ولی نتیجه مورد ادعا (فرد بودن) را ندارد؛ پس مثال نقض کاملی است.`
+        ],
+        takeaway: `هر مثال نقض معتبر باید فرض ادعا را بپذیرد و دقیقاً حکم ادعا را نقض کند.`
+      },
+      {
+        id: 5,
+        lesson: 1,
+        skill: `خطای حواس در هندسه`,
+        stem: `در شکل روبرو، دو پاره‌خط افقی و عمودی رسم شده‌اند. دانش‌آموزی با نگاه کردن می‌گوید: «پاره‌خط عمودی حتماً بلندتر است؛ چون کاملاً واضح دیده می‌شود.» اشکال این استدلال چیست؟`,
+        figure: `optical_illusion`,
+        figureCaption: `خطای دید عمودی–افقی: هر دو پاره‌خط هم‌اندازه‌اند`,
+        options: [
+          `تکیه بر مشاهده چشمی به دلیل خطای حواس انسان نمی‌تواند جایگزین استدلال ریاضی شود.`,
+          `در هندسه اصلاً نباید به شکل نگاه کرد و رسم شکل بی‌فایده است.`,
+          `در تمام شکل‌های هندسی، پاره‌خط‌های عمودی کوتاه‌تر از افقی رسم می‌شوند.`,
+          `مقایسه دو پاره‌خط فقط با پرگار ممکن است و از طریق استدلال نمی‌شود.`
+        ],
+        correct: 0,
+        optionFeedback: [
+          `دقیقاً! در خطای دید معروف عمودی–افقی، ذهن انسان پاره‌خط عمودی را بلندتر می‌بیند در حالی که هر دو هم‌طول هستند. حواس ما قابل اتکا برای اثبات نیستند.`,
+          `رسم شکل درست و دقیق به درک مسئله کمک می‌کند، اما قضاوت نهایی باید با دلیل منطقی باشد نه صرفاً چشم.`,
+          `این‌طور نیست؛ شکل‌ها بسته به مسئله رسم می‌شوند و مشکل در قضاوت چشمی است.`,
+          `برعکس، در هندسه ابزار اصلی اثبات برابری پاره‌خط‌ها استدلال و هم‌نهشتی مثلث‌هاست.`
+        ],
+        takeaway: `در هندسه هرگز بر ظاهر شکل یا خطای دید تکیه نکنید؛ همیشه به دنبال دلیل منطقی باشید.`
+      },
+      {
+        id: 6,
+        lesson: 2,
+        skill: `تشخیص فرض و حکم از صورت مسئله`,
+        stem: `در قضیه «در هر متوازی‌الاضلاع، قطرها یکدیگر را نصف می‌کنند»، فرض و حکم به ترتیب کدام‌اند؟`,
+        figure: ``,
+        figureCaption: ``,
+        options: [
+          `فرض: قطرها یکدیگر را نصف می‌کنند؛ حکم: چهارضلعی متوازی‌الاضلاع است.`,
+          `فرض: چهارضلعی یک مستطیل است؛ حکم: قطرها با هم برابرند.`,
+          `فرض: چهارضلعی $ABCD$ یک متوازی‌الاضلاع است؛ حکم: قطرهای $AC$ و $BD$ یکدیگر را نصف می‌کنند.`,
+          `فرض: اضلاع روبرو برابرند؛ حکم: زوایای متقابل به رأس برابرند.`
+        ],
+        correct: 2,
+        optionFeedback: [
+          `مراقب جابه‌جا نوشتن فرض و حکم باش! چیزی که شما نوشتی «عکس قضیه» است، نه خودِ قضیه مطرح‌شده.`,
+          `این فرض و حکم مربوط به قضیه برابری قطرهای مستطیل است، نه نصف کردن قطرهای متوازی‌الاضلاع.`,
+          `درست است! داده‌ای که درستی آن را می‌پذیریم (متوازی‌الاضلاع بودن) «فرض» و خواسته‌ای که باید ثابت کنیم (نصف شدن قطرها) «حکم» است.`,
+          `اضلاع روبرو برابرند و زوایای متقابل به رأس به این مسئله مربوط نیستند.`
+        ],
+        takeaway: `در جملات شرطی «در هر (الف)، ویژگی (ب) برقرار است»، بخش (الف) فرض و بخش (ب) حکم قضیه است.`
+      },
+      {
+        id: 7,
+        lesson: 2,
+        skill: `تفاوت فرض مسئله با حقایق ثابت‌شده قبلی`,
+        stem: `در اثبات یک قضیه هندسی، تفاوت «فرض مسئله» با «حقایق و قضایای ثابت‌شده قبلی» چیست؟`,
+        figure: ``,
+        figureCaption: ``,
+        options: [
+          `فرض فقط در درس هم‌نهشتی به کار می‌رود و قضایای قبلی فقط در درس تشابه استفاده می‌شوند.`,
+          `فرض اطلاعات اختصاصی همین مسئله است که به ما داده شده، اما حقایق قبلی قضایای عمومی‌اند (مثل مجموع زوایای مثلث ۱۸۰ درجه است) که از قبل ثابت شده‌اند.`,
+          `در اثبات می‌توانیم از حقایق قبلی استفاده کنیم، اما از فرض مسئله نباید استفاده کنیم.`,
+          `فرض همان خواسته‌ای است که باید ثابت شود و حقایق قبلی همان حکم هستند.`
+        ],
+        correct: 1,
+        optionFeedback: [
+          `در هر پنج درس فصل، هم از فرض مسئله و هم از قضایای ثابت‌شده قبلی استفاده می‌کنیم.`,
+          `آفرین! فرض داده ویژه مسئله فعلی است (مثلاً $AB=AC$ در این شکل)، ولی حقایق ثابت‌شده قبلی ابزارهای عمومی ریاضی هستند که همیشه در اختیار داریم.`,
+          `برعکس، اثبات بدون استفاده از فرض مسئله اصلاً به نتیجه نمی‌رسد؛ فرض و حقایق قبلی دو بالِ استدلال هستند.`,
+          `خواسته مسئله «حکم» نام دارد، نه فرض.`
+        ],
+        takeaway: `اثبات یک قضیه یعنی پیوند دادن «فرض مسئله» و «دانسته‌های ثابت‌شده قبلی» برای رسیدن به «حکم».`
+      },
+      {
+        id: 8,
+        lesson: 2,
+        skill: `پرهیز از استدلال دورانی`,
+        stem: `معلم از دانش‌آموزی می‌خواهد ثابت کند «در هر مستطیل، قطرها برابرند». دانش‌آموز در خط دوم راه‌حلش می‌نویسد: «چون قطرهای مستطیل با هم برابرند، پس دو مثلث هم‌نهشت می‌شوند...». خطای این دانش‌آموز چیست؟`,
+        figure: ``,
+        figureCaption: ``,
+        options: [
+          `تکیه بر اندازه‌گیری با خط‌کش به جای استفاده از نقاله.`,
+          `جابه‌جا نوشتن نام رأس‌های مستطیل در اثبات.`,
+          `رسم نکردن مثلث متساوی‌الساقین در کنار مستطیل.`,
+          `استدلال دورانی؛ یعنی استفاده از خودِ حکم مسئله به عنوان دلیل در میان روند اثبات.`
+        ],
+        correct: 3,
+        optionFeedback: [
+          `او از خط‌کش استفاده نکرده، بلکه یک خطای منطقی در زنجیره استدلال مرتکب شده است.`,
+          `نام‌گذاری رأس‌ها مشکلی نداشته؛ ایراد در استفاده از چیزی است که هنوز ثابت نشده.`,
+          `رسم مثلث متساوی‌الساقین ربطی به این خطای منطقی ندارد.`,
+          `دقیقاً! وقتی می‌خواهیم برابری قطرها (حکم) را ثابت کنیم، حق نداریم در وسط راه فرض کنیم قطرها برابرند. این خطا «استدلال دورانی» نام دارد.`
+        ],
+        takeaway: `در طول اثبات، فقط مجاز به استفاده از «فرض» و «قضایای ثابت‌شده قبلی» هستیم؛ هرگز از خودِ «حکم» استفاده نکنید.`
+      },
+      {
+        id: 9,
+        lesson: 2,
+        skill: `قضیه خطوط موازی و مورب`,
+        stem: `در شکل زیر دو خط موازی $d_1 \\parallel d_2$ توسط خط مورب $t$ قطع شده‌اند. اگر اندازه زاویه تند $\\hat{A}_1 = 55^\\circ$ باشد، اندازه زاویه باز $\\hat{B}_2$ چند درجه است و چرا؟`,
+        figure: `parallel_transversal`,
+        figureCaption: `دو خط موازی و خط مورب t`,
+        options: [
+          `$125^\\circ$؛ زیرا طبق قضیه خطوط موازی و مورب همه زوایای تند $55^\\circ$ هستند و زاویه باز مکمل زاویه تند مجاورش است ($180^\\circ - 55^\\circ$).`,
+          `$55^\\circ$؛ زیرا با قطع دو خط موازی توسط یک خط مورب، تمام ۸ زاویه ایجادشده با هم برابرند.`,
+          `$35^\\circ$؛ زیرا دو زاویه مجاور روی یک خط راست متمم یکدیگرند ($90^\\circ - 55^\\circ$).`,
+          `$145^\\circ$؛ زیرا زوایای متقابل به رأس مکمل یکدیگرند.`
+        ],
+        correct: 0,
+        optionFeedback: [
+          `بسیار عالی! در خطوط موازی و مورب، تمام زوایای تند با هم برابرند ($55^\\circ$) و هر زاویه باز با زاویه تند کنارش یک نیم‌صفحه ($180^\\circ$) می‌سازد، پس $180^\\circ - 55^\\circ = 125^\\circ$.`,
+          `دام رایج! در خطوط موازی و مورب «زوایای تند با هم» و «زوایای باز با هم» برابرند، نه هر ۸ زاویه با هم!`,
+          `دو زاویه مجاور روی یک خط راست تشکیل نیم‌صفحه می‌دهند و جمعشان $180^\\circ$ (مکمل) است، نه $90^\\circ$ (متمم).`,
+          `زوایای متقابل به رأس همواره با هم برابرند، نه مکمل! به علاوه تفریق $180 - 55$ برابر $125$ است.`
+        ],
+        takeaway: `اگر خطی دو خط موازی را قطع کند، تمام زوایای تند برابر، تمام زوایای باز برابر، و هر تند با هر باز مکمل ($180^\\circ$) است.`
+      },
+      {
+        id: 10,
+        lesson: 2,
+        skill: `زاویه خارجی مثلث`,
+        stem: `در مثلث $ABC$، اندازه زاویه داخلی $\\hat{A} = 48^\\circ$ و $\\hat{B} = 62^\\circ$ است. اندازه زاویه خارجی مجاور به رأس $C$ چند درجه است؟`,
+        figure: `exterior_angle`,
+        figureCaption: `زاویه خارجی مجاور به رأس C`,
+        options: [
+          `$70^\\circ$؛ چون مجموع زوایای مثلث ۱۸۰ درجه است.`,
+          `$110^\\circ$؛ چون هر زاویه خارجی مثلث برابر مجموع دو زاویه داخلی غیرمجاورش است ($48^\\circ + 62^\\circ$).`,
+          `$132^\\circ$؛ چون مکمل زاویه $\\hat{A}$ است.`,
+          `$14^\\circ$؛ چون تفاضل دو زاویه داخلی غیرمجاور است.`
+        ],
+        correct: 1,
+        optionFeedback: [
+          `مراقب خواسته سؤال باش! $70^\\circ$ اندازه زاویه «داخلی» $\\hat{C}$ است، اما سؤال زاویه «خارجی» مجاور به رأس $C$ را خواسته است.`,
+          `دقیقاً! زاویه داخلی $C$ می‌شود $180^\\circ - (48^\\circ + 62^\\circ) = 70^\\circ$ و زاویه خارجی مکمل آن است؛ یعنی دقیقاً $48^\\circ + 62^\\circ = 110^\\circ$.`,
+          `زاویه خارجی مجاور به رأس $C$ مکمل زاویه داخلی $\\hat{C}$ است، نه زاویه $\\hat{A}$.`,
+          `زاویه خارجی برابر «مجموع» دو زاویه داخلی غیرمجاور است، نه تفاضل آن‌ها.`
+        ],
+        takeaway: `اندازه هر زاویه خارجی مثلث برابر با مجموع اندازه‌های دو زاویه داخلی غیرمجاور آن است.`
+      },
+      {
+        id: 11,
+        lesson: 3,
+        skill: `بدفهمی قرار نگرفتن زاویه بین دو ضلع (ض‌ض‌ز)`,
+        stem: `در دو مثلث $ABC$ و $DEF$ می‌دانیم $AB = DE$، $BC = EF$ و $\\hat{A} = \\hat{D} = 50^\\circ$ است. آیا می‌توان نتیجه گرفت این دو مثلث حتماً هم‌نهشت‌اند؟`,
+        figure: `ssa_trap`,
+        figureCaption: `دو ضلع برابر و زاویه غیربین (ض‌ض‌ز)`,
+        options: [
+          `بله، دو ضلع و یک زاویه برابر دارند پس به حالت (ض‌ز‌ض) هم‌نهشت می‌شوند.`,
+          `بله، به حالت (ض‌ض‌ض) هم‌نهشت هستند.`,
+          `خیر؛ زیرا زاویه برابر ($\\hat{A}$ و $\\hat{D}$) «بین» دو ضلع برابر قرار ندارد و حالت (ض‌ض‌ز) هم‌نهشتی را تضمین نمی‌کند.`,
+          `بله، به حالت (و‌ض) هم‌نهشت هستند، چون همیشه یک ضلع مثلث از بقیه بلندتر است.`
+        ],
+        correct: 2,
+        optionFeedback: [
+          `مهم‌ترین دام درس سوم! در حالت (ض‌ز‌ض)، زاویه برابر حتماً باید بین دو ضلع برابر باشد (اینجا زاویه بین $\\hat{B}$ و $\\hat{E}$ است، نه $\\hat{A}$ و $\\hat{D}$).`,
+          `ما فقط از برابری دو جفت ضلع اطلاع داریم و ضلع سوم ($AC$ و $DF$) داده نشده است.`,
+          `آفرین! چون $\\hat{A}$ روبروی $BC$ است و بین $AB$ و $BC$ قرار نگرفته، حالت (ض‌ض‌ز) رخ داده که در مثلث‌های دلخواه لزوماً هم‌نهشتی نمی‌دهد.`,
+          `مفهوم «وتر» و حالت (و‌ض) فقط مخصوص مثلث‌های قائم‌الزاویه ($90^\\circ$) است، نه زاویه $50^\\circ$.`
+        ],
+        takeaway: `برای هم‌نهشتی به حالت (ض‌ز‌ض)، زاویه برابر باید دقیقاً بین دو ضلع برابر قرار داشته باشد.`
+      },
+      {
+        id: 12,
+        lesson: 3,
+        skill: `چرا برابری سه زاویه (ز‌ز‌ز) هم‌نهشتی نمی‌دهد؟`,
+        stem: `اگر سه زاویه از یک مثلث به ترتیب با سه زاویه از مثلث دیگر برابر باشند، چرا نمی‌توان حکم کرد که دو مثلث هم‌نهشت هستند؟`,
+        figure: ``,
+        figureCaption: ``,
+        options: [
+          `چون دو مثلث مختلف اصلاً نمی‌توانند سه زاویه برابر داشته باشند.`,
+          `چون ممکن است زوایای نظیر با هم برابر نباشند.`,
+          `چون با حفظ زوایا می‌توان اندازه اضلاع را کوچک یا بزرگ کرد؛ یعنی مثلث‌ها هم‌شکل (متشابه) می‌شوند اما نه لزوماً هم‌اندازه.`,
+          `چون در این حالت فقط مثلث‌های قائم‌الزاویه هم‌نهشت می‌شوند.`
+        ],
+        correct: 2,
+        optionFeedback: [
+          `اتفاقاً بی‌نهایت مثلث با زوایای برابر وجود دارند (مثلاً همه مثلث‌های متساوی‌الاضلاع زوایای $60^\\circ$ دارند).`,
+          `در فرض سؤال گفته شده سه زاویه به ترتیب برابرند، پس مشکل در برابری زوایا نیست.`,
+          `کاملاً درست است! دو مثلث متساوی‌الاضلاع با اضلاع ۳ و ۶ هر دو زوایای $60^\\circ$ دارند، پس شکلشان یکی است (متشابه‌اند) اما هم‌اندازه (هم‌نهشت) نیستند.`,
+          `حتی دو مثلث قائم‌الزاویه با زوایای ۳۰، ۶۰ و ۹۰ درجه هم می‌توانند اندازه‌های متفاوت و اضلاع نامساوی داشته باشند.`
+        ],
+        takeaway: `برای هم‌نهشتی مثلث‌ها وجود حداقل یک «ضلع» برابر در داده‌ها ضروری است؛ برابری ۳ زاویه فقط تشابه را نتیجه می‌دهد.`
+      },
+      {
+        id: 13,
+        lesson: 3,
+        skill: `حالت‌های خاص مثلث قائم‌الزاویه`,
+        stem: `در دو مثلث قائم‌الزاویه $ABC$ ($\\hat{B} = 90^\\circ$) و $DEF$ ($\\hat{E} = 90^\\circ$)، وترهای $AC = DF$ و زاویه‌های تند $\\hat{A} = \\hat{D}$ برابرند. این دو مثلث به کدام حالت هم‌نهشت می‌شوند؟`,
+        figure: `right_ha`,
+        figureCaption: `دو مثلث قائم‌الزاویه با وتر و زاویه حاده برابر`,
+        options: [
+          `وتر و یک ضلع (و‌ض)`,
+          `سه ضلع (ض‌ض‌ض)`,
+          `دو ضلع و زاویه بین (ض‌ز‌ض)`,
+          `وتر و یک زاویه حاده (و‌ز)`
+        ],
+        correct: 3,
+        optionFeedback: [
+          `در داده‌های مسئله هیچ ضلع غیر از وتر (مانند $AB$ یا $BC$) برابر داده نشده است.`,
+          `اندازه سه ضلع داده نشده، پس نمی‌توان از حالت (ض‌ض‌ض) استفاده کرد.`,
+          `دو ضلع برابر در فرض نداریم؛ فقط یک ضلع (وتر) و دو زاویه ($90^\\circ$ و $\\hat{A}$) داریم.`,
+          `درست است! در مثلث قائم‌الزاویه، برابری وتر ($AC = DF$) و یک زاویه تند ($\\hat{A} = \\hat{D}$) دقیقاً حالت خاص (و‌ز) است.`
+        ],
+        takeaway: `دو مثلث قائم‌الزاویه به دو حالت خاص هم‌نهشت می‌شوند: وتر و یک ضلع (و‌ض) یا وتر و یک زاویه حاده (و‌ز).`
+      },
+      {
+        id: 14,
+        lesson: 3,
+        skill: `تشخیص اجزای نظیر پس از هم‌نهشتی`,
+        stem: `ثابت کرده‌ایم $\\triangle ABC \\cong \\triangle PQR$ است. اگر $AB = 5$، $BC = 7$ و $\\hat{A} = 65^\\circ$ باشد، کدام گزینه قطعاً درست است؟`,
+        figure: ``,
+        figureCaption: ``,
+        options: [
+          `$PQ = 5$ و $\\hat{P} = 65^\\circ$؛ زیرا اجزای نظیر بر اساس ترتیب رأس‌ها در نماد هم‌نهشتی متناظرند.`,
+          `$PR = 5$ و $\\hat{Q} = 65^\\circ$.`,
+          `$QR = 5$ و $\\hat{R} = 65^\\circ$.`,
+          `تا اندازه ضلع $AC$ را ندانیم، نمی‌توانیم اندازه هیچ ضلعی از مثلث $PQR$ را بفهمیم.`
+        ],
+        correct: 0,
+        optionFeedback: [
+          `عالی! در نوشتن $\\triangle ABC \\cong \\triangle PQR$، رأس اول ($A$) نظیر رأس اول ($P$)، و ضلع $AB$ نظیر ضلع $PQ$ است.`,
+          `اشتباه در تشخیص اجزای نظیر! $A$ با $P$ و $B$ با $Q$ متناظر است؛ بنابراین ضلع نظیر $AB$ برابر $PQ$ است، نه $PR$.`,
+          `ضلع $QR$ نظیر ضلع $BC = 7$ است و زاویه $\\hat{R}$ نظیر $\\hat{C}$ است.`,
+          `به محض اثبات هم‌نهشتی دو مثلث، تک‌تک اضلاع نظیر و زوایای نظیر شناخته شده به دست می‌آیند.`
+        ],
+        takeaway: `در نماد هم‌نهشتی، ترتیب حروف نام مثلث‌ها نشانه تناظر دقیق رأس‌ها، اضلاع و زوایای نظیر است.`
+      },
+      {
+        id: 15,
+        lesson: 3,
+        skill: `قضیه عمودمنصف پاره‌خط`,
+        stem: `می‌خواهیم ثابت کنیم هر نقطه $P$ روی عمودمنصف پاره‌خط $AB$ از دو سر آن به یک فاصله است ($PA = PB$). نقطه $H$ وسط $AB$ و $PH \\perp AB$ است. دو مثلث $AHP$ و $BHP$ به کدام حالت هم‌نهشت می‌شوند؟`,
+        figure: `perp_bisector`,
+        figureCaption: `نقطه P روی عمودمنصف پاره‌خط AB`,
+        options: [
+          `وتر و یک ضلع (و‌ض)؛ چون می‌دانیم $PA = PB$ و $PH$ ضلع مشترک است.`,
+          `دو ضلع و زاویه بین (ض‌ز‌ض)؛ با $AH = BH$ (عمودمنصف)، $PH = PH$ (ضلع مشترک) و $\\hat{H}_1 = \\hat{H}_2 = 90^\\circ$.`,
+          `سه ضلع (ض‌ض‌ض)؛ چون $AH = BH$، $PH = PH$ و $PA = PB$.`,
+          `دو زاویه و ضلع بین (ز‌ض‌ز)؛ چون می‌دانیم $\\hat{A} = \\hat{B}$.`
+        ],
+        correct: 1,
+        optionFeedback: [
+          `مراقب استدلال دورانی باش! $PA = PB$ حکم مسئله است و هنوز ثابت نشده؛ پس نمی‌توانی در اثبات از تساوی وترها استفاده کنی!`,
+          `بسیار دقیق! ضلع‌های $AH = BH$ و ضلع مشترک $PH$ همراه با زاویه $90^\\circ$ که دقیقاً بین آن‌هاست، حالت (ض‌ز‌ض) را می‌سازند و سپس $PA = PB$ نتیجه می‌شود.`,
+          `این هم دچار استدلال دورانی است، زیرا تساوی $PA = PB$ چیزی است که تازه قرار است از اجزای نظیر نتیجه بگیریم.`,
+          `در متن مسئله تساوی $\\hat{A} = \\hat{B}$ داده نشده؛ این هم خودش نتیجه هم‌نهشتی است.`
+        ],
+        takeaway: `برای اثبات قضیه عمودمنصف از حالت (ض‌ز‌ض) استفاده می‌کنیم تا از استدلال دورانی پرهیز شود.`
+      },
+      {
+        id: 16,
+        lesson: 4,
+        skill: `خطای رسم حالت خاص در حل مسئله`,
+        stem: `مسئله می‌گوید: «در مثلث دلخواه $ABC$، میانه‌ها را رسم کنید...». دانش‌آموزی برای شروع حل، یک مثلث متساوی‌الاضلاع رسم می‌کند. چرا این کار اشکال دارد؟`,
+        figure: ``,
+        figureCaption: ``,
+        options: [
+          `چون در مثلث متساوی‌الاضلاع نمی‌توان میانه رسم کرد.`,
+          `چون رسم شکل خاص، فرض‌های اضافی (مثل برابری همه اضلاع و زوایای $60^\\circ$) را به ذهن تحمیل می‌کند که در مسئله وجود ندارد.`,
+          `چون به جای مثلث متساوی‌الاضلاع حتماً باید مثلث قائم‌الزاویه رسم کرد.`,
+          `چون مساحت مثلث متساوی‌الاضلاع همیشه عدد صحیح نمی‌شود.`
+        ],
+        correct: 1,
+        optionFeedback: [
+          `میانه در هر مثلثی قابل رسم است؛ ایراد جای دیگری است.`,
+          `کاملاً درست! اگر شکل را متساوی‌الاضلاع بکشید، ممکن است ویژگی‌هایی را درست فرض کنید (مثل هم‌اندازه بودن سه میانه) که برای مثلث دلخواه برقرار نیستند.`,
+          `مثلث قائم‌الزاویه هم خودش یک حالت خاص است و برای مثلث «دلخواه» نباید زاویه ۹۰ درجه رسم کرد.`,
+          `بحث مسئله استدلال هندسی و رسم شکل صحیح است، نه مقدار عددی مساحت.`
+        ],
+        takeaway: `هنگام حل مسئله درباره «مثلث دلخواه» یا «چهارضلعی دلخواه»، شکلی نامتقارن و عمومی بکشید تا فرض اضافه نسازید.`
+      },
+      {
+        id: 17,
+        lesson: 4,
+        skill: `گام اصلی اثبات برابری پاره‌خط‌ها`,
+        stem: `در حل مسائل هندسه نهم، اصلی‌ترین و معتبرترین روش برای اثبات برابری دو پاره‌خط یا دو زاویه چیست؟`,
+        figure: ``,
+        figureCaption: ``,
+        options: [
+          `اندازه‌گیری دقیق طول پاره‌خط‌ها با خط‌کش مدرج.`,
+          `بررسی چشمی و مقایسه ظاهری در شکل رسم‌شده.`,
+          `یافتن دو مثلث شامل آن پاره‌خط‌ها (یا زوایا) و اثبات هم‌نهشتی آن‌ها برای نتیجه‌گیری از اجزای نظیر.`,
+          `اضافه کردن یک فرض جدید به صورت مسئله تا برابری آن‌ها راحت‌تر شود.`
+        ],
+        correct: 2,
+        optionFeedback: [
+          `اندازه‌گیری با خط‌کش تنها برای یک شکل خاص است و اثبات ریاضی به حساب نمی‌آید.`,
+          `ظاهر شکل می‌تواند فریبنده باشد و خطای حواس ایجاد کند.`,
+          `دقیقاً! مثلث‌های هم‌نهشت پل اصلی رسیدن به تساوی پاره‌خط‌ها و زوایا در هندسه نهم هستند.`,
+          `دست‌کاری فرض مسئله از خطاهای رایج است و راه‌حل را از نظر علمی باطل می‌کند.`
+        ],
+        takeaway: `وقتی خواستند $MN = KL$ یا $\\hat{X} = \\hat{Y}$ را ثابت کنید، بگردید دو مثلث پیدا کنید که این‌ها اجزای نظیرشان باشند.`
+      },
+      {
+        id: 18,
+        lesson: 4,
+        skill: `اثبات برابری اضلاع روبروی متوازی‌الاضلاع`,
+        stem: `در متوازی‌الاضلاع $ABCD$، قطر $AC$ را رسم می‌کنیم تا دو مثلث $ABC$ و $ADC$ ایجاد شوند. برای اثبات برابری اضلاع روبرو ($AB = CD$ و $AD = BC$)، این دو مثلث چگونه هم‌نهشت می‌شوند؟`,
+        figure: `parallelogram_diag`,
+        figureCaption: `متوازی‌الاضلاع ABCD و قطر مشترک AC`,
+        options: [
+          `به حالت (ز‌ض‌ز)؛ زیرا $AC$ ضلع مشترک است و به علت موازی بودن اضلاع، زوایای متقاطع با مورب $AC$ برابرند ($\\hat{A}_1 = \\hat{C}_1$ و $\\hat{A}_2 = \\hat{C}_2$).`,
+          `به حالت (ض‌ض‌ض)؛ چون می‌دانیم $AB = CD$ و $AD = BC$ و $AC$ مشترک است.`,
+          `به حالت (و‌ض)؛ چون زاویه‌های $\\hat{B}$ و $\\hat{D}$ قائمه هستند.`,
+          `به حالت (ز‌ز‌ز)؛ چون زوایای روبروی متوازی‌الاضلاع مکمل یکدیگرند.`
+        ],
+        correct: 0,
+        optionFeedback: [
+          `آفرین! از تعریف متوازی‌الاضلاع ($AB \\parallel CD$ و $AD \\parallel BC$) و قضیه خطوط موازی و مورب $AC$، دو جفت زاویه برابر در دو سرِ ضلع مشترک $AC$ می‌سازیم و به حالت (ز‌ض‌ز) هم‌نهشتی را ثابت می‌کنیم.`,
+          `استدلال دورانی! برابری اضلاع روبرو ($AB = CD$) دقیقاً همان حکمی است که باید ثابتش کنیم.`,
+          `متوازی‌الاضلاع دلخواه لزوماً زاویه $90^\\circ$ ندارد؛ فقط مستطیل این فرض خاص را دارد.`,
+          `دو خطا با هم: اولاً (ز‌ز‌ز) حالت هم‌نهشتی نیست؛ ثانیاً زوایای روبروی متوازی‌الاضلاع برابرند نه مکمل.`
+        ],
+        takeaway: `با رسم یک قطر در متوازی‌الاضلاع و استفاده از زوایای خطوط موازی و مورب، دو مثلث به حالت (ز‌ض‌ز) هم‌نهشت می‌شوند.`
+      },
+      {
+        id: 19,
+        lesson: 4,
+        skill: `فاصله دو وتر مساوی از مرکز دایره`,
+        stem: `در دایره‌ای به مرکز $O$، دو وتر مساوی $AB = CD$ داریم و از مرکز $O$ عمودهای $OH \\perp AB$ و $OK \\perp CD$ را رسم کرده‌ایم (که وترها را نصف می‌کنند). برای اثبات $OH = OK$، دو مثلث قائم‌الزاویه $OAH$ و $OCK$ به کدام حالت هم‌نهشت می‌شوند؟`,
+        figure: `circle_chords`,
+        figureCaption: `دو وتر مساوی AB و CD در دایره به مرکز O`,
+        options: [
+          `به حالت (ز‌ض‌ز)، بدون این‌که نیازی به شعاع دایره باشد.`,
+          `به حالت (ض‌ز‌ض)، با استفاده از تساوی $OH = OK$.`,
+          `به حالت (ض‌ض‌ض)، با فرض برابر بودن $OH$ و $OK$.`,
+          `به حالت (و‌ض)؛ زیرا وترهای $OA$ و $OC$ شعاع دایره‌اند و برابرند، و ضلع‌های $AH$ و $CK$ نصف وترهای برابرند ($AH = CK$).`
+        ],
+        correct: 3,
+        optionFeedback: [
+          `تساوی زوایای $\\hat{A}$ و $\\hat{C}$ در فرض مسئله داده نشده است.`,
+          `برابری $OH = OK$ حکم مسئله است! استفاده از آن در وسط اثبات، استدلال دورانی محسوب می‌شود.`,
+          `باز هم استدلال دورانی؛ قرار است $OH = OK$ را نتیجه بگیریم، نه فرض کنیم.`,
+          `عالی! تمام شعاع‌های یک دایره برابرند ($OA = OC$ به عنوان وتر مثلث‌های قائم‌الزاویه) و نصف دو وتر برابر نیز با هم برابرند ($AH = CK$)؛ پس به حالت (و‌ض) هم‌نهشت و $OH = OK$ است.`
+        ],
+        takeaway: `در مسائل دایره، همیشه به یاد داشته باشید که تمام شعاع‌های دایره با هم برابرند و اغلب نقش «وتر» مثلث‌های قائم‌الزاویه کمکی را دارند.`
+      },
+      {
+        id: 20,
+        lesson: 5,
+        skill: `بدفهمی کافی بودن برابری زوایا در چندضلعی‌ها`,
+        stem: `در شکل زیر، تمام زوایای یک مربع به ضلع ۴ و یک مستطیل با ابعاد ۴ و ۸ برابر با $90^\\circ$ است. آیا این مربع و مستطیل با هم متشابه‌اند؟`,
+        figure: `square_rect`,
+        figureCaption: `مربع ۴×۴ در کنار مستطیل ۴×۸`,
+        options: [
+          `بله؛ زیرا تمام زوایای نظیر هر دو شکل $90^\\circ$ و با هم برابرند.`,
+          `بله؛ زیرا در هر دو شکل ضلع‌هایی به طول ۴ وجود دارد.`,
+          `خیر؛ زیرا با وجود برابری زوایا، نسبت اضلاع نظیر برابر نیست ($4/4 \\neq 8/4$).`,
+          `خیر؛ زیرا در شکل‌های متشابه زوایا هم باید متناسب باشند نه برابر.`
+        ],
+        correct: 2,
+        optionFeedback: [
+          `دام مهم درس پنجم! برابری زوایا به تنهایی فقط برای تشابه «مثلث‌ها» کافی است؛ در چهارضلعی‌ها (مثل مربع و مستطیل) باید حتماً تناسب اضلاع هم چک شود.`,
+          `برابری یک جفت ضلع نشانه تشابه نیست؛ باید «نسبت» همه اضلاع نظیر یکسان باشد.`,
+          `آفرین! برای تشابه چندضلعی‌ها دو شرط هم‌زمان لازم است: ۱) برابری زوایای نظیر، ۲) تناسب اضلاع نظیر. اینجا نسبت طول‌ها ۲ و نسبت عرض‌ها ۱ است، پس متشابه نیستند.`,
+          `دقت کن: در تشابه، «زوایا» با هم برابرند و «اضلاع» با هم متناسب هستند؛ زوایا تغییر نمی‌کنند.`
+        ],
+        takeaway: `هر دو چندضلعی متشابه هم زوایای نظیر برابر دارند و هم اضلاع نظیر متناسب؛ در چهارضلعی‌ها برابری زوایا به تنهایی کافی نیست.`
+      },
+      {
+        id: 21,
+        lesson: 5,
+        skill: `محاسبه نسبت تشابه و ضلع مجهول`,
+        stem: `دو مثلث متشابه‌اند. اضلاع مثلث اول $3$، $4$ و $5$ سانتی‌متر و دو ضلع کوچک‌تر مثلث دوم $6$ و $8$ سانتی‌متر است. نسبت تشابه مثلث دوم به مثلث اول و اندازه ضلع سوم مثلث دوم ($x$) کدام است؟`,
+        figure: `similar_triangles`,
+        figureCaption: `دو مثلث متشابه با اضلاع (۳، ۴، ۵) و (۶، ۸، x)`,
+        options: [
+          `نسبت تشابه $2$ و $x = 10$`,
+          `نسبت تشابه $2$ و $x = 7$`,
+          `نسبت تشابه $\\frac{1}{2}$ و $x = 2.5$`,
+          `نسبت تشابه $4$ و $x = 12$`
+        ],
+        correct: 0,
+        optionFeedback: [
+          `دقیقاً! نسبت اضلاع نظیر مثلث دوم به اول برابر $\\frac{6}{3} = \\frac{8}{4} = 2$ است؛ پس $\\frac{x}{5} = 2$ و $x = 10$.`,
+          `دام جمعی به جای ضربی! شما به جای ضرب در ۲، اختلافی اضافه کرده‌اید؛ در تشابه رابطه بین اضلاع «ضربی (تناسب)» است نه جمعی.`,
+          `جهت نسبت برعکس شده است! نسبت مثلث «دوم به اول» یعنی بزرگ به کوچک ($\\frac{6}{3} = 2$)، نه اول به دوم.`,
+          `برای یافتن نسبت تشابه باید ضلع نظیر بزرگ‌تر را بر کوچک‌تر تقسیم کنیم ($\\frac{6}{3} = 2$)، نه تفریق یا جمع آن‌ها.`
+        ],
+        takeaway: `در تشابه، اضلاع نظیر در یک عدد ثابت (نسبت تشابه $k$) ضرب می‌شوند، نه این‌که عدد ثابتی به آن‌ها اضافه شود.`
+      },
+      {
+        id: 22,
+        lesson: 5,
+        skill: `رابطه هم‌نهشتی و تشابه ($k = 1$)`,
+        stem: `اگر نسبت تشابه دو شکل متشابه برابر با $1$ باشد، آن دو شکل چه رابطه‌ای با هم دارند؟`,
+        figure: ``,
+        figureCaption: ``,
+        options: [
+          `اصلاً با هم متشابه نیستند.`,
+          `فقط زوایای نظیر برابر دارند ولی اضلاعشان ممکن است نامساوی باشد.`,
+          `محیط آن‌ها حتماً برابر با ۱ واحد است.`,
+          `آن دو شکل هم‌نهشت هستند؛ زیرا هم‌شکل و هم‌اندازه‌اند.`
+        ],
+        correct: 3,
+        optionFeedback: [
+          `وقتی نسبت تشابه تعریف شده و برابر $1$ است، شکل‌ها حتماً متشابه‌اند.`,
+          `وقتی نسبت طول هر ضلع به ضلع نظیرش برابر $1$ باشد ($\\frac{a'}{a} = 1$)، یعنی طول همه اضلاع نظیر مساوی است ($a' = a$).`,
+          `عدد $1$ نسبت اضلاع است، نه مقدار محیط شکل‌ها!`,
+          `عالی! هم‌نهشتی در واقع حالت خاصی از تشابه است که در آن نسبت تشابه برابر $1$ می‌شود (اضلاع نظیر برابر و زوایای نظیر برابر).`
+        ],
+        takeaway: `همه شکل‌های هم‌نهشت با نسبت تشابه $k = 1$ متشابه هستند؛ اما هر دو شکل متشابه‌ای لزوماً هم‌نهشت نیست.`
+      },
+      {
+        id: 23,
+        lesson: 5,
+        skill: `شکل‌هایی که همواره متشابه‌اند`,
+        stem: `در کدام گزینه، تمام شکل‌های هر گروه <strong>همواره</strong> (در هر اندازه‌ای) با یکدیگر متشابه‌اند؟`,
+        figure: ``,
+        figureCaption: ``,
+        options: [
+          `همه مستطیل‌ها با هم`,
+          `همه مثلث‌های متساوی‌الساقین با هم`,
+          `همه لوزی‌ها با هم`,
+          `همه مربع‌ها با هم، همه دایره‌ها با هم و همه مثلث‌های متساوی‌الاضلاع با هم`
+        ],
+        correct: 3,
+        optionFeedback: [
+          `مربع (۴×۴) و مستطیل (۴×۸) هر دو مستطیل‌اند، ولی دیدیم که اضلاعشان متناسب نیست و متشابه نمی‌شوند.`,
+          `یک مثلث متساوی‌الساقین با زاویه رأس $30^\\circ$ و دیگری با زاویه رأس $120^\\circ$ حتی زوایای برابر هم ندارند!`,
+          `در لوزی‌ها ممکن است زاویه‌ها متفاوت باشند (مثلاً لوزی با زاویه $60^\\circ$ و لوزی با زاویه $20^\\circ$)، پس متشابه نیستند.`,
+          `بسیار عالی! در این سه دسته شکل، همواره زوایا ثابت‌اند ($90^\\circ$ در مربع، $60^\\circ$ در متساوی‌الاضلاع) و اضلاع هم با یک نسبت واحد تغییر می‌کنند.`
+        ],
+        takeaway: `همه مربع‌ها، همه دایره‌ها و همه مثلث‌های متساوی‌الاضلاع در هر اندازه‌ای با هم متشابه‌اند.`
+      },
+      {
+        id: 24,
+        lesson: 5,
+        skill: `نسبت محیط‌های دو شکل متشابه`,
+        stem: `نسبت تشابه دو پنج‌ضلعی متشابه برابر $\\frac{2}{5}$ است. اگر محیط پنج‌ضلعی کوچک‌تر برابر $12$ سانتی‌متر باشد، محیط پنج‌ضلعی بزرگ‌تر چند سانتی‌متر است؟`,
+        figure: ``,
+        figureCaption: ``,
+        options: [
+          `$24$ سانتی‌متر`,
+          `$30$ سانتی‌متر`,
+          `$4.8$ سانتی‌متر`,
+          `$15$ سانتی‌متر`
+        ],
+        correct: 1,
+        optionFeedback: [
+          `دقت کن: عدد ۱۲ فقط در ۲ ضرب شده و مخرج ۵ در تناسب لحاظ نشده است.`,
+          `آفرین! نسبت محیط دو شکل متشابه دقیقاً برابر با نسبت تشابه است: $\\frac{12}{P} = \\frac{2}{5} \\Rightarrow 2P = 60 \\Rightarrow P = 30$.`,
+          `کسر تناسب برعکس بسته شده و محیط شکل بزرگ‌تر را از ۱۲ کوچک‌تر به دست آورده‌اید! همیشه با منطق اندازه چک کنید.`,
+          `خطای تفاضلی ($5 - 2 = 3$ و جمع با ۱۲)! در تشابه باید تناسب کسری بنویسیم نه جمع و تفریق.`
+        ],
+        takeaway: `نسبت محیط دو چندضلعی متشابه، دقیقاً برابر با نسبت تشابه آن‌هاست.`
+      }
+    ];
+
+    /* Persistent application state */
+    let appState = {
+      mode: `learn`,        // 'learn' | 'exam'
+      filter: `all`,        // 'all' | '1'..'5' | 'wrong'
+      ledgerView: `traps`,  // 'traps' | 'answered'
+      currentQId: 1,
+      answers: {},          // { [qId]: selectedIndex }
+      examSubmitted: false
+    };
+
+    /* SVG diagrams generator — strictly uses CSS custom property tokens */
+    function renderFigureSVG(key) {
+      if (!key) return ``;
+      const strokeMain = `var(--on-surface)`;
+      const strokeAccent = `var(--primary)`;
+      const strokeWarn = `var(--warning)`;
+      const strokeOk = `var(--tertiary)`;
+      const strokeErr = `var(--error)`;
+      const strokeDash = `var(--outline)`;
+      const fillTint = `var(--primary-container)`;
+
+      switch (key) {
+        case `obtuse_alt`:
+          return `
+            <svg viewBox="0 0 280 190" aria-hidden="true">
+              <polygon points="85,125 225,125 45,55" fill="${fillTint}" fill-opacity="0.55" stroke="${strokeMain}" stroke-width="2.2" stroke-linejoin="round"/>
+              <line x1="225" y1="125" x2="22" y2="125" stroke="${strokeDash}" stroke-width="1.5" stroke-dasharray="4 4"/>
+              <line x1="45" y1="55" x2="45" y2="175" stroke="${strokeErr}" stroke-width="2" stroke-dasharray="5 3"/>
+              <line x1="45" y1="55" x2="115" y2="175" stroke="${strokeDash}" stroke-width="1.5" stroke-dasharray="4 4"/>
+              <line x1="225" y1="125" x2="20" y2="40" stroke="${strokeDash}" stroke-width="1.3" stroke-dasharray="4 4"/>
+              <line x1="85" y1="125" x2="45" y2="175" stroke="${strokeErr}" stroke-width="1.8" stroke-dasharray="4 3"/>
+              <rect x="45" y="116" width="9" height="9" fill="none" stroke="${strokeErr}" stroke-width="1.4"/>
+              <circle cx="45" cy="175" r="4.5" fill="${strokeErr}"/>
+              <text x="53" y="182" font-size="11" fill="${strokeErr}" font-weight="bold">H (برخورد ارتفاع‌ها بیرون مثلث)</text>
+              <text x="36" y="47" font-size="12" fill="${strokeMain}" font-weight="bold">A</text>
+              <text x="84" y="140" font-size="12" fill="${strokeMain}" font-weight="bold">B</text>
+              <text x="230" y="130" font-size="12" fill="${strokeMain}" font-weight="bold">C</text>
+            </svg>`;
+        case `optical_illusion`:
+          return `
+            <svg viewBox="0 0 260 165" aria-hidden="true">
+              <line x1="65" y1="130" x2="195" y2="130" stroke="${strokeMain}" stroke-width="3.5" stroke-linecap="round"/>
+              <line x1="130" y1="15" x2="130" y2="130" stroke="${strokeAccent}" stroke-width="3.5" stroke-linecap="round"/>
+              <text x="142" y="75" font-size="12" fill="${strokeAccent}" font-weight="bold">عمودی</text>
+              <text x="115" y="150" font-size="12" fill="${strokeMain}" font-weight="bold">افقی</text>
+            </svg>`;
+        case `parallel_transversal`:
+          return `
+            <svg viewBox="0 0 280 175" aria-hidden="true">
+              <line x1="25" y1="50" x2="255" y2="50" stroke="${strokeMain}" stroke-width="2.2"/>
+              <line x1="25" y1="125" x2="255" y2="125" stroke="${strokeMain}" stroke-width="2.2"/>
+              <line x1="85" y1="160" x2="205" y2="15" stroke="${strokeAccent}" stroke-width="2.2"/>
+              <path d="M 176,50 L 166,46 M 176,50 L 166,54" stroke="${strokeMain}" stroke-width="1.6" fill="none"/>
+              <path d="M 176,125 L 166,121 M 176,125 L 166,129" stroke="${strokeMain}" stroke-width="1.6" fill="none"/>
+              <path d="M 192,50 A 16,16 0 0,0 186,38" fill="none" stroke="${strokeOk}" stroke-width="2.2"/>
+              <path d="M 114,125 A 18,18 0 0,1 126,111" fill="none" stroke="${strokeWarn}" stroke-width="2.2"/>
+              <text x="260" y="54" font-size="12" fill="${strokeMain}" font-weight="bold">d₁</text>
+              <text x="260" y="129" font-size="12" fill="${strokeMain}" font-weight="bold">d₂</text>
+              <text x="208" y="20" font-size="12" fill="${strokeAccent}" font-weight="bold">t</text>
+              <text x="195" y="42" font-size="11" fill="${strokeOk}" font-weight="bold">A₁ = 55°</text>
+              <text x="72" y="114" font-size="11" fill="${strokeWarn}" font-weight="bold">B₂ = ?</text>
+            </svg>`;
+        case `exterior_angle`:
+          return `
+            <svg viewBox="0 0 280 165" aria-hidden="true">
+              <polygon points="40,125 180,125 130,35" fill="${fillTint}" fill-opacity="0.55" stroke="${strokeMain}" stroke-width="2.2" stroke-linejoin="round"/>
+              <line x1="180" y1="125" x2="255" y2="125" stroke="${strokeAccent}" stroke-width="2.2"/>
+              <path d="M 170,108 A 20,20 0 0,1 200,125" fill="none" stroke="${strokeWarn}" stroke-width="2.5"/>
+              <text x="126" y="25" font-size="12" fill="${strokeMain}" font-weight="bold">A (48°)</text>
+              <text x="22" y="142" font-size="12" fill="${strokeMain}" font-weight="bold">B (62°)</text>
+              <text x="176" y="144" font-size="12" fill="${strokeMain}" font-weight="bold">C</text>
+              <text x="202" y="110" font-size="12" fill="${strokeWarn}" font-weight="bold">زاویه خارجی؟</text>
+            </svg>`;
+        case `ssa_trap`:
+          return `
+            <svg viewBox="0 0 290 165" aria-hidden="true">
+              <polygon points="20,130 120,130 65,40" fill="${fillTint}" fill-opacity="0.5" stroke="${strokeMain}" stroke-width="2" stroke-linejoin="round"/>
+              <polygon points="155,130 230,130 200,40" fill="${fillTint}" fill-opacity="0.5" stroke="${strokeMain}" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M 38,130 A 18,18 0 0,0 29,115" fill="none" stroke="${strokeErr}" stroke-width="2.2"/>
+              <path d="M 173,130 A 18,18 0 0,0 164,115" fill="none" stroke="${strokeErr}" stroke-width="2.2"/>
+              <line x1="39" y1="81" x2="47" y2="87" stroke="${strokeAccent}" stroke-width="2"/>
+              <line x1="173" y1="81" x2="181" y2="87" stroke="${strokeAccent}" stroke-width="2"/>
+              <line x1="89" y1="82" x2="96" y2="88" stroke="${strokeOk}" stroke-width="2"/>
+              <line x1="93" y1="78" x2="100" y2="84" stroke="${strokeOk}" stroke-width="2"/>
+              <line x1="211" y1="82" x2="219" y2="88" stroke="${strokeOk}" stroke-width="2"/>
+              <line x1="215" y1="78" x2="223" y2="84" stroke="${strokeOk}" stroke-width="2"/>
+              <text x="12" y="146" font-size="11" fill="${strokeMain}" font-weight="bold">A (50°)</text>
+              <text x="61" y="30" font-size="11" fill="${strokeMain}" font-weight="bold">B</text>
+              <text x="118" y="146" font-size="11" fill="${strokeMain}" font-weight="bold">C</text>
+              <text x="148" y="146" font-size="11" fill="${strokeMain}" font-weight="bold">D (50°)</text>
+              <text x="196" y="30" font-size="11" fill="${strokeMain}" font-weight="bold">E</text>
+              <text x="228" y="146" font-size="11" fill="${strokeMain}" font-weight="bold">F</text>
+            </svg>`;
+        case `right_ha`:
+          return `
+            <svg viewBox="0 0 280 155" aria-hidden="true">
+              <polygon points="30,125 115,125 30,45" fill="${fillTint}" fill-opacity="0.5" stroke="${strokeMain}" stroke-width="2" stroke-linejoin="round"/>
+              <polygon points="160,125 245,125 160,45" fill="${fillTint}" fill-opacity="0.5" stroke="${strokeMain}" stroke-width="2" stroke-linejoin="round"/>
+              <rect x="30" y="113" width="12" height="12" fill="none" stroke="${strokeMain}" stroke-width="1.6"/>
+              <rect x="160" y="113" width="12" height="12" fill="none" stroke="${strokeMain}" stroke-width="1.6"/>
+              <path d="M 30,65 A 20,20 0 0,0 44,58" fill="none" stroke="${strokeAccent}" stroke-width="2.2"/>
+              <path d="M 160,65 A 20,20 0 0,0 174,58" fill="none" stroke="${strokeAccent}" stroke-width="2.2"/>
+              <line x1="68" y1="89" x2="77" y2="80" stroke="${strokeOk}" stroke-width="2.2"/>
+              <line x1="198" y1="89" x2="207" y2="80" stroke="${strokeOk}" stroke-width="2.2"/>
+              <text x="25" y="36" font-size="11" fill="${strokeMain}" font-weight="bold">A</text>
+              <text x="24" y="142" font-size="11" fill="${strokeMain}" font-weight="bold">B</text>
+              <text x="115" y="142" font-size="11" fill="${strokeMain}" font-weight="bold">C</text>
+              <text x="155" y="36" font-size="11" fill="${strokeMain}" font-weight="bold">D</text>
+              <text x="154" y="142" font-size="11" fill="${strokeMain}" font-weight="bold">E</text>
+              <text x="245" y="142" font-size="11" fill="${strokeMain}" font-weight="bold">F</text>
+            </svg>`;
+        case `perp_bisector`:
+          return `
+            <svg viewBox="0 0 260 170" aria-hidden="true">
+              <line x1="35" y1="130" x2="225" y2="130" stroke="${strokeMain}" stroke-width="2.4"/>
+              <line x1="130" y1="20" x2="130" y2="155" stroke="${strokeAccent}" stroke-width="2"/>
+              <line x1="35" y1="130" x2="130" y2="42" stroke="${strokeDash}" stroke-width="1.8" stroke-dasharray="4 3"/>
+              <line x1="225" y1="130" x2="130" y2="42" stroke="${strokeDash}" stroke-width="1.8" stroke-dasharray="4 3"/>
+              <rect x="130" y="118" width="12" height="12" fill="none" stroke="${strokeAccent}" stroke-width="1.6"/>
+              <line x1="80" y1="125" x2="80" y2="135" stroke="${strokeOk}" stroke-width="2"/>
+              <line x1="180" y1="125" x2="180" y2="135" stroke="${strokeOk}" stroke-width="2"/>
+              <circle cx="130" cy="42" r="4" fill="${strokeAccent}"/>
+              <text x="138" y="45" font-size="12" fill="${strokeAccent}" font-weight="bold">P</text>
+              <text x="25" y="145" font-size="12" fill="${strokeMain}" font-weight="bold">A</text>
+              <text x="115" y="147" font-size="12" fill="${strokeMain}" font-weight="bold">H</text>
+              <text x="223" y="145" font-size="12" fill="${strokeMain}" font-weight="bold">B</text>
+            </svg>`;
+        case `parallelogram_diag`:
+          return `
+            <svg viewBox="0 0 280 155" aria-hidden="true">
+              <polygon points="65,35 235,35 200,125 30,125" fill="${fillTint}" fill-opacity="0.45" stroke="${strokeMain}" stroke-width="2.2" stroke-linejoin="round"/>
+              <line x1="65" y1="35" x2="200" y2="125" stroke="${strokeAccent}" stroke-width="2.2"/>
+              <path d="M 85,48 A 22,22 0 0,0 71,55" fill="none" stroke="${strokeOk}" stroke-width="2"/>
+              <path d="M 180,112 A 22,22 0 0,0 194,105" fill="none" stroke="${strokeOk}" stroke-width="2"/>
+              <text x="56" y="27" font-size="12" fill="${strokeMain}" font-weight="bold">A</text>
+              <text x="240" y="38" font-size="12" fill="${strokeMain}" font-weight="bold">B</text>
+              <text x="204" y="138" font-size="12" fill="${strokeMain}" font-weight="bold">C</text>
+              <text x="18" y="138" font-size="12" fill="${strokeMain}" font-weight="bold">D</text>
+            </svg>`;
+        case `circle_chords`:
+          return `
+            <svg viewBox="0 0 220 180" aria-hidden="true">
+              <circle cx="110" cy="90" r="72" fill="${fillTint}" fill-opacity="0.3" stroke="${strokeMain}" stroke-width="2"/>
+              <line x1="56" y1="44" x2="164" y2="44" stroke="${strokeAccent}" stroke-width="2.4"/>
+              <line x1="56" y1="136" x2="164" y2="136" stroke="${strokeAccent}" stroke-width="2.4"/>
+              <line x1="110" y1="90" x2="110" y2="44" stroke="${strokeOk}" stroke-width="1.8"/>
+              <line x1="110" y1="90" x2="110" y2="136" stroke="${strokeOk}" stroke-width="1.8"/>
+              <line x1="110" y1="90" x2="56" y2="44" stroke="${strokeDash}" stroke-width="1.6" stroke-dasharray="4 3"/>
+              <line x1="110" y1="90" x2="56" y2="136" stroke="${strokeDash}" stroke-width="1.6" stroke-dasharray="4 3"/>
+              <circle cx="110" cy="90" r="3.5" fill="${strokeMain}"/>
+              <text x="117" y="94" font-size="12" fill="${strokeMain}" font-weight="bold">O</text>
+              <text x="43" y="42" font-size="11" fill="${strokeMain}" font-weight="bold">A</text>
+              <text x="168" y="42" font-size="11" fill="${strokeMain}" font-weight="bold">B</text>
+              <text x="114" y="39" font-size="11" fill="${strokeOk}" font-weight="bold">H</text>
+              <text x="43" y="145" font-size="11" fill="${strokeMain}" font-weight="bold">C</text>
+              <text x="168" y="145" font-size="11" fill="${strokeMain}" font-weight="bold">D</text>
+              <text x="114" y="150" font-size="11" fill="${strokeOk}" font-weight="bold">K</text>
+            </svg>`;
+        case `square_rect`:
+          return `
+            <svg viewBox="0 0 280 140" aria-hidden="true">
+              <rect x="20" y="35" width="70" height="70" fill="${fillTint}" fill-opacity="0.55" stroke="${strokeMain}" stroke-width="2.2"/>
+              <rect x="125" y="35" width="135" height="70" fill="${fillTint}" fill-opacity="0.55" stroke="${strokeAccent}" stroke-width="2.2"/>
+              <text x="50" y="26" font-size="12" fill="${strokeMain}" font-weight="bold">۴</text>
+              <text x="6" y="74" font-size="12" fill="${strokeMain}" font-weight="bold">۴</text>
+              <text x="188" y="26" font-size="12" fill="${strokeAccent}" font-weight="bold">۸</text>
+              <text x="111" y="74" font-size="12" fill="${strokeAccent}" font-weight="bold">۴</text>
+            </svg>`;
+        case `similar_triangles`:
+          return `
+            <svg viewBox="0 0 280 150" aria-hidden="true">
+              <polygon points="20,125 80,125 20,75" fill="${fillTint}" fill-opacity="0.5" stroke="${strokeMain}" stroke-width="2"/>
+              <polygon points="120,125 240,125 120,25" fill="${fillTint}" fill-opacity="0.5" stroke="${strokeAccent}" stroke-width="2"/>
+              <text x="8" y="102" font-size="11" fill="${strokeMain}" font-weight="bold">۳</text>
+              <text x="46" y="140" font-size="11" fill="${strokeMain}" font-weight="bold">۴</text>
+              <text x="54" y="95" font-size="11" fill="${strokeMain}" font-weight="bold">۵</text>
+              <text x="106" y="80" font-size="11" fill="${strokeAccent}" font-weight="bold">۶</text>
+              <text x="176" y="140" font-size="11" fill="${strokeAccent}" font-weight="bold">۸</text>
+              <text x="184" y="72" font-size="12" fill="${strokeWarn}" font-weight="bold">x = ?</text>
+            </svg>`;
+        default:
+          return ``;
+      }
+    }
+
+    /* Convert $...$ substrings to BiDi-safe math tokens with KaTeX fallback */
+    function formatMathText(raw) {
+      if (!raw) return ``;
+      return raw.replace(/\$([^$]+)\$/g, function(_, tex) {
+        const cleanFallback = tex
+          .replace(/\\triangle\s*/g, `△`)
+          .replace(/\\cong/g, `≅`)
+          .replace(/\\parallel/g, `∥`)
+          .replace(/\\perp/g, `⊥`)
+          .replace(/\\neq/g, `≠`)
+          .replace(/\\Rightarrow/g, `←`)
+          .replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, `$1/$2`)
+          .replace(/\\hat\{([^}]+)\}/g, `$1̂`)
+          .replace(/\^\\circ/g, `°`)
+          .replace(/\{|\}/g, ``);
+        const encodedTex = tex.replace(/"/g, `&quot;`);
+        return `<span class="math-inline" dir="ltr" data-tex="${encodedTex}">${cleanFallback}</span>`;
+      });
+    }
+
+    function applyKatexToContainer(el) {
+      if (!el || typeof window.katex === `undefined`) return;
+      const nodes = el.querySelectorAll(`.math-inline[data-tex]`);
+      for (let i = 0; i < nodes.length; i++) {
+        const node = nodes[i];
+        const tex = node.getAttribute(`data-tex`);
+        if (!tex) continue;
+        try {
+          window.katex.render(tex, node, { throwOnError: false, displayMode: false });
+        } catch (err) {
+          /* keep clean fallback text */
+        }
+      }
+    }
+
+    function toPersianDigits(num) {
+      const map = [`۰`, `۱`, `۲`, `۳`, `۴`, `۵`, `۶`, `۷`, `۸`, `۹`];
+      return String(num).replace(/\d/g, function(d) { return map[Number(d)]; });
+    }
+
+    function getFilteredQuestionIds() {
+      return QUESTIONS.filter(function(q) {
+        if (appState.filter === `all`) return true;
+        if (appState.filter === `wrong`) {
+          const ans = appState.answers[q.id];
+          if (ans === undefined) return false;
+          if (appState.mode === `exam` && !appState.examSubmitted) return false;
+          return ans !== q.correct;
+        }
+        return String(q.lesson) === String(appState.filter);
+      }).map(function(q) { return q.id; });
+    }
+
+    function isFeedbackVisibleFor(q) {
+      const hasAnswer = appState.answers[q.id] !== undefined;
+      if (!hasAnswer) return false;
+      if (appState.mode === `learn`) return true;
+      return appState.examSubmitted;
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          /* non-fatal */
+        }
+      }
+    }
+
+    function showNotice(message) {
+      const box = document.getElementById(`mode-notice`);
+      if (!box) return;
+      if (!message) {
+        box.textContent = ``;
+        box.classList.remove(`is-visible`);
+        return;
+      }
+      box.textContent = message;
+      box.classList.add(`is-visible`);
+    }
+
+    function renderTelemetry() {
+      const total = QUESTIONS.length;
+      const answeredIds = Object.keys(appState.answers);
+      const answeredCount = answeredIds.length;
+
+      let correctCount = 0;
+      let wrongCount = 0;
+      for (let i = 0; i < answeredIds.length; i++) {
+        const qId = Number(answeredIds[i]);
+        const q = QUESTIONS.find(function(item) { return item.id === qId; });
+        if (!q) continue;
+        if (appState.answers[qId] === q.correct) correctCount++;
+        else wrongCount++;
+      }
+
+      const revealScore = appState.mode === `learn` || appState.examSubmitted;
+
+      const progVal = document.getElementById(`kpi-progress-val`);
+      const progBar = document.getElementById(`progress-bar`);
+      const progCap = document.getElementById(`kpi-progress-cap`);
+      if (progVal) progVal.textContent = `${toPersianDigits(answeredCount)} از ${toPersianDigits(total)}`;
+      if (progBar) {
+        const pct = Math.round((answeredCount / total) * 100);
+        progBar.style.width = `${pct}%`;
+        if (answeredCount === total) progBar.classList.add(`is-ok`);
+        else progBar.classList.remove(`is-ok`);
+      }
+      if (progCap) {
+        if (answeredCount === 0) progCap.textContent = `برای شروع، یکی از گزینه‌های سؤال فعال را انتخاب کنید.`;
+        else if (answeredCount < total) progCap.textContent = `${toPersianDigits(total - answeredCount)} سؤال دیگر باقی مانده است.`;
+        else progCap.textContent = `تمام ۲۴ سؤال پاسخ داده شدند!`;
+      }
+
+      const scoreVal = document.getElementById(`kpi-score-val`);
+      const scoreCap = document.getElementById(`kpi-score-cap`);
+      const cardScore = document.getElementById(`card-score`);
+      if (scoreVal && scoreCap && cardScore) {
+        if (!revealScore) {
+          scoreVal.textContent = `در انتظار ثبت نهایی`;
+          scoreCap.textContent = `در حالت امتحانی، نمره پس از زدن دکمه ثبت نهایی نشان داده می‌شود.`;
+          scoreCap.className = `kpi-caption`;
+          cardScore.setAttribute(`data-status`, `info`);
+        } else if (answeredCount === 0) {
+          scoreVal.textContent = `—`;
+          scoreCap.textContent = `پس از اولین پاسخ، درصد دقت نمایش داده می‌شود.`;
+          scoreCap.className = `kpi-caption`;
+          cardScore.setAttribute(`data-status`, `ok`);
+        } else {
+          const acc = Math.round((correctCount / answeredCount) * 100);
+          scoreVal.textContent = `${toPersianDigits(correctCount)} درست (${toPersianDigits(acc)}٪)`;
+          if (acc >= 80) {
+            scoreCap.textContent = `عالی! تسلط بسیار خوبی روی مفاهیم دارید.`;
+            scoreCap.className = `kpi-caption is-ok`;
+            cardScore.setAttribute(`data-status`, `ok`);
+          } else if (acc >= 55) {
+            scoreCap.textContent = `خوب است؛ مرور نکات قرمز تسلط شما را کامل می‌کند.`;
+            scoreCap.className = `kpi-caption is-warn`;
+            cardScore.setAttribute(`data-status`, `warn`);
+          } else {
+            scoreCap.textContent = `نیاز به مرور بیشتر؛ دفترچه بدفهمی‌ها راهنمای خوبی است.`;
+            scoreCap.className = `kpi-caption`;
+            cardScore.setAttribute(`data-status`, `alert`);
+          }
+        }
+      }
+
+      const trapsVal = document.getElementById(`kpi-traps-val`);
+      const trapsCap = document.getElementById(`kpi-traps-cap`);
+      const cardTraps = document.getElementById(`card-traps`);
+      if (trapsVal && trapsCap && cardTraps) {
+        if (!revealScore) {
+          trapsVal.textContent = `مخفی تا پایان امتحان`;
+          trapsCap.textContent = `پس از تصحیح نهایی، تمام بدفهمی‌ها فهرست می‌شوند.`;
+          cardTraps.setAttribute(`data-status`, `info`);
+        } else {
+          trapsVal.textContent = `${toPersianDigits(wrongCount)} مورد`;
+          if (wrongCount === 0 && answeredCount > 0) {
+            trapsCap.textContent = `آفرین! تا این لحظه هیچ بدفهمی ثبت نشده است.`;
+            cardTraps.setAttribute(`data-status`, `ok`);
+          } else {
+            trapsCap.textContent = `هر خطا یک فرصت یادگیری است؛ توضیح آن در زیر سؤال ثبت شد.`;
+            cardTraps.setAttribute(`data-status`, wrongCount > 0 ? `warn` : `ok`);
+          }
+        }
+      }
+
+      const currentQ = QUESTIONS.find(function(item) { return item.id === appState.currentQId; }) || QUESTIONS[0];
+      const lVal = document.getElementById(`kpi-lesson-val`);
+      const lCap = document.getElementById(`kpi-lesson-cap`);
+      if (lVal) lVal.textContent = `درس ${toPersianDigits(currentQ.lesson)}`;
+      if (lCap) lCap.textContent = LESSON_TITLES[currentQ.lesson];
+    }
+
+    function renderNavigator() {
+      const strip = document.getElementById(`nav-strip`);
+      if (!strip) return;
+      const visibleIds = getFilteredQuestionIds();
+      const revealScore = appState.mode === `learn` || appState.examSubmitted;
+
+      let html = ``;
+      for (let i = 0; i < QUESTIONS.length; i++) {
+        const q = QUESTIONS[i];
+        const ans = appState.answers[q.id];
+        const isCurrent = q.id === appState.currentQId;
+        const inFilter = visibleIds.indexOf(q.id) !== -1;
+
+        let cls = `q-dot`;
+        if (isCurrent) cls += ` is-current`;
+        if (!inFilter) cls += ` is-dimmed`;
+        if (ans !== undefined) {
+          if (!revealScore) {
+            cls += ` is-recorded`;
+          } else if (ans === q.correct) {
+            cls += ` is-correct`;
+          } else {
+            cls += ` is-wrong`;
+          }
+        }
+        html += `<button type="button" class="${cls}" onclick="goToQuestion(${q.id})" aria-label="سؤال ${toPersianDigits(q.id)}">${toPersianDigits(q.id)}</button>`;
+      }
+      strip.innerHTML = html;
+    }
+
+    function renderQuestion() {
+      const card = document.getElementById(`question-card`);
+      if (!card) return;
+
+      const visibleIds = getFilteredQuestionIds();
+      if (visibleIds.length === 0) {
+        card.removeAttribute(`data-state`);
+        card.innerHTML = `
+          <div class="empty-state">
+            <p>در فیلتر «نیازمند مرور» هیچ سؤالی وجود ندارد (یا هنوز خطایی ثبت نشده یا در حالت امتحانی منتظر ثبت نهایی است).</p>
+            <button type="button" class="btn btn-primary" onclick="setFilter('all')">نمایش همه ۲۴ سؤال</button>
+          </div>`;
+        return;
+      }
+
+      if (visibleIds.indexOf(appState.currentQId) === -1) {
+        appState.currentQId = visibleIds[0];
+      }
+
+      const q = QUESTIONS.find(function(item) { return item.id === appState.currentQId; }) || QUESTIONS[0];
+      const selected = appState.answers[q.id];
+      const showFeedback = isFeedbackVisibleFor(q);
+
+      if (showFeedback) {
+        card.setAttribute(`data-state`, selected === q.correct ? `correct` : `wrong`);
+      } else {
+        card.removeAttribute(`data-state`);
+      }
+
+      const figSVG = renderFigureSVG(q.figure);
+      const hasFigure = Boolean(figSVG);
+
+      let optionsHtml = ``;
+      for (let idx = 0; idx < q.options.length; idx++) {
+        let optClass = `option-btn`;
+        if (showFeedback) {
+          if (idx === q.correct) optClass += ` is-correct-reveal`;
+          else if (idx === selected) optClass += ` is-wrong-reveal`;
+        } else if (idx === selected) {
+          optClass += ` is-selected`;
+        }
+
+        const locked = (appState.mode === `learn` && selected !== undefined) || (appState.mode === `exam` && appState.examSubmitted);
+        optionsHtml += `
+          <button type="button" class="${optClass}" ${locked ? `disabled` : ``} onclick="selectOption(${q.id}, ${idx})">
+            <span class="option-letter">${OPTION_LETTERS[idx]}</span>
+            <span class="option-text">${formatMathText(q.options[idx])}</span>
+          </button>`;
+      }
+
+      let feedbackHtml = ``;
+      if (showFeedback) {
+        const isRight = selected === q.correct;
+        const panelCls = isRight ? `feedback-panel is-correct` : `feedback-panel is-wrong`;
+        const titleTxt = isRight
+          ? `آفرین! پاسخ شما (گزینه ${OPTION_LETTERS[selected]}) کاملاً درست است.`
+          : `دقت کن! گزینه ${OPTION_LETTERS[selected]} یک دام رایج دارد — گزینه صحیح: ${OPTION_LETTERS[q.correct]}`;
+
+        feedbackHtml = `
+          <div class="${panelCls}" role="status">
+            <h3 class="feedback-title">${titleTxt}</h3>
+            <div class="feedback-block is-trap">
+              <strong>تحلیل انتخاب شما (گزینه ${OPTION_LETTERS[selected]}):</strong>
+              ${formatMathText(q.optionFeedback[selected])}
+            </div>
+            ${!isRight ? `
+              <div class="feedback-block is-rule">
+                <strong>توضیح گزینه صحیح (${OPTION_LETTERS[q.correct]}):</strong>
+                ${formatMathText(q.optionFeedback[q.correct])}
+              </div>` : ``}
+            <div class="feedback-block">
+              <strong>نکته تثبیت فصل سوم:</strong>
+              ${formatMathText(q.takeaway)}
+            </div>
+          </div>`;
+      } else if (appState.mode === `exam` && selected !== undefined) {
+        feedbackHtml = `
+          <div class="feedback-panel">
+            <h3 class="feedback-title">پاسخ شما (گزینه ${OPTION_LETTERS[selected]}) ثبت شد.</h3>
+            <div class="feedback-block">در حالت امتحانی می‌توانید تا پیش از زدن دکمه «ثبت نهایی و دریافت کارنامه» پاسخ خود را تغییر دهید.</div>
+          </div>`;
+      }
+
+      const posInVisible = visibleIds.indexOf(q.id);
+      const prevId = posInVisible > 0 ? visibleIds[posInVisible - 1] : null;
+      const nextId = posInVisible < visibleIds.length - 1 ? visibleIds[posInVisible + 1] : null;
+
+      card.innerHTML = `
+        <div class="question-meta">
+          <span class="question-number">سؤال ${toPersianDigits(q.id)} از ${toPersianDigits(QUESTIONS.length)}</span>
+          <div class="chip-group">
+            <span class="chip" data-status="info">${LESSON_TITLES[q.lesson]}</span>
+            <span class="chip" data-status="warn">${q.skill}</span>
+          </div>
+        </div>
+
+        <div class="question-body-grid ${hasFigure ? `has-figure` : ``}">
+          <p class="question-stem">${formatMathText(q.stem)}</p>
+          ${hasFigure ? `
+            <figure class="figure-box" style="margin:0;">
+              ${figSVG}
+              <figcaption class="figure-caption">${q.figureCaption}</figcaption>
+            </figure>` : ``}
+        </div>
+
+        <div class="options-grid ${hasFigure ? `` : `two-col`}">
+          ${optionsHtml}
+        </div>
+
+        ${feedbackHtml}
+
+        <div class="question-footer">
+          <div class="action-row">
+            <button type="button" class="btn btn-secondary" ${prevId === null ? `disabled` : ``} onclick="goToQuestion(${prevId || q.id})">
+              سؤال قبلی
+            </button>
+            <button type="button" class="btn btn-primary" ${nextId === null ? `disabled` : ``} onclick="goToQuestion(${nextId || q.id})">
+              سؤال بعدی
+            </button>
+          </div>
+          ${appState.mode === `learn` && selected !== undefined ? `
+            <button type="button" class="btn btn-secondary" onclick="retryQuestion(${q.id})">
+              پاسخ مجدد به این سؤال
+            </button>` : ``}
+        </div>
+      `;
+
+      applyKatexToContainer(card);
+    }
+
+    function renderMastery() {
+      const grid = document.getElementById(`mastery-grid`);
+      if (!grid) return;
+      const revealScore = appState.mode === `learn` || appState.examSubmitted;
+
+      let html = ``;
+      for (let lesson = 1; lesson <= 5; lesson++) {
+        const qs = QUESTIONS.filter(function(q) { return q.lesson === lesson; });
+        let ok = 0;
+        let bad = 0;
+        let ansCount = 0;
+        for (let i = 0; i < qs.length; i++) {
+          const ans = appState.answers[qs[i].id];
+          if (ans !== undefined) {
+            ansCount++;
+            if (ans === qs[i].correct) ok++;
+            else bad++;
+          }
+        }
+        const okPct = revealScore ? Math.round((ok / qs.length) * 100) : 0;
+        const badPct = revealScore ? Math.round((bad / qs.length) * 100) : 0;
+        const statusStr = revealScore
+          ? `${toPersianDigits(ok)} درست از ${toPersianDigits(qs.length)}`
+          : `${toPersianDigits(ansCount)} پاسخ‌داده‌شده از ${toPersianDigits(qs.length)}`;
+
+        html += `
+          <button type="button" class="lesson-tile" onclick="setFilter('${lesson}')" style="text-align:right; cursor:pointer;">
+            <div class="lesson-tile-head">
+              <span>${LESSON_TITLES[lesson]}</span>
+            </div>
+            <div class="stacked-bar" aria-hidden="true">
+              <div class="bar-seg-ok" style="width:${okPct}%;"></div>
+              <div class="bar-seg-bad" style="width:${badPct}%;"></div>
+            </div>
+            <span class="kpi-caption">${statusStr}</span>
+          </button>`;
+      }
+      grid.innerHTML = html;
+    }
+
+    function renderLedger() {
+      const list = document.getElementById(`review-list`);
+      if (!list) return;
+
+      const revealScore = appState.mode === `learn` || appState.examSubmitted;
+      if (!revealScore) {
+        list.innerHTML = `<div class="empty-state">در حالت امتحانی، دفترچه مرور پس از «ثبت نهایی و دریافت کارنامه» فعال می‌شود.</div>`;
+        return;
+      }
+
+      const items = QUESTIONS.filter(function(q) {
+        const ans = appState.answers[q.id];
+        if (ans === undefined) return false;
+        if (appState.ledgerView === `traps`) return ans !== q.correct;
+        return true;
+      });
+
+      if (items.length === 0) {
+        const msg = appState.ledgerView === `traps`
+          ? `هنوز هیچ بدفهمی یا پاسخ نادرستی ثبت نشده است! اگر به سؤالات پاسخ دهید و اشتباهی رخ دهد، نکته اصلاحی آن اینجا جمع می‌شود.`
+          : `هنوز به هیچ سؤالی پاسخ نداده‌اید. پس از پاسخ‌گویی، خلاصه نکات تمام سؤالات در اینجا فهرست می‌شوند.`;
+        list.innerHTML = `<div class="empty-state">${msg}</div>`;
+        return;
+      }
+
+      let html = ``;
+      for (let i = 0; i < items.length; i++) {
+        const q = items[i];
+        const ans = appState.answers[q.id];
+        const isOk = ans === q.correct;
+        html += `
+          <div class="review-item ${isOk ? `is-ok` : ``}">
+            <div class="review-item-head">
+              <span>سؤال ${toPersianDigits(q.id)} — ${q.skill} (${LESSON_TITLES[q.lesson]})</span>
+              <button type="button" class="btn btn-secondary" style="min-height:36px; padding:4px 12px;" onclick="goToQuestion(${q.id})">مشاهده سؤال</button>
+            </div>
+            <div>${formatMathText(q.stem)}</div>
+            <div><strong>انتخاب شما:</strong> گزینه ${OPTION_LETTERS[ans]} — ${formatMathText(q.optionFeedback[ans])}</div>
+            <div><strong>نکته کلیدی:</strong> ${formatMathText(q.takeaway)}</div>
+          </div>`;
+      }
+      list.innerHTML = html;
+      applyKatexToContainer(list);
+    }
+
+    function syncControlsUI() {
+      const learnBtn = document.getElementById(`mode-learn-btn`);
+      const examBtn = document.getElementById(`mode-exam-btn`);
+      const submitBtn = document.getElementById(`finish-exam-btn`);
+      if (learnBtn) learnBtn.setAttribute(`aria-pressed`, appState.mode === `learn` ? `true` : `false`);
+      if (examBtn) examBtn.setAttribute(`aria-pressed`, appState.mode === `exam` ? `true` : `false`);
+      if (submitBtn) {
+        submitBtn.style.display = (appState.mode === `exam` && !appState.examSubmitted) ? `inline-flex` : `none`;
+      }
+
+      const filterBtns = document.querySelectorAll(`.filter-pill[data-filter]`);
+      for (let i = 0; i < filterBtns.length; i++) {
+        const b = filterBtns[i];
+        b.setAttribute(`aria-pressed`, b.getAttribute(`data-filter`) === String(appState.filter) ? `true` : `false`);
+      }
+
+      const trapsBtn = document.getElementById(`ledger-traps-btn`);
+      const allBtn = document.getElementById(`ledger-all-btn`);
+      if (trapsBtn) trapsBtn.setAttribute(`aria-pressed`, appState.ledgerView === `traps` ? `true` : `false`);
+      if (allBtn) allBtn.setAttribute(`aria-pressed`, appState.ledgerView === `answered` ? `true` : `false`);
+    }
+
+    function renderAll() {
+      syncControlsUI();
+      renderTelemetry();
+      renderNavigator();
+      renderQuestion();
+      renderMastery();
+      renderLedger();
+    }
+
+    /* Hoisted interaction handlers */
+    function selectOption(qId, optIdx) {
+      if (appState.mode === `exam` && appState.examSubmitted) return;
+      appState.answers[qId] = optIdx;
+      showNotice(``);
+      renderAll();
+      persistState();
+    }
+
+    function retryQuestion(qId) {
+      delete appState.answers[qId];
+      renderAll();
+      persistState();
+    }
+
+    function goToQuestion(qId) {
+      const target = Number(qId);
+      if (!target) return;
+      const visibleIds = getFilteredQuestionIds();
+      if (visibleIds.indexOf(target) === -1) {
+        appState.filter = `all`;
+      }
+      appState.currentQId = target;
+      renderAll();
+      persistState();
+    }
+
+    function setFilter(filterVal) {
+      appState.filter = filterVal;
+      const visibleIds = getFilteredQuestionIds();
+      if (visibleIds.length > 0 && visibleIds.indexOf(appState.currentQId) === -1) {
+        appState.currentQId = visibleIds[0];
+      }
+      showNotice(``);
+      renderAll();
+      persistState();
+    }
+
+    function setMode(modeVal) {
+      if (appState.mode === modeVal) return;
+      appState.mode = modeVal;
+      if (modeVal === `exam`) {
+        appState.examSubmitted = false;
+        showNotice(`حالت امتحانی فعال شد: پاسخ‌های شما ثبت می‌شوند و پس از کلیک روی «ثبت نهایی و دریافت کارنامه» تصحیح خواهند شد.`);
+      } else {
+        showNotice(`حالت آموزشی فعال شد: بلافاصله پس از انتخاب گزینه، تحلیل علمی و بدفهمی‌ها را مشاهده می‌کنید.`);
+      }
+      renderAll();
+      persistState();
+    }
+
+    function submitExam() {
+      const answeredCount = Object.keys(appState.answers).length;
+      if (answeredCount === 0) {
+        showNotice(`هنوز به هیچ سؤالی پاسخ نداده‌اید! ابتدا حداقل چند سؤال را پاسخ دهید و سپس ثبت نهایی کنید.`);
+        return;
+      }
+      appState.examSubmitted = true;
+      showNotice(`آزمون با موفقیت تصحیح شد! اکنون می‌توانید کارنامه و تحلیل بدفهمی‌های هر ۲۴ سؤال را بررسی کنید.`);
+      renderAll();
+      persistState();
+    }
+
+    function setLedgerView(viewVal) {
+      appState.ledgerView = viewVal;
+      renderAll();
+      persistState();
+    }
+
+    function handleReset(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.remove(`btn-danger-outline`);
+        btn.classList.add(`btn-danger-armed`);
+        btn.textContent = `برای پاک کردن پاسخ‌ها دوباره کلیک کنید`;
+        showNotice(`توجه: با کلیک مجدد روی دکمه قرمز، تمام پاسخ‌های ثبت‌شده پاک می‌شوند.`);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.classList.remove(`btn-danger-armed`);
+      btn.classList.add(`btn-danger-outline`);
+      btn.textContent = `شروع مجدد آزمون`;
+
+      appState.answers = {};
+      appState.currentQId = 1;
+      appState.filter = `all`;
+      appState.examSubmitted = false;
+      showNotice(`آزمون از ابتدا آماده شد.`);
+      renderAll();
+      persistState();
+    }
+
+    function exportReport() {
+      const answeredIds = Object.keys(appState.answers);
+      let correct = 0;
+      let lines = [
+        `گزارش عملکرد آزمون جامع فصل سوم ریاضی نهم (استدلال و هندسه)`,
+        `طراح: خانم مصطفایی | کانال ریاضی افزار (@RiaziAfzar)`,
+        `====================================================`
+      ];
+
+      for (let i = 0; i < QUESTIONS.length; i++) {
+        const q = QUESTIONS[i];
+        const ans = appState.answers[q.id];
+        if (ans === undefined) {
+          lines.push(`سؤال ${q.id} (${LESSON_TITLES[q.lesson]}): بدون پاسخ`);
+        } else {
+          const isOk = ans === q.correct;
+          if (isOk) correct++;
+          lines.push(`سؤال ${q.id} (${LESSON_TITLES[q.lesson]}): انتخاب=${OPTION_LETTERS[ans]} | صحیح=${OPTION_LETTERS[q.correct]} | وضعیت=${isOk ? `درست` : `نیازمند مرور`}`);
+        }
+      }
+      const pct = answeredIds.length > 0 ? Math.round((correct / answeredIds.length) * 100) : 0;
+      lines.push(`====================================================`);
+      lines.push(`تعداد پاسخ‌داده‌شده: ${answeredIds.length} از ${QUESTIONS.length}`);
+      lines.push(`پاسخ‌های صحیح: ${correct} (${pct} درصد دقت)`);
+
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `riazi9_ch3_report.txt`
+        });
+        showNotice(`فایل گزارش عملکرد شما با نام riazi9_ch3_report.txt دانلود شد.`);
+      } else {
+        showNotice(`امکان دانلود مستقیم در این محیط مرورگر غیرفعال است.`);
+      }
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.mode === `learn` || saved.mode === `exam`) appState.mode = saved.mode;
+            if (saved.filter) appState.filter = saved.filter;
+            if (saved.ledgerView === `traps` || saved.ledgerView === `answered`) appState.ledgerView = saved.ledgerView;
+            if (typeof saved.currentQId === `number`) appState.currentQId = saved.currentQId;
+            if (saved.answers && typeof saved.answers === `object`) appState.answers = saved.answers;
+            if (typeof saved.examSubmitted === `boolean`) appState.examSubmitted = saved.examSubmitted;
+          }
+        } catch (err) {
+          /* start fresh */
+        }
+      }
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, function() {
+      initApp();
+    });
+
+    window.addEventListener(`load`, function() {
+      applyKatexToContainer(document.body);
+    });
+  </script>
+</body>
+</html>
