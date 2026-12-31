@@ -1,0 +1,2044 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="vitals">
+  <title>آزمون تشخیصی فصل سوم ریاضی هشتم: چندضلعی‌ها — کانال ریاضی‌افزار</title>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@600;700;800&family=Noto+Naskh+Arabic:wght@400;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Vitals style tokens (adapted for 8th-grade calm focus) */
+      --background: #ffffff;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
+
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+
+      --primary: #0f7c8a;
+      --on-primary: #ffffff;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --data-4: #5c5fb0;
+      --data-context: #b8c7ca;
+
+      /* 2. User-requested B Nazanin font with graceful Persian fallbacks */
+      --font-headline: 'B Nazanin', 'BNazanin', 'Noto Naskh Arabic', 'Vazirmatn', sans-serif;
+      --font-body: 'B Nazanin', 'BNazanin', 'Noto Naskh Arabic', 'Vazirmatn', sans-serif;
+      --font-label: 'Vazirmatn', 'B Nazanin', 'BNazanin', 'Figtree', sans-serif;
+      --font-math: 'B Nazanin', 'BNazanin', 'Figtree', 'Vazirmatn', sans-serif;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+
+      /* 3. Shared semantic, scale, spacing & motion tokens */
+      --positive: #2e7d4f;
+      --positive-container: #e8f5ee;
+      --warning: #b86e00;
+      --warning-container: #fdf4e3;
+      --on-warning-container: #734300;
+      --error-container: #fceceb;
+      --focus: #0f7c8a;
+
+      /* Type scale stepped up slightly for B Nazanin legibility */
+      --display-size: clamp(1.85rem, 1.4rem + 1.4vw, 2.5rem);
+      --headline-size: clamp(1.35rem, 1.15rem + 0.6vw, 1.7rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.3vw, 1.35rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem);
+      --label-size: 0.875rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.7;
+      letter-spacing: 0;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .page-shell {
+      border-top: var(--top-bar);
+      min-height: 100vh;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus visibility */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Header / Masthead */
+    .hero-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-inline-start: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg) var(--space-xl);
+      box-shadow: var(--card-lift);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .hero-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .brand-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--positive-container);
+      color: var(--secondary);
+      line-height: 1.5;
+    }
+    .chip[data-status="info"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip[data-status="warn"] {
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+    }
+    .chip[data-status="alert"] {
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    .hero-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.3;
+      color: var(--on-surface);
+    }
+
+    .hero-lede {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+      font-size: var(--subhead-size);
+      line-height: 1.65;
+    }
+
+    /* Summary KPI strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .status-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-inline-start: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .status-card[data-status="ok"] { border-inline-start-color: var(--tertiary); }
+    .status-card[data-status="warn"] { border-inline-start-color: var(--warning); }
+    .status-card[data-status="alert"] { border-inline-start-color: var(--error); }
+
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.5rem, 1.25rem + 0.8vw, 2rem);
+      line-height: 1.25;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-caption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .progress-track {
+      position: relative;
+      height: 10px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+    .progress-target-band {
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: 75%;
+      width: 25%;
+      background: var(--positive-container);
+      border-inline-start: 1px dashed var(--tertiary);
+    }
+    .progress-fill {
+      position: relative;
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Main 2-column workspace */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(280px, 340px);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Sidebar / Navigation Map */
+    .nav-panel {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      box-shadow: var(--card-lift);
+    }
+
+    .panel-heading {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      color: var(--on-surface);
+    }
+
+    .control-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    .select-control {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .q-map-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .q-map-btn {
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .q-map-btn:hover {
+      background: var(--surface-container);
+    }
+    .q-map-btn.is-current {
+      box-shadow: 0 0 0 2px var(--primary);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .q-map-btn.is-correct {
+      background: var(--positive-container);
+      color: var(--secondary);
+      border-color: var(--tertiary);
+    }
+    .q-map-btn.is-wrong {
+      background: var(--error-container);
+      color: var(--error);
+      border-color: var(--error);
+    }
+
+    .lesson-breakdown {
+      display: grid;
+      gap: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-md);
+    }
+
+    .lesson-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+    }
+    .lesson-row-title {
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .lesson-row-score {
+      color: var(--on-primary-container);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .action-stack {
+      display: grid;
+      gap: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-md);
+    }
+
+    /* Buttons */
+    .btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background: var(--background);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-low);
+    }
+    .btn-warn {
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+      border-color: var(--warning);
+    }
+    .btn-warn:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    /* Question Card */
+    .question-stage {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .question-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-inline-start: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--card-lift);
+      display: grid;
+      gap: var(--space-lg);
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+    .question-card[data-result="correct"] {
+      border-inline-start-color: var(--tertiary);
+    }
+    .question-card[data-result="wrong"] {
+      border-inline-start-color: var(--error);
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .q-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-md);
+    }
+
+    .q-number-badge {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-primary-container);
+      background: var(--primary-container);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+    }
+
+    .q-prompt {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);
+      line-height: 1.75;
+      color: var(--on-surface);
+    }
+
+    /* Visual Diagram Box */
+    .diagram-box {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .diagram-box svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+    .diagram-caption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Option Buttons */
+    .options-grid {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .option-btn {
+      width: 100%;
+      min-height: 52px;
+      text-align: start;
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      font-weight: 600;
+      line-height: 1.65;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-letter {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: var(--rounded-full);
+      background: var(--background);
+      border: 1px solid var(--outline);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    .option-btn.is-correct-choice {
+      background: var(--positive-container);
+      box-shadow: 0 0 0 2px var(--tertiary);
+      color: var(--on-surface);
+    }
+    .option-btn.is-correct-choice .option-letter {
+      background: var(--tertiary);
+      border-color: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    .option-btn.is-wrong-choice {
+      background: var(--error-container);
+      box-shadow: 0 0 0 2px var(--error);
+      color: var(--on-surface);
+    }
+    .option-btn.is-wrong-choice .option-letter {
+      background: var(--error);
+      border-color: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Diagnostic Feedback Panel */
+    .feedback-panel {
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: var(--card-border);
+      border-inline-start: var(--status-bar-width) solid var(--primary);
+      display: grid;
+      gap: var(--space-md);
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+    .feedback-panel.is-ok {
+      background: var(--positive-container);
+      border-inline-start-color: var(--tertiary);
+    }
+    .feedback-panel.is-error {
+      background: var(--warning-container);
+      border-inline-start-color: var(--warning);
+    }
+
+    .feedback-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .feedback-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+    }
+
+    .feedback-body {
+      display: grid;
+      gap: var(--space-sm);
+      color: var(--on-surface);
+      line-height: 1.75;
+    }
+
+    .misconception-box {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      color: var(--on-surface);
+    }
+    .misconception-label {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-warning-container);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Hint disclosure */
+    .hint-box {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border-inline-start: var(--status-bar-width) solid var(--primary);
+    }
+
+    /* Question Footer Nav */
+    .q-footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-md);
+    }
+
+    .nav-btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Summary Report View */
+    .report-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-inline-start: var(--status-bar-width) solid var(--tertiary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--card-lift);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .lesson-chart-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .chart-bar-row {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .chart-bar-head {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+    .chart-bar-track {
+      position: relative;
+      height: 16px;
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      overflow: hidden;
+    }
+    .chart-bar-fill {
+      height: 100%;
+      border-radius: var(--rounded);
+      background: var(--data-1);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .chart-bar-fill.is-mastered { background: var(--data-2); }
+    .chart-bar-fill.is-needs-work { background: var(--data-3); }
+
+    .study-tips-list {
+      margin: 0;
+      padding-inline-start: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Math inline styling */
+    .math-inline {
+      font-family: var(--font-math);
+      font-weight: 700;
+      padding-inline: 2px;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin-inline: 3px;
+      font-size: 0.9em;
+      line-height: 1.15;
+    }
+    .frac-num {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 4px 2px;
+    }
+    .frac-den {
+      padding: 2px 4px 0;
+    }
+
+    /* Inline status message */
+    .inline-notice {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-primary-container);
+      background: var(--primary-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      display: none;
+    }
+    .inline-notice.is-visible { display: block; }
+
+    /* Footer attribution */
+    .site-footer {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-xl);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 960px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .hero-card, .question-card, .nav-panel, .report-card {
+        padding: var(--space-lg);
+      }
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <main class="page-grid">
+
+      <!-- Masthead / Header -->
+      <header class="hero-card">
+        <div class="hero-top-row">
+          <div class="brand-group">
+            <span class="chip" data-status="info">ریاضی پایه هشتم • فصل سوم</span>
+            <span class="chip">کانال ریاضی‌افزار (<bdi dir="ltr">@RiaziAfzar</bdi>)</span>
+            <span class="chip" data-status="warn">طراح: خانم مصطفایی</span>
+          </div>
+          <span class="chip" id="mode-status-chip">۲۰ سوال مفهومی و تشخیصی</span>
+        </div>
+        <h1 class="hero-title">آزمون جامع و تثبیت یادگیری «چندضلعی‌ها»</h1>
+        <p class="hero-lede">
+          این آزمون ۲۰ سوالی برای سنجش تمام اهداف پنج درس فصل سوم، شناسایی دام‌های امتحانی و اصلاح بدفهمی‌های رایج طراحی شده است. پس از انتخاب هر گزینه، تحلیل دقیق و علت نادرست بودن دام‌ها را دریافت می‌کنید.
+        </p>
+      </header>
+
+      <!-- Live KPI Summary Cards -->
+      <section class="kpi-grid" aria-label="خلاصه وضعیت آزمون">
+        <div class="status-card" id="kpi-progress-card">
+          <span class="kpi-label">پیشرفت آزمون</span>
+          <span class="kpi-value" id="kpi-progress-val">۰ از ۲۰</span>
+          <span class="kpi-caption" id="kpi-progress-cap">برای شروع، گزینه درست را انتخاب کنید</span>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-target-band" title="محدوده تسلط مطلوب (۷۵٪ تا ۱۰۰٪)"></div>
+            <div class="progress-fill" id="kpi-progress-bar"></div>
+          </div>
+        </div>
+
+        <div class="status-card" id="kpi-score-card" data-status="ok">
+          <span class="kpi-label">نمره فعلی از ۲۰</span>
+          <span class="kpi-value" id="kpi-score-val">۰</span>
+          <span class="kpi-caption" id="kpi-score-cap">هر سوال دقیقاً ۱ نمره دارد</span>
+        </div>
+
+        <div class="status-card" id="kpi-accuracy-card">
+          <span class="kpi-label">دقت پاسخ‌گویی</span>
+          <span class="kpi-value" id="kpi-accuracy-val">—</span>
+          <span class="kpi-caption" id="kpi-accuracy-cap">درصد پاسخ‌های درست از سوالات پاسخ‌داده‌شده</span>
+        </div>
+
+        <div class="status-card" id="kpi-weakest-card" data-status="warn">
+          <span class="kpi-label">وضعیت بدفهمی‌ها</span>
+          <span class="kpi-value" id="kpi-errors-val">۰ مورد</span>
+          <span class="kpi-caption" id="kpi-errors-cap">نیازمند مرور مفهومی</span>
+        </div>
+      </section>
+
+      <!-- Main Workspace -->
+      <section class="workspace-grid">
+
+        <!-- Left/Primary: Active Question or Report -->
+        <div class="question-stage" id="main-stage">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Right/Secondary: Navigator & Lesson Breakdown -->
+        <aside class="nav-panel" aria-label="ناوبری سوالات و تحلیل درس‌ها">
+          <h2 class="panel-heading">نقشه سوالات</h2>
+
+          <div class="control-group">
+            <label class="field-label" for="lesson-filter-select">فیلتر نمایش سوالات</label>
+            <select class="select-control" id="lesson-filter-select" onchange="onFilterChange(this.value)">
+              <option value="all">همه ۲۰ سوال فصل سوم</option>
+              <option value="1">درس ۱: چندضلعی‌ها و تقارن (۴ سوال)</option>
+              <option value="2">درس ۲: توازی و تعامد (۳ سوال)</option>
+              <option value="3">درس ۳: چهارضلعی‌ها (۶ سوال)</option>
+              <option value="4">درس ۴: زاویه‌های داخلی (۴ سوال)</option>
+              <option value="5">درس ۵: زاویه‌های خارجی (۳ سوال)</option>
+              <option value="wrong">فقط سوالاتی که اشتباه زدم</option>
+            </select>
+          </div>
+
+          <div class="q-map-grid" id="q-map-grid" role="navigation" aria-label="شماره سوالات">
+            <!-- Buttons 1..20 rendered by JS -->
+          </div>
+
+          <div class="lesson-breakdown" id="lesson-breakdown">
+            <!-- Per-lesson stats rendered by JS -->
+          </div>
+
+          <div class="action-stack">
+            <button type="button" class="btn btn-primary" onclick="toggleReportView()">
+              مشاهده کارنامه تحلیلی فصل
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="exportSummaryReport()">
+              دانلود کارنامه و نکات مرور
+            </button>
+            <button type="button" class="btn btn-warn" id="reset-quiz-btn" onclick="handleResetQuiz(this)">
+              شروع مجدد آزمون
+            </button>
+            <div class="inline-notice" id="action-notice" role="status" aria-live="polite"></div>
+          </div>
+        </aside>
+
+      </section>
+
+      <!-- Attribution Footer -->
+      <footer class="site-footer">
+        <div>
+          <strong>کانال آموزشی ریاضی‌افزار</strong> (<bdi dir="ltr">@RiaziAfzar</bdi>) • طراح سوالات و بازخوردهای تشخیصی: <strong>خانم مصطفایی</strong>
+        </div>
+        <div>
+          منبع محتوا: کتاب ریاضی پایه هشتم — فصل سوم (چندضلعی‌ها و تقارن، توازی و تعامد، چهارضلعی‌ها، زاویه‌های داخلی و خارجی)
+        </div>
+      </footer>
+
+    </main>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const OPTION_LABELS = [`الف`, `ب`, `ج`, `د`];
+
+    const LESSON_META = [
+      { id: 1, title: `درس ۱: چندضلعی‌ها و تقارن`, qCount: 4 },
+      { id: 2, title: `درس ۲: توازی و تعامد`, qCount: 3 },
+      { id: 3, title: `درس ۳: چهارضلعی‌ها`, qCount: 6 },
+      { id: 4, title: `درس ۴: زاویه‌های داخلی`, qCount: 4 },
+      { id: 5, title: `درس ۵: زاویه‌های خارجی`, qCount: 3 }
+    ];
+
+    /* Balanced answer key:
+       الف (0): Q3, Q6, Q9, Q14, Q17 (5)
+       ب (1): Q1, Q7, Q11, Q15, Q19 (5)
+       ج (2): Q2, Q5, Q10, Q13, Q18 (5)
+       د (3): Q4, Q8, Q12, Q16, Q20 (5)
+    */
+    const QUESTIONS = [
+      {
+        id: 1,
+        lesson: 1,
+        objective: `تشخیص چندضلعی واقعی بر اساس تعریف خط شکسته بسته و عدم تقاطع اضلاع`,
+        prompt: `با توجه به شکل‌های زیر، کدام گزینه یک «چندضلعی واقعی» محسوب می‌شود؟`,
+        diagram: `
+          <svg viewBox="0 0 560 140" width="540" height="135" aria-hidden="true">
+            <g transform="translate(20,14)">
+              <rect x="0" y="0" width="115" height="112" rx="10" fill="var(--background)" stroke="var(--outline-variant)" />
+              <polygon points="57,18 69,88 22,42 92,42 45,88" fill="none" stroke="var(--error)" stroke-width="2.5" stroke-linejoin="round" />
+              <text x="57" y="104" text-anchor="middle" font-size="14" font-weight="700" fill="var(--on-surface)">الف</text>
+            </g>
+            <g transform="translate(152,14)">
+              <rect x="0" y="0" width="115" height="112" rx="10" fill="var(--background)" stroke="var(--outline-variant)" />
+              <polygon points="24,24 92,24 88,86 58,56 26,86" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2.5" stroke-linejoin="round" />
+              <text x="57" y="104" text-anchor="middle" font-size="14" font-weight="700" fill="var(--on-surface)">ب</text>
+            </g>
+            <g transform="translate(284,14)">
+              <rect x="0" y="0" width="115" height="112" rx="10" fill="var(--background)" stroke="var(--outline-variant)" />
+              <polyline points="22,78 44,26 76,66 94,24" fill="none" stroke="var(--data-3)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+              <text x="57" y="104" text-anchor="middle" font-size="14" font-weight="700" fill="var(--on-surface)">ج</text>
+            </g>
+            <g transform="translate(416,14)">
+              <rect x="0" y="0" width="115" height="112" rx="10" fill="var(--background)" stroke="var(--outline-variant)" />
+              <path d="M 24 76 L 57 22 L 90 76 A 42 42 0 0 1 24 76 Z" fill="none" stroke="var(--data-4)" stroke-width="2.5" stroke-linejoin="round" />
+              <text x="57" y="104" text-anchor="middle" font-size="14" font-weight="700" fill="var(--on-surface)">د</text>
+            </g>
+          </svg>
+        `,
+        diagramCaption: `شکل‌های چهارگانه برای بررسی شروط تعریف چندضلعی`,
+        hint: `دو شرط اصلی چندضلعی را چک کنید: ۱) خط شکسته «بسته» باشد، ۲) ضلع‌ها جز در رأس‌ها همدیگر را قطع نکنند. شکل فرورفته هم می‌تواند چندضلعی باشد!`,
+        options: [
+          `شکل الف (ستاره پنج‌پر که ضلع‌هایش همدیگر را قطع کرده‌اند)`,
+          `شکل ب (پنج‌ضلعی فرورفته یا مقعر که بسته است)`,
+          `شکل ج (خط شکسته باز که دو سر آن به هم نرسیده است)`,
+          `شکل د (شکل بسته‌ای که یک بخش آن کمان منحنی است)`
+        ],
+        correct: 1,
+        explanation: `چندضلعی یعنی خط شکستهٔ «بسته» در صفحه که ضلع‌های آن (جز در رأس‌ها) یکدیگر را قطع نکنند. شکل «ب» یک پنج‌ضلعی مقعر (کاو) است که تمام شروط چندضلعی را دارد.`,
+        misconceptionMap: {
+          0: `دام رایج: در ستاره شکل الف، ضلع‌ها در وسط شکل یکدیگر را قطع کرده‌اند؛ بنابراین شرط عدم تقاطع اضلاع نقض شده و چندضلعی نیست.`,
+          2: `دام رایج: شکل ج با وجود داشتن پاره‌خط‌های شکسته، «باز» است و چندضلعی باید حتماً بسته باشد.`,
+          3: `دام رایج: شکل د دارای خط «منحنی» (کمان دایره) است؛ تمام اضلاع چندضلعی باید پاره‌خط (خط راست) باشند.`
+        }
+      },
+      {
+        id: 2,
+        lesson: 1,
+        objective: `درک شرط دوگانه چندضلعی منتظم (تساوی اضلاع و تساوی زاویه‌ها به طور هم‌زمان)`,
+        prompt: `چرا یک «لوزی» (که مربع نیست) با وجود برابر بودن هر چهار ضلعش، یک چندضلعی منتظم به شمار نمی‌آید؟`,
+        diagram: ``,
+        diagramCaption: ``,
+        hint: `عبارت «چندضلعی منتظم» دو شرط هم‌زمان دارد؛ یکی مربوط به ضلع‌ها و دیگری مربوط به زاویه‌ها.`,
+        options: [
+          `زیرا قطرهای آن با هم برابر نیستند`,
+          `زیرا تعداد اضلاع آن زوج است و مرکز تقارن دارد`,
+          `زیرا علاوه بر برابری ضلع‌ها، باید همه زاویه‌های داخلی آن نیز با هم برابر باشند`,
+          `زیرا ضلع‌های روبه‌روی آن با هم موازی هستند`
+        ],
+        correct: 2,
+        explanation: `برای منتظم بودن یک چندضلعی، دو شرط باید هم‌زمان برقرار باشند: ۱) تمام ضلع‌ها با هم برابر باشند، ۲) تمام زاویه‌های داخلی با هم برابر باشند. در لوزی غیرمربع، دو زاویه تند و دو زاویه باز داریم؛ پس شرط دوم برقرار نیست.`,
+        misconceptionMap: {
+          0: `دام مفهومی: تساوی قطرها ملاک تعریف چندضلعی منتظم نیست؛ مستطیل قطرهای برابر دارد اما چون اضلاعش مساوی نیستند منتظم نیست.`,
+          1: `دام مفهومی: مربع هم ۴ ضلع (زوج) و مرکز تقارن دارد ولی منتظم است! زوج بودن اضلاع مانع منتظم بودن نیست.`,
+          3: `دام مفهومی: موازی بودن اضلاع مقابل ویژگی متوازی‌الأضلاع‌هاست و ربطی به رد منتظم بودن لوزی ندارد.`
+        }
+      },
+      {
+        id: 3,
+        lesson: 1,
+        objective: `تمایز بین خط تقارن و مرکز تقارن در چندضلعی‌های منتظم زوج‌ضلع و فردضلع`,
+        prompt: `درباره تقارن یک «هفت‌ضلعی منتظم» کدام عبارت درست است؟`,
+        diagram: ``,
+        diagramCaption: ``,
+        hint: `اگر یک هفت‌ضلعی منتظم را ۱۸۰ درجه حول مرکزش بچرخانید، رأسِ بالایی دقیقاً رو به پایین قرار می‌گیرد؛ آیا در پایین هم رأس وجود دارد یا ضلع؟`,
+        options: [
+          `دقیقاً ۷ خط تقارن دارد، اما مرکز تقارن ندارد`,
+          `۷ خط تقارن و ۱ مرکز تقارن دارد`,
+          `مرکز تقارن دارد، اما فقط ۱ خط تقارن دارد`,
+          `نه خط تقارن دارد و نه مرکز تقارن`
+        ],
+        correct: 0,
+        explanation: `هر <bdi dir="ltr">n</bdi>-ضلعی منتظم دقیقاً <bdi dir="ltr">n</bdi> خط تقارن دارد؛ پس هفت‌ضلعی منتظم ۷ خط تقارن دارد. اما از آنجا که تعداد اضلاع آن فرد است (۷)، پس از دوران <bdi dir="ltr">۱۸۰°</bdi> وارونه می‌شود و روی خودش منطبق نمی‌گردد؛ بنابراین مرکز تقارن ندارد.`,
+        misconceptionMap: {
+          1: `دام رایج: بسیاری تصور می‌کنند همه چندضلعی‌های منتظم مرکز تقارن دارند، در حالی که فقط منتظم‌های با تعداد اضلاع «زوج» (مثل ۴، ۶، ۸) مرکز تقارن دارند.`,
+          2: `دام رایج: هر چندضلعی منتظم به تعداد اضلاعش خط تقارن دارد (۷ تا) و چون ۷ فرد است مرکز تقارن ندارد.`,
+          3: `دام رایج: هفت‌ضلعی منتظم به دلیل تقارن کامل اضلاع و زاویه‌ها، دارای ۷ محور تقارن محوری است.`
+        }
+      },
+      {
+        id: 4,
+        lesson: 1,
+        objective: `تشخیص چندضلعی مقعر (کاو) از محدب (کوژ) از طریق زاویه بزرگ‌تر از ۱۸۰ درجه`,
+        prompt: `اندازه پنج زاویه از یک شش‌ضلعی برابر <bdi dir="ltr">۱۲۰°</bdi>، <bdi dir="ltr">۱۱۰°</bdi>، <bdi dir="ltr">۱۳۰°</bdi>، <bdi dir="ltr">۱۰۵°</bdi> و <bdi dir="ltr">۶۵°</bdi> است. اندازه زاویه ششم و نوع این شش‌ضلعی کدام است؟`,
+        diagram: ``,
+        diagramCaption: ``,
+        hint: `ابتدا مجموع زاویه‌های داخلی هر شش‌ضلعی را با فرمول <bdi dir="ltr">(6 - 2) × 180°</bdi> حساب کنید و سپس ببینید آیا زاویه ششم از ۱۸۰ درجه بیشتر می‌شود یا نه.`,
+        options: [
+          `<bdi dir="ltr">۱۷۰°</bdi> و محدب (کوژ)`,
+          `<bdi dir="ltr">۱۹۰°</bdi> و محدب (کوژ)`,
+          `<bdi dir="ltr">۱۷۰°</bdi> و مقعر (کاو)`,
+          `<bdi dir="ltr">۱۹۰°</bdi> و مقعر (کاو)`
+        ],
+        correct: 3,
+        explanation: `مجموع زاویه‌های داخلی شش‌ضلعی برابر <bdi dir="ltr">(6 - 2) × 180° = 720°</bdi> است. جمع پنج زاویه داده شده <bdi dir="ltr">120 + 110 + 130 + 105 + 65 = 530°</bdi> می‌شود. پس زاویه ششم برابر <bdi dir="ltr">720° - 530° = 190°</bdi> است. چون <bdi dir="ltr">190° > 180°</bdi> است، شکل یک فرورفتگی دارد و «مقعر (کاو)» است.`,
+        misconceptionMap: {
+          0: `دام محاسباتی: در جمع کردن پنج زاویه یا تفریق از ۷۲۰ اشتباه رخ داده است (<bdi dir="ltr">720 - 530 = 190</bdi>).`,
+          1: `دام مفهومی: عدد <bdi dir="ltr">۱۹۰°</bdi> درست محاسبه شده، اما هر چندضلعی که حتی یک زاویه بزرگ‌تر از <bdi dir="ltr">۱۸۰°</bdi> داشته باشد «مقعر (کاو)» است، نه محدب!`,
+          2: `دام محاسباتی: عدد ۱۷۰ درست نیست و اگر همه زاویه‌ها کمتر از ۱۸۰ درجه بودند، شکل محدب می‌شد نه مقعر.`
+        }
+      },
+      {
+        id: 5,
+        lesson: 2,
+        objective: `کاربرد زاویه‌های هم‌تراز (درون‌بر / الگوی C) در دو خط موازی و خط مورب در حل معادله`,
+        prompt: `در شکل زیر دو خط <bdi dir="ltr">d₁</bdi> و <bdi dir="ltr">d₂</bdi> با هم موازی هستند. با توجه به زاویه‌های مشخص‌شده، مقدار <bdi dir="ltr">x</bdi> چند درجه است؟`,
+        diagram: `
+          <svg viewBox="0 0 380 185" width="360" height="175" aria-hidden="true">
+            <line x1="30" y1="52" x2="350" y2="52" stroke="var(--on-surface)" stroke-width="2.5" />
+            <line x1="30" y1="138" x2="350" y2="138" stroke="var(--on-surface)" stroke-width="2.5" />
+            <line x1="252" y1="16" x2="128" y2="174" stroke="var(--primary)" stroke-width="2.5" />
+            <!-- Parallel markers -->
+            <polyline points="80,47 88,52 80,57" fill="none" stroke="var(--primary)" stroke-width="2" />
+            <polyline points="80,133 88,138 80,143" fill="none" stroke="var(--primary)" stroke-width="2" />
+            <!-- Angle 65 deg (bottom-right of top intersection, acute) -->
+            <path d="M 224 52 L 248 52 A 24 24 0 0 1 209 71 Z" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5" />
+            <text x="255" y="75" font-size="14" font-weight="700" fill="var(--on-primary-container)">۶۵°</text>
+            <!-- Angle 2x + 15 (top-right of bottom intersection, obtuse) -->
+            <path d="M 156 138 L 184 138 A 28 28 0 0 0 173 116 Z" fill="var(--warning-container)" stroke="var(--data-3)" stroke-width="1.5" />
+            <text x="195" y="122" font-size="14" font-weight="700" fill="var(--on-warning-container)" direction="ltr">2x + 15°</text>
+            <text x="40" y="42" font-size="13" font-weight="700" fill="var(--on-surface-variant)" direction="ltr">d₁</text>
+            <text x="40" y="128" font-size="13" font-weight="700" fill="var(--on-surface-variant)" direction="ltr">d₂</text>
+          </svg>
+        `,
+        diagramCaption: `دو زاویه درون‌بر (هم‌تراز) در یک طرف مورب که با هم الگوی حرف C می‌سازند`,
+        hint: `روی شکل با انگشت مسیر دو زاویه را دنبال کنید: آیا شکل حرف F (متناظر)، Z (متبادل) یا C (هم‌تراز و مکمل) را می‌سازند؟`,
+        options: [
+          `<bdi dir="ltr">۲۵°</bdi>`,
+          `<bdi dir="ltr">۴۰°</bdi>`,
+          `<bdi dir="ltr">۵۰°</bdi>`,
+          `<bdi dir="ltr">۶۵°</bdi>`
+        ],
+        correct: 2,
+        explanation: `این دو زاویه در یک طرف خط مورب و هر دو بین دو خط موازی قرار دارند (الگوی حرف <bdi dir="ltr">C</bdi> یا زاویه‌های هم‌تراز). بنابراین مکمل یکدیگرند و مجموع آن‌ها <bdi dir="ltr">180°</bdi> است: <bdi dir="ltr">65 + (2x + 15) = 180 ⇒ 2x + 80 = 180 ⇒ 2x = 100 ⇒ x = 50°</bdi>.`,
+        misconceptionMap: {
+          0: `دام رایج امتحان! شما این دو زاویه را با هم برابر (<bdi dir="ltr">2x + 15 = 65</bdi>) قرار دادید! در حالی که یکی تند (<bdi dir="ltr">۶۵°</bdi>) و دیگری باز (<bdi dir="ltr">۱۱۵°</bdi>) است و با هم مکمل هستند.`,
+          1: `دام محاسباتی: اگر مجموع را <bdi dir="ltr">۱۸۰°</bdi> در نظر بگیرید، <bdi dir="ltr">180 - 80 = 100</bdi> و نصف آن <bdi dir="ltr">۵۰</bdi> می‌شود نه ۴۰.`,
+          3: `دام مفهومی: <bdi dir="ltr">۶۵°</bdi> اندازه زاویه بالاست، نه مقدار مجهول <bdi dir="ltr">x</bdi>.`
+        }
+      },
+      {
+        id: 6,
+        lesson: 2,
+        objective: `تفکیک زاویه‌های برابر (متناظر و متبادل) از زاویه‌های مکمل (هم‌تراز/درون‌بر)`,
+        prompt: `وقتی یک خط موربِ غیرعمود، دو خط موازی را قطع می‌کند، کدام جفت زاویه با هم **برابر نیستند** (بلکه مکمل یکدیگرند)؟`,
+        diagram: ``,
+        diagramCaption: ``,
+        hint: `الگوهای <bdi dir="ltr">F</bdi>، <bdi dir="ltr">Z</bdi> و <bdi dir="ltr">C</bdi> را به یاد بیاورید؛ کدام الگو شامل یک زاویه تند و یک زاویه باز است؟`,
+        options: [
+          `دو زاویه هم‌تراز یا درون‌بر (الگوی C)`,
+          `دو زاویه متناظر (الگوی F)`,
+          `دو زاویه متبادل داخلی (الگوی Z)`,
+          `دو زاویه متبادل خارجی`
+        ],
+        correct: 0,
+        explanation: `وقتی دو خط موازی باشند، زاویه‌های متناظر (الگوی <bdi dir="ltr">F</bdi>)، متبادل داخلی (الگوی <bdi dir="ltr">Z</bdi>) و متبادل خارجی با هم برابرند؛ اما زاویه‌های هم‌تراز یا درون‌بر (الگوی <bdi dir="ltr">C</bdi>) مکمل یکدیگرند و اگر مورب عمود نباشد با هم نابرابرند.`,
+        misconceptionMap: {
+          1: `دام رایج: دو زاویه متناظر (هم‌موقعیت / الگوی F) در خطوط موازی همیشه با هم برابرند.`,
+          2: `دام رایج: دو زاویه متبادل داخلی (الگوی Z) در خطوط موازی همیشه با هم برابرند.`,
+          3: `دام رایج: دو زاویه متبادل خارجی نیز در خطوط موازی همیشه با هم برابرند.`
+        }
+      },
+      {
+        id: 7,
+        lesson: 2,
+        objective: `تسلط بر قوانین رابطه بین توازی و تعامد خطوط در صفحه`,
+        prompt: `در یک صفحه، خط <bdi dir="ltr">a</bdi> بر خط <bdi dir="ltr">b</bdi> عمود است (<bdi dir="ltr">a ⊥ b</bdi>) و خط <bdi dir="ltr">b</bdi> با خط <bdi dir="ltr">c</bdi> موازی است (<bdi dir="ltr">b ∥ c</bdi>). رابطه بین دو خط <bdi dir="ltr">a</bdi> و <bdi dir="ltr">c</bdi> چیست؟`,
+        diagram: ``,
+        diagramCaption: ``,
+        hint: `قانون کتاب درسی: «اگر خطی بر یکی از دو خط موازی عمود شود، بر خط دیگر نیز ...»`,
+        options: [
+          `خط <bdi dir="ltr">a</bdi> با خط <bdi dir="ltr">c</bdi> موازی است`,
+          `خط <bdi dir="ltr">a</bdi> بر خط <bdi dir="ltr">c</bdi> نیز عمود است (<bdi dir="ltr">a ⊥ c</bdi>)`,
+          `خط <bdi dir="ltr">a</bdi> با خط <bdi dir="ltr">c</bdi> زاویه <bdi dir="ltr">۴۵°</bdi> می‌سازد`,
+          `دو خط <bdi dir="ltr">a</bdi> و <bdi dir="ltr">c</bdi> هیچ‌گاه همدیگر را قطع نمی‌کنند`
+        ],
+        correct: 1,
+        explanation: `بر اساس قانون توازی و تعامد: اگر خطی (<bdi dir="ltr">a</bdi>) بر یکی از دو خط موازی (<bdi dir="ltr">b</bdi>) عمود شود، بر خط موازی دیگر (<bdi dir="ltr">c</bdi>) نیز عمود است (<bdi dir="ltr">a ⊥ c</bdi>).`,
+        misconceptionMap: {
+          0: `دام مفهومی: «دو خط عمود بر یک خط» با هم موازی‌اند، اما اینجا یک خط عمود و دو خط موازی داریم؛ پس خط سوم نیز عمود می‌شود نه موازی.`,
+          2: `دام حدسی: چون زاویه برخورد با <bdi dir="ltr">b</bdi> برابر <bdi dir="ltr">۹۰°</bdi> است و <bdi dir="ltr">b ∥ c</bdi>، زاویه متناظر روی <bdi dir="ltr">c</bdi> نیز حتماً <bdi dir="ltr">۹۰°</bdi> است.`,
+          3: `دام مفهومی: اگر خطی یکی از دو خط موازی را قطع کند، امتداد آن خط موازی دوم را هم با همان زاویه (<bdi dir="ltr">۹۰°</bdi>) قطع می‌کند.`
+        }
+      },
+      {
+        id: 8,
+        lesson: 3,
+        objective: `شناخت ویژگی‌های چهارگانه متوازی‌الأضلاع از آزمایش دوران ۱۸۰ درجه و تمیز دادن آن از خواص ویژه مستطیل`,
+        prompt: `متوازی‌الأضلاع <bdi dir="ltr">ABCD</bdi> را حول نقطه برخورد قطرهایش (<bdi dir="ltr">O</bdi>) به اندازه <bdi dir="ltr">۱۸۰°</bdi> دوران می‌دهیم تا روی خودش بیفتد. کدام نتیجه از این آزمایش به دست **نمی‌آید**؟`,
+        diagram: `
+          <svg viewBox="0 0 360 155" width="340" height="145" aria-hidden="true">
+            <polygon points="85,30 295,30 255,125 45,125" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2.5" stroke-linejoin="round" />
+            <line x1="85" y1="30" x2="255" y2="125" stroke="var(--data-3)" stroke-width="2" stroke-dasharray="5,4" />
+            <line x1="295" y1="30" x2="45" y2="125" stroke="var(--data-3)" stroke-width="2" stroke-dasharray="5,4" />
+            <circle cx="170" cy="77.5" r="5" fill="var(--primary)" />
+            <text x="170" y="65" text-anchor="middle" font-size="14" font-weight="700" fill="var(--primary)">O</text>
+            <text x="78" y="22" font-size="14" font-weight="700" fill="var(--on-surface)">A</text>
+            <text x="298" y="22" font-size="14" font-weight="700" fill="var(--on-surface)">B</text>
+            <text x="262" y="138" font-size="14" font-weight="700" fill="var(--on-surface)">C</text>
+            <text x="32" y="138" font-size="14" font-weight="700" fill="var(--on-surface)">D</text>
+          </svg>
+        `,
+        diagramCaption: `نقطه O مرکز تقارن متوازی‌الأضلاع است`,
+        hint: `با دوران ۱۸۰ درجه، رأس <bdi dir="ltr">A</bdi> روی <bdi dir="ltr">C</bdi> و رأس <bdi dir="ltr">B</bdi> روی <bdi dir="ltr">D</bdi> می‌افتد؛ اما هیچ‌گاه قطر <bdi dir="ltr">AC</bdi> روی قطر <bdi dir="ltr">BD</bdi> نمی‌افتد!`,
+        options: [
+          `ضلع‌های روبه‌رو با هم برابرند (<bdi dir="ltr">AB = DC</bdi> و <bdi dir="ltr">AD = BC</bdi>)`,
+          `زاویه‌های روبه‌رو با هم برابرند (<bdi dir="ltr">Â = Ĉ</bdi> و <bdi dir="ltr">B̂ = D̂</bdi>)`,
+          `قطرها یکدیگر را نصف می‌کنند (<bdi dir="ltr">OA = OC</bdi> و <bdi dir="ltr">OB = OD</bdi>)`,
+          `طول دو قطر با هم برابر است (<bdi dir="ltr">AC = BD</bdi>)`
+        ],
+        correct: 3,
+        explanation: `دوران <bdi dir="ltr">۱۸۰°</bdi> حول <bdi dir="ltr">O</bdi> هر ضلع را روی ضلع مقابلش، هر زاویه را روی زاویه مقابلش و هر نیم‌قطر (<bdi dir="ltr">OA</bdi>) را روی نیم‌قطر خودش (<bdi dir="ltr">OC</bdi>) منطبق می‌کند؛ اما این دوران تساوی دو قطر مختلف (<bdi dir="ltr">AC = BD</bdi>) را نتیجه نمی‌دهد. تساوی قطرها ویژگی اختصاصی مستطیل و مربع است.`,
+        misconceptionMap: {
+          0: `این مورد یکی از ۴ خاصیت طلایی متوازی‌الأضلاع است و از انطباق ضلع‌ها پس از دوران <bdi dir="ltr">۱۸۰°</bdi> ثابت می‌شود.`,
+          1: `این مورد صحیح است؛ در متوازی‌الأضلاع زاویه‌های روبه‌رو دقیقاً برابرند.`,
+          2: `این مورد صحیح است؛ نیم‌قطرها روی هم می‌افتند پس قطرها یکدیگر را نصف می‌کنند.`
+        }
+      },
+      {
+        id: 9,
+        lesson: 3,
+        objective: `حل معادله جبری با استفاده از مکمل بودن زاویه‌های مجاور در متوازی‌الأضلاع`,
+        prompt: `در یک متوازی‌الأضلاع، اندازه دو زاویه **مجاور** برابر <bdi dir="ltr">3x + 10°</bdi> و <bdi dir="ltr">2x + 20°</bdi> داده شده است. مقدار <bdi dir="ltr">x</bdi> چند درجه است؟`,
+        diagram: ``,
+        diagramCaption: ``,
+        hint: `دقت کنید: در صورت سوال گفته شده زاویه‌های «مجاور» (کناری)، نه «روبه‌رو»! مجموع زاویه‌های مجاور در متوازی‌الأضلاع چقدر است؟`,
+        options: [
+          `<bdi dir="ltr">۳۰°</bdi>`,
+          `<bdi dir="ltr">۱۰°</bdi>`,
+          `<bdi dir="ltr">۳۶°</bdi>`,
+          `<bdi dir="ltr">۶۰°</bdi>`
+        ],
+        correct: 0,
+        explanation: `در هر متوازی‌الأضلاع، زاویه‌های مجاور مکمل یکدیگرند (مجموعشان <bdi dir="ltr">180°</bdi> است). بنابراین: <bdi dir="ltr">(3x + 10) + (2x + 20) = 180 ⇒ 5x + 30 = 180 ⇒ 5x = 150 ⇒ x = 30°</bdi>.`,
+        misconceptionMap: {
+          1: `دام رایج امتحان! شما زاویه‌های «مجاور» را با هم مساوی (<bdi dir="ltr">3x + 10 = 2x + 20</bdi>) قرار دادید و <bdi dir="ltr">x = 10</bdi> به دست آوردید. زاویه‌های «روبه‌رو» برابرند، ولی زاویه‌های «مجاور» جمعشان <bdi dir="ltr">۱۸۰°</bdi> است.`,
+          2: `دام محاسباتی: عدد ۳۰ در <bdi dir="ltr">5x + 30 = 180</bdi> از ۱۸۰ کم نشده است (<bdi dir="ltr">180 ÷ 5 = 36</bdi>).`,
+          3: `دام محاسباتی: دقت کنید ضریب <bdi dir="ltr">x</bdi> برابر <bdi dir="ltr">3 + 2 = 5</bdi> است.`
+        }
+      },
+      {
+        id: 10,
+        lesson: 3,
+        objective: `شناسایی دام مفهومی درباره تعامد و تساوی قطرهای مستطیل، لوزی و مربع`,
+        prompt: `کدام جمله درباره قطرهای اعضای خانواده متوازی‌الأضلاع **نادرست** است؟`,
+        diagram: ``,
+        diagramCaption: ``,
+        hint: `تله بزرگ آزمون‌ها: تفاوت قدرت اضافه «مستطیل» با قدرت اضافه «لوزی» چیست؟`,
+        options: [
+          `در متوازی‌الأضلاع، مستطیل، لوزی و مربع، قطرها یکدیگر را نصف می‌کنند`,
+          `قطرهای مستطیل همواره با هم برابرند`,
+          `قطرهای مستطیل همواره بر هم عمودند`,
+          `قطرهای لوزی همواره بر هم عمودند و نیمساز زاویه‌ها هستند`
+        ],
+        correct: 2,
+        explanation: `قدرت ویژه «مستطیل» برابر بودن طول قطرهاست، اما قطرهای مستطیل بر هم عمود نیستند (مگر اینکه آن مستطیل مربع باشد). عمود بودن قطرها ویژگی ویژه «لوزی» و «مربع» است.`,
+        misconceptionMap: {
+          0: `این جمله کاملاً درست است؛ چون همه این اشکال عضو خانواده متوازی‌الأضلاع هستند، پس همگی خاصیت «نصف کردن قطرها» را دارند.`,
+          1: `این جمله درست است؛ زاویه‌های قائمه در مستطیل باعث تساوی طول دو قطر می‌شود.`,
+          3: `این جمله درست است؛ در لوزی به خاطر برابری ۴ ضلع، قطرها بر هم عمود و نیمساز زاویه‌های رأس هستند.`
+        }
+      },
+      {
+        id: 11,
+        lesson: 3,
+        objective: `درک روابط شمولی (شجره‌نامه خانوادگی) بین متوازی‌الأضلاع، مستطیل، لوزی و مربع`,
+        prompt: `با توجه به شجره‌نامه روابط چهارضلعی‌ها، کدام عبارت **همیشه درست** است؟`,
+        diagram: ``,
+        diagramCaption: ``,
+        hint: `مربع فرزند مشترک مستطیل و لوزی است و تمام ویژگی‌های هر دو را یک‌جا دارد؛ اما عکس آن چطور؟`,
+        options: [
+          `هر لوزی یک مربع است`,
+          `هر مربع یک لوزی است`,
+          `هر مستطیل یک مربع است`,
+          `هر متوازی‌الأضلاع یک مستطیل است`
+        ],
+        correct: 1,
+        explanation: `تعریف لوزی این است: «متوازی‌الأضلاعی که هر چهار ضلع آن برابر باشد». مربع هم متوازی‌الأضلاعی است که چهار ضلع برابر (و علاوه بر آن زاویه‌های قائمه) دارد؛ پس هر مربع قطعاً یک لوزی (و همچنین یک مستطیل) است.`,
+        misconceptionMap: {
+          0: `دام رایج: هر لوزی مربع نیست، چون زاویه‌های لوزی لزوماً <bdi dir="ltr">۹۰°</bdi> نیستند.`,
+          2: `دام رایج: هر مستطیل مربع نیست، چون ضلع‌های مجاور مستطیل لزوماً با هم برابر نیستند.`,
+          3: `دام رایج: یک متوازی‌الأضلاع فقط وقتی مستطیل می‌شود که زاویه‌هایش قائمه شوند.`
+        }
+      },
+      {
+        id: 12,
+        lesson: 3,
+        objective: `تحلیل چالش ترکیبی تبدیل مستطیل به مربع با افزودن شرط قطری`,
+        prompt: `اگر در یک **مستطیل**، قطرها علاوه بر برابر بودن، بر هم **عمود** نیز بشوند، آن مستطیل تبدیل به چه شکلی می‌شود؟`,
+        diagram: ``,
+        diagramCaption: ``,
+        hint: `مستطیل همین الان زاویه‌های <bdi dir="ltr">۹۰°</bdi> و قطرهای برابر دارد. عمود شدن قطرها ویژگی کدام شکل دیگر را به آن اضافه می‌کند؟`,
+        options: [
+          `متوازی‌الأضلاع غیرلوزی`,
+          `ذوزنقه متساوی‌الساقین`,
+          `لوزی غیرمربع`,
+          `مربع`
+        ],
+        correct: 3,
+        explanation: `مستطیل دارای زاویه‌های قائمه و قطرهای مساوی است. وقتی قطرهای آن بر هم عمود شوند، خاصیت ویژه لوزی (برابری چهار ضلع) نیز به آن اضافه می‌شود. شکلی که هم ویژگی‌های مستطیل و هم ویژگی‌های لوزی را یک‌جا داشته باشد، «مربع» نام دارد.`,
+        misconceptionMap: {
+          0: `دام مفهومی: با عمود شدن قطرها، شکل خاص‌تر می‌شود نه عام‌تر.`,
+          1: `دام مفهومی: در ذوزنقه متساوی‌الساقین اضلاع روبه‌رو هر دو جفت موازی نیستند، در حالی که مستطیل متوازی‌الأضلاع است.`,
+          2: `دام رایج: شما فقط شرط «عمود بودن قطرها» را دیدید و گفتید لوزی! اما فراموش کردید شکل اولیه «مستطیل» بوده و زاویه‌هایش همچنان <bdi dir="ltr">۹۰°</bdi> است؛ پس لوزیِ با زاویه <bdi dir="ltr">۹۰°</bdi> یعنی «مربع».`
+        }
+      },
+      {
+        id: 13,
+        lesson: 3,
+        objective: `محاسبه زاویه‌ها در لوزی با استفاده هم‌زمان از عمود بودن و نیمساز بودن قطرها`,
+        prompt: `در لوزی <bdi dir="ltr">ABCD</bdi>، اندازه زاویه <bdi dir="ltr">Â = 70°</bdi> است و قطرهای <bdi dir="ltr">AC</bdi> و <bdi dir="ltr">BD</bdi> در نقطه <bdi dir="ltr">O</bdi> یکدیگر را قطع کرده‌اند. اندازه زاویه‌های <bdi dir="ltr">OÂB</bdi> و <bdi dir="ltr">AÔB</bdi> به ترتیب چند درجه است؟`,
+        diagram: `
+          <svg viewBox="0 0 320 165" width="300" height="155" aria-hidden="true">
+            <polygon points="160,18 280,82 160,146 40,82" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2.5" stroke-linejoin="round" />
+            <line x1="160" y1="18" x2="160" y2="146" stroke="var(--data-3)" stroke-width="2" />
+            <line x1="40" y1="82" x2="280" y2="82" stroke="var(--data-3)" stroke-width="2" />
+            <rect x="160" y="68" width="14" height="14" fill="none" stroke="var(--error)" stroke-width="1.8" />
+            <circle cx="160" cy="82" r="3.5" fill="var(--primary)" />
+            <text x="160" y="12" text-anchor="middle" font-size="14" font-weight="700" fill="var(--on-surface)">A (۷۰°)</text>
+            <text x="292" y="86" font-size="14" font-weight="700" fill="var(--on-surface)">B</text>
+            <text x="160" y="162" text-anchor="middle" font-size="14" font-weight="700" fill="var(--on-surface)">C</text>
+            <text x="24" y="86" font-size="14" font-weight="700" fill="var(--on-surface)">D</text>
+            <text x="148" y="98" font-size="13" font-weight="700" fill="var(--primary)">O</text>
+          </svg>
+        `,
+        diagramCaption: `در لوزی قطرها نیمساز زاویه‌های رأس و عمود بر هم هستند`,
+        hint: `دو ویژگی طلایی قطرهای لوزی را هم‌زمان به کار ببرید: نیمساز بودن برای زاویه رأس <bdi dir="ltr">A</bdi> و تعامد برای مرکز <bdi dir="ltr">O</bdi>.`,
+        options: [
+          `<bdi dir="ltr">۷۰°</bdi> و <bdi dir="ltr">۹۰°</bdi>`,
+          `<bdi dir="ltr">۳۵°</bdi> و <bdi dir="ltr">۶۰°</bdi>`,
+          `<bdi dir="ltr">۳۵°</bdi> و <bdi dir="ltr">۹۰°</bdi>`,
+          `<bdi dir="ltr">۵۵°</bdi> و <bdi dir="ltr">۹۰°</bdi>`
+        ],
+        correct: 2,
+        explanation: `در لوزی قطرها نیمساز زاویه‌های رأس هستند؛ پس <bdi dir="ltr">OÂB = 70° ÷ 2 = 35°</bdi>. همچنین قطرهای لوزی بر هم عمودند؛ پس زاویه بین دو قطر یعنی <bdi dir="ltr">AÔB = 90°</bdi> است.`,
+        misconceptionMap: {
+          0: `دام مفهومی: قطر <bdi dir="ltr">AC</bdi> زاویه <bdi dir="ltr">۷۰°</bdi> را نصف می‌کند، پس <bdi dir="ltr">OÂB</bdi> برابر نصف ۷۰ یعنی <bdi dir="ltr">۳۵°</bdi> است نه ۷۰.`,
+          1: `دام مفهومی: زاویه برخورد قطرهای لوزی همیشه <bdi dir="ltr">۹۰°</bdi> است نه ۶۰.`,
+          3: `دام محاسباتی: <bdi dir="ltr">۵۵°</bdi> مربوط به نصف زاویه مجاور (<bdi dir="ltr">۱۱۰°</bdi>) یعنی زاویه <bdi dir="ltr">OBA</bdi> است، نه زاویه <bdi dir="ltr">OAB</bdi>!`
+        }
+      },
+      {
+        id: 14,
+        lesson: 4,
+        objective: `درک روش مثلث‌بندی چندضلعی از یک رأس و پیوند آن با فرمول (n - 2) × 180°`,
+        prompt: `برای یافتن مجموع زاویه‌های داخلی یک **۹-ضلعی محدب**، از یک رأس دلخواه تمام قطرهای ممکن را رسم می‌کنیم. این شکل به چند مثلث تقسیم می‌شود و مجموع زاویه‌های داخلی آن چقدر است؟`,
+        diagram: `
+          <svg viewBox="0 0 280 140" width="265" height="135" aria-hidden="true">
+            <polygon points="140,14 210,32 238,84 195,126 85,126 42,84 70,32" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2" />
+            <line x1="140" y1="14" x2="238" y2="84" stroke="var(--data-3)" stroke-width="1.6" stroke-dasharray="4,3" />
+            <line x1="140" y1="14" x2="195" y2="126" stroke="var(--data-3)" stroke-width="1.6" stroke-dasharray="4,3" />
+            <line x1="140" y1="14" x2="85" y2="126" stroke="var(--data-3)" stroke-width="1.6" stroke-dasharray="4,3" />
+            <line x1="140" y1="14" x2="42" y2="84" stroke="var(--data-3)" stroke-width="1.6" stroke-dasharray="4,3" />
+            <circle cx="140" cy="14" r="4.5" fill="var(--error)" />
+            <text x="140" y="102" text-anchor="middle" font-size="12" font-weight="600" fill="var(--on-surface-variant)">الگوی تقسیم به (n - 2) مثلث</text>
+          </svg>
+        `,
+        diagramCaption: `نمونه تقسیم یک چندضلعی به مثلث با رسم قطرها از یک رأس`,
+        hint: `مراقب باشید تعداد «قطرها» (<bdi dir="ltr">n - 3</bdi>) را با تعداد «مثلث‌ها» (<bdi dir="ltr">n - 2</bdi>) اشتباه نگیرید!`,
+        options: [
+          `۷ مثلث و <bdi dir="ltr">۱۲۶۰°</bdi>`,
+          `۶ مثلث و <bdi dir="ltr">۱۰۸۰°</bdi>`,
+          `۹ مثلث و <bdi dir="ltr">۱۶۲۰°</bdi>`,
+          `۸ مثلث و <bdi dir="ltr">۱۴۴۰°</bdi>`
+        ],
+        correct: 0,
+        explanation: `با رسم قطرها از یک رأس در یک <bdi dir="ltr">n</bdi>-ضلعی، تعداد مثلث‌ها همیشه <bdi dir="ltr">n - 2</bdi> است. برای ۹-ضلعی، <bdi dir="ltr">9 - 2 = 7</bdi> مثلث تشکیل می‌شود و مجموع زاویه‌ها برابر <bdi dir="ltr">7 × 180° = 1260°</bdi> است.`,
+        misconceptionMap: {
+          1: `دام رایج! عدد ۶ (<bdi dir="ltr">9 - 3</bdi>) تعداد «قطرهای» رسم‌شده از یک رأس است، اما ۶ قطر شکل را به ۷ مثلث (<bdi dir="ltr">n - 2</bdi>) تقسیم می‌کنند.`,
+          2: `دام رایج: تعداد مثلث‌ها برابر <bdi dir="ltr">n</bdi> نیست؛ همیشه ۲ واحد از تعداد ضلع‌ها کمتر است.`,
+          3: `دام محاسباتی: <bdi dir="ltr">9 - 2 = 7</bdi> است نه ۸ (<bdi dir="ltr">۱۴۴۰°</bdi> برای ۱۰-ضلعی است).`
+        }
+      },
+      {
+        id: 15,
+        lesson: 4,
+        objective: `تعیین تعداد اضلاع چندضلعی از روی مجموع زاویه‌های داخلی`,
+        prompt: `مجموع زاویه‌های داخلی یک چندضلعی محدب برابر <bdi dir="ltr">۱۴۴۰°</bdi> است. این چندضلعی چند ضلع دارد؟`,
+        diagram: ``,
+        diagramCaption: ``,
+        hint: `وقتی <bdi dir="ltr">1440</bdi> را بر <bdi dir="ltr">180</bdi> تقسیم می‌کنید، تعداد «مثلث‌ها» (<bdi dir="ltr">n - 2</bdi>) به دست می‌آید؛ فراموش نکنید در پایان ۲ را اضافه کنید!`,
+        options: [
+          `۸ ضلع`,
+          `۱۰ ضلع`,
+          `۱۲ ضلع`,
+          `۹ ضلع`
+        ],
+        correct: 1,
+        explanation: `در فرمول <bdi dir="ltr">(n - 2) × 180° = 1440°</bdi> ابتدا دو طرف را بر <bdi dir="ltr">180</bdi> تقسیم می‌کنیم: <bdi dir="ltr">n - 2 = 1440 ÷ 180 = 8</bdi>. حال با انتقال <bdi dir="ltr">-2</bdi> به سمت راست داریم: <bdi dir="ltr">n = 8 + 2 = 10</bdi> ضلع.`,
+        misconceptionMap: {
+          0: `دام کلاسیک! عدد ۸ مقدار <bdi dir="ltr">n - 2</bdi> (تعداد مثلث‌ها) است، اما سوال تعداد ضلع‌ها (<bdi dir="ltr">n</bdi>) را خواسته است که می‌شود <bdi dir="ltr">8 + 2 = 10</bdi>.`,
+          2: `دام محاسباتی: <bdi dir="ltr">1440 ÷ 180 = 8</bdi> می‌شود نه ۱۰.`,
+          3: `دام محاسباتی: مجموع زاویه‌های ۹-ضلعی برابر <bdi dir="ltr">۱۲۶۰°</bdi> است.`
+        }
+      },
+      {
+        id: 16,
+        lesson: 4,
+        objective: `حل معادله زوایای مجهول و دقت در خواسته‌ی نهایی سوال`,
+        prompt: `اندازه زاویه‌های داخلی یک چهارضلعی به صورت <bdi dir="ltr">x</bdi>، <bdi dir="ltr">2x</bdi>، <bdi dir="ltr">3x</bdi> و <bdi dir="ltr">۶۰°</bdi> داده شده است. اندازه **بزرگ‌ترین زاویه** این چهارضلعی چند درجه است؟`,
+        diagram: ``,
+        diagramCaption: ``,
+        hint: `ابتدا با مجموع <bdi dir="ltr">۳۶۰°</bdi> مقدار <bdi dir="ltr">x</bdi> را بیابید، سپس ببینید بزرگ‌ترین زاویه (<bdi dir="ltr">3x</bdi>) چند درجه می‌شود.`,
+        options: [
+          `<bdi dir="ltr">۵۰°</bdi>`,
+          `<bdi dir="ltr">۱۰۰°</bdi>`,
+          `<bdi dir="ltr">۱۲۰°</bdi>`,
+          `<bdi dir="ltr">۱۵۰°</bdi>`
+        ],
+        correct: 3,
+        explanation: `مجموع زاویه‌های داخلی هر چهارضلعی <bdi dir="ltr">360°</bdi> است: <bdi dir="ltr">x + 2x + 3x + 60 = 360 ⇒ 6x = 300 ⇒ x = 50°</bdi>. حال زاویه‌ها برابر <bdi dir="ltr">50°</bdi>، <bdi dir="ltr">100°</bdi>، <bdi dir="ltr">150°</bdi> و <bdi dir="ltr">60°</bdi> هستند؛ پس بزرگ‌ترین زاویه <bdi dir="ltr">3x = 150°</bdi> است.`,
+        misconceptionMap: {
+          0: `دام شتاب‌زدگی! <bdi dir="ltr">۵۰°</bdi> مقدار <bdi dir="ltr">x</bdi> (کوچک‌ترین زاویه) است، در حالی که سوال «بزرگ‌ترین زاویه» یعنی <bdi dir="ltr">3x</bdi> را پرسیده است.`,
+          1: `دام محاسباتی: <bdi dir="ltr">۱۰۰°</bdi> مربوط به زاویه <bdi dir="ltr">2x</bdi> است، اما زاویه بزرگ‌تر <bdi dir="ltr">3x</bdi> داریم.`,
+          2: `دام محاسباتی: مجموع زوایای چهارضلعی ۳۶۰ درجه است و با کسر ۶۰، <bdi dir="ltr">6x = 300</bdi> می‌شود.`
+        }
+      },
+      {
+        id: 17,
+        lesson: 4,
+        objective: `درک شرط ریاضی کاشی‌کاری تک‌شکلی با چندضلعی‌های منتظم`,
+        prompt: `چرا تنها با استفاده از کاشی‌های **پنج‌ضلعی منتظم** نمی‌توان یک سطح صاف را بدون شکاف و هم‌پوشانی کاشی‌کاری کرد؟`,
+        diagram: `
+          <svg viewBox="0 0 280 155" width="265" height="145" aria-hidden="true">
+            <g transform="translate(140,86)">
+              <!-- Three regular pentagons meeting at (0,0), 108 deg each = 324 deg, leaving 36 deg gap -->
+              <polygon points="0,0 42,0 55,-40 21,-65 -13,-40" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2" />
+              <polygon points="0,0 -13,-40 -53,-28 -53,14 -13,26" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2" />
+              <polygon points="0,0 -13,26 11,60 51,47 51,5" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2" />
+              <!-- Highlight gap -->
+              <path d="M 0 0 L 28 0 A 28 28 0 0 1 23 16 Z" fill="var(--error-container)" stroke="var(--error)" stroke-width="1.5" />
+              <circle cx="0" cy="0" r="4" fill="var(--error)" />
+              <text x="64" y="12" font-size="12" font-weight="700" fill="var(--error)">شکاف ۳۶°</text>
+            </g>
+          </svg>
+        `,
+        diagramCaption: `تجمع سه پنج‌ضلعی منتظم حول یک رأس: مجموع زاویه‌ها ۳۲۴° می‌شود و ۳۶° فضای خالی می‌ماند`,
+        hint: `اندازه هر زاویه داخلی پنج‌ضلعی منتظم <bdi dir="ltr">۱۰۸°</bdi> است. برای پر شدن کامل دور یک نقطه به چند درجه زاویه نیاز داریم؟`,
+        options: [
+          `زیرا هر زاویه داخلی آن <bdi dir="ltr">۱۰۸°</bdi> است و <bdi dir="ltr">۳۶۰°</bdi> بر <bdi dir="ltr">۱۰۸°</bdi> بخش‌پذیر نیست`,
+          `زیرا تعداد اضلاع پنج‌ضلعی فرد است و هیچ چندضلعی فردی کاشی‌کاری نمی‌شود`,
+          `زیرا مجموع زاویه‌های داخلی آن <bdi dir="ltr">۵۴۰°</bdi> است و از <bdi dir="ltr">۳۶۰°</bdi> بیشتر می‌شود`,
+          `زیرا در پنج‌ضلعی منتظم ضلع‌ها با هم برابرند ولی زاویه‌ها با هم برابر نیستند`
+        ],
+        correct: 0,
+        explanation: `شرط کاشی‌کاری تک‌شکلی این است که زاویه داخلی شکل، <bdi dir="ltr">۳۶۰°</bdi> را عاد کند (بر آن بخش‌پذیر باشد) تا دور هر رأس بدون شکاف پر شود. زاویه داخلی پنج‌ضلعی منتظم <bdi dir="ltr">108°</bdi> است و با ۳ عدد (<bdi dir="ltr">324°</bdi>) شکاف <bdi dir="ltr">36°</bdi> می‌ماند و ۴ عدد (<bdi dir="ltr">432°</bdi>) روی هم می‌افتند.`,
+        misconceptionMap: {
+          1: `دام بزرگ! مثلث متساوی‌الاضلاع (۳-ضلعی) تعداد اضلاعش فرد است اما چون زاویه داخلی‌اش <bdi dir="ltr">۶۰°</bdi> است و <bdi dir="ltr">360 ÷ 60 = 6</bdi>، به‌خوبی کاشی‌کاری می‌شود!`,
+          2: `دام مفهومی: مجموع زاویه‌های داخلی شش‌ضلعی هم <bdi dir="ltr">۷۲۰°</bdi> و بیشتر از <bdi dir="ltr">۳۶۰°</bdi> است ولی کاشی‌کاری می‌شود! ملاک، بخش‌پذیری <bdi dir="ltr">۳۶۰°</bdi> بر «یک زاویه داخلی» حول رأس مشترک است.`,
+          3: `دام مفهومی: در پنج‌ضلعی «منتظم» همه زاویه‌ها با هم برابر (<bdi dir="ltr">۱۰۸°</bdi>) هستند.`
+        }
+      },
+      {
+        id: 18,
+        lesson: 5,
+        objective: `تثبیت قانون ثابت بودن مجموع زاویه‌های خارجی هر چندضلعی محدب (۳۶۰ درجه)`,
+        prompt: `اگر تعداد ضلع‌های یک چندضلعی محدب را از ۵ ضلع به ۵۰ ضلع افزایش دهیم، **مجموع زاویه‌های خارجی** آن چه تغییری می‌کند؟`,
+        diagram: ``,
+        diagramCaption: ``,
+        hint: `مراقب تله جابه‌جا کردن فرمول «زاویه داخلی» با «زاویه خارجی» باشید!`,
+        options: [
+          `۱۰ برابر می‌شود`,
+          `بسیار بزرگ‌تر می‌شود و از فرمول <bdi dir="ltr">(50 - 2) × 180°</bdi> به دست می‌آید`,
+          `هیچ تغییری نمی‌کند و همچنان برابر <bdi dir="ltr">۳۶۰°</bdi> باقی می‌ماند`,
+          `کاهش می‌یابد تا زاویه‌های خارجی کوچک‌تر شوند`
+        ],
+        correct: 2,
+        explanation: `برخلاف زاویه‌های داخلی، مجموع زاویه‌های خارجی **هر چندضلعی محدب** (از مثلث تا ۱۰۰-ضلعی) همواره یک عدد ثابت و برابر <bdi dir="ltr">۳۶۰°</bdi> است.`,
+        misconceptionMap: {
+          0: `دام شهودی: با افزایش تعداد اضلاع، هر زاویه خارجی کوچک‌تر می‌شود، اما مجموع کل آن‌ها همیشه یک دور کامل (<bdi dir="ltr">۳۶۰°</bdi>) می‌ماند.`,
+          1: `دام رایج: فرمول <bdi dir="ltr">(n - 2) × 180°</bdi> مخصوص مجموع زاویه‌های «داخلی» است، نه خارجی!`,
+          3: `دام مفهومی: اندازه «هر یک» از زاویه‌های خارجی در منتظم کم می‌شود، نه «مجموع» آن‌ها.`
+        }
+      },
+      {
+        id: 19,
+        lesson: 5,
+        objective: `کاربرد خاصیت زاویه خارجی مثلث (مجموع دو زاویه داخلی غیرمجاور) و مکمل بودن با زاویه داخلی`,
+        prompt: `در مثلث <bdi dir="ltr">ABC</bdi>، اندازه زاویه خارجی رأس <bdi dir="ltr">C</bdi> برابر <bdi dir="ltr">۱۳۰°</bdi> و زاویه داخلی <bdi dir="ltr">Â = 55°</bdi> است. اندازه زاویه <bdi dir="ltr">B̂</bdi> و زاویه داخلی رأس <bdi dir="ltr">C</bdi> به ترتیب چند درجه است؟`,
+        diagram: `
+          <svg viewBox="0 0 360 155" width="340" height="145" aria-hidden="true">
+            <polygon points="65,120 225,120 140,32" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2.5" stroke-linejoin="round" />
+            <line x1="225" y1="120" x2="325" y2="120" stroke="var(--error)" stroke-width="2.5" />
+            <path d="M 225 120 L 253 120 A 28 28 0 0 0 205 100 Z" fill="var(--error-container)" stroke="var(--error)" stroke-width="1.5" />
+            <text x="140" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="var(--on-surface)">A (۵۵°)</text>
+            <text x="50" y="132" font-size="14" font-weight="700" fill="var(--on-surface)">B</text>
+            <text x="223" y="140" text-anchor="middle" font-size="14" font-weight="700" fill="var(--on-surface)">C</text>
+            <text x="262" y="96" font-size="14" font-weight="700" fill="var(--error)">۱۳۰°</text>
+          </svg>
+        `,
+        diagramCaption: `زاویه خارجی مثلث در رأس C برابر مجموع دو زاویه داخلی غیرمجاور (A و B) است`,
+        hint: `زاویه داخلی و خارجی در رأس <bdi dir="ltr">C</bdi> با هم خط راست (<bdi dir="ltr">۱۸۰°</bdi>) می‌سازند؛ همچنین <bdi dir="ltr">۱۳۰° = Â + B̂</bdi>.`,
+        options: [
+          `<bdi dir="ltr">B̂ = 50°</bdi> و <bdi dir="ltr">Ĉ<sub>داخلی</sub> = 75°</bdi>`,
+          `<bdi dir="ltr">B̂ = 75°</bdi> و <bdi dir="ltr">Ĉ<sub>داخلی</sub> = 50°</bdi>`,
+          `<bdi dir="ltr">B̂ = 85°</bdi> و <bdi dir="ltr">Ĉ<sub>داخلی</sub> = 50°</bdi>`,
+          `<bdi dir="ltr">B̂ = 75°</bdi> و <bdi dir="ltr">Ĉ<sub>داخلی</sub> = 60°</bdi>`
+        ],
+        correct: 1,
+        explanation: `زاویه خارجی مثلث برابر مجموع دو زاویه داخلی غیرمجاور است: <bdi dir="ltr">130° = 55° + B̂ ⇒ B̂ = 75°</bdi>. همچنین زاویه داخلی و خارجی رأس <bdi dir="ltr">C</bdi> مکمل‌اند: <bdi dir="ltr">Ĉ<sub>داخلی</sub> = 180° - 130° = 50°</bdi>.`,
+        misconceptionMap: {
+          0: `دام ترتیب: مقدار دو زاویه را جابه‌جا انتخاب کردید! زاویه داخلی مجاور <bdi dir="ltr">۱۳۰°</bdi> برابر <bdi dir="ltr">۵۰°</bdi> است (<bdi dir="ltr">Ĉ</bdi>) و <bdi dir="ltr">B̂ = 75°</bdi>.`,
+          2: `دام محاسباتی: <bdi dir="ltr">130 - 55 = 75°</bdi> است نه ۸۵.`,
+          3: `دام محاسباتی: زاویه مستقیم <bdi dir="ltr">۱۸۰°</bdi> است پس <bdi dir="ltr">180 - 130 = 50°</bdi>.`
+        }
+      },
+      {
+        id: 20,
+        lesson: 5,
+        objective: `ترکیب رابطه مکمل بودن زاویه داخلی و خارجی با فرمول زاویه خارجی چندضلعی منتظم`,
+        prompt: `اندازه هر زاویه داخلی یک چندضلعی منتظم **۴ برابر** اندازه زاویه خارجی آن است. این چندضلعی چند ضلع دارد و اندازه هر زاویه داخلی آن چند درجه است؟`,
+        diagram: ``,
+        diagramCaption: ``,
+        hint: `روش سریع: اگر زاویه خارجی را <bdi dir="ltr">x</bdi> فرض کنید، زاویه داخلی <bdi dir="ltr">4x</bdi> است. مجموع این دو در هر رأس برابر <bdi dir="ltr">۱۸۰°</bdi> است!`,
+        options: [
+          `۸ ضلع و <bdi dir="ltr">۱۳۵°</bdi>`,
+          `۱۲ ضلع و <bdi dir="ltr">۱۵۰°</bdi>`,
+          `۹ ضلع و <bdi dir="ltr">۱۴۰°</bdi>`,
+          `۱۰ ضلع و <bdi dir="ltr">۱۴۴°</bdi>`
+        ],
+        correct: 3,
+        explanation: `مجموع زاویه داخلی و خارجی در هر رأس <bdi dir="ltr">180°</bdi> است؛ پس <bdi dir="ltr">x + 4x = 180° ⇒ 5x = 180° ⇒ x = 36°</bdi> (زاویه خارجی). بنابراین تعداد ضلع‌ها برابر <bdi dir="ltr">n = 360° ÷ 36° = 10</bdi> و اندازه هر زاویه داخلی برابر <bdi dir="ltr">180° - 36° = 144°</bdi> است.`,
+        misconceptionMap: {
+          0: `دام حدسی: در ۸-ضلعی منتظم زاویه خارجی <bdi dir="ltr">۴۵°</bdi> و زاویه داخلی <bdi dir="ltr">۱۳۵°</bdi> است (۳ برابر، نه ۴ برابر!).`,
+          1: `دام حدسی: در ۱۲-ضلعی منتظم زاویه خارجی <bdi dir="ltr">۳۰°</bdi> و زاویه داخلی <bdi dir="ltr">۱۵۰°</bdi> است (۵ برابر، نه ۴ برابر!).`,
+          2: `دام محاسباتی: <bdi dir="ltr">180 ÷ 4 = 45°</bdi> است، اما اینجا ۴ برابر بودن یعنی نسبت ۱ به ۴ (مجموع ۵ سهم = <bdi dir="ltr">180°</bdi>)؛ پس زاویه خارجی <bdi dir="ltr">۳۶°</bdi> است نه ۴۰.`
+        }
+      }
+    ];
+
+    /* Application State */
+    let appState = {
+      answers: {},       /* map: questionId -> selectedIndex (0..3) */
+      currentIndex: 0,   /* index within active filtered list */
+      filterMode: `all`, /* 'all' | '1'..'5' | 'wrong' */
+      showHint: {},      /* map: questionId -> boolean */
+      viewMode: `quiz`   /* 'quiz' | 'report' */
+    };
+
+    function toPersianDigits(num) {
+      const map = [`۰`, `۱`, `۲`, `۳`, `۴`, `۵`, `۶`, `۷`, `۸`, `۹`];
+      return String(num).replace(/\d/g, function(d) { return map[Number(d)]; });
+    }
+
+    function getFilteredQuestions() {
+      if (appState.filterMode === `all`) return QUESTIONS;
+      if (appState.filterMode === `wrong`) {
+        return QUESTIONS.filter(function(q) {
+          const ans = appState.answers[q.id];
+          return ans !== undefined && ans !== q.correct;
+        });
+      }
+      const lessonId = Number(appState.filterMode);
+      return QUESTIONS.filter(function(q) { return q.lesson === lessonId; });
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        /* Safe fallback if viewer api rejects */
+      }
+    }
+
+    async function loadSavedState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              answers: saved.answers && typeof saved.answers === `object` ? saved.answers : {},
+              currentIndex: typeof saved.currentIndex === `number` ? saved.currentIndex : 0,
+              filterMode: typeof saved.filterMode === `string` ? saved.filterMode : `all`,
+              showHint: saved.showHint && typeof saved.showHint === `object` ? saved.showHint : {},
+              viewMode: saved.viewMode === `report` ? `report` : `quiz`
+            };
+          }
+        }
+      } catch (e) {
+        /* Ignore and use default state */
+      }
+    }
+
+    function computeStats() {
+      let answeredCount = 0;
+      let correctCount = 0;
+      let wrongCount = 0;
+      const byLesson = {};
+      LESSON_META.forEach(function(l) {
+        byLesson[l.id] = { total: l.qCount, answered: 0, correct: 0, wrong: 0 };
+      });
+
+      QUESTIONS.forEach(function(q) {
+        const ans = appState.answers[q.id];
+        if (ans !== undefined) {
+          answeredCount += 1;
+          byLesson[q.lesson].answered += 1;
+          if (ans === q.correct) {
+            correctCount += 1;
+            byLesson[q.lesson].correct += 1;
+          } else {
+            wrongCount += 1;
+            byLesson[q.lesson].wrong += 1;
+          }
+        }
+      });
+
+      const accuracy = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : null;
+      return {
+        total: QUESTIONS.length,
+        answeredCount: answeredCount,
+        correctCount: correctCount,
+        wrongCount: wrongCount,
+        accuracy: accuracy,
+        byLesson: byLesson
+      };
+    }
+
+    function renderKPIs(stats) {
+      const progVal = document.getElementById(`kpi-progress-val`);
+      const progCap = document.getElementById(`kpi-progress-cap`);
+      const progBar = document.getElementById(`kpi-progress-bar`);
+      const scoreVal = document.getElementById(`kpi-score-val`);
+      const scoreCap = document.getElementById(`kpi-score-cap`);
+      const accVal = document.getElementById(`kpi-accuracy-val`);
+      const accCap = document.getElementById(`kpi-accuracy-cap`);
+      const accCard = document.getElementById(`kpi-accuracy-card`);
+      const errVal = document.getElementById(`kpi-errors-val`);
+      const errCard = document.getElementById(`kpi-weakest-card`);
+
+      if (progVal) progVal.textContent = `${toPersianDigits(stats.answeredCount)} از ${toPersianDigits(stats.total)}`;
+      if (progBar) progBar.style.width = `${Math.round((stats.answeredCount / stats.total) * 100)}%`;
+      if (progCap) {
+        progCap.textContent = stats.answeredCount === stats.total
+          ? `تمام سوالات آزمون پاسخ داده شد!`
+          : `${toPersianDigits(stats.total - stats.answeredCount)} سوال باقی‌مانده است`;
+      }
+
+      if (scoreVal) scoreVal.textContent = toPersianDigits(stats.correctCount);
+      if (scoreCap) {
+        scoreCap.textContent = stats.answeredCount === 0
+          ? `هر سوال دقیقاً ۱ نمره دارد`
+          : `از مجموع ${toPersianDigits(stats.answeredCount)} سوال پاسخ‌داده‌شده`;
+      }
+
+      if (accVal) accVal.textContent = stats.accuracy === null ? `—` : `${toPersianDigits(stats.accuracy)}٪`;
+      if (accCap && accCard) {
+        if (stats.accuracy === null) {
+          accCap.textContent = `پس از اولین پاسخ محاسبه می‌شود`;
+          accCard.setAttribute(`data-status`, ``);
+        } else if (stats.accuracy >= 75) {
+          accCap.textContent = `تسلط عالی! در محدوده مطلوب هستید`;
+          accCard.setAttribute(`data-status`, `ok`);
+        } else if (stats.accuracy >= 50) {
+          accCap.textContent = `در حال رشد — بازخوردها را با دقت بخوانید`;
+          accCard.setAttribute(`data-status`, `warn`);
+        } else {
+          accCap.textContent = `نیازمند مرور دقیق نکات و دام‌های مفهومی`;
+          accCard.setAttribute(`data-status`, `alert`);
+        }
+      }
+
+      if (errVal) errVal.textContent = `${toPersianDigits(stats.wrongCount)} مورد`;
+      if (errCard) {
+        errCard.setAttribute(`data-status`, stats.wrongCount > 0 ? `warn` : `ok`);
+      }
+    }
+
+    function renderSidebar(stats) {
+      const filterSelect = document.getElementById(`lesson-filter-select`);
+      if (filterSelect) filterSelect.value = appState.filterMode;
+
+      const mapGrid = document.getElementById(`q-map-grid`);
+      if (mapGrid) {
+        const list = getFilteredQuestions();
+        const activeQ = list[appState.currentIndex];
+        let html = ``;
+        QUESTIONS.forEach(function(q) {
+          const ans = appState.answers[q.id];
+          let cls = `q-map-btn`;
+          if (appState.viewMode === `quiz` && activeQ && activeQ.id === q.id) cls += ` is-current`;
+          if (ans !== undefined) {
+            cls += ans === q.correct ? ` is-correct` : ` is-wrong`;
+          }
+          html += `<button type="button" class="${cls}" onclick="jumpToQuestion(${q.id})" aria-label="سوال ${toPersianDigits(q.id)}">${toPersianDigits(q.id)}</button>`;
+        });
+        mapGrid.innerHTML = html;
+      }
+
+      const breakdown = document.getElementById(`lesson-breakdown`);
+      if (breakdown) {
+        let bHtml = ``;
+        LESSON_META.forEach(function(l) {
+          const ls = stats.byLesson[l.id];
+          bHtml += `
+            <div class="lesson-row">
+              <span class="lesson-row-title">${l.title}</span>
+              <span class="lesson-row-score">${toPersianDigits(ls.correct)} / ${toPersianDigits(ls.total)}</span>
+            </div>
+          `;
+        });
+        breakdown.innerHTML = bHtml;
+      }
+    }
+
+    function renderQuestionStage(stats) {
+      const stage = document.getElementById(`main-stage`);
+      if (!stage) return;
+
+      if (appState.viewMode === `report`) {
+        renderReportView(stage, stats);
+        return;
+      }
+
+      const filtered = getFilteredQuestions();
+      if (filtered.length === 0) {
+        stage.innerHTML = `
+          <div class="question-card">
+            <h2 class="panel-heading">هیچ سوالی در این فیلتر وجود ندارد</h2>
+            <p class="hero-lede">
+              ${appState.filterMode === `wrong`
+                ? `آفرین! در حال حاضر هیچ پاسخ نادرستی برای مرور ندارید.`
+                : `موردی برای نمایش یافت نشد.`}
+            </p>
+            <div>
+              <button type="button" class="btn btn-primary" onclick="onFilterChange('all')">بازگشت به همه ۲۰ سوال</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (appState.currentIndex >= filtered.length) appState.currentIndex = 0;
+      const q = filtered[appState.currentIndex];
+      const lessonInfo = LESSON_META.find(function(l) { return l.id === q.lesson; });
+      const userAns = appState.answers[q.id];
+      const isAnswered = userAns !== undefined;
+      const isCorrect = isAnswered && userAns === q.correct;
+      const isHintVisible = Boolean(appState.showHint[q.id]);
+
+      let cardAttr = ``;
+      if (isAnswered) {
+        cardAttr = isCorrect ? `data-result="correct"` : `data-result="wrong"`;
+      }
+
+      let optionsHtml = ``;
+      q.options.forEach(function(optText, idx) {
+        let optCls = `option-btn`;
+        if (isAnswered) {
+          if (idx === q.correct) {
+            optCls += ` is-correct-choice`;
+          } else if (idx === userAns) {
+            optCls += ` is-wrong-choice`;
+          }
+        }
+        optionsHtml += `
+          <button type="button" class="${optCls}" ${isAnswered ? `disabled` : ``} onclick="selectOption(${q.id}, ${idx})">
+            <span class="option-letter">${OPTION_LABELS[idx]}</span>
+            <span>${optText}</span>
+          </button>
+        `;
+      });
+
+      let feedbackHtml = ``;
+      if (isAnswered) {
+        const specificTrap = !isCorrect && q.misconceptionMap && q.misconceptionMap[userAns]
+          ? q.misconceptionMap[userAns]
+          : `نکته طلایی: با مرور دلیل علمی بالا، مطمئن شوید تله‌های این مبحث را به خاطر سپرده‌اید.`;
+
+        let allTrapsHtml = ``;
+        if (q.misconceptionMap) {
+          Object.keys(q.misconceptionMap).forEach(function(keyIdx) {
+            const k = Number(keyIdx);
+            if (k !== userAns) {
+              allTrapsHtml += `<div><strong>گزینه ${OPTION_LABELS[k]}:</strong> ${q.misconceptionMap[k]}</div>`;
+            }
+          });
+        }
+
+        feedbackHtml = `
+          <div class="feedback-panel ${isCorrect ? `is-ok` : `is-error`}" role="region" aria-label="بازخورد آموزشی سوال">
+            <div class="feedback-header">
+              <h3 class="feedback-title">${isCorrect ? `آفرین! پاسخ شما کاملاً درست است` : `تله مفهومی! گزینه درست «${OPTION_LABELS[q.correct]}» بود`}</h3>
+              <span class="chip" data-status="${isCorrect ? `` : `alert`}">${isCorrect ? `+۱ امتیاز تسلط` : `اصلاح بدفهمی`}</span>
+            </div>
+            <div class="feedback-body">
+              <div><strong>راه‌حل و تحلیل علمی:</strong> ${q.explanation}</div>
+              <div class="misconception-box">
+                <span class="misconception-label">${isCorrect ? `چرا بقیه گزینه‌ها دام بودند؟` : `تحلیل انتخاب شما (گزینه ${OPTION_LABELS[userAns]}):`}</span>
+                <div>${specificTrap}</div>
+                ${!isCorrect && allTrapsHtml ? `<div style="margin-top: var(--space-sm); color: var(--on-surface-variant);">${allTrapsHtml}</div>` : ``}
+                ${isCorrect && allTrapsHtml ? `<div style="margin-top: var(--space-xs); color: var(--on-surface-variant);">${allTrapsHtml}</div>` : ``}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      const diagramHtml = q.diagram ? `
+        <div class="diagram-box">
+          ${q.diagram}
+          ${q.diagramCaption ? `<span class="diagram-caption">${q.diagramCaption}</span>` : ``}
+        </div>
+      ` : ``;
+
+      const hintHtml = (!isAnswered && isHintVisible) ? `
+        <div class="hint-box">
+          <strong>راهنمای فکری خانم مصطفایی:</strong> ${q.hint}
+        </div>
+      ` : ``;
+
+      const prevDisabled = appState.currentIndex === 0 ? `disabled` : ``;
+      const isLastInList = appState.currentIndex >= filtered.length - 1;
+
+      stage.innerHTML = `
+        <article class="question-card" ${cardAttr}>
+          <div class="q-meta-bar">
+            <span class="q-number-badge">سوال ${toPersianDigits(q.id)} از ${toPersianDigits(QUESTIONS.length)}</span>
+            <span class="chip" data-status="info">${lessonInfo ? lessonInfo.title : ``}</span>
+          </div>
+
+          <div class="kpi-caption">هدف آموزشی: ${q.objective}</div>
+
+          <h2 class="q-prompt">${q.prompt}</h2>
+
+          ${diagramHtml}
+
+          <div class="options-grid" role="group" aria-label="گزینه‌های سوال ${toPersianDigits(q.id)}">
+            ${optionsHtml}
+          </div>
+
+          ${hintHtml}
+          ${feedbackHtml}
+
+          <div class="q-footer-nav">
+            <div class="nav-btn-group">
+              <button type="button" class="btn btn-secondary" ${prevDisabled} onclick="stepQuestion(-1)">سوال قبلی</button>
+              ${!isLastInList
+                ? `<button type="button" class="btn btn-primary" onclick="stepQuestion(1)">سوال بعدی</button>`
+                : `<button type="button" class="btn btn-primary" onclick="toggleReportView()">مشاهده کارنامه نهایی</button>`
+              }
+            </div>
+            <div class="nav-btn-group">
+              ${!isAnswered ? `<button type="button" class="btn btn-secondary" onclick="toggleHint(${q.id})">${isHintVisible ? `بستن راهنما` : `راهنمای فکری`}</button>` : ``}
+              ${isAnswered ? `<button type="button" class="btn btn-secondary" onclick="retrySingleQuestion(${q.id})">تمرین مجدد این سوال</button>` : ``}
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderReportView(stage, stats) {
+      let barsHtml = ``;
+      const weakLessons = [];
+
+      LESSON_META.forEach(function(l) {
+        const ls = stats.byLesson[l.id];
+        const pct = ls.total > 0 ? Math.round((ls.correct / ls.total) * 100) : 0;
+        let fillCls = `chart-bar-fill`;
+        if (pct >= 75) fillCls += ` is-mastered`;
+        else if (ls.answered > 0 && pct < 75) {
+          fillCls += ` is-needs-work`;
+          weakLessons.push(l.title);
+        } else if (ls.answered === 0) {
+          weakLessons.push(l.title);
+        }
+
+        barsHtml += `
+          <div class="chart-bar-row">
+            <div class="chart-bar-head">
+              <span>${l.title}</span>
+              <span>${toPersianDigits(ls.correct)} از ${toPersianDigits(ls.total)} درست (${toPersianDigits(pct)}٪)</span>
+            </div>
+            <div class="chart-bar-track">
+              <div class="${fillCls}" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      });
+
+      const pctTotal = Math.round((stats.correctCount / stats.total) * 100);
+      let verdictText = `در مسیر یادگیری هستید! سوالاتی که پاسخ نادرست دادید را با کمک بازخوردها مرور کنید.`;
+      if (stats.answeredCount === 0) {
+        verdictText = `هنوز به سوالی پاسخ نداده‌اید. به بخش سوالات برگردید و آزمون را آغاز کنید.`;
+      } else if (pctTotal >= 85) {
+        verdictText = `فوق‌العاده است! شما بر مفاهیم و دام‌های فصل سوم ریاضی هشتم تسلط بسیار بالایی دارید.`;
+      } else if (pctTotal >= 65) {
+        verdictText = `عملکرد خوب! با رفع چند بدفهمی کوچک در درس‌های نیازمند مرور، به نمره کامل ۲۰ خواهید رسید.`;
+      }
+
+      const tipsHtml = weakLessons.length > 0
+        ? weakLessons.map(function(title) {
+            return `<li>مرور نکات و تست‌های <strong>${title}</strong> برای رسیدن به تسلط کامل بالای ۷۵٪</li>`;
+          }).join(``)
+        : `<li>تبریک! تمام ۵ درس فصل سوم در سطح تسلط مطلوب قرار دارند.</li>`;
+
+      stage.innerHTML = `
+        <section class="report-card">
+          <div class="q-meta-bar">
+            <h2 class="panel-heading">کارنامه تشخیصی و نقشه تسلط فصل سوم</h2>
+            <span class="chip" data-status="${pctTotal >= 75 ? `` : `warn`}">نمره فعلی: ${toPersianDigits(stats.correctCount)} از ۲۰</span>
+          </div>
+
+          <p class="hero-lede">${verdictText}</p>
+
+          <div class="lesson-chart-list">
+            ${barsHtml}
+          </div>
+
+          <div class="misconception-box">
+            <span class="misconception-label">توصیه‌های مرور اختصاصی:</span>
+            <ul class="study-tips-list">
+              ${tipsHtml}
+            </ul>
+          </div>
+
+          <div class="q-footer-nav">
+            <div class="nav-btn-group">
+              <button type="button" class="btn btn-primary" onclick="backToQuiz()">بازگشت به سوالات آزمون</button>
+              ${stats.wrongCount > 0 ? `<button type="button" class="btn btn-warn" onclick="onFilterChange('wrong')">مرور ${toPersianDigits(stats.wrongCount)} سوال اشتباه</button>` : ``}
+            </div>
+            <button type="button" class="btn btn-secondary" onclick="exportSummaryReport()">دانلود کارنامه متنی</button>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderAll() {
+      const stats = computeStats();
+      renderKPIs(stats);
+      renderSidebar(stats);
+      renderQuestionStage(stats);
+    }
+
+    /* Hoisted Event Handlers */
+    function selectOption(qId, optionIdx) {
+      if (appState.answers[qId] !== undefined) return;
+      appState.answers[qId] = optionIdx;
+      renderAll();
+      persistState();
+    }
+
+    function retrySingleQuestion(qId) {
+      delete appState.answers[qId];
+      appState.showHint[qId] = false;
+      renderAll();
+      persistState();
+    }
+
+    function toggleHint(qId) {
+      appState.showHint[qId] = !appState.showHint[qId];
+      renderAll();
+      persistState();
+    }
+
+    function stepQuestion(delta) {
+      const list = getFilteredQuestions();
+      if (list.length === 0) return;
+      const next = appState.currentIndex + delta;
+      if (next >= 0 && next < list.length) {
+        appState.currentIndex = next;
+        renderAll();
+        persistState();
+      }
+    }
+
+    function jumpToQuestion(qId) {
+      appState.viewMode = `quiz`;
+      const currentList = getFilteredQuestions();
+      let idx = currentList.findIndex(function(q) { return q.id === qId; });
+      if (idx === -1) {
+        appState.filterMode = `all`;
+        idx = QUESTIONS.findIndex(function(q) { return q.id === qId; });
+      }
+      appState.currentIndex = idx >= 0 ? idx : 0;
+      renderAll();
+      persistState();
+    }
+
+    function onFilterChange(mode) {
+      appState.filterMode = mode;
+      appState.viewMode = `quiz`;
+      appState.currentIndex = 0;
+      renderAll();
+      persistState();
+    }
+
+    function toggleReportView() {
+      appState.viewMode = appState.viewMode === `report` ? `quiz` : `report`;
+      renderAll();
+      persistState();
+    }
+
+    function backToQuiz() {
+      appState.viewMode = `quiz`;
+      renderAll();
+      persistState();
+    }
+
+    function showNotice(message) {
+      const notice = document.getElementById(`action-notice`);
+      if (!notice) return;
+      notice.textContent = message;
+      notice.classList.add(`is-visible`);
+      setTimeout(function() {
+        notice.classList.remove(`is-visible`);
+      }, 4000);
+    }
+
+    function handleResetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `برای پاک کردن همه پاسخ‌ها دوباره کلیک کنید`;
+        setTimeout(function() {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `شروع مجدد آزمون`;
+          }
+        }, 4500);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `شروع مجدد آزمون`;
+      appState.answers = {};
+      appState.showHint = {};
+      appState.filterMode = `all`;
+      appState.currentIndex = 0;
+      appState.viewMode = `quiz`;
+      renderAll();
+      persistState();
+      showNotice(`آزمون با موفقیت بازنشانی شد.`);
+    }
+
+    function exportSummaryReport() {
+      const stats = computeStats();
+      const lines = [
+        `کارنامه آزمون تشخیصی فصل سوم ریاضی هشتم (چندضلعی‌ها)`,
+        `کانال ریاضی‌افزار (@RiaziAfzar) | طراح: خانم مصطفایی`,
+        `==================================================`,
+        `پاسخ‌داده‌شده: ${stats.answeredCount} از ${stats.total}`,
+        `نمره فعلی: ${stats.correctCount} از ۲۰`,
+        `دقت: ${stats.accuracy === null ? `۰` : stats.accuracy}٪`,
+        ``,
+        `نتیجه به تفکیک درس:`
+      ];
+      LESSON_META.forEach(function(l) {
+        const ls = stats.byLesson[l.id];
+        lines.push(`- ${l.title}: ${ls.correct} درست از ${ls.total}`);
+      });
+      lines.push(``);
+      lines.push(`سوالات نیازمند مرور مجدد:`);
+      let hasWrong = false;
+      QUESTIONS.forEach(function(q) {
+        const ans = appState.answers[q.id];
+        if (ans !== undefined && ans !== q.correct) {
+          hasWrong = true;
+          lines.push(`* سوال ${q.id}: انتخاب شما (${OPTION_LABELS[ans]}) | پاسخ درست (${OPTION_LABELS[q.correct]})`);
+          lines.push(`  توضیح: ${q.explanation.replace(/<[^>]+>/g, ``)}`);
+        }
+      });
+      if (!hasWrong) {
+        lines.push(`مورد اشتباهی ثبت نشده است.`);
+      }
+
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `riazi-hashtom-fasl3-report.txt`
+        });
+        showNotice(`فایل کارنامه آماده دانلود شد.`);
+      } else {
+        showNotice(`خلاصه کارنامه آماده است (${toPersianDigits(stats.correctCount)} از ۲۰).`);
+      }
+    }
+
+    async function initApp() {
+      await loadSavedState();
+      renderAll();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
